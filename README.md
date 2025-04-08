@@ -56,5 +56,3 @@ pip mkdocs build
 - `git merge [branche]` : Fusionne une branche dans la branche courante.
 
 ---
-
-test 
