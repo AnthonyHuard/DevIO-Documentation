@@ -1,0 +1,121 @@
+site_name: Documentation Dev I/O
+site_author: TECHNILOG
+copyright: TECHNILOG 1985-2025
+extra_css:
+  - stylesheets/extra.css
+theme:
+  name: 'material'
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  #logo : user-guide-logo.png
+  font:
+    text: Quicksand
+  language: fr 
+  icon: 
+    admonition:
+      note: octicons/tag-16
+      abstract: octicons/checklist-16
+      info: octicons/info-16
+      tip: octicons/squirrel-16
+      success: octicons/check-16
+      question: octicons/question-16
+      warning: octicons/alert-16
+      failure: octicons/x-circle-16
+      danger: octicons/zap-16
+      bug: octicons/bug-16
+      example: octicons/beaker-16
+      quote: octicons/quote-16
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.path
+    - navigation.top
+    - content.code.copy
+    - content.tabs.links
+    - navigation.indexes
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+            - name: mermaid
+              class: mermaid
+              format: !!python/name:pymdownx.superfences.fence_code_format
+  - footnotes
+  - pymdownx.critic
+  - pymdownx.caret
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - pymdownx.blocks.caption
+
+plugins:
+  - offline
+  - search
+
+
+
+nav:
+  - Accueil:
+      - Introduction: index.md
+      - Release Notes: release.md
+
+  - Commencer:
+      - Installation: Commencer/Commencer.md
+      - Création de votre projet: Commencer/Creation de votre projet.md
+      - Démarrer votre projet: Commencer/Demarrer votre projet.md
+
+  - Configuration:
+      - Interfaces applicatives:
+          - DEVIOOPCUAServer: Configuration/IA/DEVIOOPCUAServer.md
+          - DEVIOMQTTServer: Configuration/IA/DEVIOMQTTServer.md
+          - DEVIOIoTHubServer: Configuration/IA/DEVIOIoTHubServer.md
+          - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
+      - Interfaces d'échanges:
+          - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
+          - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
+      - Interfaces canaux:
+          - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
+          - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
+          - DEVIOICModem: Configuration/IC/DEVIOICModem.md
+      - Redondance: Configuration/redondance.md
+      - Module d'archive: 
+          - DEVIOArchiveADO: Configuration/archives/DEVIOArchiveADO.md
+          - DEVIOArchiveODBC: Configuration/archives/DEVIOArchiveODBC.md
+
+  - Utilisation:
+      - AutoConfiguration: Exploitation/Autoconfiguration.md
+      - Pilotage de base:
+          - Connexion: Exploitation/Pilotage des équipements.md
+          - Lecture: Exploitation/Autoconfiguraftion.md
+          - Ecriture: Exploitation/Pilotage des équipfements.md
+          - Planning Horaire: Exploitation/Pilotage des équfipements.md
+
+  - Référence:
+      - Mes premiers pas: reference/firststep.md
+      - Variables interne: Exploitation/Variables internes.md
+
+  - À propos: about.md
+
+
+
