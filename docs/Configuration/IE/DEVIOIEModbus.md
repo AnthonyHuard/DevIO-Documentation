@@ -32,22 +32,27 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
 ## Paramètres et configuration
 ### Déclaration de l'interface d'échange
 
-!!! tip "A partir de votre projet Dev I/O Studio"
+??? question "Comment déclarer l'interface d'échange ?"
+    1.  Ouvrir votre projet avec **Dev I/O Studio**
+    2.  Réalisez l'**import base binaire** si nécessaire
+    3.  Basculer le projet en **lecture/écriture**
+    4.  Cliquez-droit sur **Interfaces d'échanges** et sélectionnez **Nouvelle interface d'échange**
 
-    1- clic-droit sur *Interfaces d'échanges*  
-    2- *Nouvelle Interface d'échange*.
+    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
-**Mnémonique** : Nom logique de l’interface d’échanges  
-**Description** : Description logique de l’interface d’échanges  
-**Exécutable** : DEVIOIEModbus.exe  
 
-**Services empilés** : 3  
-**Temps attente réponse** : 5000  
-**Réessai** : 3  
+![DEVIOIEModbus_interface_new](./EI_Modbus.png)
 
-**Famille d’évènement** : Non applicable  
+???- abstract "Propriétés"
 
-**Serveur OPC** : Non applicable  
+    **Mnémonique** : Nom logique de l’interface d’échanges  
+    **Description** : Description logique de l’interface d’échanges  
+    **Exécutable** : DEVIOIEModbus.exe  
+    **Services empilés** : 3  
+    **Temps attente réponse** : 5000  
+    **Réessais** : 3  
+
+
 
 **Arguments** : 
 
@@ -70,39 +75,42 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
 
 ### Déclaration d'un équipement modèle
 
-!!! tip "A partir de votre projet Dev I/O Studio"
+???- question "Comment déclarer un modèle d'équipement ?"
+    1.  Ouvrir votre projet avec **Dev I/O Studio**
+    2.  Réalisez l'**import base binaire** si nécessaire
+    3.  Basculer le projet en **lecture/écriture**
+    4.  Cliquez-droit sur **Interfaces d'échanges** [**DEVIOIEModbus**](#declaration-de-linterface-dechange) préalablement déclaré et sélectionnez **Nouvel equipement**
 
-    1- clic-droit sur l'interface d'échange de type [**DEVIOIEModbus**](#déclaration-de-linterface-déchange) préalablement déclaré.  
-    2- *Nouvel equipement*
+    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
-
-![DEVIOIEModbus_eqpt_new](../assets/DEVIOIEModbus_eqpt_new.png)
-
-**Mnémonique** : Nom logique de l'équipement modèle
-
-!!! note
-    D'une façon générale, il est utile de déclarer un mnemonique de modèle d'équipement permettant facilement d'identifer son type, son protocole et sa couche de communication
+![DEVIOIEModbus_eqpt_new](./Equipement_Modbus.png)
 
 
-**Description** : Description logique de l'équipement modèle  
-**Addresse** : ??  
+???- abstract "Propriétés"
 
-**Temps attente réponse** : 5000  
-**Réessais** : 3  
+    **Mnémonique** : Nom logique de l'équipement modèle  
+    **Description** : Description logique de l'équipement modèle  
+    **Addresse** : ??  
+    **Temps attente réponse** : 5000  
+    **Réessais** : 3   
+    **Famille d’évènement** : 6    
+    **Utilisateur** :     
+    **Mot de passe** :   
 
-**Famille d’évènement** : 6
+    !!! tip
+        D'une façon générale, il est utile de déclarer un mnemonique de modèle d'équipement permettant facilement d'identifer son type, son protocole et sa couche de communication
 
-**Serveur OPC** : Non applicable  
+ 
 
-**Paramètres** : ``a completer``
+**Paramètres** : 
 
 ???+ abstract "Liste des Paramètres"
     La lise des paramètres est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
 
     |Paramètres|Commentaire|
     |------- |----|
-    |``-MOD n `` | |
-    |``-AUTOCNX``|Connexion automatique de l'équipment
+    |``-MOD n `` |Adresse Modbus |
+    |``-AUTOCNX``|Connexion automatique de l'équipment|
     |``-ONE ``   |L'adressage démarre à 1 pour tous les équipements|
     |``-PWD``|Ajouter un mot de passe pour securiser la connexion |
 
@@ -111,9 +119,7 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
     
  
     
-**Utilisateur** :
 
-**Mot de passe** :
 
 
 **Appels sortants** : Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux) pour en ajouter
@@ -150,7 +156,7 @@ Où « mnémonique objet » vaut :
 
 Exemples :
 
-- ``C1000/45`` → 45 bitsde sortie à partir de l’adresse 1000
+- ``C1000/45`` → 45 bits de sortie à partir de l’adresse 1000
 - ``H0/16`` → 16 mots (holding registers) à partir de l’adresse 0
 
 Chaque variable d’un bloc est positionnée dans les données grâce à une adresse interne, de type :
@@ -167,13 +173,15 @@ Chaque variable d’un bloc est positionnée dans les données grâce à une adr
  
      * ``[W0/0/8]`` → 8 bits à partir du bit 0 du mot 0
 
-Cela permet de lire ou écrire précisément une variable dans les données d’un bloc.     
+!!! note 
+    Cela permet de **lire ou écrire** précisément une **variable** dans les données d’un **bloc**.     
 
 **Modbus** utilise un ordre des octets appelé **Big-endian** (ou convention Motorola) à l’intérieur des mots, ce qui signifie que l’octet de poids fort est envoyé en premier. Cependant, l’ordre des mots dans les données sur plusieurs mots (par exemple pour un **FLOAT**) n’est pas défini par Modbus. Par défaut, DevI/O utilise la **convention Intel** (Little-endian), mais il est possible d’indiquer l’option MOTO pour forcer l’interprétation Motorola, où le mot de poids fort est en premier.
 
 - ``[W2]`` pour un float utilisera les mots 2 et 3.
 
-Les BOOL peuvent être extraits à partir de bits dans des mots.
+!!! note
+    Les **BOOL** peuvent être **extraits** à partir de **bits dans des mots**.
 
 
 Pour avoir accès aux bits dans les blocs de bits c'est la même logique que pour les mots, avec des adresses comme :
@@ -190,7 +198,8 @@ Pour avoir accès aux bits dans les blocs de bits c'est la même logique que pou
 
      - ``[2/3/4]`` → 4 bits à partir du bit 3 de l’octet 2
 
-Dans ce cas, les **bits contigus** sont assemblés en **octets**, et il est possible d’en **extraire des variables** de format quelconque, sous réserve que le bloc lise ou écrive un nombre suffisant de bits.
+!!! note
+    Dans ce cas, les **bits contigus** sont assemblés en **octets**, et il est possible d’en **extraire des variables** de format quelconque, sous réserve que le bloc lise ou écrive un nombre suffisant de bits.
 
 ### Déclaration d'une  ENTREE/SORTIE 
 
@@ -202,7 +211,7 @@ L’adresse des données unitaire est structurée comme ceci :
 
 Où « mnémonique objet » vaut :
 
-|Mnémonique|Type Modbus|Description|
+|Mnémonique objet|Type Modbus|Description|
 |-------|-------|-------|
 |C|Coils|Bits de sortie|
 |D|Discrete Inputs|Bits d’entrée|
