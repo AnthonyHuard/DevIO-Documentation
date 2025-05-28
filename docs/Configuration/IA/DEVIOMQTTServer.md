@@ -96,8 +96,8 @@ Il est possible de configurer un fichier XML pour récupérer et nommer des donn
 
 Le fichier s'appelle `Model_DevIOMqttServer.xml`. Il s'agit d'un **modèle** contenant des commentaires pour vous aider à comprendre la structure et le fonctionnement du code.
 
-Vous avez deux options :
-- **Modifier directement** ce fichier modèle et le renommer en `DevIOMqttServer.xml`.
+Vous avez deux options :   
+- **Modifier directement** ce fichier modèle et le renommer en `DevIOMqttServer.xml`.   
 - **Le copier** et le renommer en `DevIOMqttServer.xml` pour créer votre propre configuration personnalisée.
 
 ---
@@ -205,22 +205,24 @@ Voici les différents attributs de la balise `<DevIOMqttServer>` et leur rôle :
 | `user`                    | Nom d'utilisateur pour l’authentification (laisser vide si non requis).    |
 | `password`                | Mot de passe pour l’authentification (laisser vide si non requis).         |
 | `endpoint`                |   ???                                  |
-| `certStore`               |                |
-| `caCertificate`           |                                    |
-| `clientCertificate`       |                              |
-| `clientPrivateKey`        |                                         |
-| `clientPrivateKeyPassword`|               |
-| `cleanSession`            |     |
-| `minInterval`             |                  |
-| `maxInterval`             |                  |
-| `ack`                     |              |
+| `certStore`               | le chemin par le quelle devIO doit passer pour trouver les certificats               |
+| `caCertificate`           | le certificat d'autorité celui qui nous cert pour valider les certificats client et pour le bon fonctionnement de devIO il faut que le fichier passe en `.pem`                                   |
+| `clientCertificate`       |le certificat du client et pour le bon fonctionnement de devIO il faut que le fichier passe en `.pem`                              |
+| `clientPrivateKey`        |la clé priver du client et pour defini par son certificat pour le bon fonctionnement de devIO il faut que le fichier passe en `.pem`                                               |
+| `clientPrivateKeyPassword`|le mdp de la clé priver si celle ci a ete cryper                |
+| `cleanSession`            |  Permet de ne pas sauvegarder la session du client dans le serveur MQTT. Les messages reçus lorsque DevI/O est hors ligne sont perdus.   |
+| `minInterval`             | Intervalle de relance minimum d’une reconnexion en seconde. Doubler à chaque tentative échouée                 |
+| `maxInterval`             | Intervalle de relance maximal d’une reconnexion en seconde. Le doublage s'arrête ici lors de tentatives infructueuses                 |
+| `ack`                     | Activation de l’envoi non automatique des acquittements. par défaut, le mode d’acquittement automatique des messages est utilisé. Cela signifie qu’un acquittement est envoyé avant le traitement des données.             |
 | `keepaliveInterval`       | Intervalle de keep-alive MQTT (en secondes).                               |
 | `connectTimeout`          | Délai maximal de connexion (en secondes).                                  |
-| `logFlush`                |                         |
+| `logFlush`                |Force l’écriture de chaque message de log pour permettre   l’ouverture et la consultation du fichier pendant le fonctionnement                         |
 | `hostname`                | Adresse du serveur MQTT (ex. `localhost`).                                 |
 | `port`                    | Port de connexion MQTT (par défaut `1883`).                                |
 | `clientId`                | Identifiant unique du client MQTT.                                         |
 | `websockets`              | Si `true`, utilise une connexion via WebSockets au lieu de TCP.            |
+ 
+
 
 ---
 
@@ -260,8 +262,8 @@ Les modèles `<Model>` permettent de définir **comment les messages sont publi�
      | Attribut            | Description                                                                                                            | Valeurs possibles                                       |
      |---------------------|--------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
      | `name`           | Type de modèle utilisé                                                                                             | `data`, `registerEqt`, `unregisterEqt`, `connected`, `closing` |
-     | `filterKey`      |                                                                      | —                                         |
-     | `filterValue`    |                                               | —                                         |
+     | `filterKey`      | indique que le filtre doit s’appliquer sur l'identifiant client  de l'émetteur du message  MQTT                                                                     | —                                         |
+     | `filterValue`    | précise la valeur attendue du ClientId                                              | —                                         |
      | `publishTopic`   | Topic MQTT utilisé pour publier les messages. Peut inclure des variables dynamiques (voir ci-dessous).                                  | Exemple : `devio/data/$EquipmentName`     |
      | `qos`            | Qualité de Service MQTT                                                                                                                 | `0`, `1`, `2` (typiquement `1`)           |
      | `ignoreOnError`  | Si `true`, ignore les erreurs de publication sans interrompre le processus. | `true` ou `fals`                                                                                      |
@@ -328,13 +330,14 @@ Ce contenu doit être au **format JSON**. Comme ce JSON est intégré dans un do
 
 Bonnes pratiques
 
-* Toujours encapsuler le message JSON dans <![CDATA[ ... ]]>.
+* Le contenu de `<PublishMessage>` est publié sur les topics configurés dans `<PublishTopics>`.
 
-* Vérifier que le JSON est valide (pas de virgule en trop, guillemets bien placés, etc.).
+* Utiliser le format JSON strictement valide.
 
-* Le contenu du message sera publié selon les paramètres configurés dans publishTopic dans la balise <Model>.
+* L’encapsulation CDATA est obligatoire pour que les symboles JSON ({}, :, "…) ne perturbent pas la lecture du fichier XML.
 
-Variables dynamiques disponibles
+
+Variables dynamiques 
 
 Il est possible d’utiliser des variables dynamiques dans le message JSON. Ces variables seront automatiquement remplacées par leur valeur réelle lors de l’envoi :
 
@@ -348,13 +351,6 @@ Il est possible d’utiliser des variables dynamiques dans le message JSON. Ces 
     | `$Timestamp` | Horodatage de la donnée (si configuré dans `<Date>`) |
     | `$BlocName`  | Nom du bloc (si applicable)                          |
 
-!!! tip "Remarques"
-
-     * Le contenu de `<PublishMessage>` est publié sur les topics configurés dans `<PublishTopics>`.
-
-     * Utiliser le format JSON strictement valide.
-
-     * L’encapsulation CDATA est obligatoire pour que les symboles JSON ({}, :, "…) ne perturbent pas la lecture du fichier XML.
 
 ### Variables de messages ou de topics
 
@@ -407,7 +403,7 @@ Lors du formatage d’un **message JSON** ou de la **chaîne de topic**, différ
 
 - Lorsqu’un **tableau de données** est présent dans un message JSON, il permet **l'accumulation de plusieurs valeurs** dans un seul message.
 - Si **aucun tableau n'est défini**, seule la **dernière valeur est retenue** par période de consolidation (`period` de `DevIOMqttServer`).
-- Une **clé de message** est générée à partir des champs marqués "Sert de clé de message".
+- Un message est généré à partir des informations clés extraites juste avant le tableau JSON .
 
 
 ??? abstract " Exemple de message JSON (`JSONMQTT`)"
@@ -474,9 +470,39 @@ L’élément `<Ignore>` permet de **filtrer des données spécifiques** afin qu
 
 La donnée spéciale **_CNX** ne doit pas être ignorée si vous souhaitez gérer les connexions/déconnexions distantes entre :
 
-- une instance DevIO utilisant le module **MqttServer**
+- une instance DevIO utilisant le module **MqttServer** et une instance utilisant **JSONMQTTV2**
 
-- et une instance utilisant **JSONMQTTV2**
+
+
+### LastWill
+
+??? abstract    "exemple de LastWill "
+
+     ``` XML
+      <LastWill topic="jsonMQTT/connected" qos="1">{"connected":"false","server":"$ServerName","lastWill":"true"}</LastWill>
+     ```
+
+
+Le **testament MQTT** est un message enregistré lors de la connexion au broker MQTT. Il est automatiquement diffusé par le broker aux clients abonnés si DevIO est déconnecté de manière inattendue :
+
+- Perte de communication
+
+- Arrêt inopiné du service
+
+
+
+
+??? abstract " Attributs de l’élément"
+     | Attribut | Description                                                       |
+     | -------- | ----------------------------------------------------------------- |
+     | `topic`  | Le **topic** sur lequel le message de testament sera publié       |
+     | `qos`    | La **qualité de service (QoS)** utilisée pour diffuser le message |
+
+!!! warning 
+     Le contenu du message de testament est un modèle JSON pouvant contenir une seule variable : $ServerName.
+
+     Cela s’explique par le fait que le message est enregistré dès la connexion, avant que d’autres variables soient disponibles.
+
 
 ## Exemple de configuration : `<SubscribeTopics>`
 
@@ -555,6 +581,201 @@ Le script peut retourner :
 * out_topic : le topic MQTT de réponse.
 
 * out_msg : le message JSON à publier en réponse.
+
+### DevIOMqttServer.Script
+
+Cet élément permet de spécifier un script LUA destiné à préparer dynamiquement les paramètres de connexion au serveur MQTT, dans le cas où ceux-ci ne sont pas connus à l’avance.
+
+Les attributs de la balise <DevIOMqttServer.Script> sont libres.
+
+Chaque attribut devient une variable Lua accessible dans le script.
+
+Le script doit retourner un tableau associatif (table Lua) contenant les attributs calculés à injecter dans le bloc DevIOMqttServer.
+
+??? abstract    "exemple de script calculant `<user>` et `<password>`"
+
+               ``` LUA
+                    <DevIOMqttServer.Script key="xxxx" device="TestDevIOGW"><![CDATA[
+                    local sha256 = require("sha256")
+                    local base64 = require("base64")
+
+                    -- Création du nom d’utilisateur à partir des paramètres
+                    local user = key .. '/' .. device
+
+                    -- Calcul du mot de passe (exemple fictif avec HMAC-SHA256)
+                    local password = sha256.hmac_sha256(base64.decode(key))
+
+                    -- Retour des paramètres calculés
+                    return {
+                    user = user,
+                    password = password
+                    }
+                    ]]></DevIOMqttServer.Script>
+               ```
+
+## PRINCIPE DE FONCTIONNEMENT DE L’AUTO DÉCOUVERTE
+
+#### Auto-découverte MQTT (`Discovery`)
+
+Le module `MqttServer` permet une **auto-découverte** des équipements ou des données disponibles. Cette fonctionnalité repose sur la réception de messages sur un topic configuré avec le type `Discovery`. 
+
+Lorsqu’un message est reçu sur un tel topic, DevIO répond automatiquement sur un topic spécifié (`responseTopic`) selon le contenu du champ `equipmentName`.
+
+#### Structure du message `Discovery` reçu
+
+```json
+{
+  "equipmentName": "nom_de_l_equipement",
+  "responseTopic": "topic/de/reponse"
+}
+``` 
+
+| Champ           | Description                                                        |
+| --------------- | ------------------------------------------------------------------ |
+| `equipmentName` | Le nom de l’équipement dont on souhaite obtenir les détails.       |
+| `responseTopic` | Le topic sur lequel DevIO doit publier la réponse à cette demande. |
+
+ Réponses possibles
+
+-  Découverte des données d’un équipement
+
+Si equipmentName est spécifié et reconnu par DevIO, celui-ci renvoie la liste des données associées à cet équipement, groupées par blocs si applicable.
+
+??? abstract " Exemple de réponse JSON "
+
+     ```json
+     {
+      "dataDiscover": {
+        "NomDuBloc": [
+      {
+         "dataName": "NomDeLaDonnee",
+         "format": 13,
+         "histo": 1,
+         "type": 2
+       }
+      ]
+      },
+      "equipmentName": "NomDeLEquipement"
+     }
+     ``` 
+
+??? abstract " Description des champs "
+
+     | Champ      | Description                                                                                       |
+     | ---------- | ------------------------------------------------------------------------------------------------- |
+     | `dataName` | Nom de la donnée.                                                                                 |
+     | `format`   | Format de la donnée (voir tableau ci-dessous).                                                    |
+     | `histo`    | Présence de la donnée dans l’historique (`1 = oui`, `0 = non`).                                   |
+     | `type`     | Type d’accès à la donnée :<br> `0 = lecture seule`, `1 = écriture seule`, `2 = lecture/écriture`. |
+
+??? abstract " Formats de données (format) "
+
+     | Code | Type de données                    |
+     | ---- | ---------------------------------- |
+     | 8    | booléen                            |
+     | 9    | octet (byte)                       |   
+     | 12   | entier long non signé (uint32)     |
+     | 13   | entier long signé (int32)          |
+     | 14   | entier non signé 16 bits (uint16)  |
+     | 15   | entier signé 16 bits (int16)       |
+     | 18   | flottant                           |
+     | 19   | réel (flottant)                    |
+     | 20   | tableau                            |
+     | 22   | chaîne de caractères (string/char) |
+
+!!! tip 
+     Si la donnée est un tableau ou une chaîne, d'autres champs comme size ou element peuvent être précisés pour décrire leur structure.
+
+Découverte de la liste des équipements
+
+Si le champ equipmentName est vide, le module retourne la liste complète des équipements connus par DevIO.
+
+ Exemple de réponse JSON
+```json
+{
+  "equipments": [
+    "Equipement1",
+    "Equipement2"
+  ]
+}
+``` 
+
+!!! warnig "Remarques"
+     Cette fonctionnalité est utile pour intégrer dynamiquement les équipements dans des systèmes externes via MQTT, sans configuration manuelle.
+
+Les topics Discovery doivent être déclarés avec type="Discovery" dans la configuration <SubscribeTopics>.
+
+
+
+## FORMAT DES MESSAGES DE COMMANDES
+
+#### Écriture de commandes MQTT (`Commands`)
+
+Les messages reçus sur un topic de type `Commands` permettent de déclencher des **écritures de données** dans un équipement DevIO via MQTT. Ce type de message est utilisé pour modifier des valeurs à distance, individuellement ou par bloc.
+
+---
+
+
+??? abstract " Structure attendue du message `Commands` "
+     ```json
+     {
+       "equipmentName": "nom_de_l_equipement",
+       "blocName": "nom_du_bloc",
+       "data": [
+         {
+            "dataName": "nom_de_la_donnee",
+            "dataValue": "valeur"
+         }
+      ],
+      "write": "true"
+     }
+     ``` 
+
+??? abstract " Paramètres : "
+     | Champ           | Description                                                                                                                                                                            |
+     | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+     | `equipmentName` | Le nom de l’équipement cible.                                                                                                                                                          |
+     | `blocName`      | (Optionnel) Le nom du bloc de données. Si vide, les données ne sont pas associées à un bloc.                                                                                           |
+     | `data`          | Liste des données à écrire, chacune avec son nom et sa valeur.                                                                                                                         |
+     | `write`         | Booléen (`true` ou `false`) indiquant si la donnée spéciale `_State` du bloc doit être écrite.<br>- `false` si le bloc contient `-SINGLEWRITE` dans ses paramètres.<br>- `true` sinon. |
+
+
+Exemple complet :
+```json
+{
+  "equipmentName": "001",
+  "blocName": "bloc",
+  "data": [
+    {
+      "dataName": "Temperature",
+      "dataValue": "20"
+    },
+    {
+      "dataName": "Luminosite",
+      "dataValue": "10"
+    }
+  ],
+  "write": "false"
+}
+```
+
+!!! warning 
+    Les données internes suivantes doivent être préfixées par REMOTE_ lorsqu’elles sont utilisées avec un équipement DevIO via le module MqttServer :
+
+        CNX, CNX_CMD, CNX_IN, CNX_OUT, Polling, IOCTRL, IOCTRL_STATE, IOCTRL_STATE_H, CNX_CHANNEL, ChannelState, ChannelName, State
+
+Exemple : 
+
+```json
+{
+  "dataName": "REMOTE_CNX",
+  "dataValue": "1"
+}
+```
+
+Cette structure permet de piloter précisément un ou plusieurs équipements à distance via MQTT, avec un comportement configurable par bloc.
+
+
 
 ## CONFIGURATION DE L’IOT HUB AZURE
 
