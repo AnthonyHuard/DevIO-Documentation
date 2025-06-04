@@ -66,12 +66,11 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - pymdownx.blocks.caption
+  - pymdownx.snippets
 
 plugins:
   - offline
   - search
-
-
 
 nav:
   - Accueil:
@@ -108,14 +107,13 @@ nav:
       - Pilotage de base:
           - Connexion: Exploitation/Pilotage des équipements.md
           - Lecture: Exploitation/Autoconfiguraftion.md
-          - Ecriture: Exploitation/Pilotage des équipfements.md
-          - Planning Horaire: Exploitation/Pilotage des équfipements.md
+          - Ecriture: Exploitation/Pilotage des équipements.md
+          - Planning Horaire: Exploitation/Pilotage des équipements.md
 
   - Référence:
       - Mes premiers pas: reference/firststep.md
       - Variables interne: Exploitation/Variables internes.md
 
   - À propos: about.md
-
-
+  
 
