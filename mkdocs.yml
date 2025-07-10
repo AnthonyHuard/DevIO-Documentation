@@ -72,6 +72,9 @@ plugins:
   - offline
   - search
 
+extra:
+   generator: false
+
 nav:
   - Accueil:
       - Introduction: index.md
@@ -93,6 +96,7 @@ nav:
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
           - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
+          - DEVIOIETRSII: Configuration/IE/DEVIOTRSII.md
       - Interfaces canaux:
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
           - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
@@ -113,6 +117,7 @@ nav:
   - Référence:
       - Mes premiers pas: reference/firststep.md
       - Variables interne: Exploitation/Variables internes.md
+      - Tableau de correspondance : reference/tableau_correspondance.md
 
   - À propos: about.md
   

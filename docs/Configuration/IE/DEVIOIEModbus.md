@@ -51,6 +51,9 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
     **Services empilés** : 3  
     **Temps attente réponse** : 5000  
     **Réessais** : 3  
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.
 
 
 
@@ -61,13 +64,12 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
 
     |Argument|Commentaire|
     |------- |----|
-    |``-ONE ``  |L'adressage démarre à 1 pour tous les équipements|
     |``-LOG ``  |Activer les traces pour l'interfae équipement|
     |``-IHDC `` |Création de points dédiés aux historiques|
     |``-NOP ``  |Désactiver le polling des données et des historiques|
     |``-DLL TCPIP`` |DLL de codage/décodage du protocole Modbus|
     |``-TFLOW`` |Délai maximum d'attente entre deux caractères d'une trame Modbus|
-
+    |``-ONE ``  |L'adressage démarre à 1 pour tous les équipements|
 
 
 
@@ -96,6 +98,9 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
     **Famille d’évènement** : 6    
     **Utilisateur** :     
     **Mot de passe** :   
+    **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+    **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+    **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
 
     !!! tip
         D'une façon générale, il est utile de déclarer un mnemonique de modèle d'équipement permettant facilement d'identifer son type, son protocole et sa couche de communication
@@ -111,7 +116,7 @@ L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TC
     |------- |----|
     |``-MOD n `` |Adresse Modbus |
     |``-AUTOCNX``|Connexion automatique de l'équipment|
-    |``-ONE ``   |L'adressage démarre à 1 pour tous les équipements|
+    |``-ONE ``   |L'adressage des données démarre à 1 pour tous les équipements|
     |``-PWD``|Ajouter un mot de passe pour securiser la connexion |
 
     !!! warning
@@ -184,16 +189,38 @@ Où « mnémonique objet » vaut :
      - ``SINGLEWRITE`` : Permet l'écriture unitaire.    
      - ``GRP n`` : Permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
      **Famille d’évènement** : 7   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :     
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+  
     
   
-    !!! tip "Autres exemples d'adresses"
+    ??? tip "conseil pour bien définir l'adresse"
 
-         - ``C1000/45`` → 45 bits de sortie à partir de l’adresse 1000
-         - ``C200/5`` → 5 bits de sortie à partir de l’adresse 200
-         - ``C10/100`` → 100 bits de sortie à partir de l’adresse 10
+        Bloc : `[C50/100]` → on lit 100 bits à partir du bit 50  
+        On veut lire le **bit 75**
+
+        Quand on lit un bloc de données booléennes (ex. `[C50/100]`), chaque **octet contient 8 bits**. Pour trouver un bit précis, il faut savoir **dans quel octet il se trouve** et **quel est son rang dans cet octet**.
+
+        1. **Soustraire**le bit que vous voulez lire au début du bloc .  
+        → Exemple : `75 - 50 = 25`
+
+        2. **Diviser** ce résultat par 8.  
+        → `25 / 8 = 3,125`
+
+        3. ** L'entier** (ici `3`) donne le numéro de l’**octet**.
+
+        4. Pour connaître la position du bit dans l’octet, on prend le **reste de la soustration ** :  
+        → `25 - (3 × 8) = 1` → donc **bit n°1 dans l’octet**.
+
+        - Calcul : `75 - 50 = 25`
+        - Division : `25 / 8 = 3,125`
+        - Résultat : Octet = `3` / Bit = `1`
+
+        Adresse à utiliser : `[3/1]` → Octet 3, Bit 1
+
+        Si la division donne un nombre rond (ex. `24 / 8 = 3`), alors la position du bit est **0**.  
+        Adresse : `[3/0]`
 
 
     
@@ -215,9 +242,10 @@ Où « mnémonique objet » vaut :
      - ``SINGLEWRITE`` : Permet l'écriture unitaire.    
      - ``GRP n`` : Permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
      **Famille d’évènement** : 7   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :     
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+   
     
   
     !!! tip "Autres exemples d'adresses"
@@ -243,9 +271,10 @@ Où « mnémonique objet » vaut :
      - ``SINGLEWRITE`` : permet l'écriture unitaire.    
      - ``GRP n`` : permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
      **Famille d’évènement** : 7   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :     
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+  
     
   
     !!! tip "Autres exemples d'adresses"
@@ -273,9 +302,10 @@ Où « mnémonique objet » vaut :
      - ``SINGLEWRITE`` : permet l'écriture unitaire.    
      - ``GRP n`` : permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
      **Famille d’évènement** : 7   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :     
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+    
     
   
     !!! tip "Autres exemples d'adresses"
@@ -367,9 +397,10 @@ Pour avoir accès aux bits dans les blocs de bits c'est la même logique que pou
      - ``-MOTO`` : Permet d'activer le format Motorola   
      **Mise à l'échelle** :Permet de convertire directement dans DEV I/O la datat en entré ou en sortie    
      **Famille d’évènement** : 8   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :     
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+   
 
     
 === "Numérique"
@@ -392,9 +423,9 @@ Pour avoir accès aux bits dans les blocs de bits c'est la même logique que pou
      - ``-MOTO`` : Permet d'activer le format Motorola   
      **Mise à l'échelle** :Permet de convertire directement dans DEV I/O la datat en entré ou en sortie    
      **Famille d’évènement** : 8   
-     **Serveur OPC** :   
-     **Archives** :   
-     **Dernière valeur** :  
+     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
+     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
+     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.       
      **Format** : choisir le type qu'il conviens pour lire les données 
 
      | **Format**              | **Nom complet**                    | **Taille (octets)** | **Taille (bits)** | **Valeurs possibles**                           |
