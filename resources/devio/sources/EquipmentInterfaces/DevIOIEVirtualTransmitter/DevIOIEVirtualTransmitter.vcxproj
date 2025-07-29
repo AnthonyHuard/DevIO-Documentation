@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D23429F7-674C-48E1-8DE6-1AF031528C89}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>DevIOIEVirtualTransmitter</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>
+    </CharacterSet>
+    <CLRSupport />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>
+    </CharacterSet>
+    <CLRSupport />
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;..\..\..\..\vendors\dynazip\common;..\..\..\..\vendors\libxml2-2.7.8.win32\include;..\..\..\..\vendors\iconv-1.9.2.win32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4091;4251</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;libxml2.lib;DZIP32.lib;DUNZIP32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\libxml2-2.7.8.win32\lib;..\..\..\..\vendors\dynazip\common;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;_SILENCE_CXX17_OLD_ALLOCATOR_MEMBERS_DEPRECATION_WARNING;_SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING;_HAS_AUTO_PTR_ETC=1;APIRIC;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;..\..\..\..\vendors\dynazip\common;..\..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;libxml2.lib;httpapi.lib;dnsapi.lib;ws2_32.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;..\..\..\..\vendors\dynazip\common;..\..\..\..\vendors\libxml2-2.7.8.win32\include;..\..\..\..\vendors\iconv-1.9.2.win32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;libxml2.lib;DZIP32.lib;DUNZIP32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\libxml2-2.7.8.win32\lib;..\..\..\..\vendors\dynazip\common;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;_SILENCE_CXX17_OLD_ALLOCATOR_MEMBERS_DEPRECATION_WARNING;_SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING;_HAS_AUTO_PTR_ETC=1;APIRIC;NOMINMAX;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;..\..\..\..\vendors\dynazip\common;..\..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;libxml2.lib;httpapi.lib;dnsapi.lib;ws2_32.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="ActionFileProtight.cpp" />
+    <ClCompile Include="DevIOIEVTAction.cpp" />
+    <ClCompile Include="DevIOIEVTActionConnect.cpp" />
+    <ClCompile Include="DevIOIEVTActionDisconnect.cpp" />
+    <ClCompile Include="DevIOIEVTActionDiscovery.cpp" />
+    <ClCompile Include="DevIOIEVTActionFileCasip.cpp" />
+    <ClCompile Include="DevIOIEVTActionFileIjinus.cpp" />
+    <ClCompile Include="DevIOIEVTActionFileNitrolog.cpp" />
+    <ClCompile Include="DevIOIEVTActionFileSchneider.cpp" />
+    <ClCompile Include="DevIOIEVTActionFileXilog.cpp" />
+    <ClCompile Include="DevIOIEVTActionHistorical.cpp" />
+    <ClCompile Include="DevIOIEVTActionIncomingCall.cpp" />
+    <ClCompile Include="DevIOIEVTActionQuit.cpp" />
+    <ClCompile Include="DevIOIEVTActionReadData.cpp" />
+    <ClCompile Include="DevIOIEVTActionWriteData.cpp" />
+    <ClCompile Include="DevIOIEVTEquipmentId.cpp" />
+    <ClCompile Include="DevIOIEVTEquipments.cpp" />
+    <ClCompile Include="DevioIEVTError.cpp" />
+    <ClCompile Include="DevIOIEVTEvents.cpp" />
+    <ClCompile Include="DevIOIEVTFileDTU2.cpp" />
+    <ClCompile Include="DevIOIEVTFileMang.cpp" />
+    <ClCompile Include="DevIOIEVTFileTAIGA.cpp" />
+    <ClCompile Include="DevIOIEVTHttpFileImportApi.cpp" />
+    <ClCompile Include="DevIOIEVTHttpRequest.cpp" />
+    <ClCompile Include="DevIOIEVTInterface.cpp" />
+    <ClCompile Include="DevIOIEVTMain.cpp" />
+    <ClCompile Include="Pdu.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ActionFileProtight.h" />
+    <ClInclude Include="DevIOIEVT.h" />
+    <ClInclude Include="DevIOIEVTAction.h" />
+    <ClInclude Include="DevIOIEVTActionConnect.h" />
+    <ClInclude Include="DevIOIEVTActionDisconnect.h" />
+    <ClInclude Include="DevIOIEVTActionDiscovery.h" />
+    <ClInclude Include="DevIOIEVTActionFileCasip.h" />
+    <ClInclude Include="DevIOIEVTActionFileIjinus.h" />
+    <ClInclude Include="DevIOIEVTActionFileNitrolog.h" />
+    <ClInclude Include="DevIOIEVTActionFileSchneider.h" />
+    <ClInclude Include="DevIOIEVTActionFileXilog.h" />
+    <ClInclude Include="DevIOIEVTActionHistorical.h" />
+    <ClInclude Include="DevIOIEVTActionIncomingCall.h" />
+    <ClInclude Include="DevIOIEVTActionQuit.h" />
+    <ClInclude Include="DevIOIEVTActionReadData.h" />
+    <ClInclude Include="DevIOIEVTActionWriteData.h" />
+    <ClInclude Include="DevIOIEVTEquipmentId.h" />
+    <ClInclude Include="DevIOIEVTEquipments.h" />
+    <ClInclude Include="DevioIEVTError.h" />
+    <ClInclude Include="DevIOIEVTEvents.h" />
+    <ClInclude Include="DevIOIEVTFileDTU2.h" />
+    <ClInclude Include="DevIOIEVTFileMang.h" />
+    <ClInclude Include="DevIOIEVTFileTAIGA.h" />
+    <ClInclude Include="DevIOIEVTHttpFileImportApi.h" />
+    <ClInclude Include="DevIOIEVTHttpRequest.h" />
+    <ClInclude Include="DevIOIEVTInterface.h" />
+    <ClInclude Include="Lock.h" />
+    <ClInclude Include="pdu.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

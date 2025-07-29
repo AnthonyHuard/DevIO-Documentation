@@ -1,0 +1,180 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1000          "DevI/O self-configuration module"
+    IDS_STRING1001          "Impossible to load the configured language"
+    IDS_STRING1002          "Using the default language : "
+    IDS_STRING1003          "Current parameters of localisation"
+    IDS_STRING1004          "DevI/O database : "
+    IDS_STRING1005          "Equipments models database : "
+    IDS_STRING1006          "XML files exchanges folder : "
+    IDS_STRING1007          "( default parameter )"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1008          "Auto-discovery / import"
+    IDS_STRING1009          "Equipment : "
+    IDS_STRING1010          "Model : "
+    IDS_STRING1011          "Login : "
+    IDS_STRING1012          "Password : "
+    IDS_STRING1013          "Identification : "
+    IDS_STRING1014          "Type : "
+    IDS_STRING1015          "Phone Nr : "
+    IDS_STRING1016          "Tool : "
+    IDS_STRING1017          "Timestamp name of exchange files"
+    IDS_STRING1018          "Transformation of the discovery result"
+    IDS_STRING1019          "Conversion into a format"
+    IDS_STRING1020          "Discover"
+    IDS_STRING1021          "Additional operations availables"
+    IDS_STRING1022          "Deletion of an equipment from the database"
+    IDS_STRING1023          "Self-configuration from a file"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1024          "Operation..."
+    IDS_STRING1025          "Quit"
+    IDS_STRING1026          "address : "
+    IDS_STRING1027          "PSTN"
+    IDS_STRING1028          "TCP/IP"
+    IDS_STRING1029          "NULL"
+    IDS_STRING1030          "Import"
+    IDS_STRING1031          "Enter the equipment mnemonic to delete"
+    IDS_STRING1032          "Removal request"
+    IDS_STRING1033          "Impossible to remove a model equipment"
+    IDS_STRING1034          "The equipment name contains unauthorized character"
+    IDS_STRING1035          "Select file for self-configuration"
+    IDS_STRING1036          "XML file"
+    IDS_STRING1037          "Impossible to check the validity of the selected file"
+    IDS_STRING1038          "Impossible to start the self-configuration"
+    IDS_STRING1039          "Impossible to process a file from this folder"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1040          "The result of the selected file cannot allow a self-configuration"
+    IDS_STRING1041          "No operation selected"
+    IDS_STRING1042          "Discovery"
+    IDS_STRING1043          "Select a file for a manual conversion"
+    IDS_STRING1044          "The result of the selected file cannot allow a conversion"
+    IDS_STRING1045          "Select a configuration file"
+    IDS_STRING1046          "Configuration file"
+    IDS_STRING1047          "Impossible to manage the response file"
+    IDS_STRING1048          "A call address depending on the type is necessary"
+    IDS_STRING1049          "Equipment, model and identification are necessayr"
+    IDS_STRING1050          "The paths are not correctly mentioned"
+    IDS_STRING1051          "Impossible to get the equipments models"
+    IDS_STRING1052          "A process is in progress... Cancel the monitoring ?"
+    IDS_STRING1053          "This will not stop the operation"
+    IDS_STRING1054          "Impossible to open file"
+    IDS_STRING1055          "Impossible to write the request file"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1056          "Impossible to transform the discovery result"
+    IDS_STRING1057          "Starting the conversion of the file into the format "
+    IDS_STRING1058          "Impossible to convert the result into the format "
+    IDS_STRING1059          "Impossible to check the operation result"
+    IDS_STRING1060          "Operation successful"
+    IDS_STRING1061          "Following with the self-configuration of this equipment ?"
+    IDS_STRING1062          "Impossible to start the self-configuration"
+    IDS_STRING1063          "Fail with the equipment auto-discovery"
+    IDS_STRING1064          "Impossible to check the self-configuration operation"
+    IDS_STRING1065          "Self-configuration of the equipment successful"
+    IDS_STRING1066          "Fail with the equipment self-configuration : "
+    IDS_STRING1067          "Impossible to check the removal result"
+    IDS_STRING1068          "Removal of the equipment successful"
+    IDS_STRING1069          "Fail with the equipment removal"
+    IDS_STRING1070          "Conversion format not supported"
+    IDS_STRING1071          "No format selected"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1072          "Time zone reading"
+    IDS_STRING1073          "Time zone writing"
+    IDS_STRING1074          "Enter the equipment mnemonic"
+    IDS_STRING1075          "Reading request"
+    IDS_STRING1076          "Impossible to check the result of the time zone reading"
+    IDS_STRING1077          "Error during the time zone reading : "
+    IDS_STRING1078          "Time zone reading successful"
+    IDS_STRING1079          "Automatic time zone reading during the self-configuration"
+    IDS_STRING1080          "Time zone file selection"
+    IDS_STRING1081          "The selected file does not correspond to a time zone writing operation : "
+    IDS_STRING1082          "The selected file status does not allow a time zone writing operation : "
+    IDS_STRING1083          "Impossible to check the result of the time zone writing"
+    IDS_STRING1084          "Error during the time zone writing : "
+    IDS_STRING1085          "Time zone writing successful"
+    IDS_STRING1086          "Stop"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

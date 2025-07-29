@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace DevioAutoXML
+{
+    /// <summary>
+    /// Logique d'interaction pour CtrlOPCUA.xaml
+    /// </summary>
+    public partial class CtrlOpcUa : UserControl
+    {
+        public CtrlOpcUa()
+        {
+            InitializeComponent();
+            DataContext = new CtrlOpcUaVM();
+        }
+
+        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            (DataContext as CtrlOpcUaVM).TextPassword = MainWindowVM.EncryptString_Aes((sender as PasswordBox).Password);
+        }
+
+        private void SetPassword(string pwd)
+        {
+#if SET_PASSWORD
+            StringBuilder result = new StringBuilder(256);
+            DevIOKitUnscrambleText64(pwd, result, 256);
+            OpcUaPassword.Password = result.ToString();
+#else
+            OpcUaPassword.Password = "";
+#endif
+        }
+        public void Init()
+        {
+
+        }
+    }
+}

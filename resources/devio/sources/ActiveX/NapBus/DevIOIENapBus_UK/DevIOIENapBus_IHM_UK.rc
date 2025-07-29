@@ -1,0 +1,473 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Configuration of NapBus data"
+    1001                    "Mnemonic : "
+    1002                    "I/O Type : "
+    1003                    "Period : "
+    1004                    "Equipment type : "
+    1005                    "Block : "
+    1006                    "Format : "
+    1007                    " element(s)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Input : "
+    1009                    "Output : "
+    1010                    "No block"
+    1011                    "Data addressing "
+    1012                    "Table : "
+    1013                    "Table number : "
+    1014                    "Column : "
+    1015                    "Type : "
+    1016                    "Line : "
+    1017                    "Alarm "
+    1018                    "Data"
+    1019                    "Scaling"
+    1020                    "Bad configuration"
+    1021                    "- Mnemonic not entered"
+    1022                    "- Period not correct"
+    IDS_STRING1023          "- Block not selected"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1150                    "Configuration of a NapBus log"
+    1151                    "Mnemonic : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1152                    "Description : "
+    1153                    "Period : "
+    1154                    "Storage folder : "
+    1155                    "Column numbers in file"
+    1156                    "Timestamp : "
+    1157                    "Variable name : "
+    1158                    "Variable value : "
+    1159                    "Number : "
+    1160                    "Dump of structure"
+    IDS_STRING1161          "Type.:."
+    IDS_STRING1162          "Equipment file parameters"
+    IDS_STRING1163          "Equipment type : "
+    IDS_STRING1164          "Offset unity for the 1st record : "
+    1165                    "bytes"
+    IDS_STRING1166          "fields"
+    IDS_STRING1167          "Automatic acknowledge of alarms in alarms historical"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Configuration of a NapBus EQUIPMENT"
+    1201                    "Mnemonic : "
+    1202                    "Address : "
+    1203                    "Equipment type : "
+    1204                    "Inactivity delay : "
+    1205                    "Maximum session delay : "
+    1206                    "Number of attempts : "
+    IDS_STRING1207          "User : "
+    IDS_STRING1208          "Password : "
+    1209                    "Waiting response by default : "
+    1210                    "NapBus frame size : "
+    1211                    "Time between frames : "
+    1212                    "Name : "
+    IDS_STRING1213          "Equipment model : "
+    1214                    "szMessage = szMessage & Chr(13) & DllLoadResString(1233)"
+    IDS_STRING1215          "Impossible to load models; the folder does not exists : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1216          "szMessage = szMessage & Chr(13) & DllLoadResString(1233)"
+    1220                    "Bad configuration"
+    1221                    "- Mnemonic not entered"
+    1222                    "- Address not correct"
+    1223                    "- Equipment type not selected"
+    IDS_STRING1224          "- User not entered"
+    IDS_STRING1225          "- User not correct : space character not allowed"
+    1226                    "- Maximum session delay not entered or incorrect"
+    1227                    "- Number of attempts not entered or incorrect"
+    1228                    "- Waiting response by default not entered or incorrect"
+    1229                    "- Inactivity delay not entered or incorrect"
+    1230                    "- Address not correct: must be between "
+    IDS_STRING1231          " and "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1300                    "Configuration of a NapBus BLOCK"
+    1301                    "Mnemonic : "
+    1302                    "I/O type : "
+    1303                    "Period : "
+    1304                    "Equipment type : "
+    IDS_STRING1305          "Single write"
+    1311                    "     Data addressing "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Apply"
+    3                       "Close"
+    4                       "Cancel"
+    5                       "Description : "
+    11                      "No entity of this kind can be configured for this equipment"
+    12                      "Entity not supported"
+    15                      "Impossible to open the file: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Folder selection"
+    90                      "Input"
+    91                      "Output"
+    92                      "Input/Output"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "More..."
+    100                     "Advanced parameters"
+    101                     "Subscribers"
+    102                     "Events"
+    103                     "Starting"
+    104                     "Logs"
+    105                     "Always (255)"
+    106                     "Never (0)"
+    107                     "Family (1 to 254)"
+    108                     "Hot"
+    109                     "Cold"
+    110                     "With initial value"
+    111                     "Event family is not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "Event family must be between 1 and 254"
+    IDS_STRING113           "Initial value not entered or not correct"
+    120                     "Communication channels"
+    121                     "Channel 1 : "
+    122                     "Channel 2 : "
+    123                     "Channel 3 : "
+    124                     "Channel 4 : "
+    125                     "Channel 5 : "
+    126                     "Channel 6 : "
+    127                     "Channel 7 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "The language cannot be saved nor loaded"
+    17                      "Impossible to load the configured language : "
+    18                      "Loading the default language : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Data configuration in log"
+    IDS_STRING201           "Addresses in log"
+    IDS_STRING202           "Block : "
+    IDS_STRING203           "Data : "
+    IDS_STRING204           "- Data address(es) of log is (are) not enterred"
+    IDS_STRING205           "Mnemonic"
+    IDS_STRING206           "Block address"
+    IDS_STRING207           "Data address"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1024          "- Data addressing not complete"
+    1025                    "Inverted boolean"
+    1026                    "- Number of elements not correct"
+    IDS_STRING1027          "- data format not selected"
+    1028                    "Converted alarms"
+    1029                    "- Table type and I/O type not compatible"
+    1030                    "- No configuration option selected"
+    1031                    "- Alarm number not correct"
+    1032                    "- Alarm addressing not complete"
+    IDS_STRING1033          "- Historical variable name not entered"
+    1035                    "Nature"
+    IDS_STRING1036          "Level"
+    IDS_STRING1037          "Value"
+    IDS_STRING1038          "Nr : "
+    IDS_STRING1039          "Type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1226          "- Password not entered"
+    IDS_STRING1227          "- Password not correct : space character not allowed"
+    IDS_STRING1234          "- Equipment name not entered"
+    IDS_STRING1235          "- No communication channel selected"
+    1236                    "- NapBus frame size not correct"
+    IDS_STRING1237          "- Time between frames not correct"
+    IDS_STRING1238          " : must be between "
+    IDS_STRING1239          " : must be superior to "
+    IDS_STRING1240          "- Unauthorised character in equipment name : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1250                    "Impossible to find NapBus informations"
+    1260                    "Other"
+    IDS_STRING1261          "Logical input"
+    IDS_STRING1262          "Analog input"
+    IDS_STRING1263          "Logical output"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1312          "Table : "
+    1313                    "Table number : "
+    1314                    "Column : "
+    1315                    "Type : "
+    1316                    "Line : "
+    1319                    " not entered"
+    1320                    "Bad configuration"
+    1321                    "- Mnemonic not entered"
+    1322                    "- I/O type not selected"
+    1323                    "- Period not entered"
+    1324                    "- Table number not correct or noy entered"
+    1325                    "- Column number not correct"
+    IDS_STRING1326          "- Line number not correct"
+    1327                    "- NapBus data type not selected for the specified column"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Channel 8 : "
+    129                     "Number of channels used : "
+    130                     "OK"
+    131                     "Channel "
+    IDS_STRING132           "Channel : "
+    IDS_STRING133           "Parameters : "
+    IDS_STRING134           "Connection"
+    IDS_STRING135           "Number of used channels not selected"
+    136                     "- Channel not selected"
+    IDS_STRING137           "- Parameters not selected"
+    IDS_STRING138           "- One of connection parameters must be entered"
+    IDS_STRING139           "- The channel CANAL_NULL without connection parameters can only be configured on the last Channel to use"
+    140                     "Incomming calls configuration"
+    IDS_STRING141           "Exchange interface 1 : "
+    IDS_STRING142           "Exchange interface 2 : "
+    IDS_STRING143           "Exchange interface 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Exchange interface 4 : "
+    IDS_STRING145           "Exchange interface 5 : "
+    IDS_STRING146           "Exchange interface 6 : "
+    IDS_STRING147           "Exchange interface 7 : "
+    IDS_STRING148           "Exchange interface 8 : "
+    IDS_STRING149           "Number of incomming calls : "
+    IDS_STRING150           "Parameters"
+    IDS_STRING151           "Some incomming calls are not correctly configured"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Phone number : "
+    161                     "IP address : "
+    162                     "TCP port : "
+    163                     "Client equipment"
+    IDS_STRING164           "Network name : "
+    IDS_STRING165           "RAS entry : "
+    IDS_STRING166           "or"
+    170                     "Direct link"
+    171                     "Ethernet link"
+    172                     "ISDN link (Integrated Services Digital Network)"
+    173                     "PSTN link (Public Switched Telephone Network)"
+    174                     "RAS link (Remote Access Services)"
+    175                     "LC link (Leased Circuit)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "No interface link"
+    180                     "- Phone number not entered"
+    IDS_STRING181           "- RAS entry not entered"
+    IDS_STRING182           "- 'Space' character not allowed in the RAS entry"
+    IDS_STRING183           "- TCP port not entered"
+    IDS_STRING184           "- 'Space' character not allowed in the network name"
+    185                     "- IP address not correct"
+    IDS_STRING186           "- Network name or IP address not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1344          "String"
+    IDS_STRING1345          "BCD real 3 bytes"
+    IDS_STRING1346          "BCD real 6 bytes"
+    IDS_STRING1347          "REAL"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1328          "- Data addressing not correct : numbers cannot be entered simultaneously for a block"
+    IDS_STRING1329          "- Table type and I/O type not compatible"
+    1331                    "BOOLEAN"
+    IDS_STRING1332          "BYTE"
+    IDS_STRING1333          "CHAR"
+    IDS_STRING1334          "INT16"
+    IDS_STRING1335          "LONG"
+    IDS_STRING1336          "WORD"
+    IDS_STRING1337          "DWORD"
+    IDS_STRING1338          "IEEE"
+    IDS_STRING1339          "DOUBLE"
+    IDS_STRING1340          "IWORD"
+    1341                    "String 0"
+    1342                    "PTR String 0"
+    1343                    "VARIANT"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1264          "Analog output"
+    IDS_STRING1265          "Variable"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1168          "Alarms classification"
+    1170                    "Bad configuration"
+    1171                    "- Mnemonic not entered"
+    1172                    "- Storage folder incorrect"
+    1173                    "- Period not entered"
+    1174                    "- Column number of timestamp not correct"
+    IDS_STRING1175          "- Equipment file number not correct"
+    IDS_STRING1176          "- Column numbers for name and value must be entered or not, simultaneously"
+    IDS_STRING1177          "- Column number of name not correct"
+    IDS_STRING1178          "- Column number of value not correct"
+    IDS_STRING1179          "- Data address in historic not correct : a name is required"
+    IDS_STRING1180          "- Historical file type not selected"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1185                    "Block addresses or data addresses have been modified in historical record"
+    1186                    "- For historical data type : historical data address must not be changed and there is no historical block address."
+    1187                    "- For alarm data type : historical data address can be changed but there is no historical block address."
+    IDS_STRING1188          "- For others data, data address can be changed and in this case, historical block address does not exist yet."
+    1190                    "Other"
+    1191                    "Measures"
+    1192                    "Events"
+    1193                    "States"
+    1194                    "Files"
+    IDS_STRING1195          "Alarms"
+    IDS_STRING1196          "Unsolicited"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1100                    "Configuration of NapBus timestamp clocks"
+    1101                    "Mnemonic : "
+    1102                    "Description :"
+    1103                    "I/O type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "Period : "
+    1110                    "Bad configuration"
+    1111                    "- Mnemonic not entered"
+    1112                    "- I/O type not selected"
+    1113                    "- Period not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1040                    "logical input"
+    IDS_STRING1041          "analog input"
+    IDS_STRING1042          "command"
+    IDS_STRING1043          "support default"
+    IDS_STRING1044          "manual changing configuration"
+    IDS_STRING1045          "full file"
+    IDS_STRING1046          "logical input"
+    IDS_STRING1047          "analog input"
+    IDS_STRING1048          "command"
+    IDS_STRING1049          "setting"
+    1050                    "Historic "
+    IDS_STRING1051          "Variable name : "
+    IDS_STRING1052          "Unsollicited historic "
+    IDS_STRING1053          "Type : "
+    IDS_STRING1054          "Alarm channel : "
+    IDS_STRING1055          "- Channel alarm not correct"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1056          "- Unsollicited historical type not selected"
+    IDS_STRING1057          "- Column number containing the variable value not correct"
+    IDS_STRING1058          "Column number containing the variable value : "
+    IDS_STRING1059          "- Historical variable name cannot contain double cotes"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

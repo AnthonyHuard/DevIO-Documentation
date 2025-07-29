@@ -1,0 +1,126 @@
+[Project Header]
+Version = 401
+Platform Code = 4
+Pathname = "/D/lvproj/toolkits/pid/rampdemo.prj"
+CVI Dir = "/c/cvi40"
+VXIplug&play Framework Dir = "/c/vxipnp/win95"
+Number of Files = 3
+Sort Type = "No Sort"
+Target Type = "Executable"
+Flags = 16
+Drag Bar Left = 134
+Window Top = 24
+Window Left = 5
+Window Bottom = 415
+Window Right = 681
+
+[File 0001]
+File Type = "Function Panel"
+Path = "/D/lvproj/toolkits/pid/pid.fp"
+Res Id = 1
+Exclude = False
+Disk Date = 2919707700
+Project Flags = 0
+Window Top = 0
+Window Left = 0
+Window Height = 0
+Window Width = 0
+
+[File 0002]
+File Type = "User Interface Resource"
+Path = "/D/lvproj/toolkits/pid/rampdemo.uir"
+Res Id = 2
+Exclude = False
+Disk Date = 2919707702
+Project Flags = 0
+Window Top = 58
+Window Left = 17
+Window Height = 391
+Window Width = 676
+
+[File 0003]
+File Type = "CSource"
+Path = "/D/lvproj/toolkits/pid/rampdemo.c"
+Res Id = 3
+Exclude = False
+Disk Date = 2919707702
+Project Flags = 0
+Window Top = 92
+Window Left = 29
+Window Height = 0
+Window Width = 0
+Source Window State = "1,0,0,0,23,23,23,0,0,80,0,0,0,0,0,25,0,0,0,0,"
+
+[Compiler Options]
+Default Calling Convention = "cdecl"
+Max Number Of Errors = 10
+Require Prototypes = True
+Require Return Values = True
+Enable Pointer Mismatch Warning = False
+Enable Unreachable Code Warning = False
+Track Include File Dependencies = True
+Prompt For Missing Includes = True
+Stop On First Error File = False
+Bring Up Err Win For Warnings = True
+Show Build Dialog = False
+
+[Run Options]
+Stack Size = 100000
+Debugging Level = "Standard"
+Save Changes Before Running = "Ask"
+Break On Library Errors = True
+Hide Windows = False
+Unload DLLs After Each Run = False
+Check Disk Dates Before Each Run = False
+Break At First Statement = False
+
+[Compiler Defines]
+Compiler Defines = ""
+
+[Command Line Args]
+Command Line Args = ""
+
+[Included Headers]
+Header 0001 = "/c/cvi40/include/ansi_c.h"
+Header 0002 = "/c/cvi40/include/ansi/assert.h"
+Header 0003 = "/c/cvi40/include/cvidef.h"
+Header 0004 = "/c/cvi40/include/cvirte.h"
+Header 0005 = "/c/cvi40/include/ansi/ctype.h"
+Header 0006 = "/c/cvi40/include/ansi/errno.h"
+Header 0007 = "/c/cvi40/include/ansi/float.h"
+Header 0008 = "/c/cvi40/include/ansi/limits.h"
+Header 0009 = "/c/cvi40/include/ansi/locale.h"
+Header 0010 = "/c/cvi40/include/ansi/math.h"
+Header 0011 = "/c/cvi40/include/ansi/setjmp.h"
+Header 0012 = "/c/cvi40/include/ansi/signal.h"
+Header 0013 = "/c/cvi40/include/ansi/stdarg.h"
+Header 0014 = "/c/cvi40/include/ansi/stddef.h"
+Header 0015 = "/c/cvi40/include/ansi/stdio.h"
+Header 0016 = "/c/cvi40/include/ansi/stdlib.h"
+Header 0017 = "/c/cvi40/include/ansi/string.h"
+Header 0018 = "/c/cvi40/include/ansi/time.h"
+Header 0019 = "/c/cvi40/include/utility.h"
+Header 0020 = "/D/lvproj/toolkits/pid/pid.h"
+Max Header Number = 20
+
+[Create Executable]
+Executable File = ""
+Icon File = ""
+Application Title = ""
+DLL Exports = "Include File Symbols"
+DLL Import Library Choice = "Gen Lib For Current Mode"
+Use VXIPNP Subdirectories for Import Libraries = False
+Use Dflt Import Lib Base Name = True
+Add Type Lib To DLL = False
+Include Type Lib Help Links = False
+Type Lib FP File = ""
+Instrument Driver Support Only = False
+
+[External Compiler Support]
+Create UIR Callbacks File = False
+Using LoadExternalModule = False
+Create Project Symbols File = True
+UIR Callbacks Obj File = ""
+Project Symbols H File = ""
+Project Symbols Obj File = ""
+

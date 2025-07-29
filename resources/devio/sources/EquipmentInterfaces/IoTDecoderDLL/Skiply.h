@@ -1,0 +1,52 @@
+#include "CommonAdr.h"
+//Model = suffix Bloc
+#define MODEL_SMILIO_Action_RC1		"SmilioAction_RC1"
+#define MODEL_SMILIO_Action_RC2		"SmilioAction_RC2"
+#define MODEL_SMILIO_Action_RC3		"SmilioAction_RC3"
+
+//Uplink
+#define ADD_SMILIO_KIND						"KIND"
+#define ADD_SMILIO_Battery_Idle	"Battery_Idle"
+#define ADD_SMILIO_Battery_Tx	"Battery_Tx"
+#define ADD_SMILIO_Counter1	"Counter1"
+#define ADD_SMILIO_Counter2	"Counter2"
+#define ADD_SMILIO_Counter3	"Counter3"
+#define ADD_SMILIO_Counter4	"Counter4"
+#define ADD_SMILIO_Counter5	"Counter5"
+#define ADD_SMILIO_Button1	"Button1"
+#define ADD_SMILIO_Button2	"Button2"
+#define ADD_SMILIO_Button3	"Button3"
+#define ADD_SMILIO_Button4	"Button4"
+#define ADD_SMILIO_Button5	"Button5"
+#define ADD_SMILIO_MagneticBadge	"MagneticBadge"
+#define ADD_SMILIO_EnteredCode	"EnteredCode"
+
+#define ADD_SMILIO_R_CFG_dtx			"R_CFG_dtx"
+#define ADD_SMILIO_R_CFG_tpb			"R_CFG_tpb"
+#define ADD_SMILIO_R_CFG_tpbq			"R_CFG_tpbq"
+#define ADD_SMILIO_R_CFG_csc			"R_CFG_csc"
+#define ADD_SMILIO_R_CFG_eat			"R_CFG_eat"
+#define ADD_SMILIO_R_CFG_rnm			"R_CFG_rnm"
+#define ADD_SMILIO_R_CFG_Lwf			"R_CFG_Lwf"
+#define ADD_SMILIO_R_CFG_a			"R_CFG_a"
+#define ADD_SMILIO_R_CFG_b			"R_CFG_b"
+#define ADD_SMILIO_R_CFG_c			"R_CFG_c"
+#define ADD_SMILIO_R_CFG_d			"R_CFG_d"
+#define ADD_SMILIO_R_CFG_e			"R_CFG_e"
+
+//Downlink
+#define ADD_SMILIO_W_CFG_dtx			"W_CFG_dtx"
+#define ADD_SMILIO_W_CFG_tpb			"W_CFG_tpb"
+#define ADD_SMILIO_W_CFG_tpbq			"W_CFG_tpbq"
+#define ADD_SMILIO_W_CFG_csc			"W_CFG_csc"
+#define ADD_SMILIO_W_CFG_eat			"W_CFG_eat"
+#define ADD_SMILIO_W_CFG_rnm			"W_CFG_rnm"
+#define ADD_SMILIO_W_CFG_Lwf			"W_CFG_Lwf"
+#define ADD_SMILIO_W_CFG_a			"W_CFG_a"
+#define ADD_SMILIO_W_CFG_b			"W_CFG_b"
+#define ADD_SMILIO_W_CFG_c			"W_CFG_c"
+#define ADD_SMILIO_W_CFG_d			"W_CFG_d"
+#define ADD_SMILIO_W_CFG_e			"W_CFG_e"
+
+
+

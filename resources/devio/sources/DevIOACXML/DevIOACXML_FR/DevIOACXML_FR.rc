@@ -1,0 +1,180 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1000          "Module d'auto-configuration DevI/O"
+    IDS_STRING1001          "Impossible de charger la langue configurée"
+    IDS_STRING1002          "Utilisation de la langue par défaut : "
+    IDS_STRING1003          "Paramètres actuels de localisation"
+    IDS_STRING1004          "Base de données DevI/O : "
+    IDS_STRING1005          "Base des équipements modèles : "
+    IDS_STRING1006          "Répertoires d'échanges des fichiers XML : "
+    IDS_STRING1007          "( paramètre par défaut )"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1008          "Auto-découverte / import"
+    IDS_STRING1009          "Equipement : "
+    IDS_STRING1010          "Modèle : "
+    IDS_STRING1011          "Login : "
+    IDS_STRING1012          "Mot de passe : "
+    IDS_STRING1013          "Identification : "
+    IDS_STRING1014          "Type : "
+    IDS_STRING1015          "N° téléphone : "
+    IDS_STRING1016          "Outil : "
+    IDS_STRING1017          "Horodatage du nom des fichiers d'échanges"
+    IDS_STRING1018          "Transformation du résultat de découverte"
+    IDS_STRING1019          "Conversion dans un format"
+    IDS_STRING1020          "Découvrir"
+    IDS_STRING1021          "Opérations supplémentaires disponibles"
+    IDS_STRING1022          "Suppression d'un équipement de la base"
+    IDS_STRING1023          "Auto-configuration à partir d'un fichier"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1024          "Opération..."
+    IDS_STRING1025          "Quitter"
+    IDS_STRING1026          "Adresse : "
+    IDS_STRING1027          "RTC"
+    IDS_STRING1028          "TCP/IP"
+    IDS_STRING1029          "NULL"
+    IDS_STRING1030          "Import"
+    IDS_STRING1031          "Saisir le mnémonique de l'équipement à supprimer"
+    IDS_STRING1032          "Requête de suppression"
+    IDS_STRING1033          "Impossible de supprimer un équipement modèle"
+    IDS_STRING1034          "Le nom de l'équipement contient des caractères non autorisés"
+    IDS_STRING1035          "Sélection fichier pour auto-configuration"
+    IDS_STRING1036          "Fichier XML"
+    IDS_STRING1037          "Impossible de vérifier la validité du fichier sélectionné"
+    IDS_STRING1038          "Impossible de déclencher l'auto-configuration"
+    IDS_STRING1039          "Impossible de traiter un fichier de ce répertoire"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1040          "Le résultat du fichier sélectionné ne permet pas de réaliser une auto-configuration: "
+    IDS_STRING1041          "Aucune opération sélectionnée"
+    IDS_STRING1042          "Découverte"
+    IDS_STRING1043          "Sélection fichier pour conversion manuelle"
+    IDS_STRING1044          "Le résultat du fichier sélectionné ne permet pas de réaliser la conversion: "
+    IDS_STRING1045          "Sélection fichier de configuration"
+    IDS_STRING1046          "Fichier de configuration"
+    IDS_STRING1047          "Impossible de gérer le fichier de réponse"
+    IDS_STRING1048          "Une adresse d'appel en fonction du type est obligatoire"
+    IDS_STRING1049          "Equipement, modèle et identification sont obligatoires"
+    IDS_STRING1050          "Les chemins ne sont pas correctement renseignés"
+    IDS_STRING1051          "Impossible de récupérer les modèles d'équipements"
+    IDS_STRING1052          "Une opération est en cours... Arrêter le suivi ?"
+    IDS_STRING1053          "Cela n'arrêtera pas l'opération !"
+    IDS_STRING1054          "Impossible d'ouvrir le fichier"
+    IDS_STRING1055          "Impossible d'écrire le fichier de demande"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1056          "Impossible de transformer le résultat de la découverte"
+    IDS_STRING1057          "Lancement de la conversion du fichier dans le format "
+    IDS_STRING1058          "Impossible de convertir le résultat dans le format "
+    IDS_STRING1059          "Impossible de vérifier le résultat de l'opération"
+    IDS_STRING1060          "Opération réalisée avec succès."
+    IDS_STRING1061          "Poursuivre avec l'auto-configuration de cet équipement ?"
+    IDS_STRING1062          "Impossible de déclencher l'auto-configuration"
+    IDS_STRING1063          "Erreur lors de l'auto-decouverte de l'équipement : "
+    IDS_STRING1064          "Impossible de vérifier le résultat de l'auto-configuration"
+    IDS_STRING1065          "Auto-configuration de l'équipement réalisée avec succès."
+    IDS_STRING1066          "Erreur lors de l'auto-configuration de l'équipement : "
+    IDS_STRING1067          "Impossible de vérifier le résultat de la suppression"
+    IDS_STRING1068          "Suppression de l'équipement réalisée avec succès."
+    IDS_STRING1069          "Erreur lors de la suppression de l'équipement : "
+    IDS_STRING1070          "Format de conversion non supporté"
+    IDS_STRING1071          "Aucun format sélectionné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1072          "Lecture des programmes horaires"
+    IDS_STRING1073          "Ecriture des programmes horaires"
+    IDS_STRING1074          "Saisir le mnémonique de l'équipement"
+    IDS_STRING1075          "Requête de lecture"
+    IDS_STRING1076          "Impossible de vérifier le résultat de la lecture des programmes horaires."
+    IDS_STRING1077          "Erreur lors de la lecture des programmes horaires : "
+    IDS_STRING1078          "Lecture des programmes horaires réalisée avec succès"
+    IDS_STRING1079          "Lecture automatique des programmes horaires lors de l'auto-configuration"
+    IDS_STRING1080          "Sélection fichier des programmes horaires"
+    IDS_STRING1081          "Le fichier sélectionné ne correspond pas à une opération d'écriture des programmes horaires : "
+    IDS_STRING1082          "Le statut du fichier sélectionné ne permet pas de réaliser une écriture des programmes horaires : "
+    IDS_STRING1083          "Impossible de vérifier le résultat de l'écriture des programmes horaires."
+    IDS_STRING1084          "Erreur lors de l'écriture des programmes horaires : "
+    IDS_STRING1085          "Ecriture des programmes horaires réalisée avec succès"
+    IDS_STRING1086          "Arrêter"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

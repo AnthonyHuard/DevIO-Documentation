@@ -1,0 +1,120 @@
+﻿<My:MainWindowVM xmlns:My="clr-namespace:DevioAutoXML"
+                 EnabledWork="True"
+                 TextMnemonic="ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMN"
+                 BindingDataVisibility="Visible">
+    <My:MainWindowVM.CtrlChannelVM>
+        <My:CtrlChannelVM LabelChannel ="Canal 1 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 2 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 3 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 4 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 5 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 6 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 7 : "/>
+        <My:CtrlChannelVM LabelChannel ="Canal 8 : "/>
+    </My:MainWindowVM.CtrlChannelVM>
+    <My:MainWindowVM.CtrlTCPIPVM>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Visible"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Visible"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+        <My:CtrlTCPIPVM TextIP="255.255.255.255" TextPort="55555" Visibility="Hidden"/>
+    </My:MainWindowVM.CtrlTCPIPVM>
+    <My:MainWindowVM.CtrlPSTNVM>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Visible"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+        <My:CtrlPSTNVM TextAddress="0033123456789" Visibility="Hidden"/>
+    </My:MainWindowVM.CtrlPSTNVM>
+    <My:MainWindowVM.CtrlRASVM>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Visible"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlRASVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+    </My:MainWindowVM.CtrlRASVM>
+    <My:MainWindowVM.CtrlNULLVM>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Visible"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+        <My:CtrlNULLVM TextAddress="ABCDEFGHIJKLMNO" Visibility="Hidden"/>
+    </My:MainWindowVM.CtrlNULLVM>
+    <My:MainWindowVM.CtrlGenericVM>
+        <My:CtrlGenericVM Visibility="Visible"
+                          TextP1="ABCDEFGHIJKLMNOPQRSTUVWXYZABCD"
+                          TextP2="ABCDEFGHIJKLMNOPQRSTUVWXYZABCD"/>
+    </My:MainWindowVM.CtrlGenericVM>
+    <My:MainWindowVM.CtrlBacnetVM>
+        <My:CtrlBacnetVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlBacnetVM>
+    <My:MainWindowVM.CtrlLacbusVM>
+        <My:CtrlLacbusVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlLacbusVM>
+    <My:MainWindowVM.CtrlNapbusVM>
+        <My:CtrlNapbusVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlNapbusVM>
+    <My:MainWindowVM.CtrlPCTextVM>
+        <My:CtrlPCTextVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlPCTextVM>
+    <My:MainWindowVM.CtrlPeraxVM>
+        <My:CtrlPeraxVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlPeraxVM>
+    <My:MainWindowVM.CtrlSmsSofrelVM>
+        <My:CtrlSmsSofrelVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlSmsSofrelVM>
+    <My:MainWindowVM.CtrlTrendVM>
+        <My:CtrlTrendVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlTrendVM>
+    <My:MainWindowVM.CtrlVTVM>
+        <My:CtrlVTVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlVTVM>
+    <My:MainWindowVM.CtrlSigFoxVM>
+        <My:CtrlSigFoxVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlSigFoxVM>
+    <My:MainWindowVM.CtrlS7VM>
+        <My:CtrlS7VM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlS7VM>
+    <My:MainWindowVM.CtrlWitnetVM>
+        <My:CtrlWitnetVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlWitnetVM>
+    <My:MainWindowVM.CtrlSqlVM>
+        <My:CtrlSqlVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlSqlVM>
+    <My:MainWindowVM.CtrlXilogVM>
+        <My:CtrlXilogVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlXilogVM>
+    <My:MainWindowVM.CtrlOpcDaVM>
+        <My:CtrlOpcDaVM Visibility="Collapsed"/>
+     </My:MainWindowVM.CtrlOpcDaVM>
+    <My:MainWindowVM.CtrlObjeniousVM>
+        <My:CtrlObjeniousVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlObjeniousVM>
+    <My:MainWindowVM.CtrlQowisioVM>
+        <My:CtrlQowisioVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlQowisioVM>
+    <My:MainWindowVM.CtrlOrangeVM>
+        <My:CtrlOrangeVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlOrangeVM>
+    <My:MainWindowVM.CtrlParisHabitatVM>
+        <My:CtrlParisHabitatVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlParisHabitatVM>
+    <My:MainWindowVM.CtrlOpcUaVM>
+        <My:CtrlOpcUaVM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlOpcUaVM>
+    <My:MainWindowVM.CtrlOZWx72VM>
+        <My:CtrlOZWx72VM Visibility="Collapsed"/>
+    </My:MainWindowVM.CtrlOZWx72VM>
+</My:MainWindowVM>    

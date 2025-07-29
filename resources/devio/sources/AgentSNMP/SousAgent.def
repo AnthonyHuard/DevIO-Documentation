@@ -1,0 +1,10 @@
+LIBRARY AGENTDEVIOMIB
+
+
+HEAPSIZE  1024
+
+EXPORTS
+  SnmpExtensionInit
+  SnmpExtensionTrap
+  SnmpExtensionQuery
+  SnmpExtensionClose

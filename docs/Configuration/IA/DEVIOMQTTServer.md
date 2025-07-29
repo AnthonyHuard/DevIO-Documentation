@@ -141,6 +141,10 @@ Le fichier XML permet de configurer plusieurs modèles de messages MQTT. Chaque 
 
 Le **Last Will and Testament** (LWT) est le message prédéfini que le broker MQTT publiera automatiquement à un topic spécifique, si le client MQTT Dev I/O se déconnecte brutalement (sans envoyer un message de déconnexion propre).
 
+- Perte de communication
+
+- Arrêt inopiné du service
+
 ``` xml
 <LastWill topic="jsonMQTT/connected" qos="1">{"connected":"false","server":"$ServerName","lastWill":"true"}</LastWill>
 ```

@@ -2,6 +2,12 @@
 
 # DEVIOOPCUAServer
 
+## Introduction
+
+DevIO OPC UA Server permet d’exposer les données de la plateforme DevIO via le protocole standard OPC UA, facilitant l’interopérabilité avec des systèmes tiers (SCADA, MES, IoT, etc.). Il s’intègre dans l’écosystème industriel pour la supervision, l’acquisition de données et le pilotage d’équipements, tout en garantissant sécurité et flexibilité grâce à la gestion avancée des certificats et des accès.
+
+---
+
 ## Paramètres et configuration
 
 ### Activation de l'interface applicative
@@ -48,7 +54,7 @@ Par défaut, les certificats DevIOOPCUAServer sont gérés et auto-signé dans *
 Ce mode requiert que les certificats clients OPC UA et DevIO OPCUA Server se fasse confiance mutuellement (Trust).
 Les certificats auto-signés sont pratiques pour les environnements internes ou de test où la gestion manuelle de la confiance est acceptable
 
-L'arbrosence des certificats se compose de la manière suivante
+L'arborescence des certificats se compose de la manière suivante
 
 ```
 C:\PROGRAMDATA\OPC FOUNDATION\CERTIFICATESTORES
@@ -99,7 +105,7 @@ Si vous souhaitez modifier les chemins d'accès, éditez le fichier ``DevIOOpcUA
 ##### Signé par une Autorité (CA)
 
 Pour simplifier la gestion des certificats et/ou dans le cas d'une application nécessitant une confiance externe, il est préférable d'utiliser des certificats signés par une autorité de certification.
-Dans ce cas, le certificat délivré par votre PKI doit respecté les pré-requis suivants:
+Dans ce cas, le certificat délivré par votre PKI doit respecter les pré-requis suivants:
 
 **CommonName** : ``DevIO OPCUA Server``  
 **KeyUsage** : ``digitalSignature``, ``nonRepudiation``, ``keyEncipherment``, ``dataEncipherment``  
@@ -185,7 +191,7 @@ Voici un exemple de configuration.
 </SecurityConfiguration>
 ```
 
-Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le cas où les certificats doivent être exlusivement accessible pour le compte de service Dev I/O (non compatible avec le compte SYSTEM).
+Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le cas où les certificats doivent être exclusivement accessible pour le compte de service Dev I/O (non compatible avec le compte SYSTEM).
 
 
 #### Authentification
@@ -254,3 +260,49 @@ Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le
     | ``RequireLogin``                        | String                    | False                               |
     | ``SecretFile``                          | String                    | %DEVIO_PATH_BASE%\secret.xml        |
     | ``UncertainAtStart``                    | String                    | None                                |
+
+## Exemples de connexion côté client
+
+### Avec UAExpert (Windows)
+1. Ouvrez UAExpert.
+2. Ajoutez un nouveau serveur OPC UA :
+   - Endpoint : `opc.tcp://<adresse_ip_ou_nom_machine>:2525`
+3. Importez le certificat du serveur si nécessaire.
+4. Connectez-vous avec les identifiants configurés (si l’authentification est activée).
+
+### Avec Python (opcua-client)
+```python
+from opcua import Client
+
+url = "opc.tcp://localhost:2525"
+client = Client(url)
+# Si authentification activée :
+# client.set_user("Client1")
+# client.set_password("votre_mot_de_passe")
+client.connect()
+try:
+    root = client.get_root_node()
+    print("Objets racine:", root)
+finally:
+    client.disconnect()
+```
+
+---
+
+## FAQ
+
+**Q : Je n’arrive pas à me connecter, le client refuse le certificat.**
+- Vérifiez que le certificat du client est bien ajouté dans le dossier TrustList du serveur.
+- Vérifiez la date/heure système sur les deux machines.
+
+**Q : L’authentification échoue, que faire ?**
+- Vérifiez le fichier `secret.xml` et l’encodage du mot de passe.
+- Utilisez l’outil `DevIOPasswordEncryption` fourni avec DevIO (voir documentation ou support pour l’emplacement).
+
+**Q : Le port 2525 est déjà utilisé ou bloqué.**
+- Modifiez le port dans la configuration et ouvrez-le dans le pare-feu Windows.
+
+**Q : Comment activer/désactiver la gestion des historiques ?**
+- Utilisez les paramètres `Désactivation historiques` ou `Sauvegarde historiques UA` dans la configuration avancée.
+
+---

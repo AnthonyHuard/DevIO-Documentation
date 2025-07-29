@@ -1,0 +1,209 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+###############################################################################
+
+Project: "AllDevioIEWitNet"=.\AllDevioIEWitNet.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevioIEWitNet
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM"="..\..\activex\witnet\devioiewitnet_ihm.dsp" - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM_FR
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM_UK
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM_FR"="..\..\activex\witnet\devioiewitnet_fr\devioiewitnet_ihm_fr.dsp" - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM_UK"="..\..\activex\witnet\devioiewitnet_uk\devioiewitnet_ihm_uk.dsp" - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevioIEWitNet"=.\DevioIEWitNet.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name KitRessources
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevioManagerSNMP"=..\..\apimanagersnmp\deviomanagersnmp.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "KitRessources"=..\..\apiressourceskit\kitressources.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name api
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "ServOpc"=..\..\apiopcserver\servopc.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name servntdll
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "ServeurDDE"=..\..\apiddeserver\devioddeserver.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "api"=..\..\api\api.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevioManagerSNMP
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name ServOpc
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name ServeurDDE
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name interpreteur
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name nsecuredll
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "interpreteur"=..\..\apiinterpreteur\interpreteur.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "nsecuredll"=..\..\..\..\secure_nt\source\dll\nsecuredll.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "servntdll"=..\..\..\..\apiric\source\servnt\dll\servntdll.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################
+

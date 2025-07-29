@@ -1,0 +1,344 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Valider"
+    3                       "Fermer"
+    4                       "Annuler"
+    5                       "Description : "
+    11                      "Aucune entité de ce type n'est paramétrable pour cet équipement"
+    12                      "Entité non supportée"
+    15                      "Impossible d'ouvrir le fichier: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Sélection répertoire"
+    90                      "Entrée"
+    91                      "Sortie"
+    92                      "Entrée/Sortie"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "Avancé..."
+    100                     "Paramètres avancés"
+    101                     "Abonnements"
+    102                     "Evènements"
+    103                     "Démarrage"
+    104                     "Archives"
+    105                     "Toujours (255)"
+    106                     "Jamais (0)"
+    107                     "Famille (1 à 254)"
+    108                     "A chaud"
+    109                     "A froid"
+    110                     "Avec valeur initiale"
+    111                     "La famille d'évènements n'est pas renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "La famille d'évènements doit être comprise entre 1 et 254"
+    IDS_STRING113           "La valeur de démarrage n'est pas renseignée ou est incorrecte"
+    120                     "Paramétrage des canaux de communication"
+    121                     "Canal 1"
+    122                     "Canal 2"
+    123                     "Canal 3"
+    124                     "Canal 4"
+    125                     "Canal 5"
+    126                     "Canal 6"
+    127                     "Canal 7"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Paramétrage de données SNMP"
+    1001                    "Recherche d'une donnée dans un fichier MIB : "
+    1002                    "Sélectionner..."
+    1003                    "Type E/S"
+    1007                    "Mnémonique : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Bloc : "
+    1009                    "Description : "
+    1010                    "Object IDentifier (OID)"
+    1011                    "OID bloc : "
+    1012                    "Arborescence amont complémentaire : "
+    1013                    "OID (fin)"
+    1014                    "Elément(s)"
+    1016                    "Nombre : "
+    1017                    "Périodicité : "
+    1018                    "Delta : "
+    1019                    "Aucun bloc"
+    1023                    "Paramétrage incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "- Mnémonique non renseigné"
+    1025                    "- OID non renseigné"
+    1026                    "- OID trop long : "
+    1027                    " caractères maximum pour l'arborescence amont & la fin de l'OID"
+    1033                    "OID complet de la donnée : "
+    1034                    "- Périodicité non renseignée"
+    1035                    "- ""Delta"" non renseigné"
+    1036                    "- Nombre d'élément non saisi ou incorrect"
+    1037                    "- Format de donnée non sélectionné"
+    1038                    "- Type ASN non sélectionné"
+    1039                    "Tableau"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1041                    "Format : "
+    1042                    "Type ASN : "
+    1050                    "Configuration des éléments"
+    1051                    "Element simple de type entier"
+    1052                    "Element simple de type réel"
+    1053                    "Element de type chaine de caractères"
+    1054                    "Element de type tableau"
+    1055                    "Element particulier ""Counter64"" (entier non signé 64 bits)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1056                    " - Nombre d'élément : "
+    1057                    " - Format : "
+    1058                    " - Type ASN : "
+    1059                    "1 ou plus"
+    1060                    "se paramètrant avec un tableau de 2 ULONG"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1100                    "Données fichier MIB"
+    1101                    "Fichier ..."
+    1102                    "Sélection : "
+    1103                    ", nombre d'élément(s) = "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "OID = "
+    1105                    " ,  type = "
+    1106                    "Description : "
+    1107                    "Sélectionner un fichier"
+    1108                    "Description complète"
+    1109                    "non supporté"
+    1110                    "inconnu"
+    1111                    "Donnée incorrecte"
+    1112                    "Donnée non sélectionnée"
+    1113                    "Donnée non sélectionnée ou incorrecte (OID)"
+    1114                    "Type d'accès incorrect ou inconnu"
+    1115                    "entrée"
+    1116                    "sortie"
+    1117                    "entrée / sortie"
+    1118                    "Type d'accès attendu : "
+    1119                    "Type de donnée incorrect, inattendu ou non supporté"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1120                    "Impossible de construire l'arbre (absence de racine)"
+    1121                    "Aucun arbre disponible dans ce fichier MIB"
+    1122                    "Impossible d'ouvrir le fichier "
+    1125                    "énumération"
+    1126                    "indéterminé"
+    1127                    "Double-clic pour une description complète"
+    1128                    "Aucune description disponible"
+    1129                    "Tableau"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Paramétrage d'un équipement SNMP"
+    1201                    "Mnémonique : "
+    1202                    "Nom réseau agent SNMP ou adresse IP : "
+    1203                    "Paramètres"
+    1204                    "Communauté : "
+    1205                    "Temps d'attente maximal réponse agent : "
+    1206                    "Nombre de reprises d'une requête : "
+    1207                    """public"" (valeur par défaut)"
+    1208                    "6000 (valeur par défaut)"
+    1209                    "3 (valeur par défaut)"
+    1210                    "Paramétrage incorrect"
+    1211                    "- Mnémonique non renseigné"
+    1212                    "- Nom réseau agent SNMP / adresse IP non renseigné"
+    1213                    "- Communauté non renseignée"
+    1214                    "- Temps d'attente maximal réponse agent non renseigné ou incorrect"
+    1215                    "- Nombre de reprises d'une requête non renseigné ou incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1220                    "Autre : "
+    1221                    "- Communauté incorrecte : espaces non autorisés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1300                    "Paramétrage d'un bloc SNMP"
+    1301                    "Mnémonique : "
+    1302                    "OID : "
+    1303                    "Périodicité : "
+    1307                    "Type E/S : "
+    1308                    "- Mnémonique non renseigné"
+    1309                    "- OID non renseigné"
+    1310                    "- Type E/S non sélectionné"
+    1311                    "- Périodicité non renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1312                    "Paramétrage incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "Le language demandé ne peut être ni sauvé, ni chargé."
+    17                      "Impossible de charger la langue configurée : "
+    18                      "Utilisation de la langue par défaut : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Configuration des données dans l'historique"
+    IDS_STRING201           "Adresses dans l'historique"
+    IDS_STRING202           "Bloc : "
+    IDS_STRING203           "Donnée : "
+    IDS_STRING204           "- Adresse(s) de données de l'historique non renseignée(s)"
+    IDS_STRING205           "Mnémonique"
+    IDS_STRING206           "Adresse bloc"
+    IDS_STRING207           "Adresse donnée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Canal 8"
+    129                     "Nombre de canaux utilisés : "
+    130                     "OK"
+    131                     "Canal "
+    132                     "Canal : "
+    133                     "Paramètres : "
+    134                     "Connexion : "
+    IDS_STRING135           "Nombre de canaux utilisés non sélectionné"
+    136                     "- Canal non sélectionné"
+    IDS_STRING137           "- Paramètres non sélectionnés"
+    IDS_STRING138           "- Un des paramètres de connexion doit être renseigné"
+    IDS_STRING139           "- Le canal CANAL_NULL sans paramètres de connexion peut être uniquement configuré sur le dernier canal à utiliser"
+    140                     "Configuration des appels entrants"
+    IDS_STRING141           "Interface d'échanges 1 : "
+    IDS_STRING142           "Interface d'échanges 2 : "
+    IDS_STRING143           "Interface d'échanges 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Interface d'échanges 4 : "
+    IDS_STRING145           "Interface d'échanges 5 : "
+    IDS_STRING146           "Interface d'échanges 6 : "
+    IDS_STRING147           "Interface d'échanges 7 : "
+    IDS_STRING148           "Interface d'échanges 8 : "
+    IDS_STRING149           "Nombre d'appels entrants : "
+    IDS_STRING150           "Paramètres"
+    IDS_STRING151           "Certains appels entrants ne sont pas correctement configurés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Téléphone : "
+    161                     "Adresse IP : "
+    162                     "Port TCP : "
+    163                     "Equipement client"
+    IDS_STRING164           "Nom réseau : "
+    IDS_STRING165           "Entrée RAS : "
+    IDS_STRING166           "ou"
+    170                     "Liaison directe"
+    171                     "Liaison Ethernet"
+    172                     "Liaison RNIS, Réseau Numérique à Intégration de Services (ISDN)"
+    173                     "Liaison RTC, Réseau Téléphonique Commuté (PSTN)"
+    174                     "Liaison RAS, accès réseau distant"
+    175                     "Liaison LS, liaison spécifique (LC)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "Liaison sans interface"
+    180                     "- Numéro de téléphone non renseigné"
+    IDS_STRING181           "- Entrée RAS non rensignée"
+    IDS_STRING182           "- Les caractères 'espace' ne sont pas autorisés dans le nom de l'entrée RAS"
+    IDS_STRING183           "- Port TCP non renseigné"
+    IDS_STRING184           "- Les caractères 'espace' ne sont pas autorisés dans le nom réseau"
+    185                     "- Adresse IP incorrecte"
+    IDS_STRING186           "- Nom réseau ou adresse IP non renseigné"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

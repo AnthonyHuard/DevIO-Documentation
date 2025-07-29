@@ -1,0 +1,1270 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "&Projet"
+    1001                    "&Nouveau..."
+    1002                    "&Ouvrir"
+    1003                    "&Supprimer"
+    1004                    "&Modifier..."
+    1006                    "&Imprimer..."
+    1007                    "&Quitter"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1009                    "&Routage"
+    IDS_STRING1010          "&Alarme..."
+    1011                    "C&opier"
+    1012                    "Co&ller"
+    1013                    "&Edition"
+    1014                    "&Barre d'outils"
+    1015                    "B&arre d'état"
+    1016                    "Fe&nêtre"
+    1018                    "&En cascade"
+    1019                    "Mosaïque &horizontale"
+    1020                    "Mosaïque &verticale"
+    1021                    "&?"
+    1022                    "&Sommaire"
+    1023                    "À &propos de "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "O&utils"
+    1025                    "&Logiciel"
+    1026                    "&Compiler"
+    1035                    "Nouveau"
+    1036                    "Ouvrir"
+    1037                    "Sauvegarder"
+    1038                    "Imprimer"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1042                    "Logiciel"
+    1043                    "Compiler"
+    1048                    "Copyright (c) 2001-2007 Technilog"
+    IDS_STRING1049          "Version pack"
+    IDS_STRING1050          "Licence "
+    1051                    "Version : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1056                    "Ouverture de session"
+    1057                    "&Utilisateur:"
+    1058                    "&Mot de passe:"
+    1059                    "OK"
+    1060                    "Annuler"
+    1061                    "Options"
+    1062                    "Visualiser"
+    1063                    "Exploiter..."
+    1064                    "Valider"
+    1069                    "À propos de DevioStudio"
+    1071                    "OK"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1073                    "Version"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5000                    "Le nom du projet doit être renseigné"
+    5001                    "Erreur"
+    IDS_STRING5002          "Tous"
+    5003                    "Impossible de se connecter à la BD : "
+    5004                    "Nombre maximum de projets ouverts atteint (fermer au moins un projet)"
+    5005                    "Impossible de copier le fichier : "
+    5006                    "Mnémonique"
+    5007                    "Description"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5008                    "Adresse"
+    5009                    "Paramètres"
+    5010                    "Type"
+    5011                    "Abonnés"
+    5012                    "Evénements"
+    5013                    "Démarrage"
+    5014                    "Documentation"
+    5015                    "Interventions"
+    IDS_STRING5016          "Restaurer..."
+    5017                    "Valider"
+    5018                    "Fermer"
+    5019                    "Carte"
+    5020                    "Identifiant de la famille d'événements"
+    5021                    "Toujours (255)"
+    5022                    "Jamais (0)"
+    5023                    "Famille (1 à 254)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5024                    "A chaud"
+    5025                    "A froid"
+    5026                    "Avec valeur initiale"
+    5027                    "Valeur Famille d'evt comprise entre 1 et 254"
+    5028                    "Caractères interdits"
+    5029                    "OPC"
+    5030                    "Dernière Valeur"
+    5031                    "Archive"
+    5032                    "Le champ mnémonique doit être renseigné"
+    5033                    "Caractères autorisés : Alphanumériques et ""_"""
+    5034                    "Le type de carte doit être renseigné"
+    5035                    "Le mnémonique doit être unique"
+    5036                    "Voulez-vous supprimer la carte : "
+    5037                    "Supprimer"
+    5038                    "Impossible de détruire la première (Entité par defaut)"
+    5039                    "Executable associé"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5040          "Argument(s)"
+    5041                    "Ouverture Fichier"
+    5042                    "Ouverture Projet"
+    5043                    "Interface Canal"
+    IDS_STRING5044          "Sélection projet à restaurer"
+    5045                    "Delai inactivité (secondes)"
+    5046                    "Delai Max de session (secondes)"
+    5047                    "Type série"
+    5048                    "Paramètres série"
+    5049                    "Vitesse"
+    5050                    "Parité"
+    5051                    "Bits Stop"
+    5052                    "Format"
+    5053                    "Paramètres Canal"
+    5054                    "Aucune"
+    5055                    "Paire"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5056                    "Impaire"
+    5057                    "Les paramètres série doivent être renseignés"
+    5058                    "Oui"
+    5059                    "Non"
+    5060                    "Paramètres privés"
+    5061                    "Paramètres publics"
+    5062                    "Canal"
+    5063                    "Trace (Ecran)"
+    5064                    "L'interface canal doit être sélectionnée"
+    5065                    "La carte doit être sélectionnée"
+    5066                    "Le paramètre canal doit être sélectionné"
+    5067                    "Nb Max de Services Empilés"
+    5068                    "Attente réponse par défaut (ms)"
+    5069                    "Adresse Esclave"
+    5070                    "Nb Reprises"
+    5071                    "Interface d'échanges"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5072                    "Equipement"
+    5073                    "Canaux"
+    IDS_STRING5074          "Le projet est déjà ouvert"
+    5075                    "Aucune copie disponible pour ce projet"
+    5076                    "Remplacer la base DevI/O par le dernier projet ? "
+    IDS_STRING5077          "Attention, le paramétrage sera modifié."
+    IDS_STRING5078          "La restauration du projet a échouée"
+    5079                    "L'interface d'échanges doit être sélectionnée"
+    5080                    "Le canal doit être sélectionné"
+    5081                    "Entrée"
+    5082                    "Sortie"
+    5083                    "Entrée/Sortie"
+    5084                    "Bloc"
+    5085                    "Type I/O"
+    5086                    "Periodicité (ms)"
+    5087                    "Simple"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5088                    "Tableau"
+    5089                    "Caractéristiques Données"
+    5090                    "Le champ adresse doit être renseigné"
+    5091                    "Le bloc doit être sélectionné"
+    5092                    "Nb Elément(s)"
+    5093                    "Format"
+    5094                    "Données"
+    5095                    "Rep. de stockage"
+    5096                    "Historique"
+    5097                    "Fichiers"
+    5098                    "Delta"
+    5099                    "Equation"
+    5100                    "Variable logique"
+    5101                    "Variable physique"
+    5102                    "Variable compteur"
+    5103                    "Variable chrono"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5104                    "Equation Dem."
+    5105                    "Equation Arrêt"
+    5106                    "Impossible de supprimer la carte car elle est utilisée"
+    IDS_STRING5107          "Impossible de vérifier la version ou version incorrecte, de la base support de DevI/O Studio"
+    5108                    "Voulez-vous supprimer le canal : "
+    5109                    " : impossible de supprimer le canal car il est utilisé"
+    5110                    "Voulez-vous supprimer le paramètre canal : "
+    5111                    " : impossible de supprimer les paramètres canal car ils sont utilisés"
+    IDS_STRING5112          "Variable alarme"
+    5114                    "Attention toutes les données appartenant à cet équipement seront détruites. \nVoulez-vous supprimer l'équipement : "
+    5115                    "Voulez-vous supprimer la variable logique : "
+    5116                    "Voulez-vous supprimer la variable physique : "
+    5117                    "Voulez-vous supprimer la variable compteur : "
+    5118                    "Voulez-vous supprimer la variable chronomètre : "
+    5119                    "Voulez-vous supprimer la donnée : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5120                    "Voulez-vous supprimer l'historique : "
+    5121                    "Voulez-vous supprimer le fichier : "
+    5122                    "Répertoire"
+    5123                    "Nouveau"
+    5124                    "Supprimer"
+    5125                    "Liste des documents"
+    5126                    "Liste des logiciels"
+    IDS_STRING5127          "Voulez-vous supprimer la variable alarme : "
+    5128                    "Fermer"
+    5129                    "Chemin de l'exécutable"
+    5130                    "Le chemin de l'exécutable doit être renseigné"
+    5131                    "Attention les docs liées à ce logiciel ne pourront plus s'ouvrir.\n Voulez-vous supprimer le logiciel : "
+    5132                    "Le logiciel doit être sélectionné"
+    5133                    "Voulez-vous supprimer le document : "
+    5134                    "Visualiser"
+    5135                    "Impossible de visualiser le document"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5136                    "Symptômes"
+    5137                    "Actions"
+    5138                    "Solutions"
+    5139                    "Intervenant"
+    5140                    "Etat"
+    5141                    "Chemin"
+    5142                    "Date d'ouverture"
+    5143                    "Date de fermeture"
+    5144                    "Durée en heure"
+    5145                    "En cours"
+    5146                    "Suspendu"
+    5147                    "Terminé"
+    5148                    "L'état doit être sélectionné"
+    5149                    "La date d'ouverture doit être renseignée"
+    5150                    "Impossible d'ouvrir le fichier :"
+    5151                    "Voulez-vous remplacer le projet :"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5152                    "Le projet est déja ouvert"
+    5153                    "Remplacer"
+    5155                    "Appliquer"
+    5156                    "Simple/Tableau"
+    5157                    "Filtre"
+    5158                    "Critère de sélection"
+    5159                    "Type de données"
+    5160                    "Toutes"
+    5161                    "Tous"
+    5162                    "Sélection"
+    5163                    "Sélection des canaux"
+    5164                    "Canal 1"
+    5165                    "Canal 2"
+    5166                    "Canal 3"
+    5167                    "Canal 4"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5168                    "Canal 5"
+    5169                    "Canal 6"
+    5170                    "Canal 7"
+    5171                    "Canal 8"
+    5172                    "Ajouter >>"
+    5173                    "<< Retirer "
+    5174                    "Génération de la base sous : "
+    5175                    "Nombre d' "
+    5176                    "Nombre de "
+    5177                    "Impossible de supprimer les fichiers"
+    5178                    "La BD est correctement générée"
+    5179                    "La BD n'est pas générée correctement"
+    5180                    "Impossible de construire le fichier Dico"
+    5181                    "Le fichier Dico est OK"
+    5182                    "Compilation de la base ................ Veuillez patienter merci"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5184                    "Le routage des données est OK"
+    5185                    "Le routage des fichiers est OK"
+    5186                    "Voulez-vous supprimer le bloc : "
+    5187                    "Voulez-vous supprimer les données appartenant à ce bloc :  "
+    5188                    "Calendrier"
+    5189                    "Routage"
+    5190                    "Rep. Stock. Source"
+    5191                    "Rep. Stock. Desti"
+    5192                    "Extension"
+    5194                    "Erreur d'allocation mémoire"
+    5195                    "Erreur d'équation"
+    5196                    "Erreur de l'équation de démarrage"
+    5197                    "Erreur de l'équation d'arrêt"
+    5198                    "Création du fichier Pseudo Code de la "
+    5199                    "Variables"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5200                    "Liste des entités"
+    5201                    "Entité Sélectionnée"
+    5202                    "Informations"
+    5203                    "Aucun contrôle ne sera fait sur la validité des adresses !"
+    5204                    "Adresse incorrecte"
+    5205                    "Aucune aide disponible sur la validité des adresses"
+    5206                    "Aide"
+    5207                    "La version du protocole est inconnue !"
+    5208                    "Modèles"
+    5209                    "Exporter"
+    5210                    "Importer"
+    5211                    "Fichier modèle"
+    5212                    "Le chemin du rep. modèle doit être renseigné"
+    5213                    "Un équipement doit être sélectionné"
+    5214                    "Impossible de créer le fichier d'exportation"
+    5215                    "Ouverture modèle"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5216                    "Impossible d'importer le fichier modèle"
+    5217                    "Le modèle est importé"
+    5218                    "Le modèle est exporté"
+    5219                    "Le nombre max de routage a été atteint !"
+    5220                    "Le routage des variables logiques est OK"
+    5221                    "Le routage des variables physiques est OK"
+    5222                    "Préfixe (5 car. max)"
+    5223                    "Le chemin de la BD à importer n'est pas valide"
+    5224                    "Le préfixe choisi n'est pas correct"
+    5225                    "Veuillez patienter, l'importation du modèle est en cours ..."
+    5226                    "Veuillez patienter, l'exportation du modèle est en cours ..."
+    5227                    "Connexion physique imposée"
+    5228                    "Type d'entité"
+    IDS_STRING5229          "Le routage des variables alarmes est OK"
+    5230                    "Inhibition"
+    5231                    "L'inhibition est OK"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5232                    "Adr. Connexion"
+    5233                    "Avertissement : ce logiciel est protégé par la loi de copyright et par les conventions internationales."
+    5234                    "Toute reproduction ou distribution partielle ou total du logiciel, par quelque moyen que ce soit,"
+    5235                    "est strictement interdite.Toute personne ne respectant pas ces dispositions se rendra coupable"
+    5236                    "du délit de contrefaçon et sera passible des peines pénales prévues par la loi."
+    5237                    "La compilation peut prendre plusieurs minutes ... "
+    5238                    "Confirmation compilation"
+    5239                    "Répertoire compilation : "
+    5240                    "Impossible d'afficher le sommaire de l'Aide. Aucune Aide n'est associée à ce projet."
+    5241                    "Cette fonction n'est pas encore traitée"
+    5242                    "Enregistrement en cours ..."
+    5243                    "String"
+    5244                    "Datation"
+    5245                    "Adr. Jour"
+    5246                    "Adr. Mois"
+    5247                    "Adr. Année"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5248                    "Adr. Heure"
+    5249                    "Adr. Minute"
+    5250                    "Adr.Seconde"
+    5251                    "Adr. Jour Semaine"
+    5252                    "Adr. Num. Semaine"
+    5253                    "Programme"
+    5254                    "Script"
+    5255                    "Attention la version du projet ne correspond pas à la version de l'API. Voulez-vous la mettre à jour ?"
+    5256                    "Planification "
+    5257                    "Trigger"
+    5258                    "Synchrone"
+    5259                    "Tache"
+    5260                    "Date et heure de début"
+    5261                    "Date et heure de fin"
+    5262                    "Année"
+    5263                    "Mois"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5264                    "Jour"
+    5265                    "Heure"
+    5266                    "Minute"
+    5267                    "Seconde"
+    5268                    "Jour de la semaine"
+    5269                    "Déclencheur"
+    5270                    "Périodicité : "
+    5271                    "Création du fichier Pseudo du script : "
+    5272                    "SNMP"
+    5273                    "Unité fonctionnelle"
+    5274                    "Voulez-vous supprimer l'unité fonctionnelle : "
+    5275                    "BOOL"
+    5276                    "CHAR"
+    5277                    "UCHAR"
+    5278                    "SHORT"
+    5279                    "USHORT"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5280                    "INT"
+    5281                    "UINT"
+    5282                    "LONG"
+    5283                    "ULONG"
+    5284                    "FLOAT"
+    5285                    "DOUBLE"
+    5286                    "BYTE"
+    5287                    "Voulez-vous retirer de l'UF l'entité : "
+    5288                    "ARRAY"
+    5289                    "STRUCTURE"
+    5290                    "STRING"
+    5291                    "La table de liaison des UF est OK"
+    5292                    "La table de liaison des Taches est OK"
+    5293                    "Fermer"
+    5294                    "Contexte"
+    5295                    "Temps Amont (s)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5296                    "Temps Aval (s)"
+    5297                    "Déclencheur"
+    5298                    "Voulez-vous supprimer le contexte : "
+    5299                    "Voulez-vous retirer du contexte l'entité : "
+    5300                    "Le table de liaison des Contextes est OK"
+    5301                    "Libellé X"
+    5302                    "Libellé Y"
+    5303                    "Tableau de points"
+    5304                    "Interpolation linéaire"
+    5305                    "Voulez-vous supprimer l'interpolation linéaire : "
+    5309                    "Ajouter"
+    5310                    "Modifier"
+    5311                    "Supprimer"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5312                    "Abaque"
+    5313                    "Voulez-vous supprimer l'abaque : "
+    5314                    "Voulez-vous retirer de l'abaque l'entité : "
+    5315                    "Coefficient"
+    5316                    "Objet d'abaque"
+    5317                    "Voulez-vous retirer du bloc l'entité : "
+    5318                    "Impossible de modifier le type IO, car cette entité appartient à un bloc"
+    5319                    "Impossible de modifier le type IO (simplement à la création)"
+    5320                    "Type d'accés"
+    5321                    "Asynchrone"
+    5322                    "Mémoire"
+    5323                    "Lecture"
+    5324                    "Ecriture"
+    5325                    "Valeur"
+    5326                    "Indice"
+    5327                    "Saisir la valeur"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5328                    "Connexion"
+    5329                    "Déconnexion"
+    5330                    "Etat"
+    5331                    "Références en mémoire"
+    5332                    "Références saisies"
+    5333                    "Fichier local"
+    5334                    "Fichier équipement"
+    5335                    "Opération"
+    5336                    "DEVIO_START"
+    5337                    "DEVIO_STOP"
+    5338                    "DEVIO_LOAD"
+    5339                    "DEVIO_UNLOAD"
+    5340                    "DEVIO_STATUS"
+    5341                    "DEVIO_DEL"
+    5342                    "DEVIO_DIR"
+    5343                    "DEVIO_CHGDIR"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5344                    "Liste suivi d'entités"
+    5345                    "Enr. Scénario"
+    5346                    "Cht Scénario"
+    5347                    "Suivi"
+    5348                    "Fréquence de lecture en ms"
+    5349                    "Valeur de la fréquence comprise entre 200 et 99999 ms"
+    5350                    "Arrêt Lecture"
+    5352                    "Arrêt"
+    5353                    "Démarrer"
+    5354                    "Redémarrer"
+    5355                    "Horodatage"
+    5356                    "Affichage des valeurs"
+    5357                    "Décimale"
+    5358                    "Hexadécimale"
+    5359                    "Binaire"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5360                    "Caractère"
+    5361                    "Le nom du scénario doit être renseigné"
+    5362                    "Date d'enregistrement"
+    5363                    "Voulez-vous supprimer le scénario : "
+    5364                    "Famille"
+    5365                    "Handle"
+    5366                    "Paramètres lecture périodique"
+    IDS_STRING5367          "Mémoire"
+    5368                    "Arrêt période"
+    5369                    "Démarrage période"
+    5370                    "DEVIO_RUN"
+    5371                    "DEVIO_ABORT"
+    5372                    "Etat de l'entité : "
+    5373                    "Temps de traitement (ms) : "
+    5374                    "Etat de l'équipement : "
+    5375                    "Etat de l'interface d'échanges : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5376                    "Etat du canal : "
+    5377                    "Etat de l'interface canal : "
+    5378                    "Etat de la carte : "
+    5379                    "Voulez-vous charger tous les éléments de l'équipement ? "
+    5380                    "Voulez-vous charger tous les éléments du bloc ? "
+    5381                    "Retour"
+    5382                    "Pause affichage"
+    5383                    "Arrêt événements"
+    5384                    "Reprise événements"
+    5385                    "Filtre familles"
+    5386                    "Filtre entités"
+    5387                    "Enr. Filtre"
+    5388                    "Cht Filtre"
+    5389                    "Aucun"
+    5390                    "Données de type tableau, saisie du nombre d'élément(s) à écrire :"
+    5391                    "Forcée à 1"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5392                    "Forcée à 0"
+    5393                    "Paramètres avancés"
+    5394                    "Nombre d'éléments compris entre 1 et "
+    5395                    "Effacement de la liste"
+    5396                    "Date"
+    5397                    "Heure"
+    5398                    "Date/Heure"
+    5399                    "Num. Jour"
+    5400                    "Num. Semaine"
+    5401                    "Type d'initialisation"
+    5402                    "Par défaut"
+    5403                    "Inhibition manuelle"
+    5404                    "Reprise"
+    5405                    "Par type (DEVIO)"
+    5406                    "Par Equipement ou bloc"
+    5407                    "Numéro de famille "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5408                    "Affectation événements"
+    5409                    "Veuillez patienter, cette opération peut durer plusieurs minutes ...."
+    5410                    "Valeur référence"
+    5411                    "Version base binaire incompatible, recompiler la base."
+    5412                    "Chargement en cours ............"
+    5413                    "Le programme DevioStudio est déja en execution"
+    5414                    "Adresse racine SNMP"
+    5415                    "Impossible de construire le fichier SNMP"
+    5416                    "Adresse Snmp : "
+    5417                    "CONTROL_DISABLE"
+    5418                    "CONTROL_ENABLE"
+    5419                    "CONTROL_HANDSHAKE"
+    5420                    "CONTROL_TOGGLE"
+    5421                    "Dimanche"
+    5422                    "Lundi"
+    5423                    "Mardi"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5424                    "Mercredi"
+    5425                    "Jeudi"
+    5426                    "Vendredi"
+    5427                    "Samedi"
+    5429                    "Chemin d'exécution"
+    5430                    "Voulez-vous supprimer les"
+    5431                    "entités sélectionnées"
+    5432                    "Voulez-vous supprimer la datation : "
+    5433                    "Voulez-vous supprimer le script : "
+    5434                    "Voulez-vous supprimer la tache : "
+    5435                    "Attention toutes les données appartenant à ces équipements seront détruites. \nVoulez-vous supprimer tous les équipements sélectionnés ? "
+    5436                    "Voulez-vous retirer du bloc les entités sélectionnées "
+    5437                    "Voulez-vous retirer du contexte les entités sélectionnées"
+    5438                    "Voulez-vous retirer de l'UF les entités sélectionnées"
+    5439                    "Voulez-vous retirer de l'Abaque les entités sélectionnées"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5441                    "Sélection des interfaces d'échanges"
+    5443                    "Fichier"
+    5446                    "Interface d'échanges 1"
+    5447                    "Interface d'échanges 2"
+    5448                    "Interface d'échanges 3"
+    5449                    "Interface d'échanges 4"
+    5450                    "Interface d'échanges 5"
+    5451                    "Interface d'échanges 6"
+    5452                    "Interface d'échanges 7"
+    5453                    "Interface d'échanges 8"
+    5454                    "Caractères autorisés pour le nom du fichier zip : Alphanumériques et ""_"""
+    5455                    "Le nom du fichier zip doit être renseigné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5456                    "Attention toutes les entités appartenant à ces interfaces d'échanges seront détruites. \nVoulez-vous supprimer toutes les interfaces d'échanges sélectionnées ? "
+    5457                    "Attention toutes les entités appartenant à cette interface d'échanges seront détruites. \nVoulez-vous supprimer l'interface d'échanges : "
+    5458                    "Le nombre de caractères du mnémonique ne doit pas dépasser : "
+    5459                    "Paramètrage"
+    5460                    "Suivi des événements"
+    5461                    "Reprise affichage"
+    5462                    "Répertoire modèle"
+    5463                    "Nouveau projet"
+    5464                    "Le mnémonique suivant est trop long : "
+    5465                    "Impossible de démarrer le serveur, code erreur : "
+    5466                    "Nom du serveur DEVIO"
+    5467                    "Base modifiée, recompiler la base et redémarrer le serveur ....."
+    5468                    "Configurateur"
+    5469                    "il doit contenir au moins une entité"
+    5470                    "Impossible d'ouvrir le fichier binaire"
+    5471                    "Configuration historique"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5472                    "Adresse bloc"
+    5473                    "Adresse donnée(s)"
+    5474                    "Création des liens Historiques ... "
+    5475                    "Appels entrants"
+    IDS_STRING5476          " enregistrements"
+    5477                    "Configuration"
+    5478                    "Impossible d'écrire plus de 512 caractères avec DevioStudio"
+    5479                    "Attention tous les canaux appartenant à ces interfaces canaux seront détruits. \nVoulez-vous supprimer toutes les interfaces canaux sélectionnées ? "
+    5480                    "Attention tous les canaux appartenant à cette interface canal seront détruits. \nVoulez-vous supprimer l'interface canal : "
+    5481                    "Exploitation"
+    5482                    "Le champ adresse donnée doit être renseigné"
+    5483                    "Cartes"
+    5484                    "Interfaces Canaux"
+    5485                    "Canaux"
+    5486                    "Parametres Canaux"
+    5487                    "Interfaces d'échanges"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5488                    "Equipements"
+    5489                    "Blocs"
+    5490                    "Données"
+    5491                    "Données Entrées"
+    5492                    "Données Sorties"
+    5493                    "Données Entrées/Sorties"
+    5494                    "Historiques"
+    5495                    "Fichiers"
+    5496                    "Datations"
+    5497                    "Variables globales"
+    5498                    "Variables Logiques"
+    5499                    "Variables Chronomètres"
+    5500                    "Variables Compteurs"
+    5501                    "Variables Physiques"
+    5502                    "Scripts"
+    5503                    "Taches"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5504                    "Unités Fonctionnelles globales"
+    5505                    "Contextes"
+    5506                    "Algorithmes"
+    5507                    "Interpolations linéaires"
+    5508                    "Abaques"
+    5509                    "La limite du nombre d'équipement(s) est atteinte !!!"
+    5510                    "Tout sélectionner"
+    5511                    "Tout désélectionner"
+    5512                    "SNMP"
+    5513                    "OPC"
+    5514                    "Dernière Valeur"
+    5515                    "Archives"
+    5516                    "Evts"
+    5517                    "Démarrage"
+    5518                    "A chaud"
+    5519                    "A froid"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5520                    "Valeur initiale = "
+    5521                    "Delta"
+    5522                    "Libellé X"
+    5523                    "Libellé Y"
+    5524                    "Paramètres"
+    5525                    "Période"
+    5526                    "Rep. Stock. Source"
+    5527                    "Rep. Stock. Desti"
+    5528                    "Nb services empilés"
+    5529                    "Adresse esclave"
+    5530                    "Attente réponse"
+    5531                    "Nb reprises"
+    5532                    "Traces écran"
+    5533                    "Paramètres publics"
+    5534                    "Temps amont"
+    5535                    "Temps aval"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5536                    "Délai inactivité"
+    5537                    "Délai session"
+    IDS_STRING5538          "Unités fonctionnelles locales"
+    5539                    "Connexion physique"
+    5540                    "Déclencheur"
+    5541                    "Canal 1 / paramètres / adresse connexion"
+    5542                    "Canal 2 / paramètres / adresse connexion"
+    5543                    "Canal 3 / paramètres / adresse connexion"
+    5544                    "Canal 4 / paramètres / adresse connexion"
+    5545                    "Canal 5 / paramètres / adresse connexion"
+    5546                    "Canal 6 / paramètres / adresse connexion"
+    5547                    "Canal 7 / paramètres / adresse connexion"
+    5548                    "Canal 8 / paramètres / adresse connexion"
+    5549                    "Appels entrants 1 / paramètres"
+    5550                    "Appels entrants 2 / paramètres"
+    5551                    "Appels entrants 3 / paramètres"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5552                    "Appels entrants 4 / paramètres"
+    5553                    "Appels entrants 5 / paramètres"
+    5554                    "Appels entrants 6 / paramètres"
+    5555                    "Appels entrants 7 / paramètres"
+    5556                    "Appels entrants 8 / paramètres"
+    5557                    "Vitesse"
+    5558                    "Parité"
+    5559                    "Bit stop"
+    5560                    "Format"
+    5561                    "Coefficient"
+    5562                    "Interpolation linéaire"
+    IDS_STRING5563          "Impossible de charger la langue configurée"
+    IDS_STRING5564          "Utilisation de la langue par défaut : "
+    IDS_STRING5565          "Langue"
+    5566                    "Unités Fonctionnelles"
+    5567                    "Variables Alarmes"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5568          "Adr donnée historique"
+    IDS_STRING5569          "Adr bloc historique"
+    5570                    "Adresse donnée"
+    IDS_STRING5571          "Adresse bloc"
+    IDS_STRING5572          "Voulez-vous retirer de l'historique les entités sélectionnées"
+    IDS_STRING5573          "Voulez-vous retirer de l'historique l'entité : "
+    IDS_STRING5576          "Impossible de charger la langue désirée : "
+    IDS_STRING5577          "Interface d'échanges imposée"
+    IDS_STRING5578          "Aucune interface d'échanges ne correspond à ce modèle"
+    IDS_STRING5579          "Variables locales"
+    IDS_STRING5580          "Entrée : "
+    IDS_STRING5581          "Sortie : "
+    IDS_STRING5582          "Equation entrée"
+    IDS_STRING5583          "Equation sortie"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    15                      "Impossible d'ouvrir le fichier: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "Le language demandé ne peut être ni sauvé, ni chargé."
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    120                     "Paramétrage des canaux de communication"
+    121                     "Canal 1"
+    122                     "Canal 2"
+    123                     "Canal 3"
+    124                     "Canal 4"
+    125                     "Canal 5"
+    126                     "Canal 6"
+    127                     "Canal 7"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Canal 8"
+    129                     "Nombre de canaux utilisés : "
+    130                     "OK"
+    IDS_STRING131           "Canal "
+    132                     "Canal : "
+    133                     "Paramètres : "
+    134                     "Connexion : "
+    IDS_STRING135           "Nombre de canaux utilisés non sélectionné"
+    136                     "- Canal non sélectionné"
+    IDS_STRING137           "- Paramètres non sélectionnés"
+    IDS_STRING138           "- Un des paramètres de connexion doit être renseigné"
+    IDS_STRING139           "- Le canal CANAL_NULL sans paramètres de connexion peut être uniquement configuré sur le dernier canal à utiliser"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Téléphone : "
+    161                     "Adresse IP : "
+    162                     "Port TCP : "
+    163                     "Equipement client"
+    IDS_STRING164           "Nom réseau : "
+    IDS_STRING165           "Entrée RAS : "
+    IDS_STRING166           "ou"
+    170                     "Liaison directe"
+    171                     "Liaison Ethernet"
+    172                     "Liaison RNIS, Réseau Numérique à Intégration de Services (ISDN)"
+    173                     "Liaison RTC, Réseau Téléphonique Commuté (PSTN)"
+    174                     "Liaison RAS, accès réseau distant"
+    175                     "Liaison LS, liaison spécifique (LC)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5584          "RtsControl"
+    IDS_STRING5585          "DtrFlowControl"
+    IDS_STRING5586          "CtsFlowControl"
+    IDS_STRING5587          "XonLimit"
+    IDS_STRING5588          "XoffLimit"
+    IDS_STRING5589          "DsrFlowControl"
+    IDS_STRING5590          "DsrSensitive"
+    IDS_STRING5591          "TxContinueOnXoff"
+    IDS_STRING5592          "OutXonXoff"
+    IDS_STRING5593          "XonChar"
+    IDS_STRING5594          "XoffChar"
+    IDS_STRING5595          "InXonXoff"
+    IDS_STRING5596          "ErrorChar"
+    IDS_STRING5597          "ErrorChar"
+    IDS_STRING5598          "EofChar"
+    IDS_STRING5599          "EvtChar"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5600          "Null"
+    IDS_STRING5601          "Equation"
+    IDS_STRING5602          "Donnée"
+    IDS_STRING5603          "Les équations ne sont pas valides sur les données de type tableau et les strings"
+    5604                    "Type liaison"
+    IDS_STRING5605          "Impossible de charger la base DevIO : le répertoire n'existe pas"
+    IDS_STRING5606          "Applications - Extensions"
+    IDS_STRING5607          "Paramétrage d'une application / extension"
+    IDS_STRING5608          "Mnémonique : "
+    IDS_STRING5609          "Description : "
+    IDS_STRING5610          "Active X : "
+    IDS_STRING5611          "Enregistrer l'Active X dans la base de registre ?"
+    IDS_STRING5612          "Enregistrement"
+    IDS_STRING5613          "Registre ..."
+    IDS_STRING5614          "Mnémonique"
+    IDS_STRING5615          "Active X"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "Liaison sans interface"
+    180                     "- Numéro de téléphone non renseigné"
+    IDS_STRING181           "- Entrée RAS non rensignée"
+    IDS_STRING182           "- Les caractères 'espace' ne sont pas autorisés dans le nom de l'entrée RAS"
+    IDS_STRING183           "- Port TCP non renseigné"
+    IDS_STRING184           "- Les caractères 'espace' ne sont pas autorisés dans le nom réseau"
+    185                     "- Adresse IP incorrecte"
+    IDS_STRING186           "- Nom réseau ou adresse IP non renseigné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5616          "Voulez vous supprimer l'application/extention : "
+    IDS_STRING5617          "Sélection d'un Active X"
+    IDS_STRING5618          "Impossible de sélectionner ce fichier : l'Active X doit être localisé dans le répertoire d'exécution de DevIO"
+    IDS_STRING5619          "Un Active X doit être sélectionné"
+    IDS_STRING5620          "Impossible d'enregistrer l'Active X : "
+    IDS_STRING5621          "le fichier n'existe pas"
+    IDS_STRING5622          "le fichier n'est pas correct"
+    IDS_STRING5623          "Exécution du fichier réussie"
+    IDS_STRING5624          "Application incorrecte"
+    IDS_STRING5625          "Le mnémonique de l'application et la sélection d'un Active X sont obligatoires"
+    IDS_STRING5626          " existe déjà"
+    IDS_STRING5627          "Ouvrir ..."
+    IDS_STRING5628          "Impossible de créer l'objet de l'Active X"
+    IDS_STRING5629          "Impossible d'initialiser l'Active X"
+    IDS_STRING5630          "Impossible de charger l'Active X"
+    IDS_STRING5631          "CreateObject"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5632          " : la classe n'existe pas"
+    IDS_STRING5633          " : Active X non trouvé"
+    IDS_STRING5634          "Nombre d'applications compilées : "
+    IDS_STRING5635          "Application "
+    IDS_STRING5636          " : problème de création de l'objet"
+    IDS_STRING5637          " : problème d'appel de l'objet"
+    IDS_STRING5638          "Création d'entité de ce type non autorisée"
+    IDS_STRING5639          "Suppression d'entités de ce type non autorisée "
+    IDS_STRING5640          "Acquisition"
+    IDS_STRING5641          "Sélection d'une entité"
+    IDS_STRING5642          "Fichier d'aide "
+    IDS_STRING5643          "Compilation complète"
+    IDS_STRING5644          "Inhibitions"
+    IDS_STRING5645          "Enregistrer d'abord la tâche avant de configurer les paramètres"
+    IDS_STRING5646          "Acquisitions"
+    5647                    "Acquisition"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5648          "Commande de connexion de l'équipement"
+    IDS_STRING5649          "Etat de la connexion entrante de l'équipement"
+    IDS_STRING5650          "Etat de la connexion sortante de l'équipement"
+    IDS_STRING5651          "Etat de la connexion de l'équipement"
+    IDS_STRING5652          "Le projet a changé."
+    IDS_STRING5653          "Compiler ce projet avant toute modification de la base"
+    IDS_STRING5654          "Nom du serveur DevI/O OPC : "
+    5655                    "Arguments complémentaires : "
+    IDS_STRING5656          "Type d'initialisation : "
+    IDS_STRING5657          "Paramétrage du serveur"
+    IDS_STRING5658          "Configuration"
+    IDS_STRING5659          "Adresse racine SNMP : "
+    5660                    "Paramétrage serveur..."
+    5661                    "Désactivation serveur DDE"
+    IDS_STRING5662          "Désactivation serveur SNMP"
+    IDS_STRING5663          "Désactivation archivage"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5664          "Désactivation serveur OPC DA"
+    IDS_STRING5665          "Désactivation groupes OPC"
+    IDS_STRING5666          "Utilisation noms courts pour OPC"
+    IDS_STRING5667          "Remontée noms longs pour les données"
+    IDS_STRING5668          "Mode simulation"
+    IDS_STRING5669          "Surveillance des interfaces, nombre de relances : "
+    IDS_STRING5670          "Contrôle flux des interfaces d'échanges"
+    IDS_STRING5671          "Périodicité sauvegarde base de données : "
+    IDS_STRING5672          "Inhibition des périodicités"
+    IDS_STRING5673          "Forçage des périodicités : "
+    IDS_STRING5674          "Ecriture des données unitairement"
+    IDS_STRING5675          "Inhibition calcul des variables"
+    IDS_STRING5676          "Interprétation des équations toutes les minutes"
+    IDS_STRING5677          "Rafraichissement des totalisateurs toutes les minutes"
+    IDS_STRING5678          "Base de temps spécifique des chronomètres : "
+    IDS_STRING5679          "Connexion automatique des équipements au démarrage"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5680          "Port d'écoute spécifique des commandes en ligne : "
+    IDS_STRING5681          "Nombre spécifique de services empilables : "
+    IDS_STRING5682          "Protocole : "
+    IDS_STRING5683          "- Périodicité sauvegarde base de données incorrect"
+    IDS_STRING5684          "- Forçage des périodicités incorrect"
+    IDS_STRING5685          ". Doit être supérieure à "
+    IDS_STRING5686          "- Base de temps spécifique des chronomètres incorrecte"
+    IDS_STRING5687          "- Port d'écoute spécifique des commandes en ligne incorrect"
+    IDS_STRING5688          "Impossible d'écrire le fichier : "
+    IDS_STRING5689          "Nom du modèle"
+    IDS_STRING5690          "L'assemblage des blocs est OK"
+    IDS_STRING5691          "Générer le dictionnaire au format texte"
+    IDS_STRING5692          "Multi-Import"
+    IDS_STRING5693          "Fichier Multi-Import"
+    IDS_STRING5694          "Ouverture modèle ++"
+    IDS_STRING5695          "Le chemin du fichier Multi-Import (*.xls) doit être renseigné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5696          "ERREUR Excel ou fichier Multi-Import (*xls) non valide"
+    IDS_STRING5697          "Aucune ligne d'importation"
+    IDS_STRING5698          "Ouverture fichier Excel"
+    IDS_STRING5699          "Lecture fichier Excel"
+    5700                    "Création des liens Acquisitions ..."
+    IDS_STRING5700          "Début importation..."
+    IDS_STRING5702          "Import : "
+    IDS_STRING5703          "ERREUR Interface Equipement non renseignée"
+    IDS_STRING5704          "ERREUR Mnémonique équipement non renseigné"
+    IDS_STRING5705          "ERREUR Modèle équipement non renseigné"
+    IDS_STRING5706          "ERREUR Interface équipement non trouvée"
+    IDS_STRING5707          "DANGER Equipement déja déclaré : "
+    5708                    "Récupération des index et valeurs"
+    IDS_STRING5708          "Importation équipement correct :"
+    IDS_STRING5710          "Importation équipement incorrecte : "
+    IDS_STRING5711          "ERREUR ouverture modèle : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5712          "DANGER canal non-trouvé : "
+    IDS_STRING5713          "DANGER paramètre canal non trouvé :"
+    IDS_STRING5714          "Arrêt utilisateur"
+    IDS_STRING5715          "- Nombre de relance des interfaces incorrect"
+    IDS_STRING5716          "- Temps de fonctionnement des interfaces incorrect"
+    IDS_STRING5717          "Temps de fonctionnement : "
+    IDS_STRING5718          "Connexion"
+    IDS_STRING5719          "Nombre de tentatives : "
+    IDS_STRING5720          "Intervalle : "
+    IDS_STRING5721          "Type de tâche non sélectionné"
+    IDS_STRING5722          "Paramétrage"
+    IDS_STRING5723          "Connexion équipement"
+    IDS_STRING5724          "Tentatives"
+    IDS_STRING5725          "Intervalle"
+    IDS_STRING5726          "Parametres"
+    IDS_STRING5727          "Appliquer"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5728          "Nombre de tentatives incorrect"
+    IDS_STRING5729          "Intervalle incorrect"
+    IDS_STRING5730          "Création des liens Connexions ..."
+    IDS_STRING5731          "Fuseau horaire : "
+    IDS_STRING5732          "Local"
+    IDS_STRING5733          "GMT"
+    IDS_STRING5734          "Plage"
+    IDS_STRING5735          "Aucune"
+    IDS_STRING5736          "Horaire"
+    IDS_STRING5737          "Quotidienne"
+    IDS_STRING5738          "Hebdomadaire"
+    IDS_STRING5739          "Mensuelle"
+    IDS_STRING5740          "Annuelle"
+    IDS_STRING5741          "Serveur : "
+    IDS_STRING5742          "Studio : "
+    IDS_STRING5743          "Base de données : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5744          "Commande de scrutation des entités périodiques de l'équipement"
+    IDS_STRING5745          "Statut de la commande sur l'équipement"
+    IDS_STRING5746          "Commande sur l'équipement"
+    IDS_STRING5747          "Date de début de lecture des historiques"
+    IDS_STRING5748          "Date de fin de lecture des historiques"
+    IDS_STRING5749          "Import base binaire..."
+    IDS_STRING5750          "Import base binaire"
+    IDS_STRING5751          "Création d'un rapport de l'importation"
+    IDS_STRING5752          "Import"
+    IDS_STRING5753          "Fermer"
+    IDS_STRING5754          "rapport de l'importation"
+    IDS_STRING5755          "Aucun rapport demandé"
+    IDS_STRING5756          "Importation en cours..."
+    IDS_STRING5757          "Impossible d'importer la base binaire"
+    IDS_STRING5758          "Echec lors de l'importation des fichiers binaires: la base n'est pas cohérente."
+    IDS_STRING5759          "Importation de la base binaire terminée. "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5760          "Pour appliquer les modifications, cliquer sur OUI. Le projet devra être fermé puis rechargé."
+    IDS_STRING5761          "Cliquer sur NON pour ne pas appliquer les modifications"
+    IDS_STRING5762          "Une base binaire a correctement été importée lors de la précédente ouverture de la base."
+    IDS_STRING5763          "Cliquer sur OUI pour charger cette nouvelle base (cette opération est irréversible)."
+    IDS_STRING5764          "Cliquer sur NON pour ouvrir le projet en abandonnant l'importation des fichiers binaires."
+    IDS_STRING5765          "Impossible de réaliser l'opération"
+    IDS_STRING5766          "La base binaire est cohérente."
+    IDS_STRING5767          "Pour ouvrir la base importée, cliquer sur OUI (l'ancienne base sera écrasée)."
+    IDS_STRING5768          "Ouvrir base binaire..."
+    IDS_STRING5769          "Fichier client OPC..."
+    IDS_STRING5770          "Génération du fichier client ""SOClient"" v3.1 des entités OPC de la base, en nom court"
+    IDS_STRING5771          ", terminée."
+    IDS_STRING5772          ", en erreur."
+    IDS_STRING5773          "Client OPC"
+    IDS_STRING5774          "Nombre de groupes créés: "
+    IDS_STRING5775          "Nombre d'item OPC créés: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    5776                    "Fenêtres équipement/canal génériques"
+    5777                    "Fenêtres équipement/canal dédiées"
+    IDS_STRING5778          "Effacer"
+    IDS_STRING5779          "Minutaire"
+    IDS_STRING5780          "Index du canal en cours"
+    IDS_STRING5781          "Mnémonique : "
+    IDS_STRING5782          "Description : "
+    IDS_STRING5783          "Source alarme : "
+    IDS_STRING5784          "Conditions d'alarme"
+    IDS_STRING5785          "Etat"
+    IDS_STRING5786          "Front"
+    IDS_STRING5787          "montant"
+    IDS_STRING5788          "descendant"
+    IDS_STRING5789          "Acquittement : "
+    IDS_STRING5790          "Fin d'intervention : "
+    IDS_STRING5791          "Source analogique, alarme si : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5792          "Retard activation alarme : "
+    IDS_STRING5793          "Retard désactivation alarme : "
+    IDS_STRING5794          "Message alarme active : "
+    IDS_STRING5795          "Message alarme inactive : "
+    IDS_STRING5796          "Source masquage : "
+    IDS_STRING5797          "La source de l'alarme n'exite plus"
+    IDS_STRING5798          "Pas d'alarme possible sur les types tableaux et strings"
+    IDS_STRING5799          "L'entité de masquage n'existe plus"
+    IDS_STRING5800          "- Etat alarme non sélectionné"
+    IDS_STRING5801          "- Front alarme non sélectionné"
+    IDS_STRING5802          "- Acquittement / Fin d'intervention non sélectionnés"
+    IDS_STRING5803          "- Valeur borne "
+    IDS_STRING5804          " non renseignée"
+    IDS_STRING5805          "- Comparaison(s) borne(s) non sélectionnée(s)"
+    IDS_STRING5806          "- Signes de comparaison ou valeurs des bornes non compatibles"
+    IDS_STRING5807          "Source de l'alarme non sélectionnée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5808          "NON"
+    IDS_STRING5809          "OUI"
+    IDS_STRING5810          "Etat "
+    IDS_STRING5811          "Fronts"
+    IDS_STRING5812          "F "
+    IDS_STRING5813          "Type"
+    IDS_STRING5814          "ACK"
+    IDS_STRING5815          "Fin"
+    IDS_STRING5816          "Retard activation"
+    IDS_STRING5817          "Retard désactivation"
+    IDS_STRING5818          "Alarmes..."
+    IDS_STRING5819          "Alarmes"
+    IDS_STRING5820          "ID :"
+    IDS_STRING5821          "Instance :"
+    IDS_STRING5822          "Statut :"
+    IDS_STRING5823          "Valeur :"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5824          "Set"
+    IDS_STRING5825          "Supprimer"
+    IDS_STRING5826          "ID"
+    IDS_STRING5827          "Nom"
+    IDS_STRING5828          "Instance"
+    IDS_STRING5829          "Statut"
+    IDS_STRING5830          "Valeur"
+    IDS_STRING5831          "Description"
+    IDS_STRING5832          "Equipement"
+    IDS_STRING5833          "Source"
+    IDS_STRING5834          "Cycle"
+    IDS_STRING5835          "Front"
+    IDS_STRING5836          "Inf."
+    IDS_STRING5837          "V. inf."
+    IDS_STRING5838          "Sup."
+    IDS_STRING5839          "V. sup."
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5840          "Masquage"
+    IDS_STRING5841          "Alarme inexistante"
+    IDS_STRING5842          "N° d'alarme incorrect"
+    IDS_STRING5843          "Tous les champs sont obligatoires"
+    IDS_STRING5844          "erreur"
+    IDS_STRING5845          "Instance non trouvée"
+    IDS_STRING5846          "N° d'alarme ou d'instance incorrect"
+    IDS_STRING5847          "Les champs ID et instance sont obligatoires"
+    IDS_STRING5848          "Aucune alarme configurée"
+    IDS_STRING5849          "ET"
+    IDS_STRING5850          "OU"
+    IDS_STRING5851          "M"
+    IDS_STRING5852          "D"
+    IDS_STRING5853          "M&D"
+    IDS_STRING5854          "Suppression du fichier de vérification de la syntaxe impossible"
+    IDS_STRING5855          "Vérification de la syntaxe impossible (temps insuffisant ? "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING5856          " : cette borne n'est pas une entité correcte ni une valeur numérique"
+    IDS_STRING5857          "L'opérateur logique n'est pas sélectionné"
+    IDS_STRING5858          "Opérateur"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,11 @@
+
+LIBRARY DevIOIEOPCClient_DLLIHM
+DESCRIPTION 'Technilog Interface C VB'
+EXPORTS
+	OPCClientInitIHMVB
+	OPCClientServerIsConnectIHMVB
+	OPCClientConnectIHMVB
+	OPCClientDisconnectIHMVB
+	OPCClientBrowseItemIHMVB
+	OPCClientBrowseServerIHMVB
+	OPCClientBrowseIHMVB

@@ -1,0 +1,722 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADImport" xml:space="preserve">
+    <value>Auto-Découverte / Import</value>
+  </data>
+  <data name="AllBases" xml:space="preserve">
+    <value>Toutes les bases DevI/O</value>
+  </data>
+  <data name="AutoConf" xml:space="preserve">
+    <value>Auto-Configuration</value>
+  </data>
+  <data name="AutoConfButton" xml:space="preserve">
+    <value>_Auto-Conf.</value>
+  </data>
+  <data name="AutoPlanning" xml:space="preserve">
+    <value>Lecture automatique des programmes horaires</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>Base DevI/O</value>
+  </data>
+  <data name="CallAddress1" xml:space="preserve">
+    <value>Appel canal 1</value>
+  </data>
+  <data name="CallAddress2" xml:space="preserve">
+    <value>Appel canal 2</value>
+  </data>
+  <data name="CallAddress3" xml:space="preserve">
+    <value>Appel canal 3</value>
+  </data>
+  <data name="CallAddress4" xml:space="preserve">
+    <value>Appel canal 4</value>
+  </data>
+  <data name="CallAddress5" xml:space="preserve">
+    <value>Appel canal 5</value>
+  </data>
+  <data name="CallAddress6" xml:space="preserve">
+    <value>Appel canal 6</value>
+  </data>
+  <data name="CallAddress7" xml:space="preserve">
+    <value>Appel canal 7</value>
+  </data>
+  <data name="CallAddress8" xml:space="preserve">
+    <value>Appel canal 8</value>
+  </data>
+  <data name="ChannelPrompt" xml:space="preserve">
+    <value>Canal {0} :</value>
+  </data>
+  <data name="Communication" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="Conversion" xml:space="preserve">
+    <value>Conversion</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>_Conversion</value>
+  </data>
+  <data name="ConvertTo" xml:space="preserve">
+    <value>Conversion dans un format</value>
+  </data>
+  <data name="Debug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>_Supprimer</value>
+  </data>
+  <data name="Discover" xml:space="preserve">
+    <value>_Découvrir</value>
+  </data>
+  <data name="Discovery" xml:space="preserve">
+    <value>Découverte</value>
+  </data>
+  <data name="EqAddress" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="EqName" xml:space="preserve">
+    <value>Mnémonique</value>
+  </data>
+  <data name="Equipment" xml:space="preserve">
+    <value>Equipement</value>
+  </data>
+  <data name="Erase" xml:space="preserve">
+    <value>Efface_r</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="ErrorMsg1" xml:space="preserve">
+    <value>Impossible de récupérer les données enregistrées de la précédente version.
+{0}</value>
+  </data>
+  <data name="ErrorMsg2" xml:space="preserve">
+    <value>Impossible de renommer le fichier
+{0}{1}
+-&gt; {0}1{1}
+{2}</value>
+  </data>
+  <data name="ErrorMsg3" xml:space="preserve">
+    <value>Impossible d'obtenir le nombre d'enregistrements de la base.
+{0}</value>
+  </data>
+  <data name="ErrorMsg4" xml:space="preserve">
+    <value>Impossible de générer le fichier de demande.
+{0}</value>
+  </data>
+  <data name="FileToImport" xml:space="preserve">
+    <value>Fichier à importer</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrage</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Répertoires</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>_Importer</value>
+  </data>
+  <data name="ImportedFile" xml:space="preserve">
+    <value>Fichier importé</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="PlanningRead" xml:space="preserve">
+    <value>_Lecture PH</value>
+  </data>
+  <data name="PlanningWrite" xml:space="preserve">
+    <value>_Ecriture PH</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>_Quitter</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Recharger</value>
+  </data>
+  <data name="ResultTransform" xml:space="preserve">
+    <value>Transformation du résultat (Tr)</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Trié par</value>
+  </data>
+  <data name="StatusConversion" xml:space="preserve">
+    <value>Conversion XSLT dans un format en cours ...</value>
+  </data>
+  <data name="StatusDBError" xml:space="preserve">
+    <value>L'application est inopérante sans serveur DevI/O</value>
+  </data>
+  <data name="StatusDelete" xml:space="preserve">
+    <value>Suppression équipement en cours ...</value>
+  </data>
+  <data name="StatusDiscovery" xml:space="preserve">
+    <value>Auto-Découverte en cours ...</value>
+  </data>
+  <data name="StatusImport" xml:space="preserve">
+    <value>Import configuration en cours ...</value>
+  </data>
+  <data name="StatusTransform" xml:space="preserve">
+    <value>Transformation XSLT du résultat en cours ...</value>
+  </data>
+  <data name="StatusTZRead" xml:space="preserve">
+    <value>Lecture des programmes horaires en cours ...</value>
+  </data>
+  <data name="StatusTZWrite" xml:space="preserve">
+    <value>Ecriture des programmes horaires en cours ...</value>
+  </data>
+  <data name="StatusUpdate" xml:space="preserve">
+    <value>Auto-Configuration en cours ...</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="TemplateBasePrompt" xml:space="preserve">
+    <value>Base modèles :</value>
+  </data>
+  <data name="Tool" xml:space="preserve">
+    <value>Outil</value>
+  </data>
+  <data name="Transform" xml:space="preserve">
+    <value>Tr</value>
+  </data>
+  <data name="UniqueFilename" xml:space="preserve">
+    <value>Noms fichiers uniques</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>DevI/O - Module de configuration XML</value>
+  </data>
+  <data name="XmlFolderPrompt" xml:space="preserve">
+    <value>Echanges XML :</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value>Aucun format de conversion sélectionné</value>
+  </data>
+  <data name="String10" xml:space="preserve">
+    <value>Impossible d'effacer l'équipement de l'historique.
+{0}</value>
+  </data>
+  <data name="String11" xml:space="preserve">
+    <value>Impossible d'effacer l'historique sélectionné.
+{0}</value>
+  </data>
+  <data name="String12" xml:space="preserve">
+    <value>Impossible d'obtenir la clé {0} de
+{1}
+{2}</value>
+  </data>
+  <data name="String13" xml:space="preserve">
+    <value>Impossible d'obtenir la liste des équipements modèles.
+{0}</value>
+  </data>
+  <data name="String14" xml:space="preserve">
+    <value>Impossible d'obtenir la liste des canaux.
+{0}</value>
+  </data>
+  <data name="String15" xml:space="preserve">
+    <value>Impossible d'obtenir la liste des interfaces équipements.
+{0}</value>
+  </data>
+  <data name="String16" xml:space="preserve">
+    <value>Impossible de charger l'historique.
+{0}
+{1}</value>
+  </data>
+  <data name="String17" xml:space="preserve">
+    <value>Impossible de copier le fichier
+{0}
+-&gt;{1}
+{2}</value>
+  </data>
+  <data name="String18" xml:space="preserve">
+    <value>Impossible de créer les répertoires d'échanges XML:
+{0}
+{1}</value>
+  </data>
+  <data name="String19" xml:space="preserve">
+    <value>Impossible de déplacer le fichier
+{0}
+-&gt;{1}
+{2}</value>
+  </data>
+  <data name="String2" xml:space="preserve">
+    <value>Aucun historique sélectionné.</value>
+  </data>
+  <data name="String20" xml:space="preserve">
+    <value>Impossible de déterminer le résultat contenu dans le fichier pour réaliser l'opération</value>
+  </data>
+  <data name="String21" xml:space="preserve">
+    <value>Impossible de déterminer le résultat de l'opération</value>
+  </data>
+  <data name="String22" xml:space="preserve">
+    <value>Impossible de déterminer les champs d'adressage équipement personnalisés.
+{0}</value>
+  </data>
+  <data name="String23" xml:space="preserve">
+    <value>Impossible de déterminer les champs de communication.
+{0}</value>
+  </data>
+  <data name="String24" xml:space="preserve">
+    <value>Impossible de générer le fichier de demande.
+{0}</value>
+  </data>
+  <data name="String25" xml:space="preserve">
+    <value>Impossible de lancer l'opération sur le fichier.
+{0}</value>
+  </data>
+  <data name="String26" xml:space="preserve">
+    <value>Impossible de lancer la commande d'écriture des programmes horaires.
+{0}</value>
+  </data>
+  <data name="String27" xml:space="preserve">
+    <value>Impossible de lire le fichier:
+{0}
+{1}</value>
+  </data>
+  <data name="String28" xml:space="preserve">
+    <value>Impossible de lire le résultat.
+{0}</value>
+  </data>
+  <data name="String29" xml:space="preserve">
+    <value>Impossible de mettre à jour le paramétrage dans l'historique (base corrompue)</value>
+  </data>
+  <data name="String3" xml:space="preserve">
+    <value>Auto-Configuration et conversion {0} réalisées avec succès.
+</value>
+  </data>
+  <data name="String30" xml:space="preserve">
+    <value>Impossible de mettre à jour le paramétrage dans l'historique.
+{0}</value>
+  </data>
+  <data name="String31" xml:space="preserve">
+    <value>Impossible de positionner la demande d'écriture dans le fichier sélectionné.
+{0}</value>
+  </data>
+  <data name="String32" xml:space="preserve">
+    <value>Impossible de réaliser la lecture des programmes horaires de l'équipement.
+{0}</value>
+  </data>
+  <data name="String33" xml:space="preserve">
+    <value>Impossible de réaliser la transformation XSLT.
+{0}</value>
+  </data>
+  <data name="String34" xml:space="preserve">
+    <value>Impossible de renommer le fichier
+{0}
+-&gt;{1}
+{2}</value>
+  </data>
+  <data name="String35" xml:space="preserve">
+    <value>Impossible de sélectionner un fichier externe.
+{0}</value>
+  </data>
+  <data name="String36" xml:space="preserve">
+    <value>Impossible de sélectionner un répertoire.
+{0}</value>
+  </data>
+  <data name="String37" xml:space="preserve">
+    <value>Impossible de supprimer l'équipement.
+{0}</value>
+  </data>
+  <data name="String38" xml:space="preserve">
+    <value>Impossible de supprimer le fichier
+{0}
+{1}</value>
+  </data>
+  <data name="String39" xml:space="preserve">
+    <value>Impossible de vérifier l'existence du fichier
+{0}
+{1}</value>
+  </data>
+  <data name="String4" xml:space="preserve">
+    <value>Auto-configuration réussie.</value>
+  </data>
+  <data name="String40" xml:space="preserve">
+    <value>Impossible de vérifier la syntaxe du {0}
+{1}</value>
+  </data>
+  <data name="String41" xml:space="preserve">
+    <value>Impossible de voir l'historique sélectionné.
+{0}</value>
+  </data>
+  <data name="String42" xml:space="preserve">
+    <value>L'import nécessite la sélection d'un fichier externe de configuration</value>
+  </data>
+  <data name="String43" xml:space="preserve">
+    <value>L'opération a échouée. Résultat : {0}
+{1}</value>
+  </data>
+  <data name="String44" xml:space="preserve">
+    <value>La requête XML est incorrecte : élément &lt;{0}&gt; attendu</value>
+  </data>
+  <data name="String45" xml:space="preserve">
+    <value>modèle non trouvé</value>
+  </data>
+  <data name="String46" xml:space="preserve">
+    <value>fichier XML incomplet</value>
+  </data>
+  <data name="String47" xml:space="preserve">
+    <value>La valeur de l'attribut {0} ne correspond pas à l'équipement : {1}</value>
+  </data>
+  <data name="String48" xml:space="preserve">
+    <value>La valeur de l'attribut {0} n'est pas correcte : {1}</value>
+  </data>
+  <data name="String49" xml:space="preserve">
+    <value>La valeur de l'attribut {0} n'est pas correcte</value>
+  </data>
+  <data name="String5" xml:space="preserve">
+    <value>Confirmer l'effacement dans l'historique de l'équipement {0} ?</value>
+  </data>
+  <data name="String50" xml:space="preserve">
+    <value>La valeur de l'attribut {0} ne correspond pas à ce qui est attendu : {1}</value>
+  </data>
+  <data name="String51" xml:space="preserve">
+    <value>La valeur de l'attribut {0} n'est pas correcte : {1}</value>
+  </data>
+  <data name="String52" xml:space="preserve">
+    <value>Le {0} contient des caractères non autorisés.
+Seuls les caractères alpha-numériques et '_' sont acceptés.</value>
+  </data>
+  <data name="String53" xml:space="preserve">
+    <value>Le {0} n'est pas renseigné</value>
+  </data>
+  <data name="String54" xml:space="preserve">
+    <value>Le fichier ne correspond pas à une réponse de lecture de programmes horaires</value>
+  </data>
+  <data name="String55" xml:space="preserve">
+    <value>Le fichier sélectionné ne contient pas un résultat correct pour réaliser l'opération</value>
+  </data>
+  <data name="String56" xml:space="preserve">
+    <value>Modèle d'équipement non sélectionné</value>
+  </data>
+  <data name="String57" xml:space="preserve">
+    <value>Opération réalisée avec succès.</value>
+  </data>
+  <data name="String58" xml:space="preserve">
+    <value>Opération réalisée avec succès.
+{0}
+Poursuivre avec l'auto-configuration de l'équipement ?</value>
+  </data>
+  <data name="String59" xml:space="preserve">
+    <value>Outil non sélectionné</value>
+  </data>
+  <data name="String6" xml:space="preserve">
+    <value>Conversion du fichier réalisée avec succès</value>
+  </data>
+  <data name="String60" xml:space="preserve">
+    <value>Suppression de l'équipement {0} du serveur DevI/O.
+Conserver la configuration de l'équipement dans l'historique ?
+Cliquer sur OUI pour conserver la configuration dans l'historique.
+Cliquer sur NON pour effacer également la configuration de l'historique.
+Cliquer sur ANNULER pour annuler l'opération</value>
+  </data>
+  <data name="String61" xml:space="preserve">
+    <value>Taille totale de champs dépassée</value>
+  </data>
+  <data name="String62" xml:space="preserve">
+    <value>Une opération est en cours.
+Cliquer sur OK pour stopper l'attente du résultat 
+ou cliquer sur ANNULER pour poursuivre</value>
+  </data>
+  <data name="String63" xml:space="preserve">
+    <value>erreur fichier XML</value>
+  </data>
+  <data name="String64" xml:space="preserve">
+    <value>connexion physique impossible</value>
+  </data>
+  <data name="String65" xml:space="preserve">
+    <value>communication interrompue (non réponse répétitives)</value>
+  </data>
+  <data name="String66" xml:space="preserve">
+    <value>accès refusé</value>
+  </data>
+  <data name="String67" xml:space="preserve">
+    <value>echec connexion (protocole)</value>
+  </data>
+  <data name="String68" xml:space="preserve">
+    <value>nom entité trop long dans fichier de paramétrage</value>
+  </data>
+  <data name="String69" xml:space="preserve">
+    <value>ligne entête fichier de paramétrage erronée</value>
+  </data>
+  <data name="String7" xml:space="preserve">
+    <value>Erreur contrôle non codé</value>
+  </data>
+  <data name="String70" xml:space="preserve">
+    <value>type de donnée incorrect</value>
+  </data>
+  <data name="String71" xml:space="preserve">
+    <value>échec ouverture fichier de paramétrage</value>
+  </data>
+  <data name="String72" xml:space="preserve">
+    <value>équipement non trouvé</value>
+  </data>
+  <data name="String73" xml:space="preserve">
+    <value>équipement connecté</value>
+  </data>
+  <data name="String74" xml:space="preserve">
+    <value>erreur non détaillée</value>
+  </data>
+  <data name="String75" xml:space="preserve">
+    <value>La transformation du fichier résultat a réussie.</value>
+  </data>
+  <data name="String76" xml:space="preserve">
+    <value>La transformation du fichier résultat a échouée</value>
+  </data>
+  <data name="String77" xml:space="preserve">
+    <value>Le renommage du fichier résultat a échoué.</value>
+  </data>
+  <data name="String78" xml:space="preserve">
+    <value>Le fichier de transformation n'existe pas :
+{0}</value>
+  </data>
+  <data name="String79" xml:space="preserve">
+    <value>mnémonique de l'équipement</value>
+  </data>
+  <data name="String8" xml:space="preserve">
+    <value>Impossible d'écrire le fichier:
+{0}
+{1}</value>
+  </data>
+  <data name="String80" xml:space="preserve">
+    <value>Sélection fichier pour Auto-Configuration</value>
+  </data>
+  <data name="String81" xml:space="preserve">
+    <value>Sélection fichier à convertir</value>
+  </data>
+  <data name="String82" xml:space="preserve">
+    <value>Sélection fichier programmes horaires à écrire</value>
+  </data>
+  <data name="String83" xml:space="preserve">
+    <value>Sélection base modèles</value>
+  </data>
+  <data name="String84" xml:space="preserve">
+    <value>Sélection répertoire de travail XML</value>
+  </data>
+  <data name="String85" xml:space="preserve">
+    <value>Sélection fichier à importer</value>
+  </data>
+  <data name="String86" xml:space="preserve">
+    <value>La découverte SIGFOX nécessite la sélection d'un fichier externe de configuration</value>
+  </data>
+  <data name="String87" xml:space="preserve">
+    <value>La découverte ORANGE nécessite la sélection d'un fichier externe de configuration</value>
+  </data>
+  <data name="String9" xml:space="preserve">
+    <value>Impossible d'ajouter le paramétrage dans l'historique.
+{0}</value>
+  </data>
+  <data name="Title1" xml:space="preserve">
+    <value>Auto-Configuration</value>
+  </data>
+  <data name="Title10" xml:space="preserve">
+    <value>Suppression</value>
+  </data>
+  <data name="Title11" xml:space="preserve">
+    <value>Transformation XSLT</value>
+  </data>
+  <data name="Title12" xml:space="preserve">
+    <value>Travail XML</value>
+  </data>
+  <data name="Title13" xml:space="preserve">
+    <value>Voir</value>
+  </data>
+  <data name="Title14" xml:space="preserve">
+    <value>Auto-Découverte</value>
+  </data>
+  <data name="Title15" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Title2" xml:space="preserve">
+    <value>Base modèles</value>
+  </data>
+  <data name="Title3" xml:space="preserve">
+    <value>Conversion</value>
+  </data>
+  <data name="Title4" xml:space="preserve">
+    <value>Ecriture programmes horaires</value>
+  </data>
+  <data name="Title5" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Title6" xml:space="preserve">
+    <value>Fichier externe</value>
+  </data>
+  <data name="Title7" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Title8" xml:space="preserve">
+    <value>Lecture programmes horaires</value>
+  </data>
+  <data name="Title9" xml:space="preserve">
+    <value>Opération en cours</value>
+  </data>
+  <data name="String88" xml:space="preserve">
+    <value>L'opération a échouée. Résultat : {0}
+{1}
+
+Réessayer l'auto-configuration de l'équipement ?</value>
+  </data>
+  <data name="String89" xml:space="preserve">
+    <value>La découverte WMC nécessite la sélection d'un fichier externe de configuration</value>
+  </data>
+  <data name="String90" xml:space="preserve">
+    <value>La découverte LW nécessite la sélection d'un fichier externe de configuration</value>
+  </data>
+  <data name="PHNoVersion" xml:space="preserve">
+    <value>&lt;aucune&gt;</value>
+  </data>
+  <data name="Plannings" xml:space="preserve">
+    <value>Programmes horaires</value>
+  </data>
+  <data name="PlanningVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="CallAddress10" xml:space="preserve">
+    <value>Appel canal 10</value>
+  </data>
+  <data name="CallAddress11" xml:space="preserve">
+    <value>Appel canal 11</value>
+  </data>
+  <data name="CallAddress12" xml:space="preserve">
+    <value>Appel canal 12</value>
+  </data>
+  <data name="CallAddress13" xml:space="preserve">
+    <value>Appel canal 13</value>
+  </data>
+  <data name="CallAddress14" xml:space="preserve">
+    <value>Appel canal 14</value>
+  </data>
+  <data name="CallAddress15" xml:space="preserve">
+    <value>Appel canal 15</value>
+  </data>
+  <data name="CallAddress16" xml:space="preserve">
+    <value>Appel canal 16</value>
+  </data>
+  <data name="CallAddress9" xml:space="preserve">
+    <value>Appel canal 9</value>
+  </data>
+</root>

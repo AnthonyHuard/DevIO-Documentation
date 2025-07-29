@@ -1,0 +1,461 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Valider"
+    3                       "Fermer"
+    4                       "Annuler"
+    5                       "Description : "
+    11                      "Aucune entité de ce type n'est paramétrable pour cet équipement"
+    12                      "Entité non supportée"
+    15                      "Impossible d'ouvrir le fichier: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Sélection répertoire"
+    90                      "Entrée"
+    91                      "Sortie"
+    92                      "Entrée/Sortie"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "Avancé..."
+    100                     "Paramètres avancés"
+    101                     "Abonnements"
+    102                     "Evènements"
+    103                     "Démarrage"
+    104                     "Archives"
+    105                     "Toujours (255)"
+    106                     "Jamais (0)"
+    107                     "Famille (1 à 254)"
+    108                     "A chaud"
+    109                     "A froid"
+    110                     "Avec valeur initiale"
+    111                     "La famille d'évènements n'est pas renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "La famille d'évènements doit être comprise entre 1 et 254"
+    IDS_STRING113           "La valeur de démarrage n'est pas renseignée ou est incorrecte"
+    120                     "Paramétrage des canaux de communication"
+    121                     "Canal 1"
+    122                     "Canal 2"
+    123                     "Canal 3"
+    124                     "Canal 4"
+    125                     "Canal 5"
+    126                     "Canal 6"
+    127                     "Canal 7"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Canal 8"
+    129                     "Nombre de canaux utilisés : "
+    130                     "OK"
+    131                     "Canal "
+    132                     "Canal : "
+    133                     "Paramètres : "
+    134                     "Connexion : "
+    IDS_STRING135           "Nombre de canaux utilisés non sélectionné"
+    136                     "- Canal non sélectionné"
+    IDS_STRING137           "- Paramètres non sélectionnés"
+    IDS_STRING138           "- Un des paramètres de connexion doit être renseigné"
+    IDS_STRING139           "- Le canal CANAL_NULL sans paramètres de connexion peut être uniquement configuré sur le dernier canal à utiliser"
+    140                     "Configuration des appels entrants"
+    IDS_STRING141           "Interface d'échanges 1 : "
+    IDS_STRING142           "Interface d'échanges 2 : "
+    IDS_STRING143           "Interface d'échanges 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Paramétrage de DONNEES T-Box"
+    1003                    "Type ES : "
+    1007                    "Mnémonique : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Bloc : "
+    1009                    "Description : "
+    1017                    "Périodicité : "
+    1018                    "Delta : "
+    1019                    "Aucun bloc"
+    1023                    "Paramétrage incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "- Mnémonique non renseigné"
+    1028                    "- Registre non renseigné"
+    1029                    "- Registre incorrect (compris entre "
+    1031                    "index du registre"
+    1032                    "adresse JBus"
+    1033                    " et "
+    1034                    "- Périodicité non renseignée"
+    1035                    "- ""Delta"" non renseigné"
+    1036                    "Le registre n'est pas correct (index du bloc ou adresse JBus modifié)"
+    IDS_STRING1037          "- N° d'alert non renseigné ou incorrect"
+    IDS_STRING1038          "- N° d'alerte incorrecte: compris entre 0 et "
+    1039                    "Alerte"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1099                    "Les historiques T-Box se configurent en tant qu'entité de type donnée."
+    1100                    "Paramétrage de DATATIONS T-Box"
+    1101                    "Mnémonique : "
+    1102                    "Description :"
+    1103                    "Type E/S : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "Bloc : "
+    1105                    "Périodicité : "
+    1106                    "- Mnémonique non renseigné"
+    1107                    "- Type E/S non sélectionné"
+    1108                    "- Périodicité non renseignée"
+    1109                    "Paramétrage incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1150                    "Paramétrage d'un HISTORIQUE T-Box"
+    1151                    "Mnémonique : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1152                    "Description : "
+    1153                    "Périodicité : "
+    1154                    "Répertoire de stockage : "
+    1155                    "Type de donnée : "
+    1156                    "Registre : "
+    1157                    "Adresse : "
+    1160                    "Paramétrage incorrect"
+    1161                    "- Mnémonique non renseigné"
+    1162                    "- Registre non renseigné"
+    1163                    "- Registre incorrect (compris entre 0 et "
+    1164                    "- Type de donnée non sélectionné"
+    1165                    "- Répertoire de stockage incorrect"
+    1166                    "- Périodicité non renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Paramétrage d'un EQUIPEMENT T-Box"
+    1201                    "Mnémonique : "
+    1202                    "N° station : "
+    1203                    "Famille d'équipement : "
+    1204                    "Délai d'inactivité : "
+    1205                    "Délai maximum de session : "
+    1206                    "Nombre de reprises : "
+    IDS_STRING1207          "Délai réponse par défaut : "
+    1208                    "Type d'équipement ?"
+    1209                    "Le type d'équipement n'a pas été sélectionné. Continuer malgrè tout ?"
+    1210                    "Paramétrage incorrect"
+    1211                    "- Mnémonique non renseigné"
+    1212                    "- Numéro de station non renseigné"
+    1213                    "- Numéro de station incorrect (compris entre 1 et "
+    1214                    "- Type d'équipement non sélectionné"
+    1215                    "- Délai d'inactivité non renseigné ou incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1216                    "- Délai maximum de session non renseigné ou incorrect"
+    1217                    "- Nombre de reprises non renseigné ou incorrect"
+    1218                    "Utilisateur : "
+    1219                    "Mot de passe : "
+    1220                    "- Utilisateur incorrect : espaces non autorisés"
+    1221                    "- Utilisateur et mot de passe mal renseignés ou incorrects"
+    1222                    "- Mot de passe incorrect (compris entre 0 et "
+    IDS_STRING1223          "- Délai réponse incorrect ou non renseigné"
+    1224                    "- Temporisation entre trame incorrect ou non renseigné"
+    1225                    "Temporisation entre trames : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1300                    "Paramétrage d'un BLOC T-Box"
+    1301                    "Mnémonique : "
+    IDS_STRING1302          "Alerte"
+    1303                    "Périodicité : "
+    1307                    "Type E/S : "
+    1309                    "- Mnémonique non renseigné"
+    1310                    "- Type E/S non sélectionné"
+    1311                    "- Périodicité non renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1312                    "Paramétrage incorrect"
+    IDS_STRING1313          "Ecriture unitaire"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1350                    "digital inputs/outputs"
+    1351                    "test 4mA (by CPU)"
+    1352                    "internal register"
+    1353                    "timer status"
+    1354                    "counter status"
+    1355                    "digital special register"
+    1356                    "digital storage register"
+    1357                    "8-bits I/O"
+    1358                    "8-bits I/O with 4-20 conversion done by CPU"
+    1359                    "16-bits I/O"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1360                    "internal register"
+    1361                    "timer preset"
+    1362                    "counter preset"
+    1363                    "timer value"
+    1364                    "counter value"
+    1365                    "sampling table (last sample stored)"
+    1366                    "special register"
+    1367                    "storage word register"
+    1368                    "storage byte register"
+    1369                    "totalisator 32-bits counter"
+    1370                    "floating point register"
+    1373                    "digital inputs"
+    1374                    "digital outputs"
+    1375                    "inputs"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1380                    "digital inputs"
+    1381                    "digital outputs"
+    1382                    "digital special register"
+    1383                    "average pressure"
+    1384                    "minimum pressure"
+    1385                    "maximum pressure"
+    1386                    "flow"
+    1387                    "scale unit pressure"
+    1388                    "scale unit flow"
+    1389                    "scale unit index"
+    1390                    "special"
+    1391                    "index"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1392                    "scale factor pressure"
+    1393                    "scale factor flow"
+    1394                    "scale factor index"
+    1395                    "synchronization"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1410                    "Adresse"
+    1411                    "Adressage de type JBus"
+    IDS_STRING1412          "Donnée"
+    IDS_STRING1413          "Historique"
+    1414                    "Famille d'équipement : "
+    1415                    "Adresse incorrecte"
+    1418                    "- Type de registre non sélectionné"
+    1419                    "- Indice du registre non renseigné"
+    1420                    "- Indice du registre incorrect (compris entre 0 et "
+    1421                    "Adresse incorrecte : Le type d'équipement a été modifié."
+    1422                    "Type de registre : "
+    1423                    "Index du registre : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1424                    "Type de donnée : "
+    1425                    "Adresse JBus : "
+    1426                    "- Type de donnée non sélectionné"
+    1427                    "- Adresse JBus non renseignée"
+    1428                    "- Adresse JBus incorrecte (comprise entre 0 et "
+    1429                    "Registre : "
+    IDS_STRING1430          "Registre : "
+    IDS_STRING1431          "Echantillonnage : "
+    IDS_STRING1432          "Type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "Le language demandé ne peut être ni sauvé, ni chargé."
+    17                      "Impossible de charger la langue configurée : "
+    18                      "Utilisation de la langue par défaut : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Configuration des données dans l'historique"
+    IDS_STRING201           "Adresses dans l'historique"
+    IDS_STRING202           "Bloc : "
+    IDS_STRING203           "Donnée : "
+    IDS_STRING204           "- Adresse(s) de données de l'historique non renseignée(s)"
+    IDS_STRING205           "Mnémonique"
+    IDS_STRING206           "Adresse bloc"
+    IDS_STRING207           "Adresse donnée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1500                    "Paramétrage d'un canal T-Box"
+    IDS_STRING1501          "Mnémonique : "
+    IDS_STRING1502          "Description : "
+    IDS_STRING1503          "Numéro modem : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1504          "Traces écran"
+    IDS_STRING1505          "Paramètres privés : "
+    IDS_STRING1506          "Configuration des appels entrants : "
+    1510                    "Paramétrage incorrect"
+    IDS_STRING1511          "- Mnémonique non renseigné"
+    IDS_STRING1512          "- Numéro modem non renseigné"
+    IDS_STRING1513          "- Paramètres privés non sélectionnés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Interface d'échanges 4 : "
+    IDS_STRING145           "Interface d'échanges 5 : "
+    IDS_STRING146           "Interface d'échanges 6 : "
+    IDS_STRING147           "Interface d'échanges 7 : "
+    IDS_STRING148           "Interface d'échanges 8 : "
+    IDS_STRING149           "Nombre d'appels entrants : "
+    IDS_STRING150           "Paramètres"
+    IDS_STRING151           "Certains appels entrants ne sont pas correctement configurés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Téléphone : "
+    161                     "Adresse IP : "
+    162                     "Port TCP : "
+    163                     "Equipement client"
+    IDS_STRING164           "Nom réseau : "
+    IDS_STRING165           "Entrée RAS : "
+    IDS_STRING166           "ou"
+    170                     "Liaison directe"
+    171                     "Liaison Ethernet"
+    172                     "Liaison RNIS, Réseau Numérique à Intégration de Services (ISDN)"
+    173                     "Liaison RTC, Réseau Téléphonique Commuté (PSTN)"
+    174                     "Liaison RAS, accès réseau distant"
+    175                     "Liaison LS, liaison spécifique (LC)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "Liaison sans interface"
+    180                     "- Numéro de téléphone non renseigné"
+    IDS_STRING181           "- Entrée RAS non rensignée"
+    IDS_STRING182           "- Les caractères 'espace' ne sont pas autorisés dans le nom de l'entrée RAS"
+    IDS_STRING183           "- Port TCP non renseigné"
+    IDS_STRING184           "- Les caractères 'espace' ne sont pas autorisés dans le nom réseau"
+    185                     "- Adresse IP incorrecte"
+    IDS_STRING186           "- Nom réseau ou adresse IP non renseigné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1450                    "Digital"
+    IDS_STRING1451          "Analogique 16"
+    IDS_STRING1452          "Analogique 32"
+    IDS_STRING1453          "Historique digital"
+    IDS_STRING1454          "Historique analogique"
+    IDS_STRING1455          "Echantillon"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1040          "- Catégorie non sélectionnée (alerte, historique, donnée)"
+    IDS_STRING1041          "- Temporisation entre échantillons incorrecte"
+    IDS_STRING1042          "- Type d'historique non sélectionné"
+    IDS_STRING1043          "- Registre de l'historique incorrect ou non saisi"
+    IDS_STRING1044          "- Registre de l'historique incorrect : compris entre 0 et "
+    IDS_STRING1045          "N° : "
+    IDS_STRING1046          "- Format de donnée non sélectionné"
+    IDS_STRING1047          "- Format de l'historique non sélectionné"
+    IDS_STRING1048          "Format : "
+    IDS_STRING1049          "Synchronisation"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1456          "Etat téléchargement"
+    IDS_STRING1457          "Nombre d'échantillons téléchargés"
+    IDS_STRING1458          "Nomnre d'échantillons présents"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,74 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM"=.\DevIOIEWitNet_IHM.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM_FR
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM_UK
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM_FR"=.\DevIOIEWitNet_FR\DevIOIEWitNet_IHM_FR.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevIOIEWitNet_IHM_UK"=.\DevIOIEWitNet_UK\DevIOIEWitNet_IHM_UK.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "all"=..\..\..\..\BuildTools\all.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEWitNet_IHM
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################
+

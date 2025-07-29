@@ -1,0 +1,233 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Valider"
+    3                       "Fermer"
+    4                       "Annuler"
+    5                       "Description : "
+    11                      "Aucune entité de ce type n'est paramétrable pour cet équipement"
+    12                      "Entité non supportée"
+    15                      "Impossible d'ouvrir le fichier: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Sélection répertoire"
+    90                      "Entrée"
+    91                      "Sortie"
+    92                      "Entrée/Sortie"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "Avancé..."
+    100                     "Paramètres avancés"
+    101                     "Abonnements"
+    102                     "Evènements"
+    103                     "Démarrage"
+    104                     "Archives"
+    105                     "Toujours (255)"
+    106                     "Jamais (0)"
+    107                     "Famille (1 à 254)"
+    108                     "A chaud"
+    109                     "A froid"
+    110                     "Avec valeur initiale"
+    111                     "La famille d'évènements n'est pas renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "La famille d'évènements doit être comprise entre 1 et 254"
+    IDS_STRING113           "La valeur de démarrage n'est pas renseignée ou est incorrecte"
+    120                     "Paramétrage des canaux de communication"
+    121                     "Canal 1"
+    122                     "Canal 2"
+    123                     "Canal 3"
+    124                     "Canal 4"
+    125                     "Canal 5"
+    126                     "Canal 6"
+    127                     "Canal 7"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Paramétrage ""équipement virtuel"" GMAO CARL Master ID"
+    1004                    "Paramétrage d'une donnée GMAO CARL Master ID"
+    1005                    "Alarme"
+    1006                    "Mesure"
+    1007                    "Type de donnée : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Paramétrage de l'alarme"
+    1009                    "Paramétrage de la mesure"
+    1010                    "Code point de mesure : "
+    1011                    "Type de mesure : "
+    1012                    "Code point principal : "
+    1013                    "Matricule : "
+    1014                    "Code de l'alarme : "
+    1015                    "En valeur"
+    1016                    "En variation"
+    1017                    "Mouvement de correction"
+    1018                    "Mise à jour des liens"
+    1019                    "Tous les champs de paramétrage de l'alarme ne sont pas renseignés"
+    1020                    "Le code point de mesure et le type de mesure sont obligatoires"
+    1021                    "Le choix du type de donnée n'est pas fait"
+    1022                    "Nom de l'équipement GMAO dans DevIO : "
+    1023                    "Répertoire de scrutation des fichiers d'échanges pour la GMAO : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "Le nom de l'équipement ainsi que le répertoire des fichiers sont obligatoires "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "Le language demandé ne peut être ni sauvé, ni chargé."
+    17                      "Impossible de charger la langue configurée : "
+    18                      "Utilisation de la langue par défaut : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Configuration des données dans l'historique"
+    IDS_STRING201           "Adresses dans l'historique"
+    IDS_STRING202           "Bloc : "
+    IDS_STRING203           "Donnée : "
+    IDS_STRING204           "- Adresse(s) de données de l'historique non renseignée(s)"
+    IDS_STRING205           "Mnémonique"
+    IDS_STRING206           "Adresse bloc"
+    IDS_STRING207           "Adresse donnée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Canal 8"
+    129                     "Nombre de canaux utilisés : "
+    130                     "OK"
+    131                     "Canal "
+    132                     "Canal : "
+    133                     "Paramètres : "
+    134                     "Connexion : "
+    IDS_STRING135           "Nombre de canaux utilisés non sélectionné"
+    136                     "- Canal non sélectionné"
+    IDS_STRING137           "- Paramètres non sélectionnés"
+    IDS_STRING138           "- Un des paramètres de connexion doit être renseigné"
+    IDS_STRING139           "- Le canal CANAL_NULL sans paramètres de connexion peut être uniquement configuré sur le dernier canal à utiliser"
+    140                     "Configuration des appels entrants"
+    IDS_STRING141           "Interface d'échanges 1 : "
+    IDS_STRING142           "Interface d'échanges 2 : "
+    IDS_STRING143           "Interface d'échanges 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Interface d'échanges 4 : "
+    IDS_STRING145           "Interface d'échanges 5 : "
+    IDS_STRING146           "Interface d'échanges 6 : "
+    IDS_STRING147           "Interface d'échanges 7 : "
+    IDS_STRING148           "Interface d'échanges 8 : "
+    IDS_STRING149           "Nombre d'appels entrants : "
+    IDS_STRING150           "Paramètres"
+    IDS_STRING151           "Certains appels entrants ne sont pas correctement configurés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Téléphone : "
+    161                     "Adresse IP : "
+    162                     "Port TCP : "
+    163                     "Equipement client"
+    IDS_STRING164           "Nom réseau : "
+    IDS_STRING165           "Entrée RAS : "
+    IDS_STRING166           "ou"
+    170                     "Liaison directe"
+    171                     "Liaison Ethernet"
+    172                     "Liaison RNIS, Réseau Numérique à Intégration de Services (ISDN)"
+    173                     "Liaison RTC, Réseau Téléphonique Commuté (PSTN)"
+    174                     "Liaison RAS, accès réseau distant"
+    175                     "Liaison LS, liaison spécifique (LC)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "Liaison sans interface"
+    180                     "- Numéro de téléphone non renseigné"
+    IDS_STRING181           "- Entrée RAS non rensignée"
+    IDS_STRING182           "- Les caractères 'espace' ne sont pas autorisés dans le nom de l'entrée RAS"
+    IDS_STRING183           "- Port TCP non renseigné"
+    IDS_STRING184           "- Les caractères 'espace' ne sont pas autorisés dans le nom réseau"
+    185                     "- Adresse IP incorrecte"
+    IDS_STRING186           "- Nom réseau ou adresse IP non renseigné"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

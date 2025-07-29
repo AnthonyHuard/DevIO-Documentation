@@ -1,0 +1,315 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Apply"
+    3                       "Close"
+    4                       "Cancel"
+    5                       "Description : "
+    11                      "No entity of this kind can be configured for this equipment"
+    12                      "Entity not supported"
+    15                      "Impossible to open the file: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Folder selection"
+    90                      "Input"
+    91                      "Output"
+    92                      "Input/Output"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "More..."
+    100                     "Advanced parameters"
+    101                     "Subscribers"
+    102                     "Events"
+    103                     "Starting"
+    104                     "Logs"
+    105                     "Always (255)"
+    106                     "Never (0)"
+    107                     "Family (1 to 254)"
+    108                     "Hot"
+    109                     "Cold"
+    110                     "With initial value"
+    111                     "Event family is not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "Event family must be between 1 and 254"
+    IDS_STRING113           "Initial value not entered or not correct"
+    120                     "Configuration of communication channels"
+    121                     "Channel 1 : "
+    122                     "Channel 2 : "
+    123                     "Channel 3 : "
+    124                     "Channel 4 : "
+    125                     "Channel 5 : "
+    126                     "Channel 6 : "
+    127                     "Channel 7 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Configuration of OPC DA data (client)"
+    1001                    "Mnemonic : "
+    1002                    "Description : "
+    1003                    "I/O type : "
+    1004                    "Block : "
+    1005                    "Item name OPC server : "
+    1006                    "Format : "
+    1007                    "Nomber of elements : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Period : "
+    1009                    "Delta : "
+    1010                    "Bad configuration"
+    1011                    "- Mnemonic not entered"
+    1012                    "- Item name of OPC server not entered"
+    1013                    "- Data format not selected"
+    1014                    "- Number of elements not entered or incorrect"
+    1015                    "- Period not entered"
+    1016                    "- Delta not entered"
+    1017                    "Group : "
+    1018                    "Full address of data : "
+    1019                    "Address"
+    1020                    "No block"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1100                    "Configuration of an OPC DA block (client)"
+    1101                    "Mnemonic : "
+    1102                    "Group : "
+    1103                    "I/O type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "Period : "
+    1105                    "Bad configuration"
+    1106                    "- Mnemonic not entered"
+    1107                    "- Input/Output type not selected"
+    1108                    "- Group not entered"
+    1109                    "- Period not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Configuration of an OPC DA equipment (client)"
+    1201                    "Mnemonic : "
+    1202                    "Remote PC : "
+    1203                    "OPC server : "
+    1204                    "Waiting answer : "
+    1205                    "Number of attempts : "
+    1206                    "Load..."
+    1207                    "OPC server"
+    1208                    "Separator : "
+    1210                    "Bad configuration"
+    1211                    "- Mnemonic not entered"
+    1212                    "- OPC server name not entered"
+    1213                    "- Inactivity delay not entered"
+    1214                    "- Number of attempts not entered"
+    1215                    "- Distant post name cannot be written with ""\\"" character"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1216                    "- OPC server name cannot be written with ""\\"" character"
+    1217                    "- The ""\\\\<poste distant>\\<serveur OPC>"" unity cannot be more than  "
+    1218                    "characters"
+    1219                    " OPC server(s) available"
+    1220                    "- Separator not entered"
+    1231                    "OPC server selection"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1232                    "Apply"
+    1233                    "Cancel"
+    1234                    "No OPC server selected"
+    IDS_STRING1235          "Clear"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1251                    "Impossible to initialise the OPC client"
+    1252                    "Impossible to establish the OPC server list"
+    1253                    "Impossible to connect the OPC server"
+    1254                    "Impossible to obtain the OPC server group and item names"
+    1261                    "Selection of an OPC DA data (client)"
+    1262                    "Selection of an OPC DA group (client)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1265                    "No selection realised"
+    1266                    " item(s)"
+    1267                    " group(s)"
+    1268                    "The list is loading"
+    1269                    "Impossible action"
+    1270                    "Incorrect access type of the data : "
+    1271                    "Incorrect selection"
+    1272                    "Waiting access type : "
+    1273                    "Unknow access"
+    1276                    "Last group level reached"
+    1277                    "Loading..."
+    1279                    "Group validation : incorrect for a data configuration"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "The language cannot be saved nor loaded"
+    17                      "Impossible to load the configured language : "
+    18                      "Loading the default language : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Data configuration in log"
+    IDS_STRING201           "Addresses in log"
+    IDS_STRING202           "Block : "
+    IDS_STRING203           "Data : "
+    IDS_STRING204           "- Data address(es) of log is (are) not enterred"
+    IDS_STRING205           "Mnemonic"
+    IDS_STRING206           "Block address"
+    IDS_STRING207           "Data address"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Channel 8 : "
+    129                     "Number of channels used : "
+    130                     "OK"
+    131                     "Channel "
+    IDS_STRING132           "Channel : "
+    IDS_STRING133           "Parameters : "
+    IDS_STRING134           "Connection"
+    IDS_STRING135           "Number of used channels not selected"
+    136                     "- Channel not selected"
+    IDS_STRING137           "- Parameters not selected"
+    IDS_STRING138           "- One of connection parameters must be entered"
+    IDS_STRING139           "- The channel CANAL_NULL without connection parameters can only be configured on the last Channel to use"
+    140                     "Incomming calls configuration"
+    IDS_STRING141           "Exchange interface 1 : "
+    IDS_STRING142           "Exchange interface 2 : "
+    IDS_STRING143           "Exchange interface 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Exchange interface 4 : "
+    IDS_STRING145           "Exchange interface 5 : "
+    IDS_STRING146           "Exchange interface 6 : "
+    IDS_STRING147           "Exchange interface 7 : "
+    IDS_STRING148           "Exchange interface 8 : "
+    IDS_STRING149           "Number of incomming calls : "
+    IDS_STRING150           "Parameters"
+    IDS_STRING151           "Some incomming calls are not correctly configured"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Phone number : "
+    161                     "IP address : "
+    162                     "TCP port : "
+    163                     "Client equipment"
+    IDS_STRING164           "Network name : "
+    IDS_STRING165           "RAS entry : "
+    IDS_STRING166           "or"
+    170                     "Direct link"
+    171                     "Ethernet link"
+    172                     "ISDN link (Integrated Services Digital Network)"
+    173                     "PSTN link (Public Switched Telephone Network)"
+    174                     "RAS link (Remote Access Services)"
+    175                     "LC link (Leased Circuit)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "No interface link"
+    180                     "- Phone number not entered"
+    IDS_STRING181           "- RAS entry not entered"
+    IDS_STRING182           "- 'Space' character not allowed in the RAS entry"
+    IDS_STRING183           "- TCP port not entered"
+    IDS_STRING184           "- 'Space' character not allowed in the network name"
+    185                     "- IP address not correct"
+    IDS_STRING186           "- Network name or IP address not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1280          "Server is not a block nor data"
+    IDS_STRING1281          "Cannot belong to the selected bloc"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
