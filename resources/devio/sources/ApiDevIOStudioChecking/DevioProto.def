@@ -1,9 +1,0 @@
-    LIBRARY DEVIOPROTO
-      DESCRIPTION 'Technilog Interface C VB'
-      EXPORTS
-		DevIOProtoVBChargementDLL
-		DevIOProtoVBDechargementDLL
-		DevIOProtoVBValideAddress
-		DevIOProtoVBHelp
-		DevIOProtoVBVersion
-		DevIOProtoVBLangue
