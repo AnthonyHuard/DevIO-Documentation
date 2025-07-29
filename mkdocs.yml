@@ -101,6 +101,20 @@ nav:
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
           - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
+          - DevIOIELoRaWan: 'Configuration/IE/DevIOIELoRaWan.md'
+          - DevIOIEOPCClient: 'Configuration/IE/DevIOIEOPCClient.md'
+          - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
+          - DevIOIEDLLThingworx: 'Configuration/IE/DevIOIEDLLThingworx.md'
+          - DevIOIEOPCUAClient: 'Configuration/IE/DevIOIEOPCUAClient.md'
+          - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
+          - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
+          - DevIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
+          - DevIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
+          - DevIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
+          - DevIOIEOneToo: 'Configuration/IE/DevIOIEOneToo.md'
+          - DevIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
+          - DevIOIELacbusPC: 'Configuration/IE/DevIOIELacbusPC.md'
+          - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
       - Outils:
           - DecodeDB: Outils/DecodeDB.md
           - ChangeDB: Outils/ChangeDB.md
@@ -113,6 +127,10 @@ nav:
       - Module d'archive: 
           - DEVIOArchiveADO: Configuration/archives/DEVIOArchiveADO.md
           - DEVIOArchiveODBC: Configuration/archives/DEVIOArchiveODBC.md
+          - DevioArchivesKafka: Configuration/archives/DevioArchivesKafka.md
+          - DevIOArchivesCSV: Configuration/archives/DevIOArchivesCSV.md
+          - DevioArchivesFluks: Configuration/archives/DevioArchivesFluks.md
+          - DevIOArchivesHDFS: Configuration/archives/DevIOArchivesHDFS.md
 
   - Utilisation:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
@@ -127,6 +145,7 @@ nav:
       - Variables interne: Exploitation/Variables internes.md
       - Tableau de correspondance : reference/tableau_correspondance.md
       - Données IoT: 
+          - Introduction: Références/dataIoT.md
           - ENLESS: Références/ENLESS.md
           - ATIM (ACW): Références/ATIM (ACW).md
           - Connit: Références/Connit.md
