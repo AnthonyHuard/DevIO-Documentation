@@ -2,144 +2,217 @@
 
 # DEVIOIEDNP3
 
-L’interface d’échange DevIOIEDNP3 implémente le protocole DNP3 dans l’environnement DevI/O. Le principe de fonctionnement de ce dernier est de créer des abonnements aux différents points configurés à la suite d’une action de lecture. La réception d'une notification permet le déclenchement d'une lecture non sollicite de ces points
+## Introduction
 
+L'interface **DEVIOIEDNP3** permet l'intégration d'équipements utilisant le protocole **DNP3 (Distributed Network Protocol)** dans l'environnement DevIO. Cette interface spécialisée gère la communication avec des systèmes SCADA, RTU (Remote Terminal Units) et IED (Intelligent Electronic Devices), incluant la gestion des événements non sollicités, l'intégrité des données, les commandes de contrôle et l'historique des mesures.
 
-## Compatibilité
+**DNP3** est un protocole de communication standard largement utilisé dans l'industrie de l'énergie, de l'eau et des systèmes de contrôle industriels pour la télémétrie et le contrôle à distance.
 
-Le protocole **DNP3** (Distributed Network Protocol) est principalement utilisé pour la **téléconduite** et la **supervision** dans les domaines comme :
+**Cas d'usage typiques** :
+- Intégration de systèmes SCADA DNP3
+- Communication avec des RTU (Remote Terminal Units)
+- Supervision d'IED (Intelligent Electronic Devices)
+- Gestion de réseaux électriques et de distribution
+- Contrôle de stations de pompage et traitement d'eau
+- Supervision d'installations industrielles critiques
 
-- Postes électriques / réseaux électriques
+---
 
-- Automates de stations de pompage
+## Compatibilité et prérequis
 
-- Systèmes SCADA pour l’énergie, l’eau, le gaz
+- **Versions supportées** : DevIO v6.0 et supérieures (version interface V1.0)
+- **Environnements** : Windows (toutes versions compatibles DevIO)
+- **Dépendances** : 
+  - Équipements compatibles DNP3 (RTU, IED, SCADA)
+  - Connectivité réseau TCP/IP ou liaison série
+  - Support du protocole DNP3 (IEEE 1815-2012)
+  - Configuration des adresses DNP3 (Master/Slave)
+  - Fichiers de configuration optionnels
 
-- Industrie ferroviaire ou réseaux critiques
+---
 
-## Fonctions supportées
+## Fonctionnalités supportées
 
+- **Protocole DNP3 complet** : Conformité IEEE 1815-2012
+- **Événements non sollicités** : Réception d'unsolicited responses
+- **Intégrité des données** : Polling périodique d'intégrité
+- **Commandes de contrôle** : CROB (Control Relay Output Block)
+- **Types de données DNP3** : Binary, Analog, Counter, etc.
+- **Gestion de sessions** : Ouverture/fermeture de sessions
+- **Discovery automatique** : Détection des points de données
+- **Historique** : Récupération de données historiques
+- **Qualité des données** : Gestion des flags de qualité DNP3
+- **Mode Master/Slave** : Support des deux modes de fonctionnement
 
-## Paramètres et configuration
+---
 
-DNP3 est conçu pour :
+## Configuration de l'interface
 
-- Lire des données fiables et horodatées
+### Paramètres de ligne de commande
 
-- Gérer les événements localement
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `-SERVER` | Nom du serveur DevIO | (obligatoire) |
+| `-NAME` | Nom interne de l'interface | (obligatoire) |
+| `-VERBOSE` | Mode verbeux pour diagnostic | (flag) |
+| `-IHDC` | Création de points séparés pour données temps réel et historiques | (flag) |
+| `-LSP` | Période de statut de liaison (ms) | `30000` |
+| `-RT` | Timeout de réponse (ms) | `9000` |
+| `-DBQ` | Taille de la queue DB | `10000` |
+| `-PP` | Période de push vers DevIO (s) | `45` |
+| `-EP` | Période d'événements (ms) | `1000` |
+| `-IPI` | Intervalle de polling d'intégrité (ms) | `2000` |
+| `-TM` | Masque de trace | `1` |
+| `-LM` | Masque de log | `255` |
+| `-QUAL16BIT` | Qualifieur de commande 16 bits | (flag) |
+| `-OS` | Ouvrir session automatiquement | (flag) |
+| `-CS` | Fermer session automatiquement | (flag) |
+| `-PR` | Requêtes périodiques | (flag) |
+| `-FD` | Forcer discovery de tous les points | (flag) |
+| `-FDO` | Forcer discovery des sorties | (flag) |
+| `-NF` | Ne pas découvrir les familles d'événements | (flag) |
+| `-CF` | Fichier de configuration | (vide) |
 
-- Commander des actionneurs avec sécurité
+### Paramètres de commandes CROB
 
-- Fonctionner efficacement sur des réseaux lents ou instables
+| Paramètre | Description | Usage |
+|-----------|-------------|-------|
+| `-PON` | Pulse On | Commande impulsion ON |
+| `-POFF` | Pulse Off | Commande impulsion OFF |
+| `-CLR` | Clear | Commande effacement |
+| `-TRIP` | Trip | Commande déclenchement |
+| `-CLOSE` | Close | Commande fermeture |
+| `-LON` | Latch On | Commande verrouillage ON |
+| `-LOFF` | Latch Off | Commande verrouillage OFF |
+| `-NULL` | Null | Commande nulle |
 
-- S’intégrer dans des systèmes critiques via des options avancées de sécurité
+### Paramètres d'opération
 
+| Paramètre | Description | Usage |
+|-----------|-------------|-------|
+| `-OP` | Operate | Mode opération standard |
+| `-DOP` | Direct Operate | Opération directe |
+| `-DON` | Direct Operate No Ack | Opération directe sans accusé |
+| `-SL` | Select | Mode sélection |
 
+### Exemple de configuration
 
-### Adressage des données
-L’adresse des données est de la forme :
- ``« Abréviation du groupe d’objet DNP3 » [« Numéro du point »]``
+```bash
+DEVIOIEDNP3.exe -SERVER MonServeurDevIO -NAME DNP3_Interface1 -VERBOSE -OS -PR -IPI 5000 -RT 15000
+```
 
+---
 
-Exemple :
+## Configuration du modèle d'équipement dans DevIO Studio
 
-- ``BI[0]``
+### Création de l'équipement
 
-- ``BO[3]``
+1. **Créer un nouvel équipement** dans DevIO Studio
+2. **Sélectionner le type** : Interface d'échange
+3. **Choisir l'interface** : DEVIOIEDNP3
+4. **Configurer les paramètres** :
+   - **Adresse DNP3** : Adresse de station (Master/Slave)
+   - **Mode de communication** : TCP/IP ou série
+   - **Sessions** : Gestion automatique ou manuelle
+   - **Discovery** : Configuration de la découverte automatique
 
+### Configuration des canaux
 
-Les valeurs possibles de l’abréviation du groupe d’objet DNP3 sont présentées dans le tableau suivant :
+- **Adresse canal** : Point DNP3 (ex: AI:0, BI:1, AO:2, BO:3)
+- **Type de données** : 
+  - **AI (Analog Input)** : FLOAT pour valeurs analogiques
+  - **BI (Binary Input)** : BOOL pour états binaires
+  - **AO (Analog Output)** : FLOAT pour sorties analogiques
+  - **BO (Binary Output)** : BOOL pour commandes binaires
+- **Mode** : Lecture pour entrées, écriture pour sorties
+- **Qualité** : Support des flags de qualité DNP3
+- **Événements** : Configuration des unsolicited responses
 
-|Groupe d'objet|Abréviation du groupe d'objet|Type de données|Description|
-    |------- |----|-------|---------|
-    |Binary Input |BI|BOOL|  |
-    |Binary Input Change |BIC|BOOL|Reflété dans l’objet Binary Input.|
-    |Double Bit Input|DBI|BYTE| |
-    |Double Bit Input Change|DBIC|BYTE|Reflété dans l’objet Double Bit |Input.|
-    |Binary Output|BO|BOOL| |
-    |Binary Output Event|BOE|BOOL|Reflété dans l’objet Binary Output.|
-    |Control Relay Output Block|CROB|BOOL|Reflété dans l’objet Binary Output.|
-    |Binary Output Command Event|BOCE|BOOL|Reflété dans l’objet Binary Output.|
-    |Binary Counter|BC|ULONG| |
-    |Frozen Counter|FC|ULONG|  |
-    |Counter Change Event|CCE|ULONG|Reflété dans l’objet Binary Counter.|
-    |Frozen Counter Event|FCE|ULONG|Reflété dans l’objet Frozen Counter.|
-    |Analog Input|AI|DOUBLE|  |
-    |Frozen Analog Input|FAI|DOUBLE|  |
-    |Analog Change Event|ACE|DOUBLE|Reflété dans l’objet Analog Input.|
-    |Frozen Analog Event|FAE|DOUBLE|Reflété dans l’objet Frozen Analog Input.|
-    |Analog Output|AO|DOUBLE| |
-    |Analog Output Block|AOB|DOUBLE|Reflété dans l’objet Analog Output.|
-    |Analog Output Event|AOE|DOUBLE|Reflété dans l’objet Analog Output.|
-    |Analog Output Command Event|AOCE|DOUBLE|Reflété dans l’objet Analog Output.|
-    |Octet String Object|STR|STRING |  |
-    |Octet String Event Object|STRE|STRING|Reflété dans l’objet Octet String Object.|
-    |Extended Octet String Object|ESTR|STRING| |
-    |Extended Octet String Event Object|ESTRE|STRING|Reflété dans l’objet Extended Octet String Object.|
+---
 
+## Utilisation et supervision
 
-### Déclaration de l'interface d'échange
+### Démarrage de l'interface
 
-!!! tip "A partir de votre projet Dev I/O Studio"
+L'interface se lance automatiquement avec DevIO ou peut être démarrée manuellement :
 
-    1- clic-droit sur *Interfaces d'échanges*  
-    2- *Nouvelle Interface d'échange*.
+```bash
+DEVIOIEDNP3.exe -SERVER MonServeur -NAME DNP3_Interface -VERBOSE -OS -PR
+```
 
-**Mnémonique** : Nom logique de l’interface d’échanges  
-**Description** : Description logique de l’interface d’échanges  
-**Exécutable** : DEVIOIEModbus.exe  
+### Surveillance des connexions
 
-**Services empilés** : 3  
-**Temps attente réponse** : 5000  
-**Réessai** : 3  
+- **État de connexion** : Visible dans DevIO Studio
+- **Statut de liaison** : Surveillance périodique (-LSP)
+- **Sessions DNP3** : Gestion automatique des ouvertures/fermetures
+- **Événements non sollicités** : Monitoring des unsolicited responses
+- **Intégrité des données** : Polling périodique selon -IPI
+- **Qualité des données** : Surveillance des flags DNP3
 
-**Famille d’évènement** : Non applicable  
+### Gestion des commandes
 
-**Serveur OPC** : Non applicable  
+- **Commandes CROB** : Envoi de commandes de contrôle
+- **Modes d'opération** : Select/Operate ou Direct Operate
+- **Accusés de réception** : Gestion des confirmations
+- **Timeout de réponse** : Surveillance selon -RT
 
-**Arguments** : ``a completer``
+---
 
-???+ abstract "Liste des arguments"
-    La lise des arguments est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
+## FAQ et dépannage
 
-    |Argument|Commentaire|
-    |------- |----|
+### Problèmes courants
 
+**Q : L'équipement DNP3 ne répond pas**
+- Vérifier la connectivité réseau ou série
+- Contrôler les adresses DNP3 (Master/Slave)
+- Vérifier le timeout de réponse (-RT)
+- Utiliser -VERBOSE pour diagnostic
 
-### Déclaration d'un équipement modèle
+**Q : Pas d'événements non sollicités**
+- Vérifier que l'équipement supporte les unsolicited responses
+- Contrôler la configuration des événements côté équipement
+- Vérifier la période d'événements (-EP)
 
-!!! tip "A partir de votre projet Dev I/O Studio"
+**Q : Erreurs de commandes CROB**
+- Vérifier les paramètres de commande (PON, POFF, etc.)
+- Contrôler le mode d'opération (-OP, -DOP, -SL)
+- Vérifier les droits de commande sur l'équipement
+- Utiliser -QUAL16BIT si nécessaire
 
-    1- clic-droit sur l'interface d'échange de type [**DEVIOIEEDNP3**](#déclaration-de-linterface-déchange) préalablement déclaré.  
-    2- *Nouvel equipement*
+**Q : Discovery ne trouve pas tous les points**
+- Utiliser -FD pour forcer la découverte complète
+- Utiliser -FDO pour inclure les sorties
+- Vérifier -NF si les familles d'événements posent problème
+- Contrôler le fichier de configuration (-CF)
 
+**Q : Problèmes de sessions**
+- Vérifier -OS pour ouverture automatique
+- Contrôler -CS pour fermeture automatique
+- Vérifier la compatibilité DNP3 de l'équipement
+- Analyser les logs de session
 
-![DEVIOIEEDNP3_eqpt_new](../assets/DEVIOIEEDNP3_eqpt_new.png)
+### Diagnostic
 
-**Mnémonique** : Nom logique de l'équipement modèle
+- Utiliser `-VERBOSE` pour activer le mode verbeux
+- Utiliser `-LOG` pour les traces détaillées
+- Ajuster `-TM` (masque de trace) pour plus de détails
+- Ajuster `-LM` (masque de log) selon les besoins
+- Contrôler les timeouts et périodes selon le réseau
+- Analyser les codes d'erreur DNP3 spécifiques
 
-!!! note
-    D'une façon générale, il est utile de déclarer un mnemonique de modèle d'équipement permettant facilement d'identifer son type, son protocole et sa couche de communication
+---
 
+## Annexes et références utiles
 
-**Description** : Description logique de l'équipement modèle  
-**Addresse** : ??  
-
-**Temps attente réponse** : 5000  
-**Réessais** : 3  
-
-**Famille d’évènement** : 6
-
-**Serveur OPC** : Non applicable  
-
-**Paramètres** : ``a completer``
-
-**Utilisateur** :
-
-**Mot de passe** :
-
-
-**Appels sortants** : Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux) pour en ajouter
+- [IEEE 1815-2012 DNP3 Standard](https://standards.ieee.org/standard/1815-2012.html)
+- [DNP Users Group](https://www.dnp.org/)
+- [DNP3 Technical Bulletins](https://www.dnp.org/About/Technical-Bulletins)
+- [SCADA Systems and DNP3](https://www.iec.ch/smartgrid/standards/)
+- [DevIO Studio - Gestion des interfaces](../../about.md)
+- [Configuration des canaux industriels](../IC/)
+- Standards IEC 61850 pour systèmes électriques
+- Protocoles SCADA industriels
+- Support technique Technilog pour configuration avancée
 
 
 

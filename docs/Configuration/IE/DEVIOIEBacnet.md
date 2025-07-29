@@ -1,130 +1,153 @@
 
 
-# Documentation DevIO – Interface d’Échanges BACnet
+# DEVIOIEBACnet
 
 ## Introduction
-Le protocole BACnet (Building Automation and Control networks) est un standard international (ISO 16484-5) dédié à l’automatisation des bâtiments. Il permet l’interopérabilité entre équipements de différents fabricants pour la gestion technique (CVC, éclairage, sécurité, etc.).
 
-DevIO prend en charge l’interface BACnet pour faciliter l’intégration, la supervision et le pilotage des équipements compatibles.
+L'interface **DEVIOIEBACnet** permet l'intégration d'équipements utilisant le protocole BACnet (Building Automation and Control networks) dans l'environnement DevIO. BACnet est un standard international (ISO 16484-5) dédié à l'automatisation des bâtiments, permettant l'interopérabilité entre équipements de différents fabricants pour la gestion technique (CVC, éclairage, sécurité, etc.).
+
+**Cas d'usage typiques** :
+- Supervision d'équipements de gestion technique du bâtiment (GTB)
+- Intégration de systèmes CVC (Chauffage, Ventilation, Climatisation)
+- Pilotage d'équipements d'éclairage intelligents
+- Interfaçage avec des systèmes de sécurité et contrôle d'accès
 
 ---
 
 ## Compatibilité et prérequis
-- **Versions BACnet supportées** : BACnet/IP (ISO 16484-5)
-- **Environnements compatibles** : Windows (versions supportées par DevIO)
-- **Limites** : Certaines fonctions avancées (alarme, trending, scheduling) peuvent ne pas être supportées selon la version du module.
-- **Licence** : Module BACnet optionnel, nécessite une activation spécifique.
+
+- **Versions supportées** : DevIO v6.0 et supérieures
+- **Environnements** : Windows (toutes versions compatibles DevIO)
+- **Dépendances** : 
+  - Équipements compatibles BACnet/IP (ISO 16484-5)
+  - Interface réseau Ethernet
+  - Module BACnet DevIO avec licence appropriée
+- **Limites** : Certaines fonctions avancées (alarme, trending, scheduling) peuvent ne pas être supportées selon la version du module
 
 ---
 
 ## Fonctionnalités supportées
-- Découverte automatique des équipements BACnet sur le réseau
-- Lecture/écriture des objets standards (Analog Input/Output, Binary Input/Output, etc.)
-- Supervision en temps réel des points BACnet
-- Gestion des priorités d’écriture
-- Prise en charge des services :
-  - Who-Is / I-Am (découverte)
-  - ReadProperty / WriteProperty
-  - COV (Change of Value)
+
+- **Découverte automatique** : Détection des équipements BACnet sur le réseau
+- **Objets standards** : Support des Analog Input/Output, Binary Input/Output, Multi-state, etc.
+- **Services BACnet** : Who-Is/I-Am, ReadProperty/WriteProperty, COV (Change of Value)
+- **Supervision temps réel** : Monitoring des points BACnet
+- **Gestion des priorités** : Respect des priorités d'écriture BACnet
+- **Lecture/écriture** : Accès complet aux propriétés des objets BACnet
 
 ---
 
-## Configuration de l’interface BACnet
+## Configuration de l'interface
 
-### Création de l’interface
+### Paramètres de configuration
+
+!!! warning "Paramètres spécifiques requis"
+    L'interface BACnet utilise une architecture spécialisée avec des paramètres de configuration spécifiques. Les paramètres exacts de ligne de commande nécessitent une consultation de :
+    
+    - La documentation technique DevIO BACnet
+    - Le support technique Technilog
+    - L'analyse du code source spécifique au module BACnet
+    
+    Les paramètres standards `-SERVER` et `-NAME` sont probablement requis, mais d'autres paramètres spécifiques au protocole BACnet (adresses IP, Device ID, ports, etc.) sont nécessaires pour une configuration complète.
+
+### Configuration recommandée
+
+Consulter la documentation technique spécifique au module BACnet DevIO pour obtenir :
+- Les paramètres de ligne de commande exacts
+- Les valeurs par défaut appropriées
+- Les exemples de configuration type
+- Les paramètres avancés disponibles
+
+---
+
+## Configuration du modèle d'équipement dans DevIO Studio
+
+### Création de l'interface
+
 1. Ouvrir votre projet dans DevIO Studio
-2. Clic-droit sur **Interfaces d’échanges** > **Nouvelle Interface d’échange**
-3. Renseigner les champs principaux :
-   - **Mnémonique** : Nom logique de l’interface (ex : BACNET1)
-   - **Description** : (ex : Interface BACnet pour GTB)
+2. Clic-droit sur **Interfaces d'échanges** > **Nouvelle Interface d'échange**
+3. Renseigner les champs principaux :
+   - **Mnémonique** : Nom logique de l'interface (ex : BACNET1)
+   - **Description** : (ex : Interface BACnet pour GTB)
    - **Exécutable** : DEVIOIEBACnet.exe
    - **Services empilés** : 3 (par défaut)
    - **Temps attente réponse** : 5000 ms (modifiable)
    - **Réessai** : 3 (par défaut)
-   - **Famille d’évènement** : 6
-   - **Arguments** : Voir tableau ci-dessous
+   - **Famille d'évènement** : 6
 
-#### Arguments principaux
-| Argument      | Description                                 | Exemple         |
-|--------------|---------------------------------------------|-----------------|
-| IP           | Adresse IP locale de l’interface            | 192.168.1.10    |
-| PORT         | Port UDP BACnet (par défaut 47808)          | 47808           |
-| DEVICE_ID    | Identifiant unique du device BACnet         | 12345           |
-| NETWORK      | Numéro de réseau BACnet (optionnel)         | 1               |
-| BROADCAST    | Adresse de broadcast BACnet (optionnel)     | 192.168.1.255   |
+### Création de l'équipement
 
----
+1. **Créer un nouvel équipement** dans DevIO Studio
+2. **Sélectionner le type** : Interface d'échange
+3. **Choisir l'interface** : DEVIOIEBACnet
+4. **Configurer les paramètres** :
+   - **Device ID** : Identifiant BACnet de l'équipement
+   - **Adresse réseau** : Adresse IP de l'équipement
+   - **Objets à superviser** : Liste des objets BACnet
 
-## Déclaration et configuration des équipements
+### Configuration des canaux
 
-### Ajout d’un équipement BACnet
-1. Clic-droit sur l’interface BACnet créée > **Nouvel équipement**
-2. Renseigner les champs principaux :
-   - **Mnémonique** : Nom logique de l’équipement (ex : CTA1_BAC)
-   - **Description** : (ex : Centrale de traitement d’air)
-   - **Adresse** : Device ID BACnet de l’équipement (ex : 20001)
-   - **Temps attente réponse** : 5000 ms
-   - **Réessais** : 3
-   - **Famille d’évènement** : 6
-   - **Paramètres** : Voir documentation spécifique de l’équipement
-
-![Exemple d’ajout d’un équipement BACnet](../DEVIOIELacbus_eqpt_new.png)
-*Exemple d’écran de déclaration d’un équipement BACnet dans DevIO Studio*
+- **Adresse canal** : Référence de l'objet BACnet (ex: `AI:1` pour Analog Input 1)
+- **Type de données** : Correspondant au type BACnet (FLOAT, BOOL, ENUM, etc.)
+- **Propriété** : Propriété de l'objet (Present_Value, Status_Flags, etc.)
 
 ---
 
 ## Utilisation et supervision
 
-### Lecture/écriture de points BACnet
-- Les points BACnet (objets) sont accessibles via leur type et instance (ex : AI:1 pour Analog Input 1).
-- Utiliser les fonctions de lecture/écriture de DevIO pour piloter ou superviser les valeurs.
+### Démarrage de l'interface
 
-### Surveillance et diagnostic
-- Utiliser la console de logs pour diagnostiquer les problèmes de communication (timeout, device non trouvé, etc.).
-- Vérifier la configuration réseau (IP, port, device ID).
+L'interface se lance automatiquement avec DevIO selon la configuration définie dans DevIO Studio.
 
-### Astuces et bonnes pratiques
-- Privilégier des noms explicites pour les interfaces et équipements.
-- Documenter les correspondances entre objets BACnet et variables DevIO.
-- Tester la découverte automatique pour valider la connectivité.
+### Découverte des équipements
+
+1. **Lancement de la découverte** : Utiliser la fonction Who-Is pour détecter les équipements
+2. **Analyse des réponses** : Les équipements répondent avec I-Am
+3. **Création automatique** : DevIO peut créer automatiquement les objets découverts
+
+### Surveillance des connexions
+
+- **État de connexion** : Visible dans DevIO Studio
+- **Qualité BACnet** : Indicateurs de qualité des objets
+- **Services actifs** : Monitoring des services BACnet utilisés
 
 ---
 
 ## FAQ et dépannage
 
-**Q : Je ne vois pas mon équipement BACnet dans la liste ?**
-- Vérifier le câblage réseau et la configuration IP
-- S’assurer que l’équipement répond aux requêtes Who-Is
+### Problèmes courants
 
-**Q : Impossible de lire/écrire certains objets ?**
-- Vérifier les droits d’accès et la configuration des priorités d’écriture
-- Consulter la documentation de l’équipement
+**Q : Aucun équipement BACnet découvert**
+- Vérifier la configuration réseau (IP, masque, routage)
+- Contrôler que le port UDP 47808 n'est pas bloqué
+- Tester avec des outils BACnet tiers (VTS, YABE)
 
-**Q : Problèmes de timeout ou de communication ?**
-- Adapter les paramètres de timeout et de réessai
-- Vérifier l’absence de conflit de ports sur le réseau
+**Q : Erreurs de lecture/écriture**
+- Vérifier les Device ID des équipements
+- Contrôler les références d'objets (type:instance)
+- Vérifier les priorités d'écriture BACnet
+
+**Q : Timeouts fréquents**
+- Augmenter le timeout de l'interface
+- Vérifier la charge réseau
+- Contrôler la configuration des équipements BACnet
+
+### Diagnostic
+
+- Consulter les logs DevIO pour les erreurs de communication
+- Analyser les trames BACnet avec Wireshark
+- Tester la connectivité avec des outils BACnet standard
 
 ---
 
-## Annexes
+## Annexes et références utiles
 
-### Tableaux récapitulatifs des objets BACnet supportés
-| Type d’objet      | Description                  |
-|------------------|-----------------------------|
-| Analog Input     | Entrée analogique            |
-| Analog Output    | Sortie analogique            |
-| Binary Input     | Entrée binaire               |
-| Binary Output    | Sortie binaire               |
-| Multi-State Input| Entrée multi-état            |
-| Multi-State Output| Sortie multi-état           |
-
-### Références utiles
 - [BACnet International](https://www.bacnet.org/)
-- [Norme ISO 16484-5](https://www.iso.org/standard/60691.html)
-
----
-
-*Pour toute question ou demande d’assistance, contacter le support DevIO.*
+- [Standard ISO 16484-5](https://www.iso.org/standard/71935.html)
+- [DevIO Studio - Gestion des interfaces](../../about.md)
+- [Outils de test BACnet (VTS, YABE)](https://sourceforge.net/projects/yetanotherbacnetexplorer/)
+- Documentation technique DevIO BACnet (support Technilog)
+- Support technique Technilog pour configuration avancée
 
 
 

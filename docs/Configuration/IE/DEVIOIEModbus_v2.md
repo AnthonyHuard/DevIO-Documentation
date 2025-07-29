@@ -1,17 +1,25 @@
-# Documentation DevIO – Interface d'Échanges Modbus
+# DevIOIEModbus
 
 ## Introduction
-Le protocole Modbus est un standard de communication industriel largement utilisé pour l'automatisation et la supervision d'équipements. Il permet l'échange de données entre un maître (DevIO) et des esclaves (automates, capteurs, variateurs, etc.).
 
-DevIO prend en charge Modbus TCP/IP pour faciliter l'intégration d'équipements industriels dans vos projets de supervision et d'automatisation.
+L'interface **DevIOIEModbus** permet l'intégration d'équipements utilisant le protocole Modbus dans l'environnement DevIO. Elle supporte Modbus TCP/IP pour la communication avec des automates, capteurs, variateurs et autres équipements industriels.
+
+**Cas d'usage typiques** :
+- Supervision d'automates industriels (Schneider, Siemens, Omron, etc.)
+- Collecte de données depuis des capteurs intelligents
+- Pilotage de variateurs de vitesse et d'actionneurs
+- Interfaçage avec des modules I/O déportés
 
 ---
 
 ## Compatibilité et prérequis
-- **Protocole supporté** : Modbus TCP/IP
-- **Équipements compatibles** : Automates, capteurs intelligents, modules I/O, variateurs, IHM, passerelles industrielles
-- **Prérequis** : Interface Ethernet sur l'équipement et support Modbus TCP/IP
-- **Environnement** : Windows (versions supportées par DevIO)
+
+- **Versions supportées** : DevIO v6.0 et supérieures
+- **Environnements** : Windows (toutes versions compatibles DevIO)
+- **Dépendances** : 
+  - Équipements compatibles Modbus TCP/IP
+  - Interface Ethernet sur les équipements
+  - Accès réseau vers les équipements cibles
 
 !!! note
     Pour vérifier la compatibilité d'un équipement, il suffit qu'il soit équipé d'une interface Ethernet et qu'il supporte le protocole Modbus TCP/IP.
@@ -19,18 +27,62 @@ DevIO prend en charge Modbus TCP/IP pour faciliter l'intégration d'équipements
 ---
 
 ## Fonctionnalités supportées
+
 - **Lecture/écriture de bits** : Coils (sorties) et Discrete Inputs (entrées)
 - **Lecture/écriture de registres** : Input Registers (lecture seule) et Holding Registers (lecture/écriture)
 - **Gestion de blocs** : Lecture/écriture de groupes de données en une seule transaction
 - **Types de données** : Booléens, entiers, flottants, caractères
 - **Gestion des ordres** : Big-endian (Motorola) et Little-endian (Intel)
 - **Connexions multiples** : Gestion de plusieurs équipements simultanément
+- **Support FTP** : Transfert de fichiers avec les équipements compatibles
+- **Historiques** : Récupération de données historiques au format CSV
 
 ---
 
-## Configuration de l'interface Modbus
+## Configuration de l'interface
+
+### Paramètres de ligne de commande
+
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `-SERVER` | Nom du serveur DevIO | (obligatoire) |
+| `-NAME` | Nom interne de l'interface | (obligatoire) |
+| `-HANDLE` | Handle de l'interface | - |
+| `-NUMBER` | Numéro d'interface | - |
+| `-DLL` | DLL Modbus à utiliser | `TCPIP` |
+| `-HASFTP` | Support FTP activé | (flag) |
+| `-USEADR` | Utiliser l'adresse dans les requêtes | (flag) |
+| `-CB` | Mode callback | (flag) |
+| `-1` | Mode single (une connexion) | (flag) |
+| `-FFR` | FTP : interdire la réutilisation | (flag) |
+| `-FUFA` | FTP : utiliser fresh always | (flag) |
+| `-FUFF` | FTP : utiliser fresh on first | (flag) |
+| `-FMC` | FTP : nombre max de connexions | `-1` |
+| `-MOD` | Adresse Modbus de l'équipement | `255` |
+| `-NET` | Réseau FTP | - |
+| `-ADDR` | Adresse FTP | - |
+| `-ONE` | Base d'adressage à 1 | (flag) |
+| `-NDE` | Pas de déconnexion sur erreur | (flag) |
+| `-ALARMS` | Récupération d'alarmes | (flag) |
+| `-DEL` | Supprimer après transfert | (flag) |
+| `-SEP` | Séparateur CSV | `,` |
+| `-DEC` | Séparateur décimal | `.` |
+| `-HEAD` | Fichier CSV avec en-tête | (flag) |
+| `-RNT` | Renommer vers | - |
+| `-LOG` | Activer les logs détaillés | (flag) |
+
+### Exemple de configuration
+
+```bash
+DevIOIEModbus.exe -SERVER MonServeurDevIO -NAME Modbus_Interface1 -DLL TCPIP -MOD 1 -ONE
+```
+
+---
+
+## Configuration du modèle d'équipement dans DevIO Studio
 
 ### Création de l'interface
+
 1. Ouvrir votre projet dans DevIO Studio
 2. Clic-droit sur **Interfaces d'échanges** > **Nouvelle Interface d'échange**
 3. Renseigner les champs principaux :
@@ -45,42 +97,22 @@ DevIO prend en charge Modbus TCP/IP pour faciliter l'intégration d'équipements
 ![Configuration de l'interface Modbus](../EI_Modbus.PNG)
 *Écran de configuration de l'interface Modbus dans DevIO Studio*
 
-#### Arguments principaux
-| Argument | Description | Exemple |
-|----------|-------------|---------|
-| `-LOG` | Activer les traces pour l'interface équipement | -LOG |
-| `-NOP` | Désactiver le polling des données | -NOP |
-| `-DLL TCPIP` | DLL de codage/décodage Modbus | -DLL TCPIP |
-| `-TFLOW` | Délai maximum entre caractères d'une trame | -TFLOW 1000 |
-| `-ONE` | Adressage démarrant à 1 pour tous les équipements | -ONE |
+### Création de l'équipement
 
----
+1. **Créer un nouvel équipement** dans DevIO Studio
+2. **Sélectionner le type** : Interface d'échange
+3. **Choisir l'interface** : DevIOIEModbus
+4. **Configurer les paramètres** :
+   - **Adresse Modbus** : ID de l'esclave (1-247)
+   - **Adresse IP** : Adresse réseau de l'équipement
+   - **Port** : Port Modbus TCP (généralement 502)
 
-## Configuration des équipements
+### Configuration des canaux
 
-### Ajout d'un équipement Modbus
-1. Clic-droit sur l'interface Modbus créée > **Nouvel équipement**
-2. Renseigner les champs principaux :
-   - **Mnémonique** : Nom logique de l'équipement (ex : AUTOMATE1)
-   - **Description** : (ex : Automate principal)
-   - **Adresse** : Device ID Modbus de l'équipement
-   - **Temps attente réponse** : 5000 ms
-   - **Réessais** : 3
-   - **Famille d'évènement** : 6
-
-![Configuration d'un équipement Modbus](../Equipement_Modbus.PNG)
-*Écran de configuration d'un équipement Modbus*
-
-#### Paramètres de l'équipement
-| Paramètre | Description | Exemple |
-|-----------|-------------|---------|
-| `-MOD n` | Adresse Modbus de l'équipement | -MOD 1 |
-| `-AUTOCNX` | Connexion automatique de l'équipement | -AUTOCNX |
-| `-ONE` | Adressage des données démarrant à 1 | -ONE |
-| `-PWD` | Ajouter un mot de passe pour sécuriser | -PWD |
-
-!!! warning
-    **Équipements directement connectés** en réseau TCP/IP ont pour **adresse Modbus 255**. C'est l'**adresse IP** qui différencie les équipements. Les valeurs de 1 à 253 sont utilisées si la station Modbus est sur un bus série derrière une passerelle connectée en TCP/IP.
+- **Adresse canal** : Adresse Modbus du registre ou de la bobine
+- **Type de données** : BOOL (bits), USHORT, FLOAT, etc.
+- **Mode** : Lecture, écriture ou lecture/écriture
+- **Base d'adressage** : 0 ou 1 selon l'équipement
 
 ---
 
@@ -183,10 +215,19 @@ Les données peuvent être lues ou écrites individuellement, sans passer par un
 
 ## Utilisation et supervision
 
-### Lecture/écriture de données
-- Utiliser les fonctions de lecture/écriture de DevIO pour accéder aux variables Modbus
-- Les blocs sont lus automatiquement selon la périodicité configurée
-- Les accès unitaires sont déclenchés à la demande
+### Démarrage de l'interface
+
+L'interface se lance automatiquement avec DevIO ou peut être démarrée manuellement :
+
+```bash
+DevIOIEModbus.exe -SERVER MonServeur -NAME Modbus_Interface -DLL TCPIP -MOD 1
+```
+
+### Surveillance des connexions
+
+- **État de connexion** : Visible dans DevIO Studio
+- **Qualité des données** : Indicateur de validité Modbus
+- **Performances** : Temps de réponse et taux d'erreur
 
 ### Surveillance et diagnostic
 - Utiliser la console de logs pour diagnostiquer les problèmes de communication
@@ -204,55 +245,34 @@ Les données peuvent être lues ou écrites individuellement, sans passer par un
 
 ## FAQ et dépannage
 
-**Q : Mon équipement Modbus ne répond pas ?**
-- Vérifier le câblage réseau et la configuration IP
-- S'assurer que l'adresse Modbus est correcte (255 pour équipements directs)
-- Vérifier que l'équipement supporte Modbus TCP/IP
+### Problèmes courants
 
-**Q : Impossible de lire/écrire certaines adresses ?**
-- Vérifier que l'adresse est dans la plage supportée par l'équipement
-- S'assurer que le type d'accès est correct (lecture seule vs lecture/écriture)
-- Vérifier les droits d'accès de l'équipement
+**Q : L'équipement Modbus ne répond pas**
+- Vérifier l'adresse IP et le port (généralement 502)
+- Contrôler l'adresse Modbus de l'esclave (-MOD)
+- Tester la connectivité réseau (ping)
 
-**Q : Problèmes de timeout ou de communication lente ?**
-- Augmenter le temps d'attente réponse
-- Réduire la taille des blocs
-- Vérifier la charge réseau
+**Q : Erreurs de lecture/écriture**
+- Vérifier les adresses des registres/bobines
+- Contrôler les droits d'accès sur l'équipement
+- Vérifier la base d'adressage (0 ou 1)
 
-**Q : Données incorrectes ou inversées ?**
-- Vérifier l'ordre des octets (Little-endian vs Big-endian)
-- Utiliser l'option MOTO si nécessaire
-- Vérifier le format des données configuré
+**Q : Problèmes de types de données**
+- Vérifier l'ordre des octets (Big/Little endian)
+- Contrôler la taille des registres (16/32 bits)
+- Adapter le type de données DevIO
 
-**Q : Comment calculer l'adresse interne d'un bit dans un bloc ?**
-- Soustraire l'adresse de début du bloc : `Bit_voulu - Adresse_début_bloc`
-- Diviser par 8 pour obtenir l'octet : `Résultat / 8 = Numéro_octet`
-- Le reste donne la position du bit dans l'octet : `Résultat % 8 = Position_bit`
+### Diagnostic
+
+- Utiliser `-LOG` pour activer les traces détaillées
+- Consulter les logs Modbus pour les codes d'erreur
+- Utiliser un simulateur Modbus pour les tests
 
 ---
 
-## Annexes
+## Annexes et références utiles
 
-### Tableau récapitulatif des types Modbus
-| Type Modbus | Mnémonique | Accès | Description |
-|-------------|------------|-------|-------------|
-| Coils | C | R/W | Bits de sortie |
-| Discrete Inputs | D | R | Bits d'entrée |
-| Input Registers | I | R | Registres d'entrée (16 bits) |
-| Holding Registers | H | R/W | Registres de maintien (16 bits) |
-
-### Exemples d'adressage
-| Adresse Modbus | Type | Description |
-|----------------|------|-------------|
-| `C50/100` | Bloc | 100 bits de sortie à partir de l'adresse 50 |
-| `H0/16` | Bloc | 16 registres de maintien à partir de l'adresse 0 |
-| `C1000` | Unitaire | Bit de sortie à l'adresse 1000 |
-| `H100` | Unitaire | Registre de maintien à l'adresse 100 |
-
-### Références utiles
-- [Modbus Organization](https://modbus.org/)
-- [Spécification Modbus TCP/IP](https://modbus.org/specs.php)
-
----
-
-*Pour toute question ou demande d'assistance, contacter le support DevIO.* 
+- [Spécification Modbus TCP](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf)
+- [DevIO Studio - Gestion des interfaces](../../about.md)
+- [Configuration des canaux](../IC/)
+- Documentation technique des équipements Modbus 

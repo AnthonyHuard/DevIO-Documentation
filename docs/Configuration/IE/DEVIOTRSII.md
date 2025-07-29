@@ -1,10 +1,101 @@
 # DEVIOIETRSII
 
-L’interface supporte les familles d’équipements DOMINO (ACS), CLIP, EASY, REDY et FORCE
+## Introduction
+
+L'interface **DEVIOIETRSII** permet l'intégration d'équipements utilisant le protocole TRSII dans l'environnement DevIO. Elle supporte les familles d'équipements **DOMINO (ACS)**, **CLIP**, **EASY**, **REDY** et **FORCE** de la gamme Sofrel.
+
+**Cas d'usage typiques** :
+- Supervision d'équipements de télégestion Sofrel
+- Collecte de données depuis des stations de pompage, postes de relèvement
+- Pilotage d'équipements industriels via protocole TRSII
+- Interfaçage avec des systèmes de télésurveillance
 
 >  **Note importante** :  
 > Pour **DevIO**, un équipement **REDY** est considéré comme un équipement **EASY**.
 
+---
+
+## Compatibilité et prérequis
+
+- **Versions supportées** : DevIO v6.0 et supérieures
+- **Environnements** : Windows (toutes versions compatibles DevIO)
+- **Dépendances** : 
+  - Équipements compatibles protocole TRSII (Sofrel DOMINO, CLIP, EASY, REDY, FORCE)
+  - Liaison série, modem ou réseau selon configuration
+  - Droits d'accès appropriés sur les équipements
+
+---
+
+## Fonctionnalités supportées
+
+- **Protocole TRSII complet** : Support des familles DOMINO, CLIP, EASY, REDY, FORCE
+- **Communications série/réseau** : Liaison RS232, RS485, modem, TCP/IP
+- **Gestion des niveaux d'accès** : Niveaux 0 à 4 selon équipement
+- **Checksum** : Validation optionnelle des trames
+- **Découverte automatique** : Auto-découverte des points disponibles
+- **Historiques** : Récupération des données historiques
+- **Synchronisation horaire** : Mise à jour de l'heure des équipements
+
+---
+
+## Configuration de l'interface
+
+### Paramètres de ligne de commande
+
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `-SERVER` | Nom du serveur DevIO | (obligatoire) |
+| `-NAME` | Nom interne de l'interface | (obligatoire) |
+| `-IHDC` | Création de points séparés pour données temps réel et historiques | (flag) |
+| `-DESC` | Découverte avec description | (flag) |
+| `-TEQUI` | Type d'équipement | - |
+| `-SEPAR` | Séparateur de champs | - |
+| `-FINTRAME` | Caractère de fin de trame | `ETX` |
+| `-CHECKSUM` | Activer le checksum | (flag) |
+| `-STIME` | Synchroniser l'heure à la connexion | (flag) |
+| `-FASTC` | Connexion rapide sans appels entrants | (flag) |
+| `-DIR` | Direction de communication | `0` |
+| `-WIT` | Décodage adresses Witnet (ancien) | (flag) |
+| `-ACKJ` | Accusé de réception | `D12345` |
+| `-MAXR` | Maximum de réceptions | `1000` |
+| `-MAXT` | Maximum de transmissions | `1000` |
+| `-AHB` | Alarmes historiques de type BOOL | (flag) |
+| `-CB` | Callback en appel entrant | (flag) |
+| `-NBTR` | Nombre de traces | `0` |
+| `-KAP` | Période Keep-Alive (min) | `5` |
+| `-KAM` | Maximum Keep-Alive | `12` |
+| `-SC` | Simulation de connexion | (flag) |
+| `-LOG` | Activer les logs détaillés | (flag) |
+
+### Exemple de configuration
+
+```bash
+DEVIOIETRSII.exe -SERVER MonServeurDevIO -NAME TRSII_Interface1 -TEQUI EASY -CHECKSUM -STIME -FASTC
+```
+
+---
+
+## Configuration du modèle d'équipement dans DevIO Studio
+
+### Création de l'équipement
+
+1. **Créer un nouvel équipement** dans DevIO Studio
+2. **Sélectionner le type** : Interface d'échange
+3. **Choisir l'interface** : DEVIOIETRSII
+4. **Configurer les paramètres** :
+   - **Type d'équipement** : DOMINO, CLIP, EASY, REDY ou FORCE
+   - **Adresse** : Adresse de l'équipement sur le réseau
+   - **Options de communication** : Checksum, synchronisation horaire
+
+### Configuration des canaux
+
+- **Adresse canal** : Adresse TRSII du point de mesure
+- **Type de données** : Correspondant au type TRSII (FLOAT, BOOL, USHORT, etc.)
+- **Niveau d'accès** : Selon les droits requis (0 à 4)
+
+---
+
+## Protocole TRSII - Spécifications techniques
 
 ## Échanges ASCII
 
@@ -23,14 +114,14 @@ Les messages utilisent les caractères de contrôle suivants :
 
 Format général d'une requête
 
-Le format général d’une requête est le suivant  
+Le format général d'une requête est le suivant  
 *(les caractères `<` et `>` sont là pour la lisibilité et ne font pas partie du message)* :
 
 ``<Nom_requête><ESPACE ou HT><DONNEES><ESPACE ou CHECKSUM><CR ou CR LF ou ETX>``
 
  Utilisation du **Checksum**
 
-L’utilisation du **checksum** n’est **pas obligatoire** au fonctionnement du protocole TRSII, mais il permet de **fiabiliser les communications**.
+L'utilisation du **checksum** n'est **pas obligatoire** au fonctionnement du protocole TRSII, mais il permet de **fiabiliser les communications**.
 
  Calcul du checksum :
 
@@ -46,7 +137,7 @@ L’utilisation du **checksum** n’est **pas obligatoire** au fonctionnement du
 
 Niveaux d'accès
 
-Chaque requête est régie par un **niveau d’accès** compris entre **0 et 4** :
+Chaque requête est régie par un **niveau d'accès** compris entre **0 et 4** :
 
 - **Niveau 0 à 3** : Accès partiel selon la requête
 - **Niveau 4** : Permet l’exécution de **toutes les requêtes**
@@ -207,3 +298,57 @@ Les paramètres suivants décrivent les champs à remplir pour la configuration 
 
 ??? warning "Identité unique requise pour chaque équipement"
     Chaque équipement doit posséder une **identité unique** (*adresse au sens DevI/O*) afin d’être identifié lors d’un **appel entrant**.
+
+---
+
+## Utilisation et supervision
+
+### Démarrage de l'interface
+
+L'interface se lance automatiquement avec DevIO ou peut être démarrée manuellement :
+
+```bash
+DEVIOIETRSII.exe -SERVER MonServeur -NAME TRSII_Interface -TEQUI EASY -CHECKSUM
+```
+
+### Surveillance des connexions
+
+- **État de connexion** : Visible dans DevIO Studio
+- **Qualité des trames** : Vérification checksum si activé
+- **Keep-Alive** : Surveillance de la connexion via paramètres KAP/KAM
+
+---
+
+## FAQ et dépannage
+
+### Problèmes courants
+
+**Q : L'équipement ne répond pas**
+- Vérifier la configuration série (vitesse, parité, bits)
+- Contrôler l'adresse de l'équipement
+- Tester la liaison physique
+
+**Q : Erreurs de checksum**
+- Vérifier que `-CHECKSUM` est activé des deux côtés
+- Contrôler l'utilisation du séparateur HT
+- Vérifier l'intégrité de la liaison
+
+**Q : Problèmes de synchronisation horaire**
+- Vérifier que `-STIME` est activé
+- Contrôler les droits d'accès sur l'équipement
+- Vérifier l'heure système du serveur DevIO
+
+### Diagnostic
+
+- Utiliser les traces (`-NBTR`) pour analyser les échanges
+- Activer `-LOG` pour les logs détaillés
+- Utiliser un analyseur de protocole sur la liaison série
+
+---
+
+## Annexes et références utiles
+
+- [Documentation protocole TRSII Sofrel](https://www.sofrel.fr/)
+- [DevIO Studio - Gestion des interfaces](../../about.md)
+- [Configuration des canaux série](../IC/)
+- Documentation technique des équipements Sofrel
