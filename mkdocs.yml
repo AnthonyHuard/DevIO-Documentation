@@ -47,6 +47,7 @@ theme:
     - content.code.copy
     - content.tabs.links
     - navigation.indexes
+    - navigation.tabs.sticky
 
 markdown_extensions:
   - admonition
@@ -66,12 +67,14 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - pymdownx.blocks.caption
+  - pymdownx.snippets
 
 plugins:
   - offline
   - search
 
-
+extra:
+   generator: false
 
 nav:
   - Accueil:
@@ -92,8 +95,16 @@ nav:
       - Interfaces d'échanges:
           - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
-          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
-          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus_v2.md
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox_v2.md
+          - DEVIOIETRSII: Configuration/IE/DEVIOTRSII.md
+          - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
+          - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
+          - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
+      - Outils:
+          - DecodeDB: Outils/DecodeDB.md
+          - ChangeDB: Outils/ChangeDB.md
+          - Remdupli: Outils/remdupli.md
       - Interfaces canaux:
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
           - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
@@ -108,14 +119,31 @@ nav:
       - Pilotage de base:
           - Connexion: Exploitation/Pilotage des équipements.md
           - Lecture: Exploitation/Autoconfiguraftion.md
-          - Ecriture: Exploitation/Pilotage des équipfements.md
-          - Planning Horaire: Exploitation/Pilotage des équfipements.md
+          - Ecriture: Exploitation/Pilotage des équipements.md
+          - Planning Horaire: Exploitation/Pilotage des équipements.md
 
   - Référence:
       - Mes premiers pas: reference/firststep.md
       - Variables interne: Exploitation/Variables internes.md
+      - Tableau de correspondance : reference/tableau_correspondance.md
+      - Données IoT: 
+          - ENLESS: Références/ENLESS.md
+          - ATIM (ACW): Références/ATIM (ACW).md
+          - Connit: Références/Connit.md
+          - DHIEL: Références/DHIEL.md
+          - ELSYS: Références/ELSYS.md
+          - EVVOS: Références/EVVOS.md
+          - EXEM: Références/EXEM.md
+          - INS (INEO SENSE): Références/INS (INEO SENSE).md
+          - Kamstrup: Références/Kamstrup.md
+          - MClimate: Références/MClimate.md
+          - Nexelec: Références/Nexelec.md
+          - NKE: Références/NKE.md
+          - SENSUS: Références/SENSUS.md
+          - Skiply: Références/Skiply.md
+          - SOFREL: Références/SOFREL.md
+          - STREGA: Références/STREGA.md   
 
   - À propos: about.md
-
-
+  
 

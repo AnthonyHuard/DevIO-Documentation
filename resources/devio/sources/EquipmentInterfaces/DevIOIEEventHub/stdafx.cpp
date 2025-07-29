@@ -1,0 +1,11 @@
+// stdafx.cpp : fichier source incluant simplement les fichiers Include standard
+// stdafx.obj contient les informations de type précompilées
+
+#ifdef _MSC_VER
+   #pragma warning( disable : 4251 4275 4786 4503 4996 )
+#endif
+
+#include "stdafx.h"
+
+// TODO: faites référence aux en-têtes supplémentaires nécessaires dans STDAFX.H
+// absents de ce fichier

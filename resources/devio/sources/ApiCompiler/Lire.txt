@@ -1,0 +1,84 @@
+********************************************************************************************************
+
+		Notice d'utilisation de bison et flex.
+
+********************************************************************************************************
+
+Pour éxcuter bison et flex, on peut passer par le DOS et écrire les lignes de commandes suivantes : 
+
+Bison 	: bison.exe -v -l -o compil_bison.c -d compil.y
+Flex	: flex.exe -L -ocompil_flex.c compil.l
+
+FICHIERS DE DEPART
+compil.y	: fichier des spécifications de bison
+compil.l	: fichier des spécifications de flex
+
+FICHER RESULTAT
+compil_bison.c	: fichier compilé en C
+compil_bison.h	: fichier d'en tête
+compil_bison.out: fichier du résultat de bison (pas obligatoire) : résume les actions de bison
+compil_flex.c	: fichier comilé en C
+
+
+Remarque : il éxiste un fichier bison.simple. Il doit être obligatoirement à coté des fichiers .y et .l.
+
+
+Astuce, à partir de Visual C++, on peut se servir des "tools".
+Allez dans "Tools" - "Customize".
+Donnez un nom au tools (ex : Bison) dans "Menu Contents".
+Indiquez le chemin complet de bison.exe dans le champ "Command".
+Indiquez les options (-v -l -o compil_bison.c -d compil.y) dans le champ "Arguments".
+
+Faire de même pour flex.
+
+Placer les raccourci dans le barre des icones. On a deux raccourci pour activer bison et flex.
+
+
+********************************************************************************************************
+
+Pour définir une nouvelle fonction, il faut la déclarer dans le fichier de flex le nom de la fonction
+(le mot clé, ex : si la fonction s'appelle GRADIENT, il faut écrire
+			gradient | GRADIENT	return(GRADIENT)
+l'écriture en minuscule et en majuscule n'est pas obligatoire, cela dépend si le mot clé doit être écrit en minuscule
+ou en majuscule ou les deux dans le fichier programme).
+
+
+Il faut ensuite définir le mot "GRADIENT" du return dans le fichier de bison en écrivant %token <dNombre> GRADIENT.
+
+Jusque là, il y a que le mot clé de défini. Il faut maintenant définir la règle de calcul associé à GRADIENT dans le fichier
+de BISON.
+Si le format est :  variable_numerique = GRADIENT(expression_physique, expression_logique).
+IL faut placer cette règle dans la partie "expression_numérique" car la variable de retour est numérique. Si la variable
+de retour était logique, il aurait fallu placer cette règle dans la partie "expression_logique".
+
+La déclarartion de la fonction : 
+
+expression_phy : GRADIENT '('expression_phy','expression_logique')' { CplGradient(); }
+
+En règle générale, les valeurs de retour vont se trouver dans pile de l'interpréteur car elles sont déjà été calculées.
+
+
+Dans la foonciton CplGradient, il faut écrire : 
+
+VOID CplGradient (VOID)
+{
+	if(ERREUR == OK)
+	{
+		CplTrace("??|");
+	}
+}
+
+A la place de ??, il faut écrire le code de la fonction gradient.
+La variable ERREUR est un bool qui vérifie si il n'y a pas eu une erreur de compilation avant. SI il y a eu une erreur,
+on arrête d'écrire de pseudo-code.
+
+
+
+
+
+
+
+********************************************************************************************************
+Pour les erreurs, on dispose d'un token prédéfini dans bison : "error". Il suffit de le placer correctement pour dire
+au compilo que c'est une erreur de syntaxe.
+

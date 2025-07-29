@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7B081F14-6390-4150-9817-2E3AADCDA83E}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>DevIOIETRSII</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>
+    </CharacterSet>
+    <CLRSupport />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>
+    </CharacterSet>
+    <CLRSupport />
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_SCL_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\api</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_SCL_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_SCL_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalDependencies>servnt.lib;Devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\api</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Action.cpp" />
+    <ClCompile Include="ActionAcces.cpp" />
+    <ClCompile Include="ActionAcquis.cpp" />
+    <ClCompile Include="ActionCommutTrsII.cpp" />
+    <ClCompile Include="ActionConnect.cpp" />
+    <ClCompile Include="ActionDate.cpp" />
+    <ClCompile Include="ActionDisconnect.cpp" />
+    <ClCompile Include="ActionDiscovery.cpp" />
+    <ClCompile Include="ActionERess.cpp" />
+    <ClCompile Include="ActionEtat.cpp" />
+    <ClCompile Include="ActionEven.cpp" />
+    <ClCompile Include="ActionIdent.cpp" />
+    <ClCompile Include="ActionJ.cpp" />
+    <ClCompile Include="ActionPB.cpp" />
+    <ClCompile Include="ActionPE.cpp" />
+    <ClCompile Include="ActionReadData.cpp" />
+    <ClCompile Include="ActionReadDataWit.cpp" />
+    <ClCompile Include="ActionReadDayTime.cpp" />
+    <ClCompile Include="ActionReadFile.cpp" />
+    <ClCompile Include="ActionReadHistorical.cpp" />
+    <ClCompile Include="ActionReadPlanning.cpp" />
+    <ClCompile Include="ActionReadWriteData.cpp" />
+    <ClCompile Include="ActionReadWriteFile.cpp" />
+    <ClCompile Include="ActionRef.cpp" />
+    <ClCompile Include="ActionRess.cpp" />
+    <ClCompile Include="ActionRessL.cpp" />
+    <ClCompile Include="ActionT.cpp" />
+    <ClCompile Include="ActionTime.cpp" />
+    <ClCompile Include="ActionTP.cpp" />
+    <ClCompile Include="ActionTrace.cpp" />
+    <ClCompile Include="ActionTRSII.cpp" />
+    <ClCompile Include="ActionWriteData.cpp" />
+    <ClCompile Include="ActionWriteDayTime.cpp" />
+    <ClCompile Include="ActionWriteFile.cpp" />
+    <ClCompile Include="ActionWritePlanning.cpp" />
+    <ClCompile Include="ActionWritePlanningClip.cpp" />
+    <ClCompile Include="ActionWritePlanningEasy.cpp" />
+    <ClCompile Include="CreateTrame.cpp" />
+    <ClCompile Include="Data.cpp" />
+    <ClCompile Include="Equipment.cpp" />
+    <ClCompile Include="EquipmentId.cpp" />
+    <ClCompile Include="Equipments.cpp" />
+    <ClCompile Include="Error.cpp" />
+    <ClCompile Include="Event.cpp" />
+    <ClCompile Include="EventChannel.cpp" />
+    <ClCompile Include="EventConnect.cpp" />
+    <ClCompile Include="EventDiscovery.cpp" />
+    <ClCompile Include="EventIncomingCall.cpp" />
+    <ClCompile Include="EventManager.cpp" />
+    <ClCompile Include="EventReadHistorical.cpp" />
+    <ClCompile Include="EventReadWriteData.cpp" />
+    <ClCompile Include="EventReadWriteDayTime.cpp" />
+    <ClCompile Include="EventReadWriteFile.cpp" />
+    <ClCompile Include="EventRetry.cpp" />
+    <ClCompile Include="EventTimerEquipment.cpp" />
+    <ClCompile Include="interface.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Send.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Action.h" />
+    <ClInclude Include="ActionAcces.h" />
+    <ClInclude Include="ActionAcquis.h" />
+    <ClInclude Include="ActionCommutTrsII.h" />
+    <ClInclude Include="ActionConnect.h" />
+    <ClInclude Include="ActionDate.h" />
+    <ClInclude Include="ActionDisconnect.h" />
+    <ClInclude Include="ActionDiscovery.h" />
+    <ClInclude Include="ActionEress.h" />
+    <ClInclude Include="ActionEtat.h" />
+    <ClInclude Include="ActionEven.h" />
+    <ClInclude Include="ActionIdent.h" />
+    <ClInclude Include="ActionJ.h" />
+    <ClInclude Include="ActionPB.h" />
+    <ClInclude Include="ActionPE.h" />
+    <ClInclude Include="ActionReadData.h" />
+    <ClInclude Include="ActionReadDataWit.h" />
+    <ClInclude Include="ActionReadDayTime.h" />
+    <ClInclude Include="ActionReadFile.h" />
+    <ClInclude Include="ActionReadHistorical.h" />
+    <ClInclude Include="ActionReadPlanning.h" />
+    <ClInclude Include="ActionReadWriteData.h" />
+    <ClInclude Include="ActionReadWriteFile.h" />
+    <ClInclude Include="ActionRef.h" />
+    <ClInclude Include="ActionRess.h" />
+    <ClInclude Include="ActionRessL.h" />
+    <ClInclude Include="ActionT.h" />
+    <ClInclude Include="ActionTime.h" />
+    <ClInclude Include="ActionTP.h" />
+    <ClInclude Include="ActionTrace.h" />
+    <ClInclude Include="ActionTRSII.h" />
+    <ClInclude Include="ActionWriteData.h" />
+    <ClInclude Include="ActionWriteDayTime.h" />
+    <ClInclude Include="ActionWriteFile.h" />
+    <ClInclude Include="ActionWritePlanning.h" />
+    <ClInclude Include="ActionWritePlanningClip.h" />
+    <ClInclude Include="ActionWritePlanningEasy.h" />
+    <ClInclude Include="AdressTrsii.h" />
+    <ClInclude Include="CreateTrame.h" />
+    <ClInclude Include="Data.h" />
+    <ClInclude Include="Equipements.h" />
+    <ClInclude Include="Equipment.h" />
+    <ClInclude Include="EquipmentId.h" />
+    <ClInclude Include="Equipments.h" />
+    <ClInclude Include="Error.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="EventChannel.h" />
+    <ClInclude Include="EventConnect.h" />
+    <ClInclude Include="EventDiscovery.h" />
+    <ClInclude Include="EventIncomingCall.h" />
+    <ClInclude Include="EventManager.h" />
+    <ClInclude Include="EventReadHistorical.h" />
+    <ClInclude Include="EventReadWriteData.h" />
+    <ClInclude Include="EventReadWriteDayTime.h" />
+    <ClInclude Include="EventReadWriteFile.h" />
+    <ClInclude Include="EventRetry.h" />
+    <ClInclude Include="EventTimerEquipment.h" />
+    <ClInclude Include="interface.h" />
+    <ClInclude Include="PlanningData.h" />
+    <ClInclude Include="Send.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="DevIOIETRSII.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

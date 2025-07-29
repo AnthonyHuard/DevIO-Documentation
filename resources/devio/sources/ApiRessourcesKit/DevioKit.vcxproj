@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8C6EFD7C-AA18-402F-BBC3-EB3C0B6E047F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>DevioKit</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <TargetName>$(ProjectName)</TargetName>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutDir>..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutDir>..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;_MBCS;KITRESSOURCES_EXPORTS;APIRIC;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\..\vendors\boost;..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\apiric\include;..\..\..\secure_nt\include;..\..\include</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4996;4244</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\secure_nt\lib\$(PlatformTarget)\$(Configuration);..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>WINMM.LIB;nsecure.lib;servnt.lib;devioapi.lib;libxml2.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\lib\$(PlatformTarget)\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;_MBCS;KITRESSOURCES_EXPORTS;APIRIC;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\..\vendors\boost;..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\apiric\include;..\..\..\secure_nt\include;..\..\include</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4996;4244</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\secure_nt\lib\$(PlatformTarget)\$(Configuration);..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>WINMM.LIB;nsecure.lib;servnt.lib;devioapi.lib;libxml2.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\lib\$(PlatformTarget)\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\api</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_MBCS;KITRESSOURCES_EXPORTS;APIRIC;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\..\vendors\boost;..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\apiric\include;..\..\..\secure_nt\include;..\..\include</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4996;4244</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>WINMM.LIB;nsecure.lib;servnt.lib;devioapi.lib;libxml2.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\secure_nt\lib\$(PlatformTarget)\$(Configuration);..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib</AdditionalLibraryDirectories>
+      <ImportLibrary>..\..\lib\$(PlatformTarget)\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_MBCS;KITRESSOURCES_EXPORTS;APIRIC;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\..\vendors\boost;..\..\..\vendors\libiconv-1.14-vc14-x64\include;..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\include\libxml2;..\..\..\apiric\include;..\..\..\secure_nt\include;..\..\include</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4996;4244</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>WINMM.LIB;nsecure.lib;servnt.lib;devioapi.lib;libxml2.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\secure_nt\lib\$(PlatformTarget)\$(Configuration);..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\vendors\libxml2-2.9.4-1-vc14-x64\lib</AdditionalLibraryDirectories>
+      <ImportLibrary>..\..\lib\$(PlatformTarget)\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\api</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DevIODiscovery.c" />
+    <ClCompile Include="DevIoKitAutoRequest.cpp" />
+    <ClCompile Include="DevIOKitDiscovery.cpp" />
+    <ClCompile Include="DevIoKitParameter.cpp" />
+    <ClCompile Include="DevIOKitSessionLogin.cpp" />
+    <ClCompile Include="DevIOKitThreads.cpp" />
+    <ClCompile Include="DevIoKitTime.cpp" />
+    <ClCompile Include="DevIOKitValue.cpp" />
+    <ClCompile Include="DevIOKitXmlTimeZone.cpp" />
+    <ClCompile Include="DevIOLinesAnalyser.c" />
+    <ClCompile Include="DevIOModem.c" />
+    <ClCompile Include="DevIOMutex.c" />
+    <ClCompile Include="DevIOPDUCodingDecoding.c" />
+    <ClCompile Include="DevIOScreen.c" />
+    <ClCompile Include="DevIoSignals.c" />
+    <ClCompile Include="DevIOStateMachine.C" />
+    <ClCompile Include="DevIoTimer.c" />
+    <ClCompile Include="Historique.c" />
+    <ClCompile Include="InterfaceCanal.c" />
+    <ClCompile Include="InterfaceLnk.c" />
+    <ClCompile Include="InterfaceServeur.c" />
+    <ClCompile Include="List.c" />
+    <ClCompile Include="rijndael.cpp" />
+    <ClCompile Include="scramble.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\devio.h" />
+    <ClInclude Include="..\..\include\DevIoKit.h" />
+    <ClInclude Include="..\..\include\DevIoKitAutoRequest.h" />
+    <ClInclude Include="..\..\include\DevIOKitBase64.h" />
+    <ClInclude Include="..\..\include\DevIOKitDiscovery.h" />
+    <ClInclude Include="..\..\include\DevIoKitError.h" />
+    <ClInclude Include="..\..\include\DevIOKitFormat.h" />
+    <ClInclude Include="..\..\include\DevIoKitMemory.h" />
+    <ClInclude Include="..\..\include\DevIoKitMutex.h" />
+    <ClInclude Include="..\..\include\DevIoKitNonCopiable.h" />
+    <ClInclude Include="..\..\include\DevIoKitParameter.h" />
+    <ClInclude Include="..\..\include\DevIOKitThreads.h" />
+    <ClInclude Include="..\..\include\DevIoKitTime.h" />
+    <ClInclude Include="..\..\include\DevIOKitTrace.h" />
+    <ClInclude Include="..\..\include\DevIOKitValue.h" />
+    <ClInclude Include="..\..\include\DevIOKitXmlTimeZone.h" />
+    <ClInclude Include="DevioKitInternal.h" />
+    <ClInclude Include="rijndael.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\api\Devioapi.vcxproj">
+      <Project>{37a81232-fc0e-45e5-ae71-589f2bb2e820}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="DevIOKit.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

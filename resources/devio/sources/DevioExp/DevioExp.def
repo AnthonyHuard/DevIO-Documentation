@@ -1,0 +1,35 @@
+    LIBRARY DEVIOEXP
+      DESCRIPTION 'Technilog Interface C VB Exploitation'
+      EXPORTS
+		DevIOEXPVBInit
+		DevIOEXPVBStart
+		DevIOEXPVBStop
+		DevIOEXPVBRead
+		DevIOEXPVBReadPeriodic
+		DevIOEXPVBReadValeur
+		DevIOEXPVBWrite
+		DevIOEXPVBConnect
+		DevIOEXPVBDisconnect
+		DevIOEXPVBFile
+		DevIOEXPVBHisto
+		DevIOEXPVBScruteMsgInfo
+		DevIOEXPVBOemToChar
+		DevIOEXPVBStartEvent
+		DevIOEXPVBStopEvent
+		DevIOEXPVBDebutMajFiltreEntite
+		DevIOEXPVBMajFiltreEntite
+		DevIOEXPVBFinMajFiltreEntite
+		DevIOEXPVBUnzip
+		DevIOEXPVBZip
+		DevIOEXPVBAffEvt
+		DevIOEXPVBReadDatation
+		DevIOEXPVBWriteDatation
+		DevIOEXPVBLibereChaine
+		DevIOEXPVBGetEtatActivite
+		DevIOEXPVBSetEtatActivite
+		DevIOEXPVBGetAlarmsList
+		DevIOEXPVBFreeAlarmsList
+		DevIOEXPVBSetAlarm
+		DevIOEXPVBDeleteAlarmInstance
+		DevIOEXPVBGetAlarmDetail
+		DevIOEXPVBGetAlarmInstance

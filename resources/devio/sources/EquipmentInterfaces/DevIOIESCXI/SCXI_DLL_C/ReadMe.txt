@@ -1,0 +1,1 @@
+Copier le sous-répertoire "Pid" sous "C:\Program Files\National Instruments\CVI80"

@@ -1,0 +1,461 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Configuration of T-Box data"
+    1003                    "I/O type : "
+    1007                    "Mnemonic : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Block : "
+    1009                    "Description : "
+    1017                    "Period : "
+    1018                    "Delta : "
+    1019                    "No block"
+    1023                    "Bad configuration"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "- Mnemonic not entered"
+    1028                    "- Register not entered"
+    1029                    "- Incorrect register (between "
+    1031                    "the register index"
+    1032                    "the JBus address"
+    1033                    " and "
+    1034                    "- Period not entered"
+    1035                    "- ""Delta"" not entered"
+    1036                    "The register is not correct (block index or JBus address modified)"
+    IDS_STRING1037          "- Alert Nr not enterred or not correct"
+    IDS_STRING1038          "- Alert Nr not correct: must be between 0 and "
+    1039                    "Alert"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1099                    "T-Box historicals are configured as data entity."
+    1100                    "Configuration of T-Box timestamp clocks"
+    1101                    "Mnemonic : "
+    1102                    "Description :"
+    1103                    "I/O type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "Block : "
+    1105                    "Period : "
+    1106                    "- Mnemonic not entered"
+    1107                    "- I/O type not entered"
+    1108                    "- Period not entered"
+    1109                    "Bad configuration"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1150                    "Configuration of a T-Box log"
+    1151                    "Mnemonic : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1152                    "Description : "
+    1153                    "Period : "
+    1154                    "Storage folder : "
+    1155                    "Data type : "
+    1156                    "Register : "
+    1157                    "Address : "
+    1160                    "Incorrect configuration"
+    1161                    "- Mnemonic not entered"
+    1162                    "- Register not entered"
+    1163                    "- Incorrect register (Between 0 and "
+    1164                    "- Data type not selected"
+    1165                    "- Storage folder incorrect"
+    1166                    "- Period not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Configuration of a T-Box equipment"
+    1201                    "Mnemonic : "
+    1202                    "Station Nr : "
+    1203                    "Equipment family : "
+    1204                    "Inactivity delay : "
+    1205                    "Maximum session delay : "
+    1206                    "Number of attempts : "
+    IDS_STRING1207          "Response delay by default : "
+    1208                    "Equipment type ?"
+    1209                    "Equipment type has not been selected. Continue ?"
+    1210                    "Bad configuration"
+    1211                    "- Mnemonic not entered"
+    1212                    "- Station number not entered"
+    1213                    "- Station number incorrect (between 1 and "
+    1214                    "- Equipment type not selected"
+    1215                    "- Inactivity delay not entered or incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1216                    "- Maximum delay session not entered or incorrect"
+    1217                    "- Number of attempts not entered or incorrect"
+    1218                    "User : "
+    1219                    "Password : "
+    1220                    "- Incorrect user : spaces are not allowed"
+    1221                    "- User and password not correctly entered or incorrect"
+    1222                    "- Incorrect password (between 0 and "
+    IDS_STRING1223          "- Response delay not correct not entered"
+    1224                    "- Inter frame gap not correct or not enterred"
+    1225                    "Inter frame gap : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1300                    "Configuration of a T-Box block"
+    1301                    "Mnemonic : "
+    IDS_STRING1302          "Alert"
+    1303                    "Period : "
+    1307                    "I/O type : "
+    1309                    "- Mnemonic not entered"
+    1310                    "- I/O type not selected"
+    1311                    "- Period not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1312                    "Bad configuration"
+    IDS_STRING1313          "Single write"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1350                    "digital inputs/outputs"
+    1351                    "test 4mA (by CPU)"
+    1352                    "internal register"
+    1353                    "timer status"
+    1354                    "counter status"
+    1355                    "digital special register"
+    1356                    "digital storage register"
+    1357                    "8-bits I/O"
+    1358                    "8-bits I/O with 4-20 conversion done by CPU"
+    1359                    "16-bits I/O"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1360                    "internal register"
+    1361                    "timer preset"
+    1362                    "counter preset"
+    1363                    "timer value"
+    1364                    "counter value"
+    1365                    "sampling table (last sample stored)"
+    1366                    "special register"
+    1367                    "storage word register"
+    1368                    "storage byte register"
+    1369                    "totalisator 32-bits counter"
+    1370                    "floating point register"
+    1373                    "digital inputs"
+    1374                    "digital outputs"
+    1375                    "inputs"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1380                    "digital inputs"
+    1381                    "digital outputs"
+    1382                    "digital special register"
+    1383                    "average pressure"
+    1384                    "minimum pressure"
+    1385                    "maximum pressure"
+    1386                    "flow"
+    1387                    "scale unit pressure"
+    1388                    "scale unit flow"
+    1389                    "scale unit index"
+    1390                    "special"
+    1391                    "index"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1392                    "scale factor pressure"
+    1393                    "scale factor flow"
+    1394                    "scale factor index"
+    1395                    "synchronization"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1410                    "Address"
+    1411                    "JBus type address"
+    IDS_STRING1412          "Data"
+    IDS_STRING1413          "Historical"
+    1414                    "Equipment family : "
+    1415                    "Incorrect address"
+    1418                    "- Register type not selected"
+    1419                    "- Register index not entered"
+    1420                    "- Register index incorrect (between 0 and "
+    1421                    "Incorrect address : the equipment type has been modified"
+    1422                    "Register type : "
+    1423                    "Register index : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1424                    "Data type : "
+    1425                    "JBus address : "
+    1426                    "- Data type not selected"
+    1427                    "- JBus address not entered"
+    1428                    "- JBus address incorrect (between 0 and "
+    1429                    "Register : "
+    IDS_STRING1430          "Register : "
+    IDS_STRING1431          "Samplings period : "
+    IDS_STRING1432          "Type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Apply"
+    3                       "Close"
+    4                       "Cancel"
+    5                       "Description : "
+    11                      "No entity of this kind can be configured for this equipment"
+    12                      "Entity not supported"
+    15                      "Impossible to open the file: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Folder selection"
+    90                      "Input"
+    91                      "Output"
+    92                      "Input/Output"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "More..."
+    100                     "Advanced parameters"
+    101                     "Subscribers"
+    102                     "Events"
+    103                     "Starting"
+    104                     "Logs"
+    105                     "Always (255)"
+    106                     "Never (0)"
+    107                     "Family (1 to 254)"
+    108                     "Hot"
+    109                     "Cold"
+    110                     "With initial value"
+    111                     "Event family is not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "Event family must be between 1 and 254"
+    IDS_STRING113           "Initial value not entered or not correct"
+    120                     "Configuration of communication channels"
+    121                     "Channel 1 : "
+    122                     "Channel 2 : "
+    123                     "Channel 3 : "
+    124                     "Channel 4 : "
+    125                     "Channel 5 : "
+    126                     "Channel 6 : "
+    127                     "Channel 7 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Channel 8 : "
+    129                     "Number of channels used : "
+    130                     "OK"
+    131                     "Channel "
+    IDS_STRING132           "Channel : "
+    IDS_STRING133           "Parameters : "
+    IDS_STRING134           "Connection"
+    IDS_STRING135           "Number of used channels not selected"
+    136                     "- Channel not selected"
+    IDS_STRING137           "- Parameters not selected"
+    IDS_STRING138           "- One of connection parameters must be entered"
+    IDS_STRING139           "- The channel CANAL_NULL without connection parameters can only be configured on the last Channel to use"
+    140                     "Incomming calls configuration"
+    IDS_STRING141           "Exchange interface 1 : "
+    IDS_STRING142           "Exchange interface 2 : "
+    IDS_STRING143           "Exchange interface 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "The language cannot be saved nor loaded"
+    17                      "Impossible to load the configured language : "
+    18                      "Loading the default language : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Data configuration in log"
+    IDS_STRING201           "Addresses in log"
+    IDS_STRING202           "Block : "
+    IDS_STRING203           "Data : "
+    IDS_STRING204           "- Data address(es) of log is (are) not enterred"
+    IDS_STRING205           "Mnemonic"
+    IDS_STRING206           "Block address"
+    IDS_STRING207           "Data address"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Exchange interface 4 : "
+    IDS_STRING145           "Exchange interface 5 : "
+    IDS_STRING146           "Exchange interface 6 : "
+    IDS_STRING147           "Exchange interface 7 : "
+    IDS_STRING148           "Exchange interface 8 : "
+    IDS_STRING149           "Number of incomming calls : "
+    IDS_STRING150           "Parameters"
+    IDS_STRING151           "Some incomming calls are not correctly configured"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1500                    "Configuration of a T-Box channel"
+    IDS_STRING1501          "Mnemonic : "
+    IDS_STRING1502          "Description : "
+    IDS_STRING1503          "Modem number : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1504          "On screen logs"
+    IDS_STRING1505          "Private parameters : "
+    IDS_STRING1506          "Incomming calls configuration : "
+    1510                    "Bad configuration"
+    IDS_STRING1511          "- Mnemonic not entered"
+    IDS_STRING1512          "- Modem number not entered"
+    IDS_STRING1513          "- Private parameters not selected"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Phone number : "
+    161                     "IP address : "
+    162                     "TCP port : "
+    163                     "Client equipment"
+    IDS_STRING164           "Network name : "
+    IDS_STRING165           "RAS entry : "
+    IDS_STRING166           "or"
+    170                     "Direct link"
+    171                     "Ethernet link"
+    172                     "ISDN link (Integrated Services Digital Network)"
+    173                     "PSTN link (Public Switched Telephone Network)"
+    174                     "RAS link (Remote Access Services)"
+    175                     "LC link (Leased Circuit)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "No interface link"
+    180                     "- Phone number not entered"
+    IDS_STRING181           "- RAS entry not entered"
+    IDS_STRING182           "- 'Space' character not allowed in the RAS entry"
+    IDS_STRING183           "- TCP port not entered"
+    IDS_STRING184           "- 'Space' character not allowed in the network name"
+    185                     "- IP address not correct"
+    IDS_STRING186           "- Network name or IP address not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1450                    "Digital"
+    IDS_STRING1451          "Analog 16"
+    IDS_STRING1452          "Analog 32"
+    IDS_STRING1453          "Digital historical"
+    IDS_STRING1454          "Analog historical"
+    IDS_STRING1455          "Sampling"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1040          "- Category not selected (alert, historical, data)"
+    IDS_STRING1041          "- Time out between samplings not correct"
+    IDS_STRING1042          "- Historical type not selected"
+    IDS_STRING1043          "- Historical register not correct or not entered"
+    IDS_STRING1044          "- Historical register not correct : must be between 0 and "
+    IDS_STRING1045          "Nr : "
+    IDS_STRING1046          "- Data format not selected"
+    IDS_STRING1047          "- Historical format not selected"
+    IDS_STRING1048          "Format : "
+    IDS_STRING1049          "Synchronization"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1456          "Download state"
+    IDS_STRING1457          "Download retrieved records"
+    IDS_STRING1458          "Download number of records"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

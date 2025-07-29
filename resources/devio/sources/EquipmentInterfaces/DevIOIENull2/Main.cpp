@@ -1,0 +1,36 @@
+//-----------------------------------------------------------------------------
+//                                                                            |
+//                              TECHNILOG							          |
+//                          4 route de la Noue						          |
+//                       91196 GIF SUR YVETTE CEDEX                           |
+//                      Phone: 33 (0) 1 69 18 73 00			                  |
+//                           www.technilog.com								  |
+//                                                                            |
+//                     Copyright (C) TECHNILOG 2000-2010					  |
+//                           All Rights Reserved                              |
+//                                                                            |
+//-----------------------------------------------------------------------------
+
+#ifdef _MSC_VER
+   #pragma warning( disable : 4786 4275 4503 4251)
+#endif
+
+#include "Interface.h"
+#include "DevIOCreateThread.h"
+
+VOID interfaceMain(INT Argc,CHAR *Argv[])
+{
+	DevIO::IENull::Interface NullInterface;
+	NullInterface.main(Argc,Argv);
+}
+
+VOID main(INT Argc,CHAR *Argv[])
+{	
+	__try
+	{
+		interfaceMain(Argc, Argv);
+	}
+	__except( DevIOCreateMiniDumpAndContinue( GetExceptionInformation() ) )
+	{
+	}	
+}

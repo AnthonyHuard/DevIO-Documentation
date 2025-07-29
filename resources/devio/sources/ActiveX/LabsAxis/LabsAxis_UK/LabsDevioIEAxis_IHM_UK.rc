@@ -1,0 +1,259 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Apply"
+    3                       "Close"
+    4                       "Cancel"
+    5                       "Description : "
+    11                      "No entity of this kind can be configured for this equipment"
+    12                      "Entity not supported"
+    15                      "Impossible to open the file: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Folder selection"
+    90                      "Input"
+    91                      "Output"
+    92                      "Input/Output"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "More..."
+    100                     "Advanced parameters"
+    101                     "Subscribers"
+    102                     "Events"
+    103                     "Starting"
+    104                     "Logs"
+    105                     "Always (255)"
+    106                     "Never (0)"
+    107                     "Family (1 to 254)"
+    108                     "Hot"
+    109                     "Cold"
+    110                     "With initial value"
+    111                     "Event family is not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "Event family must be between 1 and 254"
+    IDS_STRING113           "Initial value not entered or not correct"
+    120                     "Configuration of communication channels"
+    121                     "Channel 1 : "
+    122                     "Channel 2 : "
+    123                     "Channel 3 : "
+    124                     "Channel 4 : "
+    125                     "Channel 5 : "
+    126                     "Channel 6 : "
+    127                     "Channel 7 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Configuration of an AXIS camera"
+    1201                    "Mnemonic : "
+    1202                    "Description : "
+    1203                    "IP address : "
+    1204                    "User : "
+    1205                    "Password : "
+    1206                    "AXIS module video server"
+    1207                    "Number camera : "
+    IDS_STRING1208          "View"
+    1209                    "Mnemonics prefix of the model : "
+    1210                    "Camera model"
+    1212                    "Model name : "
+    IDS_STRING1213          "Impossible to load models; the folder does not exist : "
+    1214                    "To view a video stream, an IP address must be entered"
+    1215                    "Impossible to view a video stream (not existing camera, bad IP address, ...)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1216          "Access parameters : "
+    1220                    "Bad configuration"
+    1221                    "- Mnemonic not entered"
+    1222                    "- IP address not entered"
+    1223                    "- User not entered"
+    1224                    "- User not correct : spaces not allowed"
+    1225                    "- Password not correct : spaces not allowed"
+    1226                    "- Camera model not selected"
+    1229                    "- Prefix characters are not allowed : alphanumerics and underscores only"
+    1230                    "No camera model available"
+    1231                    "Impossible creation for this kind of entity"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "The language cannot be saved nor loaded"
+    17                      "Impossible to load the configured language : "
+    18                      "Loading the default language : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Data configuration in log"
+    IDS_STRING201           "Addresses in log"
+    IDS_STRING202           "Block : "
+    IDS_STRING203           "Data : "
+    IDS_STRING204           "- Data address(es) of log is (are) not enterred"
+    IDS_STRING205           "Mnemonic"
+    IDS_STRING206           "Block address"
+    IDS_STRING207           "Data address"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1100                    "Configuration of an AXIS block"
+    IDS_STRING1101          "Mnemonic : "
+    IDS_STRING1102          "Address : "
+    1103                    "I/O type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1104          "Period : "
+    IDS_STRING1105          "OPC server"
+    IDS_STRING1106          "Block : "
+    IDS_STRING1107          "Format : "
+    IDS_STRING1108          "Number of elements : "
+    IDS_STRING1109          "No Block"
+    1110                    "Configuration of AXIS data"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1120                    "Bad configuration"
+    1121                    "- Mnemonic not entered"
+    1122                    "- Period not entered"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Channel 8 : "
+    129                     "Number of channels used : "
+    130                     "OK"
+    131                     "Channel "
+    IDS_STRING132           "Channel : "
+    IDS_STRING133           "Parameters : "
+    IDS_STRING134           "Connection"
+    IDS_STRING135           "Number of used channels not selected"
+    136                     "- Channel not selected"
+    IDS_STRING137           "- Parameters not selected"
+    IDS_STRING138           "- One of connection parameters must be entered"
+    IDS_STRING139           "- The channel CANAL_NULL without connection parameters can only be configured on the last Channel to use"
+    140                     "Incomming calls configuration"
+    IDS_STRING141           "Exchange interface 1 : "
+    IDS_STRING142           "Exchange interface 2 : "
+    IDS_STRING143           "Exchange interface 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Exchange interface 4 : "
+    IDS_STRING145           "Exchange interface 5 : "
+    IDS_STRING146           "Exchange interface 6 : "
+    IDS_STRING147           "Exchange interface 7 : "
+    IDS_STRING148           "Exchange interface 8 : "
+    IDS_STRING149           "Number of incomming calls : "
+    IDS_STRING150           "Parameters"
+    IDS_STRING151           "Some incomming calls are not correctly configured"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Phone number : "
+    161                     "IP address : "
+    162                     "TCP port : "
+    163                     "Client equipment"
+    IDS_STRING164           "Network name : "
+    IDS_STRING165           "RAS entry : "
+    IDS_STRING166           "or"
+    170                     "Direct link"
+    171                     "Ethernet link"
+    172                     "ISDN link (Integrated Services Digital Network)"
+    173                     "PSTN link (Public Switched Telephone Network)"
+    174                     "RAS link (Remote Access Services)"
+    175                     "LC link (Leased Circuit)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "No interface link"
+    180                     "- Phone number not entered"
+    IDS_STRING181           "- RAS entry not entered"
+    IDS_STRING182           "- 'Space' character not allowed in the RAS entry"
+    IDS_STRING183           "- TCP port not entered"
+    IDS_STRING184           "- 'Space' character not allowed in the network name"
+    185                     "- IP address not correct"
+    IDS_STRING186           "- Network name or IP address not entered"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,371 @@
+#ifdef _MSC_VER
+#pragma warning( disable : 4275 4786 4503 4251 4250 )
+#endif
+
+#include "SmsXilog.h"
+#include "DevIOKitDiscovery.h"
+#include "ActionDiscovery.h"
+#include "Equipment.h"
+#include "Interface.h"
+#include "DevIOKitTrace.h"
+#include "DevIOIdParameters.h"
+
+
+
+namespace DevIO { namespace IESMS {
+
+
+ActionDiscovery::ActionDiscovery(Equipment & equipment, DevIOAutoRequest<DEVIO_SRV_EQUIPMENT_DISCOVERY> discoveryRequest)
+	: Action( equipment )
+	, m_discoveryRequest( discoveryRequest )
+{
+}
+
+std::string ActionDiscovery::traceName() const
+{
+	return "Discovery equipment Xilog";
+}
+
+void ActionDiscovery::clean()
+{
+	Action::clean();
+}
+
+Action::Result ActionDiscovery::start()
+{
+	DevIO::kit::ScreenMsg(DEVIO_SCR_BLUE, "\n Discovery Xilog Processing ........");
+
+	if( m_equipment.isGoodParameterXilog() )
+	{
+		discovery();
+		return Completed;
+	}
+
+	m_discoveryRequest->sHeader.sStatus.usEquipment = DEVIO_BAD_CONFIG;
+	DevIO::kit::ScreenMsg(DEVIO_SCR_BLACK, "\n Bad Parameters in XILOG Model Equipment");
+	return Failed;
+}
+
+void ActionDiscovery::discovery()
+{
+	unsigned short numberDigitalChannel = m_equipment.getNumberDigitalChannel();
+	unsigned short numberAnalogChannel = m_equipment.getNumberAnalogChannel();
+
+	DevIO::kit::DiscoveredHistorical discoHistoMesure;
+	discoHistoMesure.setAddress( ADR_HISTO );
+	discoHistoMesure.setName( "XILOG_HISTO" );
+	
+	// bloc données Mesure/Archivage
+	std::string blockIH = ADR_HISTO;
+	DevIO::kit::DiscoveredBloc block_IH;
+	block_IH.setAddress( blockIH ); 
+	block_IH.sHeaderIO.ulPeriodicity = 0;
+	block_IH.sHeaderIO.usIOType = DEVIO_INPUT;
+
+	std::string input;
+
+	//********************** DIGITAL INPUT *************************************
+	for ( int i=1 ; i<= numberDigitalChannel*2 ; i++)
+	{
+		switch(i)
+		{
+		case 1:
+			input=ADR_D1A;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Flow 1";
+			break;
+		case 2:
+			input=ADR_TOT_D1A;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Flow totaliser 1";
+			break;
+	
+		case 3:
+			input=ADR_D1B;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Flow reverse 1";
+			break;
+		case 4:
+			input=ADR_TOT_D1B;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Total flow reverse 1";
+			break;
+		case 5:
+			input=ADR_D2A;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Flow 2";
+			break;
+		case 6:
+			input=ADR_TOT_D2A;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Total flow 2";
+			break;
+		case 7:
+			input=ADR_D2B;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Flow reverse 2";
+			break;
+		case 8:
+			input=ADR_TOT_D2B;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Total flow reverse 2";
+			break;
+		default:
+			input="";
+			break;
+		}
+
+		{ DevIO::kit::DiscoveredData d; addDataToBlockH( block_IH, m_descreption, input,  m_type, DEVIO_INPUT, d); }
+
+		DevIO::kit::DiscoveredHistoricalLink hlinkM;
+
+		if( Interface::global().isIHDC() )
+		{		
+			hlinkM.setInfoFlags(DEVIO_FLAG_ALARM+DEVIO_FLAG_HISTORICAL);
+		}
+		else
+		{
+			hlinkM.setInfoFlags(DEVIO_NO_FLAG);
+		}
+
+		hlinkM.setBlocAddress( blockIH );
+		hlinkM[DEVIO_ID_PARAMETER_DESCRIPTION] = m_descreption;
+		hlinkM.setDataLinkAddress( input );
+		hlinkM.setDataAddress( input );
+		discoHistoMesure.add( hlinkM );
+
+		if( input == ADR_D1A	|| input == ADR_D2A || input == ADR_D1B || input == ADR_D2B ) //Alarmes
+		{
+			hlinkM.setDataLinkAddress( input + "_min" );
+			hlinkM.setDataAddress( input + "_min" );
+			hlinkM.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MIN) : DEVIO_FLAG_AL_MIN);
+			discoHistoMesure.add( hlinkM );
+
+			hlinkM.setDataLinkAddress( input + "_max" );
+			hlinkM.setDataAddress( input + "_max" );
+			hlinkM.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MAX) : DEVIO_FLAG_AL_MAX);
+			discoHistoMesure.add( hlinkM );
+		}
+	}
+
+	// *********************  ANALOG INPUT *****************************************
+	for ( int j=1 ; j<= numberAnalogChannel*3 ; j++)
+	{
+		switch(j)
+		{
+		case 1:
+			input=ADR_A1;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 1";
+			break;
+		case 2:
+			input=ADR_MAX_A1;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 1";
+			break;
+		case 3:
+			input=ADR_MIN_A1;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 1";
+			break;
+		case 4:
+			input=ADR_A2;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 2";
+		case 5:
+			input=ADR_MAX_A2;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 2";
+			break;
+		case 6:
+			input=ADR_MIN_A2;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 2";
+			break;
+		case 7:
+			input=ADR_A3;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 3";
+			break;
+		case 8:
+			input=ADR_MAX_A3;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 3";
+		case 9:
+			input=ADR_MIN_A3;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 3";
+			break;
+		case 10:
+			input=ADR_A4;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 4";
+			break;
+		case 11:
+			input=ADR_MAX_A4;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 4";
+			break;
+		case 12:
+			input=ADR_MIN_A4;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 4";
+		case 13:
+			input=ADR_A5;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 5";
+			break;
+		case 14:
+			input=ADR_MAX_A5;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 5";
+			break;
+		case 15:
+			input=ADR_MIN_A5;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 5";
+			break;
+		case 16:
+			input=ADR_A6;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 6";
+		case 17:
+			input=ADR_MAX_A6;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 6";
+			break;
+		case 18:
+			input=ADR_MIN_A6;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 6";
+			break;
+		case 19:
+			input=ADR_A7;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog 7";
+			break;
+		case 20:
+			input=ADR_MAX_A7;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog max day 7";
+		case 21:
+			input=ADR_MIN_A7;
+			m_type = DEVIO_DATA_DOUBLE;
+			m_descreption = "Analog min day 7";
+			break;
+		default:
+			input="";
+			break;
+		}
+		
+		// BLOC HISTO
+
+		{ DevIO::kit::DiscoveredData d; addDataToBlockH( block_IH, m_descreption, input,  m_type, DEVIO_INPUT, d); }
+
+		DevIO::kit::DiscoveredHistoricalLink hlinkM;
+
+		if( Interface::global().isIHDC() )
+		{
+			hlinkM.setInfoFlags(DEVIO_FLAG_ALARM+DEVIO_FLAG_HISTORICAL);
+		}
+		else
+		{
+			hlinkM.setInfoFlags(DEVIO_NO_FLAG);
+		}
+
+		hlinkM.setBlocAddress( blockIH );
+		hlinkM[DEVIO_ID_PARAMETER_DESCRIPTION] = m_descreption;
+		hlinkM.setDataLinkAddress( input );
+		hlinkM.setDataAddress( input );
+		discoHistoMesure.add( hlinkM );
+
+		if( input == ADR_A1		|| input == ADR_A2  || input == ADR_A3  || input == ADR_A4  ||
+			input == ADR_A5		|| input == ADR_A6  || input == ADR_A7 )
+		{
+			hlinkM.setDataLinkAddress( input + "_min" );
+			hlinkM.setDataAddress( input + "_min" );
+			hlinkM.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MIN) : DEVIO_FLAG_AL_MIN);
+			discoHistoMesure.add( hlinkM );
+
+			hlinkM.setDataLinkAddress( input + "_max" );
+			hlinkM.setDataAddress( input + "_max" );
+			hlinkM.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MAX) : DEVIO_FLAG_AL_MAX);
+			discoHistoMesure.add( hlinkM );
+		}
+	}
+	
+	// Sim Card
+	input=ADR_SIM;
+	m_type = DEVIO_DATA_BOOL;
+	m_descreption = "SIM Card";
+
+	{ DevIO::kit::DiscoveredData d; addDataToBlockH( block_IH, m_descreption, input,  m_type, DEVIO_INPUT, d); }
+
+	DevIO::kit::DiscoveredHistoricalLink hlinkM; 
+
+	if( Interface::global().isIHDC() )
+	{	
+		hlinkM.setInfoFlags(DEVIO_FLAG_HISTORICAL);
+	}
+	else
+	{
+		hlinkM.setInfoFlags(DEVIO_NO_FLAG);
+	}
+	
+	hlinkM.setBlocAddress( blockIH );
+	hlinkM[DEVIO_ID_PARAMETER_DESCRIPTION] = m_descreption;
+	hlinkM.setDataLinkAddress( input );
+	hlinkM.setDataAddress( input );
+	discoHistoMesure.add( hlinkM );
+
+	std::ostringstream oss;
+	oss << m_equipment.getTypeEquipXilog() << "_" << m_discoveryRequest->aucEquipmentAddress;
+
+	m_discoveredEquipment[ DEVIO_ID_PARAMETER_DESCRIPTION ] = oss.str();
+	m_discoveredEquipment.add( block_IH );
+	m_discoveredEquipment.add( discoHistoMesure );
+	m_discoveredEquipment.setState( DEVIO_OK );
+	m_discoveredEquipment.apply( m_discoveryRequest.data() );
+}
+
+
+// Ajout des données Mesure/Archivage
+void ActionDiscovery::addDataToBlockH( DevIO::kit::DiscoveredBloc &devioBloc, std::string mnemo, std::string address, e_DEVIO_Objects type, USHORT ioType, DevIO::kit::DiscoveredData &d)
+{
+	DevIO::kit::DiscoveredData devioData = d;
+	devioData.setAddress( address );
+	devioData.setType( type );
+	devioData.sHeaderIO.usIOType = ioType;
+	devioData.sHeaderIO.ulPeriodicity = 0;
+	devioData[ DEVIO_ID_PARAMETER_DESCRIPTION ] = mnemo;
+	devioData.setInfoFlags(DEVIO_FLAG_HISTORICAL+DEVIO_FLAG_ALARM);
+	devioBloc.add( devioData );
+
+	if( address == ADR_D1A || address == ADR_D2A || address == ADR_D1B || address == ADR_D2B ||
+		address == ADR_A1  || address == ADR_A2  || address == ADR_A3  || address == ADR_A4  ||
+		address == ADR_A5  || address == ADR_A6  || address == ADR_A7)
+	{
+		DevIO::kit::DiscoveredData devioDataMin;
+		DevIO::kit::DiscoveredData devioDataMax;
+
+		devioDataMin.setAddress( address + "_min" );
+		devioDataMin.setType( DEVIO_DATA_BOOL );
+		devioDataMin.sHeaderIO.usIOType = DEVIO_INPUT;
+		devioDataMin.sHeaderIO.ulPeriodicity = 0;
+		devioDataMin[ DEVIO_ID_PARAMETER_DESCRIPTION ] = mnemo;
+		devioDataMin.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MIN) : DEVIO_FLAG_AL_MIN);
+		devioBloc.add( devioDataMin );
+
+		devioDataMax.setAddress( address + "_max" );
+		devioDataMax.setType( DEVIO_DATA_BOOL );
+		devioDataMax.sHeaderIO.usIOType = DEVIO_INPUT;
+		devioDataMax.sHeaderIO.ulPeriodicity = 0;
+		devioDataMax[ DEVIO_ID_PARAMETER_DESCRIPTION ] = mnemo;
+		devioDataMax.setInfoFlags(Interface::global().isIHDC() ? (DEVIO_FLAG_HISTORICAL + DEVIO_FLAG_AL_MAX) : DEVIO_FLAG_AL_MAX);
+		devioBloc.add( devioDataMax );
+
+	}
+}
+
+
+} }

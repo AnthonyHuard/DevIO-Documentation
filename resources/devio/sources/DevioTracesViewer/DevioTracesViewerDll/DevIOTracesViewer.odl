@@ -1,0 +1,73 @@
+[
+	// Use GUIDGEN.EXE to create the UUID that uniquely identifies
+	// this library on the user's system. NOTE: This must be done!!
+	uuid( E404D644-226C-49d5-941A-71A87CBFD9E4 ),
+
+	// This helpstring defines how the library will appear in the
+	// References dialog of VB.
+	helpstring( "DEVIO DEVIOTRACESVIEWER" ),
+
+	// Assume standard English locale.//@@@@@@@ voir pour le francais
+	//lcid( 0x0409 ),
+
+	// Assign a version number to keep track of changes.
+	version( 1.0 )
+]
+
+library DevioTracesViewer
+{
+	typedef struct _VB_TRACE_DATETIME
+	{
+		long lYear;
+		long lMonth;
+		long lDay;
+		long lHour;
+		long lMinute;
+		long lSecond;
+	} VB_TRACE_DATETIME, *PVB_TRACE_DATETIME;
+
+	typedef struct _VB_TRACE_VIEWER
+	{
+		BSTR				bstrPathInput;
+		BSTR				bstrPathOutput;
+		BSTR				bstrFilePrefix;
+		BSTR				bstrFileSuffix;
+		BSTR				bstrFileExtension;
+		BOOL				bOrder;
+		long				lDuration;
+		long				lTraceType;
+		VB_TRACE_DATETIME	svbLocalTimeStart;
+		VB_TRACE_DATETIME	svbLocalTimeStop;
+	} VB_TRACE_VIEWER, *PVB_TRACE_VIEWER;
+
+	// Now define the module that will "declare" your C functions.
+	[
+		helpstring( "Fonction exporter de la DLL DevIOTracesViewer" ),
+		version( 1.0 ),
+		dllname( "DevioTracesViewer.dll" )
+	]
+	
+	module MyDllFunctions
+	{
+
+		[
+			helpstring( "DevioTraceViewerVB" ),
+			entry( "DevioTraceViewerVB" )
+		]
+		long __stdcall DevioTraceViewerVB( PVB_TRACE_VIEWER pTraceVB );
+
+		[
+			helpstring( "TraceViewerExtractIEVB" ),
+			entry( "TraceViewerExtractIEVB" )
+		]
+		long __stdcall TraceViewerExtractIEVB( LPSTR pchPathWork, LPSTR pchPathDB );
+
+		[
+			helpstring( "TraceViewerExtractChannelVB" ),
+			entry( "TraceViewerExtractChannelVB" )
+		]
+		long __stdcall TraceViewerExtractChannelVB( LPSTR pchPathWork, long lIdIE );
+
+	} // End of Module
+
+};

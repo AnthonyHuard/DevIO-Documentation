@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSpy v2006 sp1 U (http://www.altova.com) by minault (technilog) -->
+<xs:schema xmlns="http://technilog.com/xsd/devio/TimeZone" xmlns:mstns="http://technilog.com/xsd/devio/TimeZone" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://technilog.com/xsd/devio/TimeZone" elementFormDefault="qualified" attributeFormDefault="unqualified" id="XMLSchema">
+   <xs:element name="DevIOFileOrder">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="File">
+               <xs:complexType>
+                  <xs:attribute name="Name" type="xs:string"/>
+                  <xs:attribute name="Path" type="xs:string"/>
+                  <xs:attribute name="Equipment" type="xs:string"/>
+                  <xs:attribute name="IOControl" type="xs:unsignedShort"/>
+                  <xs:attribute name="Status" type="xs:unsignedShort"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="Plannings" minOccurs="0">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="Planning" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                              <xs:element name="Days" type="DaysType"/>
+                              <xs:element name="Exceptions" minOccurs="0">
+                                 <xs:complexType>
+                                    <xs:sequence>
+                                       <xs:element name="ExceptionPeriod" minOccurs="0" maxOccurs="unbounded">
+                                          <xs:complexType>
+                                             <xs:complexContent>
+                                                <xs:extension base="DaysType">
+                                                   <xs:attribute name="IDExceptionPeriod" type="xs:unsignedShort"/>
+                                                   <xs:attribute name="Name" type="xs:string"/>
+                                                   <xs:attribute name="StartMonth" type="xs:unsignedShort"/>
+                                                   <xs:attribute name="StartDay" type="xs:unsignedShort"/>
+                                                   <xs:attribute name="StopMonth" type="xs:unsignedShort"/>
+                                                   <xs:attribute name="StopDay" type="xs:unsignedShort"/>
+                                                </xs:extension>
+                                             </xs:complexContent>
+                                          </xs:complexType>
+                                       </xs:element>
+                                    </xs:sequence>
+                                 </xs:complexType>
+                              </xs:element>
+                           </xs:sequence>
+                           <xs:attribute name="IDPlanning" type="xs:string"/>
+                           <xs:attribute name="Name" type="xs:string"/>
+                           <xs:attribute name="OffPeriodValue" type="xs:string"/>
+                           <xs:attribute name="InPeriodValue" type="xs:string"/>
+                           <xs:attribute name="Unit" type="xs:string"/>
+                        </xs:complexType>
+                     </xs:element>
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="Exceptions" minOccurs="0">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="ExceptionDay" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                              <xs:element ref="TimePeriod" maxOccurs="unbounded"/>
+                           </xs:sequence>
+                           <xs:attribute name="IDExceptionDay" type="xs:string"/>
+                           <xs:attribute name="Name" type="xs:string"/>
+                           <xs:attribute name="Month" type="xs:unsignedShort"/>
+                           <xs:attribute name="Day" type="xs:unsignedShort"/>
+                        </xs:complexType>
+                     </xs:element>
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+         </xs:sequence>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="TimePeriod">
+      <xs:complexType>
+         <xs:attribute name="IDTimePeriod" type="xs:string"/>
+         <xs:attribute name="Name" type="xs:string"/>
+         <xs:attribute name="StartHour" type="xs:unsignedShort"/>
+         <xs:attribute name="StartMinute" type="xs:unsignedShort"/>
+         <xs:attribute name="StopHour" type="xs:unsignedShort"/>
+         <xs:attribute name="StopMinute" type="xs:unsignedShort"/>
+         <xs:attribute name="InPeriodValue" type="xs:string"/>
+      </xs:complexType>
+   </xs:element>
+   <xs:complexType name="DaysType">
+      <xs:sequence>
+         <xs:element name="Day" maxOccurs="7">
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element ref="TimePeriod" maxOccurs="unbounded"/>
+               </xs:sequence>
+               <xs:attribute name="IDDay">
+                  <xs:simpleType>
+                     <xs:restriction base="xs:string">
+                        <xs:enumeration value="Sunday"/>
+                        <xs:enumeration value="Monday"/>
+                        <xs:enumeration value="Tuesday"/>
+                        <xs:enumeration value="Wednesday"/>
+                        <xs:enumeration value="Thursday"/>
+                        <xs:enumeration value="Friday"/>
+                        <xs:enumeration value="Saturday"/>
+                        <xs:enumeration value="EveryDay"/>
+                     </xs:restriction>
+                  </xs:simpleType>
+               </xs:attribute>
+            </xs:complexType>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+</xs:schema>

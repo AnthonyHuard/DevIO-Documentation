@@ -1,0 +1,991 @@
+// Type de fonction pour la librairie geneconf.dll
+  [
+  // Use GUIDGEN.EXE to create the UUID that uniquely identifies
+  // this library on the user's system. NOTE: This must be done!!
+     uuid(F1B9E420-F306-11d1-996A-92FF02C40D32),
+
+  // This helpstring defines how the library will appear in the
+  // References dialog of VB.
+     helpstring("DLL DEVIODB"),
+
+  // Assume standard English locale.//@@@@@@@ voir pour le francais
+     //lcid(0x0409),
+
+  // Assign a version number to keep track of changes.
+     version(1.0)
+  ]
+
+	library deviodb
+	{
+
+		// typedef des structures
+		typedef struct _structInterfCanal
+		{
+			BSTR pszNom ;
+			BSTR pszFichier ;
+			BSTR pszArguments ;
+			long  lType;
+			BOOL  bEcran;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBINTERFCANAL, *PDEVIODBINTERFCANAL;
+
+		typedef struct _structParamCanal
+		{
+			BSTR pszNom ;
+			BSTR pszParameter ;
+			long  lSpeed;
+			long	usParity;
+			long	usStopBit;
+			long	usData;
+			long	lInactivite;
+			long	lTimeOut;
+			// param avances
+			BYTE					byRtsControl;
+			// Indicates whether the CTS (clear-to-send) signal is monitored for output 
+			// flow control. 
+			// If this member is TRUE and CTS is turned off, output is suspended until 
+			// CTS is sent again. 
+			BOOL					bCtsFlowControl;
+			// Indicates whether the DSR (data-set-ready) signal is monitored for output 
+			// flow control.
+			// If this member is TRUE and DSR is turned off, output is suspended until 
+			// DSR is sent again.	
+			BOOL					bDsrFlowControl;
+			// DTR (data-terminal-ready) flow control. This member can be one of the 
+			// following values
+			// DTR_CONTROL_DISABLE Disables the DTR line when the device is opened 
+			//						and leaves it disabled. 
+			// DTR_CONTROL_ENABLE Enables the DTR line when the device is 
+			//						opened and leaves it on. 
+			// DTR_CONTROL_HANDSHAKE Enables DTR handshaking.  
+			BYTE					byDtrFlowControl;
+			// Indicates whether the communications driver is sensitive to the state 
+			// of the DSR signal. If this member is TRUE, the driver ignores any bytes 
+			// received, unless the DSR modem input line is high. 
+			BOOL					bDsrSensitivity;
+			// Not used
+			BOOL					TXContinueOnXoff ;
+			// Indicates whether XON/XOFF flow control is used during transmission. 
+			// If this member is TRUE, transmission stops when the XoffChar character is 
+			// received and starts again when the XonChar character is received. 
+			BOOL					bOutXonXoff ;
+			// Indicates whether XON/XOFF flow control is used during reception. 
+			// If this member is TRUE, the XoffChar character is sent when the input buffer 
+			// comes within XoffLim bytes of being full, and the XonChar character is sent 
+			// when the input buffer comes within XonLim bytes of being empty. 
+			BOOL					bInXonXoff ;
+			// Not used
+			BOOL					bErrorChar ;
+			BOOL					bNull;
+			// Minimum number of bytes allowed in the input buffer before flow control is 
+			// activated to inhibit the sender.
+			// Note that the sender may transmit characters after the flow control signal 
+			// has been activated, so this value should never be zero. 
+			// This assumes that either XON/XOFF, RTS, or DTR input flow control is 
+			// specified in bInXonXoff, bRtsFlowControl, or bDtrFlowControl. 
+			long					usXonLimit;
+			// Maximum number of bytes allowed in the input buffer before flow control is 
+			// activated to allow transmission by the sender. This assumes that either 
+			// XON/XOFF, RTS, or DTR input flow control is specified in bInXonXoff,
+			// bRtsFlowControl, or bDtrFlowControl.
+			// The maximum number of bytes allowed is calculated by subtracting 
+			// this value from the size, in bytes, of the input buffer. 
+			long					usXoffLimit;
+			// Value of the XON character for both transmission and reception
+			BYTE					byXonChar;
+			// Value of the XOFF character for both transmission and reception. 
+			BYTE					byXoffChar;
+			// not used : Value of the character used to replace bytes received with a parity error. 
+			BYTE					byErrorChar ;
+			//  not used :Value of the character used to signal the end of data. 
+			BYTE					byEofChar ;
+			// not used : Value of the character used to signal an event. 
+			BYTE					byEvtChar ;
+
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBPARAMCANAL, *PDEVIODBPARAMCANAL;
+
+		typedef struct _structCarte
+		{
+			BSTR pszNom ;
+			BSTR pszAdresse;
+			BSTR pszParameter ;
+			long usType;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBCARTE, *PDEVIODBCARTE;
+
+
+		typedef struct _structCanal
+		{
+			BSTR pszNom ;
+			BSTR pszArg ;
+			BSTR pszParameter ;
+			BSTR pszAdresse;
+			long lNumCarte;
+			long lNumParamCanal;
+			long lNumInterfCanal;
+			BOOL  bEcran;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+			long TabIDEI[8];
+			BSTR pszParam1;
+			BSTR pszParam2;
+			BSTR pszParam3;
+			BSTR pszParam4;
+			BSTR pszParam5;
+			BSTR pszParam6;
+			BSTR pszParam7;
+			BSTR pszParam8;
+
+		}DEVIODBCANAL, *PDEVIODBCANAL;
+
+		typedef struct _structInterfEq
+		{
+			BSTR pszNom ;
+			BSTR pszFichier ;
+			BSTR pszArguments ;
+			BSTR pszAdresse ;
+			long  usNbMaxService;
+			long  usNbMaxTentative;
+			long  lTimeOut;
+			BOOL  bEcran;
+			long  lNumCarte;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBINTERFEQ, *PDEVIODBINTERFEQ;
+
+		typedef struct _structEq
+		{
+			BSTR pszNom ;
+			//BSTR pszAdresseTel ;
+			BSTR pszAdresseTel[8];
+			BSTR pszAdresse ;
+			BSTR pszParameter ;
+			long  lNumInterfEq;
+			long  lNumParamCanal[8];
+			long  lNumCanal[8];
+			long  usType;
+			long  usNbMaxTentative;
+			long  lTimeOut;
+			BOOL  bEcran;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			BOOL bConnectPhysique;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBEQ, *PDEVIODBEQ;
+
+		typedef struct _structBloc
+		{
+
+			BSTR pszNom ;
+			BSTR pszAdresse ;
+			BSTR pszParam ;
+			long  lNumEq;
+			long  lNumBloc;
+			long  usIOType;
+			BOOL  bElt1;
+			long  lNbElts;
+			long   usType;
+			long  lNumDonnees;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lPeriode;
+			long lHandle;
+			BSTR pszDescription ;
+			BOOL	bSuppElt;			
+		}DEVIODBBLOC, *PDEVIODBBLOC;
+		
+
+		typedef struct _structElementBloc
+		{
+			long	lObjectType ;
+			long	lObjectNumber ;
+		} DEVIODBBLOCELEMENT, *PDEVIODBBLOCELEMENT;
+
+		typedef struct _structDonnees
+		{
+			BSTR pszNom ;
+			BSTR pszAdresse ;
+			BSTR pszParam ;
+			long  lNumEq;
+			long  lNumBloc;
+			long  usIOType;
+			long   usType;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			double dDelta;
+			short shDemFroid;
+			double dValDem;
+			BOOL bRoutage;
+			long lPeriode;
+			long usNbElt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBDONNEES, *PDEVIODBDONNEES;
+
+		typedef struct _structVarLog
+		{
+			BSTR pszNom ;
+			BSTR pszEquationBin ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+			long  lNumEq;
+
+		}DEVIODBVARLOG, *PDEVIODBVARLOG;
+
+		typedef struct _structVarAlarm
+		{
+			BSTR pszNom ;
+			BSTR pszEquationBin ;
+			BOOL bOpc;
+			BOOL bDDE;
+			BOOL bArchive;
+			BOOL bSNMP;
+			long usEvt;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+			long lNumEq;
+
+			int usSourceType;
+			long usSourceID;
+			long ulSourceHandle;
+			short shOnStateAlarm;
+			BOOL bPulseFront;
+			BOOL bPulseBack;
+			short shAcknowledgement; 
+			short shEndIntervention;
+			short shSignInferior;
+			double dValueInferior;
+			long ulHandleInferior;
+			short shSignSuperior;
+			double dValueSuperior;
+			long ulHandleSuperior;
+			int usLogicalOperator;
+			int usMaskType;
+			long usMaskID;
+			long ulMaskHandle;
+			long ulDelayAlarmActivation;
+			long ulDelayAlarmDeactivation;
+			BSTR achAlarmMessageActive;
+			BSTR achAlarmMessageUnactive;
+			} DEVIODBVARALARM, *PDEVIODBVARALARM;
+
+		typedef struct _structVarPhy
+		{
+			BSTR pszNom ;
+			BSTR pszEquationBin ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			double dDelta;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+			long  lNumEq;
+
+		}DEVIODBVARPHY, *PDEVIODBVARPHY;
+
+		typedef struct _structVarCpt
+		{
+			BSTR pszNom ;
+			BSTR pszEquationBin ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			double adDelta[9];
+			short shDemFroid;
+			double adValDem[9];
+			long lHandle;
+			BSTR pszDescription ;
+			long  lNumEq;
+
+		}DEVIODBVARCPT, *PDEVIODBVARCPT;
+
+		typedef struct _structVarChrono
+		{
+			BSTR pszNom ;
+			BSTR pszEquationStartBin ;
+			BSTR pszEquationStopBin;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			double adDelta[9];
+			short shDemFroid;
+			double adValDem[9];
+			long lHandle;
+			BSTR pszDescription ;
+			long  lNumEq;
+
+		}DEVIODBVARCHRONO, *PDEVIODBVARCHRONO;
+
+		typedef struct _structFichier
+		{
+			BSTR pszNom ;
+			BSTR pszFichierSource ;
+			BSTR pszFichierEq;
+			BSTR pszAdresse ;
+			BSTR pszParam ;
+			long  lNumEq;
+			long  lNumBloc;
+			long  usIOType;
+			long lPeriode;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			BOOL bRoutage;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBFICHIER, *PDEVIODBFICHIER;
+
+		typedef struct _structDatation
+		{
+			BSTR pszNom ;
+			BSTR pszAdrJour ;
+			BSTR pszAdrMois ;
+			BSTR pszAdrAnnee ;
+			BSTR pszAdrHeure ;
+			BSTR pszAdrMinute ;
+			BSTR pszAdrSeconde;
+			BSTR pszAdrNumJour;
+			BSTR pszAdrNumSemaine ;
+			BSTR pszParam ;
+			long  lNumEq;
+			long  lNumBloc;
+			long  usIOType;
+			long lPeriode;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			BOOL bRoutage;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBDATATION, *PDEVIODBDATATION;
+
+		typedef struct _structHisto
+		{
+			BSTR pszNom ;
+			BSTR pszDossier;
+			BSTR pszAdresse ;
+			BSTR pszParam ;
+			long  lNumEq;
+			long  lNumBloc;
+			long usIOType;
+			long lPeriode;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long  usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBHISTO, *PDEVIODBHISTO;
+
+		typedef struct _structTache
+		{
+			BSTR pszNom ;
+			BSTR pszFichier;
+			BSTR pszArg;
+			BSTR pszChExe;
+			long  usType;
+			BOOL bSynchrone;
+			BOOL bPeriode;
+			long  lAnneeDeb;
+			long  lAnneeFin;
+			long  lMoisDeb;
+			long  lMoisFin;
+			long  lJourDeb;
+			long  lJourFin;
+			long  lHeureDeb;
+			long  lHeureFin;
+			long  lMinuteDeb;
+			long  lMinuteFin;
+			long  lSecondeDeb;
+			long  lSecondeFin;
+			long  lJourSemDeb;
+			long  lJourSemFin;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			long lHandle;
+			BSTR pszDescription ;
+			long lIDEntiteAcq;
+			long	usTypeEntiteAcq;
+			long	ucTimeZone;
+
+		}DEVIODBTACHE, *PDEVIODBTACHE;
+
+		typedef struct _structScript
+		{
+			BSTR pszNom ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			int usEvt;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBSCRIPT, *PDEVIODBSCRIPT;
+
+		typedef struct _structContext
+		{
+			BSTR pszNom ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+			long lTpsAmont;
+			long lTpsAval;
+			long lIdTrigger;
+			long	 usTypeTrigger;
+
+		}DEVIODBCONTEXT, *PDEVIODBCONTEXT;
+
+		typedef struct _structUF
+		{
+			BSTR pszNom ;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			long usEvt;
+			short shDemFroid;
+			double dValDem;
+			long lHandle;
+			BSTR pszDescription ;
+			long  lNumEq;
+
+		}DEVIODBUF, *PDEVIODBUF;
+
+		typedef struct _structInterpolation
+		{
+			BSTR pszNom ;
+			long usNumType;
+			BOOL  bElt1;
+			long  lNbElts;
+			double dValX;
+			double dValY;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			int usEvt;
+			long lPeriode;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBINTERPOLATION, *PDEVIODBINTERPOLATION;
+
+
+		typedef struct _structAbaque
+		{
+			BSTR pszNom ;
+			long	usNumType;
+			BOOL  bElt1;
+			long  lNbElts;
+			long  lNumObjet;
+			BSTR pszNomObjet;
+			double dCoeff;
+			BOOL  bOpc;
+			BOOL  bDDE;
+			BOOL  bArchive;
+			BOOL  bSNMP;
+			int usEvt;
+			long lPeriode;
+			long lHandle;
+			BSTR pszDescription ;
+
+		}DEVIODBABAQUE, *PDEVIODBABAQUE;
+
+		typedef struct _structRoutage
+		{
+			long lSource;
+			int  usTypeSource;
+			long lDesti;
+			int  usTypeDesti;
+
+		}DEVIODBLINK, *PDEVIODBLINK;
+
+		typedef struct _structConnect
+		{
+			long lSource;
+			int  usTypeSource;
+			long lDesti;
+			int  usTypeDesti;
+			int	 usMaxRetry;
+			long lInterval;
+		}DEVIODBCONNECTION, *PDEVIODBCONNECTION;
+
+		typedef struct _structDico
+		{
+			long lHandle;
+			BSTR pszNom ;
+			long  usType;
+			long  lNumType;
+
+			BSTR pszEquipment;
+			BSTR pszBlock;
+
+		}DEVIODBDICO, *PDEVIODBDICO;
+
+		typedef struct _structSnmp
+		{
+			long	lNumType;
+			int		usType;
+			BSTR	pszMnemo;
+			BSTR	pszDesc;
+			BSTR pszAddress ;
+			BOOL    bAdrBase;
+
+		}DEVIODBSNMP, *PDEVIODBSNMP;
+
+		typedef struct 
+		{
+			BSTR pszPathExe ;
+
+		}DEVIODBDEMARRET,*PDEVIODBDEMARRET;
+
+		typedef struct 
+		{
+			long lHisto;
+			int  usTypeDonnee;
+			long lDonnee;
+			BSTR pszAdrBloc;
+			BSTR pszAdrDonnee;
+
+		}DEVIODBLINKHISTO,*PDEVIODBLINKHISTO;
+
+		typedef struct 
+		{
+			BSTR pszDescription ;
+
+		}DEVIODBDESCRIPTION,*PDEVIODBDESCRIPTION;
+
+		typedef struct _S_GROUP_VB
+		{
+			BSTR Name;
+			long lUpdateRate;
+		} S_OPC_GROUP;
+
+		typedef struct _S_ITEM_VB
+		{
+			BSTR Name;
+		} S_OPC_ITEM;
+
+		// Now define the module that will "declare" your C functions.
+		[
+		 helpstring("Fonction exporter de la DLL DevIODB"),
+		 version(1.0),
+		 dllname("deviodb.dll")
+		]
+		module MyDllFunctions
+		{
+			[
+			helpstring("Creation du tableau de donnees"),
+			entry("DevIODBVBCreateTabMemDonnees")
+			]
+			USHORT __stdcall DevIODBVBCreateTabMemDonnees([in, out] PDEVIODBDICO stDico, boolean bPremier);
+
+			[
+			helpstring("Creation du fichier Pseudo Script"),
+			entry("DevIODBVBCreateScriptPseudo")
+			]
+ 			USHORT __stdcall DevIODBVBCreateScriptPseudo([in, out] LPSTR pszNomFicScript);
+
+			[
+			helpstring("Création Script"),
+			entry("DevIODBVBCreateScript")
+			]
+			USHORT __stdcall DevIODBVBCreateScript([in, out] PDEVIODBSCRIPT stScript);
+
+			[
+			helpstring("Création Interpolation"),
+			entry("DevIODBVBCreateInterpolation")
+			]
+			USHORT __stdcall DevIODBVBCreateInterpolation([in, out] PDEVIODBINTERPOLATION stInterpolation);
+
+			[
+			helpstring("Création Abaque"),
+			entry("DevIODBVBCreateAbaque")
+			]
+			USHORT __stdcall DevIODBVBCreateAbaque([in, out] PDEVIODBABAQUE stAbaque);
+
+			[
+			helpstring("Initialisation de la configuration"),
+			entry("DevIODBVBTRInitConfiguration")
+			]
+			long __stdcall DevIODBVBTRInitConfiguration([in, out] LPSTR pszRepConf);
+
+			[
+			helpstring("Debut du prog DevioStudio"),
+			entry("DevIODBVBTRDebutProg")
+			]
+			BOOL __stdcall DevIODBVBTRDebutProg([in, out] PDEVIODBDEMARRET stDem);
+
+			[
+			helpstring("Fin du prog DevioStudio"),
+			entry("DevIODBVBTRFinProg")
+			]
+			BOOL __stdcall DevIODBVBTRFinProg();
+
+			[
+			helpstring("Création Interf Canal"),
+			entry("DevIODBVBTRCreateInterfCanal")
+			]
+			long __stdcall DevIODBVBTRCreateInterfCanal(long lIndice,long lNbEnreg,PDEVIODBINTERFCANAL stInterfCanal, boolean bRun);
+
+			[
+			helpstring("Création Param Canal"),
+			entry("DevIODBVBTRCreateParamCanal")
+			]
+			long __stdcall DevIODBVBTRCreateParamCanal(long lIndice,long lNbEnreg,PDEVIODBPARAMCANAL stParamCanal, boolean bRun);
+
+			[
+			helpstring("Création Carte"),
+			entry("DevIODBVBTRCreateCarte")
+			]
+			long __stdcall DevIODBVBTRCreateCarte(long lIndice,long lNbEnreg, PDEVIODBCARTE stCarte, boolean bRun);
+
+			[
+			helpstring("Création Canal"),
+			entry("DevIODBVBTRCreateCanal")
+			]
+			long __stdcall DevIODBVBTRCreateCanal(long lIndice,long lNbEnreg, PDEVIODBCANAL stCanal, boolean bRun);
+
+			[
+			helpstring("Création Interf Eq"),
+			entry("DevIODBVBTRCreateInterfEq")
+			]
+			long __stdcall DevIODBVBTRCreateInterfEq(long lIndice,long lNbEnreg,PDEVIODBINTERFEQ stInterfEq, boolean bRun);
+
+			[
+			helpstring("Création Eq"),
+			entry("DevIODBVBTRCreateEq")
+			]
+			long __stdcall DevIODBVBTRCreateEq(long lIndice,long lNbEnreg,PDEVIODBEQ stEq, boolean bRun);
+
+			[
+			helpstring("DevIODBVBTRCreateBlocSingle"),
+			entry("DevIODBVBTRCreateBlocSingle")
+			]
+			long __stdcall DevIODBVBTRCreateBlocSingle( long lNumTypeBloc, [in, out] PDEVIODBBLOC stBloc, long lNbElt, PDEVIODBBLOCELEMENT stElement );
+
+			[
+			helpstring("Création Donnees"),
+			entry("DevIODBVBTRCreateDonnees")
+			]
+			long __stdcall DevIODBVBTRCreateDonnees(long lIndice, long lNbEnreg,PDEVIODBDONNEES stDonnees, boolean bRun);
+
+			[
+			helpstring("Création Var Logiques"),
+			entry("DevIODBVBTRCreateVarLog")
+			]
+			long __stdcall DevIODBVBTRCreateVarLog( long lIndice, long lNbEnreg, PDEVIODBVARLOG sVB );
+
+			[
+			helpstring("Création Var Alarmes"),
+			entry("DevIODBVBTRCreateVarAlarm")
+			]
+			long __stdcall DevIODBVBTRCreateVarAlarm( long lIndice, long lNbEnreg, PDEVIODBVARALARM sVB );
+
+			[
+			helpstring("Création Var Physiques"),
+			entry("DevIODBVBTRCreateVarPhy")
+			]
+			long __stdcall DevIODBVBTRCreateVarPhy(long lIndice, long lNbEnreg, PDEVIODBVARPHY stVarPhy);
+
+			[
+			helpstring("Création Var Compteurs"),
+			entry("DevIODBVBTRCreateVarCpt")
+			]
+			long __stdcall DevIODBVBTRCreateVarCpt(long lIndice, long lNbEnreg,  PDEVIODBVARCPT stVarCpt);
+
+			[
+			helpstring("Création Var Chronos"),
+			entry("DevIODBVBTRCreateVarChrono")
+			]
+			long __stdcall DevIODBVBTRCreateVarChrono(long lIndice, long lNbEnreg,  PDEVIODBVARCHRONO stVarChrono);
+
+			[
+			helpstring("Création Fichier"),
+			entry("DevIODBVBTRCreateFichier")
+			]
+			long __stdcall DevIODBVBTRCreateFichier(long lIndice, long lNbEnreg,  PDEVIODBFICHIER stFichier, boolean bRun);
+
+			[
+			helpstring("Création Datation"),
+			entry("DevIODBVBTRCreateDatation")
+			]
+			long __stdcall DevIODBVBTRCreateDatation(long lIndice, long lNbEnreg,   PDEVIODBDATATION stDatation, boolean bRun);
+
+			[
+			helpstring("Création Histo"),
+			entry("DevIODBVBTRCreateHisto")
+			]
+			long __stdcall DevIODBVBTRCreateHisto(long lIndice, long lNbEnreg, PDEVIODBHISTO stHisto, boolean bRun);
+
+			[
+			helpstring("Création Routage"),
+			entry("DevIODBVBTRCreateRoutage")
+			]
+			long __stdcall DevIODBVBTRCreateRoutage(long lIndice,[in, out] PDEVIODBLINK stRoutage);
+
+			[
+			helpstring("Création Inhibition"),
+			entry("DevIODBVBTRCreateInhibe")
+			]
+			long __stdcall DevIODBVBTRCreateInhibe(long lIndice,[in, out] PDEVIODBLINK stInhibe);
+
+			[
+			helpstring("Création lnk context"),
+			entry("DevIODBVBTRCreateLnkContext")
+			]
+			long __stdcall DevIODBVBTRCreateLnkContext(long lIndice,[in, out] PDEVIODBLINK stInhibe);
+
+			[
+			helpstring("Création Dico"),
+			entry("DevIODBVBTRCreateDico")
+			]
+			long __stdcall DevIODBVBTRCreateDico(long lIndice, long lNbEnreg,PDEVIODBDICO stDico);
+
+			[
+			helpstring("Creation du tableau de donnees"),
+			entry("DevIODBVBTRCreateTabMemDonnees")
+			]
+			long __stdcall DevIODBVBTRCreateTabMemDonnees();
+
+			[
+			helpstring("Creation du fichier de donnees pour cmpl"),
+			entry("DevIODBVBTRCreateTabFicDonnees")
+			]
+			long __stdcall DevIODBVBTRCreateTabFicDonnees([in, out] PDEVIODBDICO stDico, 
+																		boolean bPremier,
+																		[in, out] LPSTR pszFic);
+			[
+			helpstring("Modification du fichier de donnees pour cmpl"),
+			entry("DevIODBVBTRModifTabFicDonnees")
+			]
+			long __stdcall DevIODBVBTRModifTabFicDonnees([in, out] LPSTR pszMnemoOld, 
+														 [in, out] LPSTR pszMnemoNew,
+														 int iTypeDonnees,
+														 [in, out] LPSTR pszFic);
+
+			[
+			helpstring("Modification du fichier de nom eq pour cmpl"),
+			entry("DevIODBVBTRModifTabFicEqDonnees")
+			]
+			long __stdcall DevIODBVBTRModifTabFicEqDonnees([in, out] LPSTR pszMnemoOld, 
+														 [in, out] LPSTR pszMnemoNew,
+														 [in, out] LPSTR pszFic);
+
+			[
+			helpstring("Suppression du tableau de donnees"),
+			entry("DevIODBVBTRDeleteTabMemDonnees")
+			]
+			void __stdcall DevIODBVBTRDeleteTabMemDonnees();
+
+			[
+			helpstring("Verif de la chaine formule"),
+			entry("DevIODBVBTRVerifFormule")
+			]
+ 			long __stdcall DevIODBVBTRVerifFormule([in, out] LPSTR pszFormule);
+
+			[
+			helpstring("Creation du fichier Pseudo"),
+			entry("DevIODBVBTRCreateVarFicPseudo")
+			]
+ 			long __stdcall DevIODBVBTRCreateVarFicPseudo([in, out] LPSTR pszNomVar,
+														[in, out] LPSTR pszEquation1,
+														[in, out] LPSTR pszEquation2,
+														[in, out] LPSTR pszCheminFic,
+														[in]BOOL bDeuxEquations);
+
+			[
+			helpstring("GetVersionAPI"),
+			entry("DevIODBVBTRGetVersion")
+			]
+ 			long __stdcall DevIODBVBTRGetVersion([in, out] int * piVersion);
+
+			[
+			helpstring("GetRevisionAPI"),
+			entry("DevIODBVBTRGetRevision")
+			]
+ 			long __stdcall DevIODBVBTRGetRevision([in, out] int * piRevision );
+
+			[
+			helpstring("GetIDAPI"),
+			entry("DevIODBVBTRGetIDAPI")
+			]
+ 			long __stdcall DevIODBVBTRGetIDAPI([in, out] LPSTR pszID, [in, out] LPSTR pszPack);
+
+			[
+			helpstring("Création Taches"),
+			entry("DevIODBVBTRCreateTaches")
+			]
+			long __stdcall DevIODBVBTRCreateTaches(long lIndice,long lNbEnreg,PDEVIODBTACHE stTaches);
+
+			[
+			helpstring("Création UF"),
+			entry("DevIODBVBTRCreateUF")
+			]
+			long __stdcall DevIODBVBTRCreateUF(long lIndice,long lNbEnreg,PDEVIODBUF stUF);
+
+			[
+			helpstring("Création lien UF"),
+			entry("DevIODBVBTRCreateLnkUF")
+			]
+			long __stdcall DevIODBVBTRCreateLnkUF(long lIndice,[in, out] PDEVIODBLINK stLnkUF);
+
+			[
+			helpstring("Création lien Tache"),
+			entry("DevIODBVBTRCreateLnkTask")
+			]
+
+			long __stdcall DevIODBVBTRCreateLnkTask(long lIndice,[in, out] PDEVIODBLINK stLnkTask);
+			[
+			helpstring("Création Context"),
+			entry("DevIODBVBTRCreateContext")
+			]
+			long __stdcall DevIODBVBTRCreateContext(long lIndice,long lNbEnreg,PDEVIODBCONTEXT stCotext);
+
+			[
+			helpstring("Création Fichier SNMP"),
+			entry("DevIODBVBTRCreateFicSnmp")
+			]
+			long __stdcall DevIODBVBTRCreateFicSnmp(long lIndice,[in, out] PDEVIODBSNMP stSnmp);
+
+			[
+			helpstring("Création liens Historiques"),
+			entry("DevIODBVBTRCreateLnkHisto")
+			]
+			long __stdcall DevIODBVBTRCreateLnkHisto( long lNumber, [in, out] PDEVIODBLINKHISTO sLinkVB );
+
+			[
+			helpstring("Création liens Connexions"),
+			entry("DevIODBVBTRCreateConnection")
+			]
+			long __stdcall DevIODBVBTRCreateConnection( long lNumber, [in, out] PDEVIODBCONNECTION sLinkVB );
+
+			[
+			helpstring("Création liens Acquisitions"),
+			entry("DevIODBVBTRCreateAcquisition")
+			]
+			long __stdcall DevIODBVBTRCreateAcquisition( long lNumber, [in, out] PDEVIODBLINK stAcquisition );
+
+			[
+			helpstring("Création Description"),
+			entry("DevIODBVBTRCreateDescription")
+			]
+			long __stdcall DevIODBVBTRCreateDescription(long lIndice, long lNbEnreg,PDEVIODBDESCRIPTION stDescription);
+
+			[
+			helpstring("DevioSOClientHeadVB"),
+			entry("DevioSOClientHeadVB")
+			]
+			long __stdcall DevioSOClientHeadVB( LPSTR pszFolder );
+
+			[
+			helpstring("DevioSOClientEndVB"),
+			entry("DevioSOClientEndVB")
+			]
+			long __stdcall DevioSOClientEndVB( LPSTR pszFolder, long lNbGroup );
+
+			[
+			helpstring("DevioSOClientGroupVB"),
+			entry("DevioSOClientGroupVB")
+			]
+			long __stdcall DevioSOClientGroupVB( LPSTR pszFolder, long lNbItem, S_OPC_GROUP *sGroupVB, S_OPC_ITEM *sItemVB );
+
+			[
+			helpstring("DevioDBVBRecoveryIndexes"),
+			entry("DevioDBVBRecoveryIndexes")
+			]
+			long __stdcall DevioDBVBRecoveryIndexes();
+
+			[
+			helpstring("DevioDBVBDeleteFilesPartial"),
+			entry("DevioDBVBDeleteFilesPartial")
+			]
+			long __stdcall DevioDBVBDeleteFilesPartial();
+
+		} // End of Module
+
+	}; // End of Library
+
+

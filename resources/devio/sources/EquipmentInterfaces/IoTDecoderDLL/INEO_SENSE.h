@@ -1,0 +1,26 @@
+#include "CommonAdr.h"
+#define ADD_RESS_SEPARATOR	"_"
+
+//Model = suffix Bloc
+#define MODEL_INS_ACS_SWITCH	"INS-ACS-SWITCH"
+
+//Periodic Data INS_ACS_SWITCH
+#define ADD_SRC_MANAGED				"SRC-MANAGED"		
+#define ADD_SRC_CONF				"SRC-CONF"	
+#define ADD_EVT_SRC					"EVT-SRC"		
+#define ADD_EVT_SRC_CONF			"EVT-SRC-CONF"
+#define ADD_SWITCH_STATE			"SWITCH-STATE"	
+#define ADD_ACTIVE_STATE_COUNTER	"ACTIVE-STATE-COUNTER"	
+#define ADD_INACTIVE_STATE_COUNTER	"INACTIVE-STATE-COUNTER"	
+#define ADD_TEMP					"TEMP"
+#define ADD_HUM						"HUM"
+#define ADD_INS_LOW_HUM				"LOW-HUM"
+#define ADD_INS_HIGH_HUM			"HIGH-HUM"
+#define ADD_INS_LOW_TEMP			"LOW-TEMP"
+#define ADD_INS_HIGH_TEMP			"HIGH-TEMP"
+#define ADD_MEMS_ERROR				"MEMS-ERROR"	
+#define ADD_MEMS_REFERENCE			"MEMS-REFERENCE"	
+
+// Common Data
+#define ADD_KIND			"KIND"
+#define ADD_BATTERY_LEVEL	"BATTERY"

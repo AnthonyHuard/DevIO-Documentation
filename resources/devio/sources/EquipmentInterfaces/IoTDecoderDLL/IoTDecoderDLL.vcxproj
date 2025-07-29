@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{68CDD61E-9C31-42AD-9432-3BBE230088F3}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>IoTDecoderDLL</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CLRSupport>false</CLRSupport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>..\..\..\bin\$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>$(PlatformTarget)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>CRYPTOPP_IMPORTS;WIN32;_DEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\Cryptopp-8.2.0;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\Cryptopp-8.2.0\Win32\DLL_Output\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;DevioKit.lib;devioapi.lib;cryptopp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\..\lib\$(PlatformTarget)\$(Configuration)\$(ProjectName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\..\lib\$(PlatformTarget)\$(Configuration)\$(ProjectName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;CRYPTOPP_IMPORTS;_DEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\Cryptopp-8.2.0;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\Cryptopp-8.2.0\x64\DLL_Output\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;DevioKit.lib;devioapi.lib;cryptopp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>CRYPTOPP_IMPORTS;WIN32;NDEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\Cryptopp-8.2.0;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\Cryptopp-8.2.0\Win32\DLL_Output\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\..\lib\$(PlatformTarget)\$(Configuration)\$(ProjectName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalDependencies>servnt.lib;DevioKit.lib;devioapi.lib;cryptopp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BrowseInformation>true</BrowseInformation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;devioapi.lib;DevioKit.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>..\..\..\lib\$(PlatformTarget)\$(Configuration)\$(ProjectName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+    <Bscmake>
+      <PreserveSbr>true</PreserveSbr>
+    </Bscmake>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;CRYPTOPP_IMPORTS;NDEBUG;_WINDOWS;_USRDLL;IOTDECODERDLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;_SCL_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\..\..\vendors\Cryptopp-8.2.0;..\..\..\..\vendors\json_spirit_v4.08\json_spirit;..\..\..\..\vendors\boost;..\..\..\include;..\..\..\..\apiric\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\..\..\..\vendors\boost\lib32-msvc-14.2\$(PlatformTarget);..\..\..\..\apiric\lib\$(PlatformTarget)\$(Configuration);..\..\..\lib\$(PlatformTarget)\$(Configuration);..\..\..\..\vendors\Cryptopp-8.2.0\x64\DLL_Output\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>servnt.lib;DevioKit.lib;devioapi.lib;cryptopp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DecoderACS_Switch.cpp" />
+    <ClCompile Include="DecoderAdeunis.cpp" />
+    <ClCompile Include="DecoderASCOEL.cpp" />
+    <ClCompile Include="DecoderATIM_ACW_DA.cpp" />
+    <ClCompile Include="DecoderATIM_ACW_v3.cpp" />
+    <ClCompile Include="DecoderATIM_ACW_RS.cpp" />
+    <ClCompile Include="DecoderATIM_ACW_TMi.cpp" />
+    <ClCompile Include="DecoderATIM_ACW_v2.cpp" />
+    <ClCompile Include="DecoderConnit_LiveYellowTIC.cpp" />
+    <ClCompile Include="DecoderElsys.cpp" />
+    <ClCompile Include="DecoderEnless.cpp" />
+    <ClCompile Include="DecoderConnit_Pulse.cpp" />
+    <ClCompile Include="DecoderConnit_TH.cpp" />
+    <ClCompile Include="DecoderConnit_TIC.cpp" />
+    <ClCompile Include="DecoderEnlessLoRaWAN.cpp" />
+    <ClCompile Include="DecoderEvvos.cpp" />
+    <ClCompile Include="DecoderEWATTCH_AMB.cpp" />
+    <ClCompile Include="DecoderEXEM.cpp" />
+    <ClCompile Include="DecoderEXEM_v2.cpp" />
+    <ClCompile Include="DecoderFactory.cpp" />
+    <ClCompile Include="DecoderGESOP.cpp" />
+    <ClCompile Include="DecoderHRLc_G3_LoRaWAN.cpp" />
+    <ClCompile Include="DecoderHRLc_G3_Sigfox.cpp" />
+    <ClCompile Include="DecoderKamstrup.cpp" />
+    <ClCompile Include="DecoderMCF.cpp" />
+    <ClCompile Include="DecoderMClimate.cpp" />
+    <ClCompile Include="DecoderMbusDiehl.cpp" />
+    <ClCompile Include="DecoderNexelec.cpp" />
+    <ClCompile Include="DecoderNKE.cpp" />
+    <ClCompile Include="DecoderSecBox.cpp" />
+    <ClCompile Include="DecoderSOFREL_IoT_SENSOR.cpp" />
+    <ClCompile Include="DecoderSTREGA.cpp" />
+    <ClCompile Include="DecoderSmilioAction.cpp" />
+    <ClCompile Include="DecoderUnaBell.cpp" />
+    <ClCompile Include="DecoderJSON.cpp" />
+    <ClCompile Include="DownlinkEncoder.cpp" />
+    <ClCompile Include="IDecoder.cpp" />
+    <ClCompile Include="DecoderSENSUS.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ADEUNIS.h" />
+    <ClInclude Include="ASCOEL.h" />
+    <ClInclude Include="CommonAdr.h" />
+    <ClInclude Include="CommonMessage.h" />
+    <ClInclude Include="DecoderACS_Switch.h" />
+    <ClInclude Include="DecoderAdeunis.h" />
+    <ClInclude Include="DecoderASCOEL.h" />
+    <ClInclude Include="DecoderATIM_ACW_DA.h" />
+    <ClInclude Include="DecoderATIM_ACW_v3.h" />
+    <ClInclude Include="DecoderATIM_ACW_RS.h" />
+    <ClInclude Include="DecoderATIM_ACW_TMi.h" />
+    <ClInclude Include="DecoderATIM_ACW_v2.h" />
+    <ClInclude Include="DecoderConnit_LiveYellowTIC.h" />
+    <ClInclude Include="DecoderElsys.h" />
+    <ClInclude Include="DecoderEnless.h" />
+    <ClInclude Include="DecoderConnit_Pulse.h" />
+    <ClInclude Include="DecoderConnit_TH.h" />
+    <ClInclude Include="DecoderConnit_TIC.h" />
+    <ClInclude Include="DecoderEnlessLoRaWAN.h" />
+    <ClInclude Include="DecoderEvvos.h" />
+    <ClInclude Include="DecoderEWATTCH_AMB.h" />
+    <ClInclude Include="DecoderEXEM.h" />
+    <ClInclude Include="DecoderEXEM_v2.h" />
+    <ClInclude Include="DecoderFactory.h" />
+    <ClInclude Include="DecoderGESOP.h" />
+    <ClInclude Include="DecoderHRLc_G3_LoRaWAN.h" />
+    <ClInclude Include="DecoderHRLc_G3_Sigfox.h" />
+    <ClInclude Include="DecoderKamstrup.h" />
+    <ClInclude Include="DecoderMCF.h" />
+    <ClInclude Include="DecoderMClimate.h" />
+    <ClInclude Include="DecoderMbusDiehl.h" />
+    <ClInclude Include="DecoderNexelec.h" />
+    <ClInclude Include="DecoderNKE.h" />
+    <ClInclude Include="DecoderSecBox.h" />
+    <ClInclude Include="DecoderSENSUS.h" />
+    <ClInclude Include="DecoderSOFREL_IoT_SENSOR.h" />
+    <ClInclude Include="DecoderSTREGA.h" />
+    <ClInclude Include="DecoderSmilioAction.h" />
+    <ClInclude Include="DecoderUnaBell.h" />
+    <ClInclude Include="DecoderJSON.h" />
+    <ClInclude Include="DIEHL.h" />
+    <ClInclude Include="DownlinkEncoder.h" />
+    <ClInclude Include="ELSYS.h" />
+    <ClInclude Include="ENLESS.h" />
+    <ClInclude Include="ENLESS_LoRaWAN.h" />
+    <ClInclude Include="EVVOS.h" />
+    <ClInclude Include="EWATTCH.h" />
+    <ClInclude Include="EXEM.h" />
+    <ClInclude Include="GESOP.h" />
+    <ClInclude Include="IDecoder.h" />
+    <ClInclude Include="Connit.h" />
+    <ClInclude Include="ATIM.h" />
+    <ClInclude Include="IInterface.h" />
+    <ClInclude Include="INEO_SENSE.h" />
+    <ClInclude Include="JSON.h" />
+    <ClInclude Include="Kamstrup.h" />
+    <ClInclude Include="MCF.h" />
+    <ClInclude Include="MClimate.h" />
+    <ClInclude Include="Nexelec.h" />
+    <ClInclude Include="NKE.h" />
+    <ClInclude Include="SECBOX.h" />
+    <ClInclude Include="SENSUS.h" />
+    <ClInclude Include="SOFREL.h" />
+    <ClInclude Include="STREGA.h" />
+    <ClInclude Include="Skiply.h" />
+    <ClInclude Include="UnaBell.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ApiRessourcesKit\DevioKit.vcxproj">
+      <Project>{8c6efd7c-aa18-402f-bbc3-eb3c0b6e047f}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

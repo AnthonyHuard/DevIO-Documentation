@@ -1,0 +1,4 @@
+    LIBRARY DEVIOIMPORTDVO
+      DESCRIPTION 'Technilog Interface C VB'
+      EXPORTS
+		VBDevioImportDvoMain

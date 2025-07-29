@@ -1,0 +1,119 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+###############################################################################
+
+Project: "CltOpc"=..\..\apiopcclient\cltopc.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevIOIEOPCClient_IHM"=.\DevIOIEOPCClient_IHM.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEOPCClient_IHM_DLL
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEOPCClient_IHM_FR
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEOPCClient_IHM_UK
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevIOIEOPCClient_IHM_DLL"=.\DevIOIEOPCClient_IHM\DevIOIEOPCClient_IHM_DLL.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name CltOpc
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEOPCClient_IHM_DLLTlb
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DevIOIEOPCClient_IHM_DLLTlb"=.\DEVIOIEOPCCLIENT_IHM\DevIOIEOPCClient_IHM_DLLTlb.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevIOIEOPCClient_IHM_FR"=.\DevIOIEOPCClient_FR\DevIOIEOPCClient_IHM_FR.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DevIOIEOPCClient_IHM_UK"=.\DevIOIEOPCClient_UK\DevIOIEOPCClient_IHM_UK.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "all"=..\..\..\..\BuildTools\all.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DevIOIEOPCClient_IHM
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################
+

@@ -1,0 +1,101 @@
+[ uuid(d3d7d860-c15a-11d0-a0cb-00a0244ce687),
+  version(1.0),
+  pointer_default(unique)
+]
+interface SINCOMHOST
+{
+
+const long maxWPCLen = 6;
+const long maxMPos = 3;
+
+long R_MACHINE_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long MachineMode,
+	[in] long MachineStatus,
+	[in, string] unsigned char* pszNCProgramm,
+	[in] long ClampCubeSide,
+	[in] long DockPos[maxMPos],
+	[in] long DockPosStatus[maxMPos],
+	[in] unsigned char pszWPC[maxMPos][maxWPCLen],
+	[in] long WPCStatus[maxMPos],
+	[in] long ResInt1,
+	[in] long ResInt2,
+	[in, string] unsigned char* pszResByte );
+
+const long maxTPos = 2;
+
+long R_TPS_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long MachineMode,
+	[in] long MachineStatus,
+	[in] long TpOStatus,
+	[in] long DockPos[maxTPos],
+	[in] long DockPosStatus[maxTPos],
+	[in] unsigned char pszWPC[maxTPos][maxWPCLen],
+	[in] long ResInt1,
+	[in] long ResInt2,
+	[in, string] unsigned char* pszResByte );
+
+
+const long maxAlarms = 10;
+
+long R_REPORT_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long Typ,
+	[in] long Number[maxAlarms],
+	[in] long Time[maxAlarms],
+	[in] char Flag[maxAlarms],
+	[in] long ResInt1,
+	[in] long ResInt2,
+	[in, string] unsigned char* pszResByte );
+
+long R_MESSAGE_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in, string] unsigned char* pszMessage,
+	[in] long ResInt1,
+	[in] long ResInt2,
+	[in, string] unsigned char* pszResByte );
+
+long T_DATA_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long SFkt,
+	[in, string] unsigned char* pszName1,
+	[in, string] unsigned char* pszName2 );
+
+long R_DATA_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long SFkt,
+	[in, string] unsigned char* pszName1,
+	[in, string] unsigned char* pszName2,
+	[in] long Date,
+	[in] long LastFile );
+
+long T_VAR_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long VarMode,
+	[in, string] unsigned char* pszVarSet,
+	[in, string] unsigned char* pszVarDescr );
+
+long R_VAR_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in] long VarMode,
+	[in, string] unsigned char* pszVarSet,
+	[in, string] unsigned char* pszVarDescr,
+	[in, string] unsigned char* pszVarData );
+
+long R_DDEDATA_H([in, string] unsigned char* pszHost,
+	[in, string] unsigned char* pszMachine,
+	[in] long OrderNum,
+	[in, string] unsigned char* pszData );
+
+void Shutdown_H(void);
+
+}

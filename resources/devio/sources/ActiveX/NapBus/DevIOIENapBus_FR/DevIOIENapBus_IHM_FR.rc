@@ -1,0 +1,471 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    2                       "Valider"
+    3                       "Fermer"
+    4                       "Annuler"
+    5                       "Description : "
+    11                      "Aucune entité de ce type n'est paramétrable pour cet équipement"
+    12                      "Entité non supportée"
+    15                      "Impossible d'ouvrir le fichier: "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    80                      "Sélection répertoire"
+    90                      "Entrée"
+    91                      "Sortie"
+    92                      "Entrée/Sortie"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    99                      "Avancé..."
+    100                     "Paramètres avancés"
+    101                     "Abonnements"
+    102                     "Evènements"
+    103                     "Démarrage"
+    104                     "Archives"
+    105                     "Toujours (255)"
+    106                     "Jamais (0)"
+    107                     "Famille (1 à 254)"
+    108                     "A chaud"
+    109                     "A froid"
+    110                     "Avec valeur initiale"
+    111                     "La famille d'évènements n'est pas renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    112                     "La famille d'évènements doit être comprise entre 1 et 254"
+    IDS_STRING113           "La valeur de démarrage n'est pas renseignée ou est incorrecte"
+    120                     "Canaux de communication"
+    121                     "Canal 1"
+    122                     "Canal 2"
+    123                     "Canal 3"
+    124                     "Canal 4"
+    125                     "Canal 5"
+    126                     "Canal 6"
+    127                     "Canal 7"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1000                    "Paramétrage de DONNEES NapBus"
+    1001                    "Mnémonique : "
+    1002                    "Type E/S : "
+    1003                    "Périodicité : "
+    1004                    "Type d'équipement : "
+    1005                    "Bloc : "
+    1006                    "Format : "
+    1007                    " élément(s)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1008                    "Entrée : "
+    1009                    "Sortie : "
+    1010                    "Aucun bloc"
+    1011                    "Adressage donnée "
+    1012                    "Table : "
+    1013                    "Numéro table : "
+    1014                    "Colonne : "
+    1015                    "Type : "
+    1016                    "Ligne : "
+    1017                    "Alarme "
+    1018                    "Donnée"
+    1019                    "Mise à l'échelle"
+    1020                    "Paramétrage incorrect"
+    1021                    "- Mnémonique non renseigné"
+    1022                    "- Périodicité incorrecte"
+    IDS_STRING1023          "- Bloc non sélectionné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1150                    "Paramétrage d'un HISTORIQUE NapBus"
+    1151                    "Mnémonique : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1152                    "Description : "
+    1153                    "Périodicité : "
+    1154                    "Répertoire de stockage : "
+    1155                    "Numéros de colonne dans le fichier"
+    1156                    "Horodatage : "
+    1157                    "Nom variable : "
+    1158                    "Valeur variable : "
+    IDS_STRING1159          "Numéro : "
+    IDS_STRING1160          "Image de la structure"
+    IDS_STRING1161          "Type : "
+    IDS_STRING1162          "Paramètres fichier équipement"
+    IDS_STRING1163          "Type d'équipement : "
+    IDS_STRING1164          "Unités de décalage pour le 1er enregistrement : "
+    1165                    "octets"
+    IDS_STRING1166          "champs"
+    IDS_STRING1167          "Acquittement automatique des alarmes dans l'historique des alarmes"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1200                    "Paramétrage d'un EQUIPEMENT NapBus"
+    1201                    "Mnémonique : "
+    1202                    "Adresse : "
+    1203                    "Type d'équipement : "
+    1204                    "Délai d'inactivité : "
+    1205                    "Délai maximum de session : "
+    1206                    "Nombre de reprises : "
+    IDS_STRING1207          "Utilisateur : "
+    IDS_STRING1208          "Mot de passe : "
+    1209                    "Attente réponse par défaut : "
+    1210                    "Taille trames NapBus : "
+    1211                    "Temps entre trames : "
+    1212                    "Nom : "
+    IDS_STRING1213          "Modèle d'équipement : "
+    IDS_STRING1215          "Impossible de charger des modèles; le répertoire n'existe pas : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1220                    "Paramétrage incorrect"
+    1221                    "- Mnémonique non renseigné"
+    1222                    "- Adresse incorrecte"
+    1223                    "- Type d'équipement non sélectionné"
+    IDS_STRING1224          "- Utilisateur non renseigné"
+    IDS_STRING1225          "- Utilisateur incorrect : caractère espace interdit"
+    1226                    "- Délai maximum de session non renseigné ou incorrect"
+    1227                    "- Nombre de reprises non renseigné ou incorrect"
+    1228                    "- Attente réponse par défaut non renseignée ou incorrecte"
+    1229                    "- Délai d'inactivité non renseigné ou incorrect"
+    1230                    "- Adresse incorrecte: comprise entre "
+    IDS_STRING1231          " et "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1300                    "Paramétrage d'un BLOC NapBus"
+    1301                    "Mnémonique : "
+    1302                    "Type E/S : "
+    1303                    "Périodicité : "
+    1304                    "Type d'équipement : "
+    IDS_STRING1305          "Ecriture unitaire"
+    1311                    "     Adressage des données "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1312                    "Table : "
+    1313                    "Numéro table : "
+    1314                    "Colonne : "
+    1315                    "Type : "
+    1316                    "Ligne : "
+    1319                    " non renseigné"
+    1320                    "Paramétrage incorrect"
+    1321                    "- Mnémonique non renseigné"
+    1322                    "- Type E/S non sélectionné"
+    1323                    "- Périodicité non renseignée"
+    1324                    "- Numéro de table incorrect ou non renseigné"
+    1325                    "- Numéro de colonne incorrect"
+    IDS_STRING1326          "- Numéro de ligne incorrect"
+    1327                    "- Type de donnée NapBus non sélectionné pour la colonne spécifiée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    16                      "Le language demandé ne peut être ni sauvé, ni chargé."
+    17                      "Impossible de charger la langue configurée : "
+    18                      "Utilisation de la langue par défaut : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    200                     "Configuration des données dans l'historique"
+    IDS_STRING201           "Adresses dans l'historique"
+    IDS_STRING202           "Bloc : "
+    IDS_STRING203           "Donnée : "
+    IDS_STRING204           "- Adresse(s) de données de l'historique non renseignée(s)"
+    IDS_STRING205           "Mnémonique"
+    IDS_STRING206           "Adresse bloc"
+    IDS_STRING207           "Adresse donnée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1226          "- Mot de passe non renseigné"
+    IDS_STRING1227          "- Mot de passe incorrect : caractère espace interdit"
+    IDS_STRING1234          "- Nom de l'équipement non renseigné"
+    IDS_STRING1235          "- Aucun canal de communication sélectionné"
+    1236                    "- Taille trame NapBus incorrect"
+    IDS_STRING1237          "- Temps entre trames incorrect"
+    IDS_STRING1238          " : comprise entre "
+    IDS_STRING1239          " : supérieure à "
+    IDS_STRING1240          "- Caractère non autorisé dans le nom de l'équipement : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1250                    "Impossible de trouver les infromations relatives à NapBus"
+    1260                    "Autre"
+    IDS_STRING1261          "Entrée logique"
+    IDS_STRING1262          "Entrée analogique"
+    IDS_STRING1263          "Sortie logique"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1024                    "- Adressage donnée incomplet"
+    1025                    "Booléen inversé"
+    1026                    "- Nombre d'éléments incorrect"
+    IDS_STRING1027          "- Format de donnée non sélectionné"
+    1028                    "Alarmes converties"
+    1029                    "- Type de table et type E/S incorrect "
+    1030                    "- Aucune option de configuration sélectionnée"
+    1031                    "- Numéro d'alarme incorrect"
+    1032                    "- Adressage alarme incomplet"
+    IDS_STRING1033          "- Nom variable historique non renseigné"
+    1035                    "Nature"
+    IDS_STRING1036          "Niveau"
+    IDS_STRING1037          "Valeur"
+    IDS_STRING1038          "N° : "
+    IDS_STRING1039          "Type : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    128                     "Canal 8"
+    129                     "Nombre de canaux utilisés : "
+    130                     "OK"
+    131                     "Canal "
+    132                     "Canal : "
+    133                     "Paramètres : "
+    134                     "Connexion : "
+    IDS_STRING135           "Nombre de canaux utilisés non sélectionné"
+    136                     "- Canal non sélectionné"
+    IDS_STRING137           "- Paramètres non sélectionnés"
+    IDS_STRING138           "- Un des paramètres de connexion doit être renseigné"
+    IDS_STRING139           "- Le canal CANAL_NULL sans paramètres de connexion peut être uniquement configuré sur le dernier canal à utiliser"
+    140                     "Configuration des appels entrants"
+    IDS_STRING141           "Interface d'échanges 1 : "
+    IDS_STRING142           "Interface d'échanges 2 : "
+    IDS_STRING143           "Interface d'échanges 3 : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING144           "Interface d'échanges 4 : "
+    IDS_STRING145           "Interface d'échanges 5 : "
+    IDS_STRING146           "Interface d'échanges 6 : "
+    IDS_STRING147           "Interface d'échanges 7 : "
+    IDS_STRING148           "Interface d'échanges 8 : "
+    IDS_STRING149           "Nombre d'appels entrants : "
+    IDS_STRING150           "Paramètres"
+    IDS_STRING151           "Certains appels entrants ne sont pas correctement configurés"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    160                     "Téléphone : "
+    161                     "Adresse IP : "
+    162                     "Port TCP : "
+    163                     "Equipement client"
+    IDS_STRING164           "Nom réseau : "
+    IDS_STRING165           "Entrée RAS : "
+    IDS_STRING166           "ou"
+    170                     "Liaison directe"
+    171                     "Liaison Ethernet"
+    172                     "Liaison RNIS, Réseau Numérique à Intégration de Services (ISDN)"
+    173                     "Liaison RTC, Réseau Téléphonique Commuté (PSTN)"
+    174                     "Liaison RAS, accès réseau distant"
+    175                     "Liaison LS, liaison spécifique (LC)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    176                     "Liaison sans interface"
+    180                     "- Numéro de téléphone non renseigné"
+    IDS_STRING181           "- Entrée RAS non rensignée"
+    IDS_STRING182           "- Les caractères 'espace' ne sont pas autorisés dans le nom de l'entrée RAS"
+    IDS_STRING183           "- Port TCP non renseigné"
+    IDS_STRING184           "- Les caractères 'espace' ne sont pas autorisés dans le nom réseau"
+    185                     "- Adresse IP incorrecte"
+    IDS_STRING186           "- Nom réseau ou adresse IP non renseigné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1344          "String"
+    IDS_STRING1345          "REEL BCD 3 octets"
+    IDS_STRING1346          "REEL BCD 6 octets"
+    IDS_STRING1347          "REEL"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1328          "- Adressage des données incorrect: les numéros ne peuvent être simultanément renseignés pour un bloc"
+    IDS_STRING1329          "- Type de table et type E/S incompatible"
+    1331                    "BOOLEEN"
+    IDS_STRING1332          "BYTE"
+    IDS_STRING1333          "CHAR"
+    IDS_STRING1334          "INT16"
+    IDS_STRING1335          "LONG"
+    IDS_STRING1336          "WORD"
+    IDS_STRING1337          "DWORD"
+    IDS_STRING1338          "IEEE"
+    IDS_STRING1339          "DOUBLE"
+    IDS_STRING1340          "IWORD"
+    1341                    "Chaine 0"
+    1342                    "PTR Chaine 0"
+    1343                    "VARIANT"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1264          "Sortie analogique"
+    IDS_STRING1265          "Variable"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1168          "Classification des alarmes"
+    1170                    "Paramétrage incorrect"
+    1171                    "- Mnémonique non renseigné"
+    1172                    "- Répertoire de stockage incorrect"
+    1173                    "- Périodicité non renseignée"
+    1174                    "- Numéro de colonne de l'horodatage incorrect"
+    IDS_STRING1175          "- Numéro du fichier équipement incorrect"
+    IDS_STRING1176          "- Numéros de colonne pour les nom et valeur doivent être renseignés ou non, simultanément "
+    IDS_STRING1177          "- Numéro de la colonne du nom incorrect"
+    IDS_STRING1178          "- Numéro de colonne de la valeur incorrect"
+    IDS_STRING1179          "- Adresse donnée dans l'historique incorrecte : un nom est requis"
+    IDS_STRING1180          "- Type fichier historique non sélectionné"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1185                    "Des adresses historiques de blocs ou de données ont été modifiées."
+    1186                    "- Pour les données de type historique : l'adresse historique de la donnée doit rester inchangée et il n'y a pas d''adresse historique bloc."
+    1187                    "- Pour les données de type alarme: l'adresse de la donnée peut différer mais il n'y a pas d'adresse historique bloc."
+    IDS_STRING1188          "- Pour les autres données : l'adresse de la donnée peut différer et dans ce cas, l'adresse historique du bloc n'existe plus."
+    1190                    "Autre"
+    1191                    "Mesures"
+    1192                    "Evènements"
+    1193                    "Etats"
+    1194                    "Fichiers"
+    IDS_STRING1195          "Alarmes"
+    IDS_STRING1196          "Non sollicité"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1100                    "Paramétrage de DATATIONS NapBus"
+    1101                    "Mnémonique : "
+    1102                    "Description :"
+    1103                    "Type E/S : "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1104                    "Périodicité : "
+    1110                    "Paramétrage incorrect"
+    1111                    "- Mnémonique non renseigné"
+    1112                    "- Type E/S non sélectionné"
+    1113                    "- Périodicité non renseignée"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1040                    "entrée logique"
+    IDS_STRING1041          "entrée analogique"
+    IDS_STRING1042          "télécommande"
+    IDS_STRING1043          "défaut support"
+    IDS_STRING1044          "changement manuel configuration"
+    IDS_STRING1045          "fichier plein"
+    IDS_STRING1046          "entrée logique"
+    IDS_STRING1047          "entrée analogique"
+    IDS_STRING1048          "télécommande"
+    IDS_STRING1049          "téléréglage"
+    1050                    "Historique "
+    IDS_STRING1051          "Nom variable : "
+    IDS_STRING1052          "Historique non sollicité "
+    IDS_STRING1053          "Type : "
+    IDS_STRING1054          "Voie alarme : "
+    IDS_STRING1055          "- Voie de l'alarme incorrect"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_STRING1056          "- Type d'historique non sollicité non sélectionné"
+    IDS_STRING1057          "- Numéro de colonne contenant la valeur de la variable incorrect"
+    IDS_STRING1058          "Numéro de colonne contenant la valeur de la variable : "
+    IDS_STRING1059          "- Le nom variable historique ne peut contenir de doubles cotes"
+END
+
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
