@@ -1,0 +1,4094 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="TECHNILOG">
+      
+      
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Objet - Documentation Dev I/O</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+  
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%207.775V2.75C1%201.784%201.784%201%202.75%201h5.025c.464%200%20.91.184%201.238.513l6.25%206.25a1.75%201.75%200%200%201%200%202.474l-5.026%205.026a1.75%201.75%200%200%201-2.474%200l-6.25-6.25A1.75%201.75%200%200%201%201%207.775m1.5%200c0%20.066.026.13.073.177l6.25%206.25a.25.25%200%200%200%20.354%200l5.025-5.025a.25.25%200%200%200%200-.354l-6.25-6.25a.25.25%200%200%200-.177-.073H2.75a.25.25%200%200%200-.25.25ZM6%205a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.5%201.75v11.5c0%20.138.112.25.25.25h3.17a.75.75%200%200%201%200%201.5H2.75A1.75%201.75%200%200%201%201%2013.25V1.75C1%20.784%201.784%200%202.75%200h8.5C12.216%200%2013%20.784%2013%201.75v7.736a.75.75%200%200%201-1.5%200V1.75a.25.25%200%200%200-.25-.25h-8.5a.25.25%200%200%200-.25.25m13.274%209.537zl-4.557%204.45a.75.75%200%200%201-1.055-.008l-1.943-1.95a.75.75%200%200%201%201.062-1.058l1.419%201.425%204.026-3.932a.75.75%200%201%201%201.048%201.074M4.75%204h4.5a.75.75%200%200%201%200%201.5h-4.5a.75.75%200%200%201%200-1.5M4%207.75A.75.75%200%200%201%204.75%207h2a.75.75%200%200%201%200%201.5h-2A.75.75%200%200%201%204%207.75%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.5%207.75A.75.75%200%200%201%207.25%207h1a.75.75%200%200%201%20.75.75v2.75h.25a.75.75%200%200%201%200%201.5h-2a.75.75%200%200%201%200-1.5h.25v-2h-.25a.75.75%200%200%201-.75-.75M8%206a1%201%200%201%201%200-2%201%201%200%200%201%200%202%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3.499.75a.75.75%200%200%201%201.5%200v.996C5.9%202.903%206.793%203.65%207.662%204.376l.24.202c-.036-.694.055-1.422.426-2.163C9.1.873%2010.794-.045%2012.622.26%2014.408.558%2016%201.94%2016%204.25c0%201.278-.954%202.575-2.44%202.734l.146.508.065.22c.203.701.412%201.455.476%202.226.142%201.707-.4%203.03-1.487%203.898C11.714%2014.671%2010.27%2015%208.75%2015h-6a.75.75%200%200%201%200-1.5h1.376a4.5%204.5%200%200%201-.563-1.191%203.84%203.84%200%200%201-.05-2.063%204.65%204.65%200%200%201-2.025-.293.75.75%200%200%201%20.525-1.406c1.357.507%202.376-.006%202.698-.318l.009-.01a.747.747%200%200%201%201.06%200%20.75.75%200%200%201-.012%201.074c-.912.92-.992%201.835-.768%202.586.221.74.745%201.337%201.196%201.621H8.75c1.343%200%202.398-.296%203.074-.836.635-.507%201.036-1.31.928-2.602-.05-.603-.216-1.224-.422-1.93l-.064-.221c-.12-.407-.246-.84-.353-1.29a2.4%202.4%200%200%201-.507-.441%203.1%203.1%200%200%201-.633-1.248.75.75%200%200%201%201.455-.364c.046.185.144.436.31.627.146.168.353.305.712.305.738%200%201.25-.615%201.25-1.25%200-1.47-.95-2.315-2.123-2.51-1.172-.196-2.227.387-2.706%201.345-.46.92-.27%201.774.019%203.062l.042.19.01.05c.348.443.666.949.94%201.553a.75.75%200%201%201-1.365.62c-.553-1.217-1.32-1.94-2.3-2.768L6.7%205.527c-.814-.68-1.75-1.462-2.692-2.619a3.7%203.7%200%200%200-1.023.88c-.406.495-.663%201.036-.722%201.508.116.122.306.21.591.239.388.038.797-.06%201.032-.19a.75.75%200%200%201%20.728%201.31c-.515.287-1.23.439-1.906.373-.682-.067-1.473-.38-1.879-1.193L.75%205.677V5.5c0-.984.48-1.94%201.077-2.664.46-.559%201.05-1.055%201.673-1.353z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M13.78%204.22a.75.75%200%200%201%200%201.06l-7.25%207.25a.75.75%200%200%201-1.06%200L2.22%209.28a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018L6%2010.94l6.72-6.72a.75.75%200%200%201%201.06%200%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.92%206.085h.001a.749.749%200%201%201-1.342-.67c.169-.339.436-.701.849-.977C6.845%204.16%207.369%204%208%204a2.76%202.76%200%200%201%201.637.525c.503.377.863.965.863%201.725%200%20.448-.115.83-.329%201.15-.205.307-.47.513-.692.662-.109.072-.22.138-.313.195l-.006.004a6%206%200%200%200-.26.16%201%201%200%200%200-.276.245.75.75%200%200%201-1.248-.832c.184-.264.42-.489.692-.661q.154-.1.313-.195l.007-.004c.1-.061.182-.11.258-.161a1%201%200%200%200%20.277-.245C8.96%206.514%209%206.427%209%206.25a.61.61%200%200%200-.262-.525A1.27%201.27%200%200%200%208%205.5c-.369%200-.595.09-.74.187a1%201%200%200%200-.34.398M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.457%201.047c.659-1.234%202.427-1.234%203.086%200l6.082%2011.378A1.75%201.75%200%200%201%2014.082%2015H1.918a1.75%201.75%200%200%201-1.543-2.575Zm1.763.707a.25.25%200%200%200-.44%200L1.698%2013.132a.25.25%200%200%200%20.22.368h12.164a.25.25%200%200%200%20.22-.368Zm.53%203.996v2.5a.75.75%200%200%201-1.5%200v-2.5a.75.75%200%200%201%201.5%200M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.344%202.343za8%208%200%200%201%2011.314%2011.314A8.002%208.002%200%200%201%20.234%2010.089a8%208%200%200%201%202.11-7.746m1.06%2010.253a6.5%206.5%200%201%200%209.108-9.275%206.5%206.5%200%200%200-9.108%209.275M6.03%204.97%208%206.94l1.97-1.97a.749.749%200%200%201%201.275.326.75.75%200%200%201-.215.734L9.06%208l1.97%201.97a.749.749%200%200%201-.326%201.275.75.75%200%200%201-.734-.215L8%209.06l-1.97%201.97a.749.749%200%200%201-1.275-.326.75.75%200%200%201%20.215-.734L6.94%208%204.97%206.03a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9.504.43a1.516%201.516%200%200%201%202.437%201.713L10.415%205.5h2.123c1.57%200%202.346%201.909%201.22%203.004l-7.34%207.142a1.25%201.25%200%200%201-.871.354h-.302a1.25%201.25%200%200%201-1.157-1.723L5.633%2010.5H3.462c-1.57%200-2.346-1.909-1.22-3.004zm1.047%201.074L3.286%208.571A.25.25%200%200%200%203.462%209H6.75a.75.75%200%200%201%20.694%201.034l-1.713%204.188%206.982-6.793A.25.25%200%200%200%2012.538%207H9.25a.75.75%200%200%201-.683-1.06l2.008-4.418.003-.006-.004-.009-.006-.006-.008-.001q-.005%200-.009.004%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.72.22a.75.75%200%200%201%201.06%200l1%20.999a3.5%203.5%200%200%201%202.441%200l.999-1a.748.748%200%200%201%201.265.332.75.75%200%200%201-.205.729l-.775.776c.616.63.995%201.493.995%202.444v.327q0%20.15-.025.292c.408.14.764.392%201.029.722l1.968-.787a.75.75%200%200%201%20.556%201.392L13%207.258V9h2.25a.75.75%200%200%201%200%201.5H13v.5q-.002.615-.141%201.186l2.17.868a.75.75%200%200%201-.557%201.392l-2.184-.873A5%205%200%200%201%208%2016a5%205%200%200%201-4.288-2.427l-2.183.873a.75.75%200%200%201-.558-1.392l2.17-.868A5%205%200%200%201%203%2011v-.5H.75a.75.75%200%200%201%200-1.5H3V7.258L.971%206.446a.75.75%200%200%201%20.558-1.392l1.967.787c.265-.33.62-.583%201.03-.722a1.7%201.7%200%200%201-.026-.292V4.5c0-.951.38-1.814.995-2.444L4.72%201.28a.75.75%200%200%201%200-1.06m.53%206.28a.75.75%200%200%200-.75.75V11a3.5%203.5%200%201%200%207%200V7.25a.75.75%200%200%200-.75-.75ZM6.173%205h3.654A.17.17%200%200%200%2010%204.827V4.5a2%202%200%201%200-4%200v.327c0%20.096.077.173.173.173%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%205.782V2.5h-.25a.75.75%200%200%201%200-1.5h6.5a.75.75%200%200%201%200%201.5H11v3.282l3.666%205.76C15.619%2013.04%2014.543%2015%2012.767%2015H3.233c-1.776%200-2.852-1.96-1.899-3.458Zm-2.4%206.565a.75.75%200%200%200%20.633%201.153h9.534a.75.75%200%200%200%20.633-1.153L12.225%2010.5h-8.45ZM9.5%202.5h-3V6c0%20.143-.04.283-.117.403L4.73%209h6.54L9.617%206.403A.75.75%200%200%201%209.5%206Z%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1.75%202.5h10.5a.75.75%200%200%201%200%201.5H1.75a.75.75%200%200%201%200-1.5m4%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5m0%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5M2.5%207.75v6a.75.75%200%200%201-1.5%200v-6a.75.75%200%200%201%201.5%200%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Quicksand";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#objet" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="Documentation Dev I/O" class="md-header__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation Dev I/O
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Objet
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Accueil
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Commencer/Commencer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Commencer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Configuration/IA/DEVIOOPCUAServer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Exploitation/Autoconfiguration.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Utilisation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/firststep.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Référence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../about.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  À propos
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentation Dev I/O" class="md-nav__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentation Dev I/O
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Accueil
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Accueil
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Commencer
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Commencer
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Commencer/Commencer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Commencer/Creation%20de%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Création de votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Commencer/Demarrer%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Démarrer votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Configuration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces applicatives
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces applicatives
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IA/DEVIOOPCUAServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOOPCUAServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IA/DEVIOMQTTServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOMQTTServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IA/DEVIOIoTHubServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIoTHubServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IA/DevIOLuaServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOLuaServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IA/DEVIOThingWorks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOThingworks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces d'échanges
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces d'échanges
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIELacbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIELacbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIEDNP3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEDNP3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIEModbus_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEModbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIESigfox_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIESigfox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOTRSII.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIETRSII
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIEBacnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEBacnet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIEJSONMQTTv2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEJSONMQTTv2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DEVIOIEHttpRest.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEHttpRest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIELoRaWan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELoRaWan
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEOPCClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIESQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESQL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEDLLThingworx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDLLThingworx
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEOPCUAClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCUAClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEPerax.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEPerax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIETorqBee.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIETorqBee
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEOpenProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOpenProtocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEOZWx72.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOZWx72
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEEventHub.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEEventHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEOneToo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOneToo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIEDynaSAM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDynaSAM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIELacbusPC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELacbusPC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IE/DevIOIESevbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESevbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Outils
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Outils
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Outils/DecodeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DecodeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Outils/ChangeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ChangeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Outils/remdupli.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Remdupli
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces canaux
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces canaux
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IC/DEVIOICSocket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICSocket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IC/DEVIOICMqtt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICMqtt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/IC/DEVIOICModem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICModem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/redondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Redondance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Module d'archive
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Module d'archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DEVIOArchiveADO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveADO
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DEVIOArchiveODBC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveODBC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DevioArchivesKafka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesKafka
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DevIOArchivesCSV.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesCSV
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DevioArchivesFluks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesFluks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration/archives/DevIOArchivesHDFS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesHDFS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Utilisation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Utilisation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Autoconfiguration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AutoConfiguration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Pilotage de base
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            Pilotage de base
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Autoconfiguraftion.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Référence
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Référence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/firststep.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mes premiers pas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Variables%20internes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables interne
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exploitation/Statuts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Statuts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/tableau_correspondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Formats
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Données IoT
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Données IoT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dataIoT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ENLESS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ENLESS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ATIM%20%28ACW%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ATIM (ACW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Connit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connit
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DHIEL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DHIEL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ELSYS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ELSYS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="EVVOS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EVVOS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="EXEM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EXEM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="INS%20%28INEO%20SENSE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    INS (INEO SENSE)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Kamstrup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kamstrup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MClimate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MClimate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Nexelec.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Nexelec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="NKE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NKE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SENSUS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SENSUS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Skiply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skiply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SOFREL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SOFREL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="STREGA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    STREGA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    À propos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mise-en-uvre-de-linterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mise en œuvre de l’interface
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formats-des-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      Formats des messages
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formats des messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commande-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « OPTIONS »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-cnx" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « CNX »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-dcnx" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « DCNX »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « READ »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « WRITE »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-period_read" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « PERIOD_READ »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-read_dtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « READ_DTIME »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-suspend" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « SUSPEND »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « RESUME »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-histo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « HISTO »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « ARCHIVE »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « VERSION »
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commande-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commande « STOP »
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="objet">Objet</h1>
+<p>L’interface de type sockets TCP/IP intégrée à DevI/O permet de passer des commandes élémentaires au serveur par l’utilisation de messages simples au format texte.</p>
+<p>Les commandes supportées aujourd’hui sont : OPTIONS, CNX, DCNX, VERSION, SUSPEND, RESUME, READ, WRITE, HISTO, READ_DTIME, PERIOD_READ, ARCHIVE et STOP.</p>
+<p>Ces commandes fonctionnent en mode synchrone (bloquant) ou asynchrone (non bloquant).</p>
+<p>Cette interface est utilisable soit par un programme client, soit par un utilisateur via une console de type <em>« Telnet ».</em></p>
+<h2 id="mise-en-uvre-de-linterface">Mise en œuvre de l’interface</h2>
+<p>Pour que l’interface soit opérationnelle, le serveur DevI/O doit être lancé avec les paramètres suivants :</p>
+<ul>
+<li><strong>-CMD_TCPIP</strong></li>
+<li><strong>-PORTCMD</strong> <em>\&lt;n° port TCP&gt;</em></li>
+</ul>
+<p>L’option –PORTCMD peut ne pas être précisée. Dans ce cas, le port TCP utilisé pour les connexions est celui par défaut : <strong>10000</strong>.</p>
+<h2 id="formats-des-messages">Formats des messages</h2>
+<p>Tous les messages échangés sont au format texte. Les messages à destination de l’interface doivent se terminer par le caractère <strong>CR</strong> ou la combinaison de caractères <strong>CR</strong> <strong>LF</strong>. Les messages de réponses émis par l’interface se terminent par <strong>CR</strong> <strong>LF</strong>.</p>
+<p>Messages à destination de l’interface :</p>
+<table>
+<thead>
+<tr>
+<th>CODES COMMANDES</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Les codes de commandes sont au format texte. L‘interface n’est pas sensible à la casse.</td>
+<td></td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>Définitions des options de format des réponses</td>
+</tr>
+<tr>
+<td>CNX</td>
+<td>Connexion à un équipement</td>
+</tr>
+<tr>
+<td>DCNX</td>
+<td>Déconnexion d’un équipement</td>
+</tr>
+<tr>
+<td>READ</td>
+<td>Lecture d’une information</td>
+</tr>
+<tr>
+<td>WRITE</td>
+<td>Ecriture d’une information</td>
+</tr>
+<tr>
+<td>PERIOD_READ</td>
+<td>Déclenchement ou arrêt d’un cycle de lecture d’une information</td>
+</tr>
+<tr>
+<td>READ_DTIME</td>
+<td>Lecture de la date et de l’heure d’un équipement (pour ceux qui la fournisse)</td>
+</tr>
+<tr>
+<td>SUSPEND</td>
+<td>Inhibition d’une entité</td>
+</tr>
+<tr>
+<td>RESUME</td>
+<td>Levée d’inhibition d’une entité</td>
+</tr>
+<tr>
+<td>HISTO</td>
+<td>Déclenchement d’un historique (pour les équipements qui le permettent)</td>
+</tr>
+<tr>
+<td>ARCHIVE</td>
+<td>Activation ou arrêt de l’archivage d’une information</td>
+</tr>
+<tr>
+<td>VERSION</td>
+<td>Demande de la version de DevI/O</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>Arrêt du serveur DevI/O</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CODES ERREURS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se reporter au paragraphe 9 « ANNEXE 2 : Codes numériques des Statuts » du document « DevI/O Studio – 5 – Le serveur »</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CONTENU REPONSES</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le contenu d’une réponse dépend bien évidemment de la commande passée. Il est composé de plusieurs parties dont certaines sont récurrentes.</td>
+<td></td>
+</tr>
+<tr>
+<td>IDENTIFIANT = [Nom] [Handle Type]</td>
+<td></td>
+</tr>
+<tr>
+<td>La partie IDENTIFIANT est présente dans la réponse de plusieurs commandes si l’option a été validée (Cf. Commande « OPTIONS »).</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité concernée Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique dans la base DevI/O de l’entité concernée</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Type de l’entité concernée au format texte ou numérique (Cf. Commande « OPTIONS ») Pour les codes des types, se reporter au paragraphe 4 « Annexe 1 – Codes types » du présent document</td>
+</tr>
+<tr>
+<td>Exemple : [Moteur_Compresseur:Seuils:Temperature] [6543 15]  ou  [Moteur_Compresseur:Seuils:Temperature] [6543 int]</td>
+<td></td>
+</tr>
+<tr>
+<td>ETAT = [Etat]</td>
+<td></td>
+</tr>
+<tr>
+<td>Etat</td>
+<td>Etat de l’entité concernée au format texte ou numérique (Cf. Commande « OPTIONS ») Exemple : [BAD_PARAMETERS] ou code [11] Pour les codes des états, se reporter au paragraphe 9 « ANNEXE 2 : Codes numériques des Statuts » du document « DevI/O Studio – 5 – Le serveur »</td>
+</tr>
+<tr>
+<td>Exemple : [0] ou [OK]</td>
+<td></td>
+</tr>
+<tr>
+<td>TIME = [horodate]</td>
+<td></td>
+</tr>
+<tr>
+<td>horodate</td>
+<td>Horodatage au format [jj/mm/aaaa hh:mm:ss:msms] (heure locale) ou [TimeT ms] selon que l’option du mode texte est respectivement validée ou non (Cf. Commande « OPTIONS »). TimeT = nombre de secondes écoulées depuis le 01/01/1970 à minuit (heure GMT)</td>
+</tr>
+<tr>
+<td>Exemple : [11/02/2011 17:25:22:0252] ou [1297441522 252]</td>
+<td></td>
+</tr>
+<tr>
+<td>STATUTS = [Carte ICanal IEq Canal Eq Libre]</td>
+<td></td>
+</tr>
+<tr>
+<td>Carte</td>
+<td>Statut carte</td>
+</tr>
+<tr>
+<td>ICanal</td>
+<td>Statut de l’interface canal</td>
+</tr>
+<tr>
+<td>IEq</td>
+<td>Statut de l’interface canal</td>
+</tr>
+<tr>
+<td>Canal</td>
+<td>Statut du canal</td>
+</tr>
+<tr>
+<td>Eq</td>
+<td>Statut de l’équipement</td>
+</tr>
+<tr>
+<td>Libre</td>
+<td>Réservé (toujours à 0)</td>
+</tr>
+<tr>
+<td>Les statuts sont au format texte ou numérique (Cf. Commande « OPTIONS ») Pour les codes des statuts, se reporter au paragraphe 9 « ANNEXE 2 : Codes numériques des Statuts » du document « DevI/O Studio – 5 – Le serveur » Exemple : [OK UNSIGNIFIANT OK OK OK 0] ou [0 65535 0 0 0 0]</td>
+<td></td>
+</tr>
+<tr>
+<td>VALEUR = [\&lt;Val Hexa&gt;\&lt;Val Décimale&gt;] ou [\&lt;NbMaxVal&gt;\&lt;NbVal&gt; \&lt;Val1&gt;\&lt;Val2&gt;….\&lt;Valn&gt;]</td>
+<td></td>
+</tr>
+<tr>
+<td>Val Hexa</td>
+<td>Valeur d’une entité simple en hexadécimale</td>
+</tr>
+<tr>
+<td>Val Décimale</td>
+<td>Valeur d’une entité simple en décimale</td>
+</tr>
+<tr>
+<td>NbMaxVal</td>
+<td>Nombre maximum de valeurs (dans le cas d’un tableau d’entités simples)</td>
+</tr>
+<tr>
+<td>NbVal</td>
+<td>Nombre réel de valeur (dans le cas d’un tableau d’entités simples)</td>
+</tr>
+<tr>
+<td>Valn</td>
+<td>Nième valeur en décimale (dans le cas d’un tableau d’entités simples)</td>
+</tr>
+<tr>
+<td>Exemples : [\&lt;41&gt;\&lt;65&gt;] dans le cas d’une entité de type « integer » [\&lt;41&gt;\&lt;A&gt;] dans le cas d’une entité de type « character » [\&lt;20&gt;\&lt;5&gt; \&lt;H&gt;\&lt;E&gt;\&lt;L&gt;\&lt;L&gt;\&lt;O&gt;] dans le cas d’un tableau de 20 caractères en contenant 5</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-options">Commande   « OPTIONS »</h3>
+<p>Cette commande permet de modifier les options de formatage des messages de réponses (retours des commandes).</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OPTIONS</strong> [<strong>TEXT</strong> <strong>ON</strong>|<strong>OFF</strong>] [<strong>IDENT</strong> <strong>ON</strong>|<strong>OFF</strong>] [<strong>STATUS</strong> <strong>ON</strong>|<strong>OFF</strong>] [<strong>DTIME</strong> <strong>ON</strong>|<strong>OFF</strong>] [<strong>ETEXT</strong> <strong>ON</strong>|<strong>OFF</strong>] Exemple : <em>options status off ident on</em></td>
+<td></td>
+</tr>
+<tr>
+<td>Le message peut contenir de une à quatre options. Leur ordre d’apparition dans le message n’a pas d’importance. L‘interface n’est pas sensible à la casse (ni pour les options, ni pour les valeurs).</td>
+<td></td>
+</tr>
+<tr>
+<td>TEXT</td>
+<td>ON : les réponses sont en mode texte (mode par défaut) OFF : les réponses sont en mode numérique</td>
+</tr>
+<tr>
+<td>IDENT</td>
+<td>ON : la partie « IDENTIFIANT » est incluse dans les réponses qui le prévoient (option par défaut) OFF : la partie « IDENTIFIANT » n’est jamais incluse dans les réponses</td>
+</tr>
+<tr>
+<td>STATUS</td>
+<td>ON : la partie « STATUTS » est incluse dans les réponses qui le prévoient (option par défaut) OFF : la partie « STATUTS » n’est jamais incluse dans les réponses</td>
+</tr>
+<tr>
+<td>DTIME</td>
+<td>ON : la partie « TIME » est incluse dans les réponses qui le prévoient (option par défaut) OFF : la partie « TIME » n’est jamais incluse dans les réponses</td>
+</tr>
+<tr>
+<td>ETEXT</td>
+<td>ON : les codes d’erreur sont en mode texte OFF : les codes d’erreur sont en mode numérique (mode par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OPTIONS</strong> \&lt;CODE ERREUR&gt; Exemple : <em>Options 0</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-cnx">Commande  « CNX »</h3>
+<p>Cette commande permet la connexion du serveur DevI/O à un équipement.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CNX</strong> \&lt;Nom&gt;|<strong>?</strong> [\&lt;Handle&gt;|<strong>?</strong>] [\&lt;Accès&gt;|?] [\&lt;Nb reprises&gt;|?] [\&lt;Sessions&gt;|?] [\&lt;Inactivité&gt;] Exemples : <em>CNX Transmetteur1 ? ? ? ? 60</em>  <em>CNX Transmetteur1</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom de l’équipement (celui défini dans la base DevI/O) à connecter S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’équipement dans la base DevI/O Si le nom de l’équipement est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »).</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de connexion : 2 = SYNCHRONE (par défaut) 3 = ASYNCHRONE Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié (« ? » ou rien), la connexion sera synchrone (valeur 2 par défaut)</td>
+</tr>
+<tr>
+<td>Nb reprises</td>
+<td>Nombre de reprise en cas d’échec. Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié (« ? » ou rien), le nombre de reprise est fixé à 0 (valeur par défaut)</td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>Durée maximale d’une session exprimée en secondes. Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié (« ? » ou rien), la session est illimitée (valeur 0 par défaut)</td>
+</tr>
+<tr>
+<td>Inactivité</td>
+<td>Durée d’inactivité maximale exprimée en secondes. Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié (« ? » ou rien), l’inactivité n’est pas surveillée (valeur 0 par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CNX</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; [\&lt;Nom connexion&gt;] (*) selon les options définies Exemple : <em>CNX 0 [Transmetteur1] [8 equipment] [EQUIPMENT_CONNECTION] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK UNSIGNIFIANT EQUIPMENT_CONNECTION 0] [null channel]</em></td>
+<td></td>
+</tr>
+<tr>
+<td>Nom connexion</td>
+<td>Nom du canal utilisé pour la connexion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-dcnx">Commande « DCNX »</h3>
+<p>Cette commande permet la déconnexion du serveur DevI/O à un équipement.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCNX</strong> \&lt;Nom&gt;|<strong>?</strong> [\&lt;Handle&gt;|<strong>?</strong>] [\&lt;Accès&gt;] Exemples : <em>DCNX Transmetteur1</em>  <em>DCNX ? 8</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom de l’équipement (celui défini dans la base DevI/O) à déconnecter S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’équipement dans la base DevI/O Si le nom de l’équipement est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de déconnexion : 2 = SYNCHRONE (par défaut) 3 = ASYNCHRONE Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié, la déconnexion est synchrone (valeur 2 par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCNX</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; (*) selon les options définies Exemple : <em>DCNX 0 [Transmetteur1] [8 equipment] [EQUIPMENT_DISCONNECTION] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK UNSIGNIFIANT DISCONNECTION 0]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-read">Commande   « READ »</h3>
+<p>Cette commande permet la lecture d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>READ</strong> \&lt;Nom&gt;|<strong>?</strong> [\&lt;Handle&gt;|<strong>?</strong>] [\&lt;Accès&gt;] Exemples : <em>READ Transmetteur1:Seuils:Temperature</em>  <em>read ? 648</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à lire : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de lecture : 2 = SYNCHRONE (par défaut) 3 = ASYNCHRONE 4 = MEMORY (dans la base de donnée du serveur, sans interroger l’équipement) Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié, la lecture est synchrone (valeur 2 par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>READ</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; \&lt;VALEUR&gt; \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; (*) selon les options définies Exemple : <em>READ 0 [Transmetteur1:Seuils:Temperature] [648 ushort] [\&lt;20&gt;\&lt;32&gt;] [OK] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK OK OK 0]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-write">Commande   « WRITE »</h3>
+<p>Cette commande permet l’écriture d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WRITE</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt;|<strong>?</strong> \&lt;Accès&gt;|? \&lt;Valeur&gt; Exemples : <em>WRITE Transmetteur1:Seuils:Temperature ? 33</em>  <em>Write ? 648 ? 33</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à écrire : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de l’écriture : 2 = SYNCHRONE 3 = ASYNCHRONE (par défaut) 4 = MEMORY (dans la base de donnée du serveur, sans envoyer à l’équipement) Ce paramètre est obligatoire. S’il n’est pas spécifié (« ? »), l’écriture est asynchrone (valeur 3 par défaut)</td>
+</tr>
+<tr>
+<td>Valeur</td>
+<td>Valeur de l’entité à écrire En décimal dans le cas d’une entité de type numérique Dans le cas d’une entité de type booléenne, la valeur peut être « 0 », « 1 », « True » ou « False » (non sensible à la casse) Pour une entité de type tableau, il peut y avoir plusieurs valeurs séparées par un espace (exemple : « H E L L O » pour un tableau de caractères)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WRITE</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; \&lt;VALEUR&gt; \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; (*) selon les options définies Exemple : <em>WRITE 0 [Transmetteur1:Seuils:Temperature] [648 ushort] [\&lt;21&gt;\&lt;33&gt;] [OK] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK OK OK 0]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-period_read">Commande   « PERIOD_READ »</h3>
+<p>Cette commande permet de déclencher ou d’arrêter un cycle de lecture périodique d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PERIOD_READ</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt;|<strong>?</strong> \&lt;<strong>ON</strong>|<strong>OFF</strong>&gt; [\&lt;Périodicité&gt;] Exemples : <em>PERIODE_READ Transmetteur1:AlerteTemperature ON 3000</em>  <em>read ? 6365 ON 3000</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à écrire : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>ON / OFF</td>
+<td>ON : déclenchement du cycle de lecture OFF : arrêt du cycle de lecture</td>
+</tr>
+<tr>
+<td>Périodicité</td>
+<td>Périodicité des lectures exprimée en millisecondes. Dans le cas d’un déclenchement (ON), ce paramètre est obligatoire.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PERIOD_READ</strong> \&lt;CODE ERREUR&gt; [ON|OFF] \&lt;IDENTIFIANT*&gt; (*) selon les options définies Exemple : <em>PERIOD_READ 0 [ON] [Transmetteur1:AlerteTemperature] [6365 bool]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-read_dtime">Commande   « READ_DTIME »</h3>
+<p>Cette commande permet de lire la date et l’heure d’un équipement (si l’équipement supporte cette fonction).</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>READ_DTIME</strong> \&lt;Nom&gt;|<strong>?</strong> [\&lt;Handle&gt;|<strong>?</strong>] [\&lt;Accès&gt;] Exemples : <em>READ_DTIME Transmetteur1:DateHeure 4</em>  <em>Read_dtime ? 4154 4</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité de type DTIME (celui défini dans la base DevI/O) à lire : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt;  S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de lecture : 2 = SYNCHRONE (par défaut) 3 = ASYNCHRONE 4 = MEMORY (dans la base de donnée du serveur, sans interroger l’équipement) Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié, la lecture est synchrone (valeur 2 par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>READ_DTIME</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; [Date et heure] \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; (*) selon les options définies Exemple : <em>READ_DTIME 0 [Transmetteur1:Seuils:Temperature] [4154 day Time] [11/02/2011 17:25:23:0000] [OK] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK OK OK 0]</em></td>
+<td></td>
+</tr>
+<tr>
+<td>Date et heure</td>
+<td>Date et heure retournée. Le format est identique à celui de la partie TIME.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-suspend">Commande   « SUSPEND »</h3>
+<p>Cette commande permet l’inhibition d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SUSPEND</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt; Exemples : <em>SUSPEND Transmetteur1:Seuils:Temperature</em>  <em>Suspend ? 648</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à inhiber : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SUSPEND</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; (*) selon les options définies Exemple : <em>SUSPEND 0 [Transmetteur1:Seuils:Temperature] [648 ushort]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-resume">Commande   « RESUME »</h3>
+<p>Cette commande permet la levée d’inhibition d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RESUME</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt; Exemples : <em>RESUME Transmetteur1:Seuils:Temperature</em>  <em>Resume ? 648</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à dont l’inhibition est à lever : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RESUME</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; (*) selon les options définies Exemple : <em>RESUME 0 [Transmetteur1:Seuils:Temperature] [648 ushort]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-histo">Commande   « HISTO »</h3>
+<p>Cette commande permet le déclenchement d’un historique.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HISTO</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt;|<strong>?</strong> [\&lt;Accès&gt;] Exemples : <em>HISTO Transmetteur1:Journal 2</em>  <em>histo ? 852 2</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’historique (celui défini dans la base DevI/O) à déclencher : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’histo&gt; S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’historique dans la base DevI/O Si le nom de l’historique est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td>Type de l’écriture : 2 = SYNCHRONE 3 = ASYNCHRONE (par défaut) 4 = MEMORY (dans la base de donnée du serveur, sans envoyer à l’équipement) Ce paramètre n’est pas obligatoire. S’il n’est pas spécifié, la commande est asynchrone (valeur 3 par défaut)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HISTO</strong> \&lt;CODE ERREUR&gt; \&lt;IDENTIFIANT*&gt; \&lt;ETAT&gt; \&lt;TIME*&gt; \&lt;STATUTS*&gt; (*) selon les options définies Exemple : <em>HISTO 0 [Transmetteur1:Journal] [852 historical] [OK] [11/02/2011 17:25:22:0252] [OK UNSIGNIFIANT OK OK OK 0]</em></td>
+</tr>
+</tbody>
+</table>
+<p>Lorsqu’un historique est déclenché, des fichiers (un par heure) contenant les changements d’états sont générés par le serveur DevI/O au format texte (se reporter au paragraphe 5 « Annexe 2 – Fichier historique » du présent document).</p>
+<h3 id="commande-archive">Commande   « ARCHIVE »</h3>
+<p>Cette commande permet de déclencher ou d’arrêter l’archivage d’une entité.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARCHIVE</strong> \&lt;Nom&gt;|<strong>?</strong> \&lt;Handle&gt;|<strong>?</strong> \&lt;<strong>ON</strong>|<strong>OFF</strong>&gt; Exemples : <em>ARCHIVE Transmetteur1:AlerteTemperature ON</em>  <em>archive ? 6365 ON</em></td>
+<td></td>
+</tr>
+<tr>
+<td>L’ordre des paramètres est important. Lorsque l’on souhaite ne pas spécifier un paramètres facultatif (valeur par défaut), il faut le renseigner par « ? » pour pouvoir spécifier le ou les paramètres qui suivent.</td>
+<td></td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom détaillé de l’entité (celui défini dans la base DevI/O) à archiver ou dont l’archivage est à arrêter : Pour une information équipement, ce nom est de la forme : \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;:\&lt;mnémonique du bloc&gt;:\&lt;mnémonique de l’info&gt; si l’info est dans un bloc S’il n’est pas spécifié, il faut renseigner le paramètre par « ? »</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Identifiant unique de l’entité dans la base DevI/O Si le nom de l’entité est spécifié, ce paramètre n’est pas pris en compte. Sinon, il est obligatoire (et différent de « ? »)</td>
+</tr>
+<tr>
+<td>ON / OFF</td>
+<td>ON : déclenchement de l’archivage OFF : arrêt de l’archivage</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARCHIVE</strong> \&lt;CODE ERREUR&gt; [ON|OFF] \&lt;IDENTIFIANT*&gt; (*) selon les options définies Exemple : <em>ARCHIVE 0 [ON] [Transmetteur1:AlerteTemperature] [6365 bool]</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-version">Commande   « VERSION »</h3>
+<p>Cette commande permet d’obtenir la version de DevI/O.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VERSION</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VERSION</strong> \&lt;CODE ERREUR&gt; [Version] Exemple :  <em>VERSION 0</em> <em>(c) TECHNILOG 1999-2011 - Licence 4745CC92-2889E7/23459 DEVIO 07 04</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commande-stop">Commande   « STOP »</h3>
+<p>Cette commande permet d’arrêter le serveur DevI/O.</p>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE COMMANDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STOP</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>MESSAGE DE REPONSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VERSION</strong> \&lt;CODE ERREUR&gt;  Exemple : STOP 0</td>
+</tr>
+</tbody>
+</table>
+<h1 id="annexe-1-codes-types">ANNEXE 1 – Codes Types</h1>
+<table>
+<thead>
+<tr>
+<th>0</th>
+<th>server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>canal Interface</td>
+</tr>
+<tr>
+<td>2</td>
+<td>canal Parameters</td>
+</tr>
+<tr>
+<td>3</td>
+<td>board</td>
+</tr>
+<tr>
+<td>4</td>
+<td>canal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>equipment Interface</td>
+</tr>
+<tr>
+<td>6</td>
+<td>equipment</td>
+</tr>
+<tr>
+<td>7</td>
+<td>bloc</td>
+</tr>
+<tr>
+<td>8</td>
+<td>bool</td>
+</tr>
+<tr>
+<td>9</td>
+<td>byte</td>
+</tr>
+<tr>
+<td>10</td>
+<td>uchar</td>
+</tr>
+<tr>
+<td>11</td>
+<td>char</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ushort</td>
+</tr>
+<tr>
+<td>13</td>
+<td>short</td>
+</tr>
+<tr>
+<td>14</td>
+<td>uInt</td>
+</tr>
+<tr>
+<td>15</td>
+<td>int</td>
+</tr>
+<tr>
+<td>16</td>
+<td>uLong</td>
+</tr>
+<tr>
+<td>17</td>
+<td>long</td>
+</tr>
+<tr>
+<td>18</td>
+<td>float</td>
+</tr>
+<tr>
+<td>19</td>
+<td>double</td>
+</tr>
+<tr>
+<td>20</td>
+<td>array</td>
+</tr>
+<tr>
+<td>21</td>
+<td>structure</td>
+</tr>
+<tr>
+<td>22</td>
+<td>String</td>
+</tr>
+<tr>
+<td>23</td>
+<td>day Time</td>
+</tr>
+<tr>
+<td>24</td>
+<td>historical</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Historical Records</td>
+</tr>
+<tr>
+<td>26</td>
+<td>file</td>
+</tr>
+<tr>
+<td>27</td>
+<td>physical</td>
+</tr>
+<tr>
+<td>28</td>
+<td>logical</td>
+</tr>
+<tr>
+<td>29</td>
+<td>counter</td>
+</tr>
+<tr>
+<td>30</td>
+<td>chronometer</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Task</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Group</td>
+</tr>
+</tbody>
+</table>
+<h1 id="annexe-2-fichier-historique">Annexe 2 – Fichier historique</h1>
+<p>Lorsqu’un historique est déclenché, des fichiers (un par heure) contenant les changements d’états sont générés par le serveur DevI/O au format texte. Ces fichiers sont placés dans le répertoire de stockage paramétré pour l’historique (se reporter au paragraphe 10.9 « Paramètres d’une entité de type historique » » du document « DevI/O Studio – 3 – Configuration »).</p>
+<p>Par défaut, l’emplacement est : \&lt;répertoire de la base de donnée DevI/O&gt;\\&lt;nom base&gt;<strong>_DB_BIN\History</strong>.</p>
+<p>Un fichier historique est nommé de la manière suivante : \&lt;mnémonique équipement&gt; \&lt;mnémonique historique&gt;_\&lt;date au format AAAAMMJJHH&gt;.txt</p>
+<p>Exemple : <em>Transmetteur1 HistoAlerteTemperature_2011021117.txt</em></p>
+<table>
+<thead>
+<tr>
+<th>CHAMPS D’UN ENRGISTREMENT HISTORIQUE</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dans un fichier historique, chaque ligne représente un enregistrement. Tous les champs d’un enregistrement apparaissent dans l’ordre et sont séparé par un point virgule.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Horodate (GMT)</td>
+<td>TimeT</td>
+<td>Nombre de secondes écoulées depuis le 01/01/1970 à minuit</td>
+</tr>
+<tr>
+<td></td>
+<td>Année</td>
+<td>Année sur 4 chiffres</td>
+</tr>
+<tr>
+<td></td>
+<td>Mois</td>
+<td>Mois sur 2 chiffres</td>
+</tr>
+<tr>
+<td></td>
+<td>Jour</td>
+<td>Jour sur 2 chiffes</td>
+</tr>
+<tr>
+<td></td>
+<td>Heure</td>
+<td>Heure sur 2 chiffres</td>
+</tr>
+<tr>
+<td></td>
+<td>Minute</td>
+<td>Minute sur 2 chiffres</td>
+</tr>
+<tr>
+<td></td>
+<td>Seconde</td>
+<td>Seconde sur 2 chiffres</td>
+</tr>
+<tr>
+<td></td>
+<td>Milliseconde</td>
+<td>Milliseconde sur 4 chiffres</td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Nom de l’info : \&lt;mnémonique de l’équipement&gt;.\&lt;mnémonique de l’info&gt; ou  \&lt;mnémonique de l’équipement&gt;.\&lt;mnémonique du bloc&gt;.\&lt;mnémonique de l’info&gt; si l’info est dans un bloc</td>
+<td></td>
+</tr>
+<tr>
+<td>Valeur</td>
+<td>Valeur de l’info après mise à l’échelle : \&lt;Val Hexa&gt;\&lt;Val Décimale&gt;</td>
+<td></td>
+</tr>
+<tr>
+<td>Etat</td>
+<td>Etat de l’info au format texte</td>
+<td></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Type de l’entité au format texte (se reporter au paragraphe 4 « Annexe 1 – Codes types » du présent document)</td>
+<td></td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Toujours vide</td>
+<td></td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Toujours vide</td>
+<td></td>
+</tr>
+<tr>
+<td>Type enregistrement</td>
+<td>1 = Mesure 2 = Alarme</td>
+<td></td>
+</tr>
+<tr>
+<td>Exemple : 1298299640;2011;02;21;15;47;20;0428;<em>Transmetteur1.HistoAlerteTemperature</em>;\&lt;0&gt;\&lt;0&gt;;OK;bool;;;1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      TECHNILOG 1985-2025
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.path", "navigation.top", "content.code.copy", "content.tabs.links", "navigation.indexes", "navigation.tabs.sticky"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
