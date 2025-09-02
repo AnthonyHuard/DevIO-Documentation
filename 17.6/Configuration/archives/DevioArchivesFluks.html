@@ -1,0 +1,4938 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="TECHNILOG">
+      
+      
+      
+        <link rel="prev" href="DevIOArchivesCSV.html">
+      
+      
+        <link rel="next" href="DevIOArchivesHDFS.html">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>DevioArchivesFluks - Documentation Dev I/O</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+  
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%207.775V2.75C1%201.784%201.784%201%202.75%201h5.025c.464%200%20.91.184%201.238.513l6.25%206.25a1.75%201.75%200%200%201%200%202.474l-5.026%205.026a1.75%201.75%200%200%201-2.474%200l-6.25-6.25A1.75%201.75%200%200%201%201%207.775m1.5%200c0%20.066.026.13.073.177l6.25%206.25a.25.25%200%200%200%20.354%200l5.025-5.025a.25.25%200%200%200%200-.354l-6.25-6.25a.25.25%200%200%200-.177-.073H2.75a.25.25%200%200%200-.25.25ZM6%205a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.5%201.75v11.5c0%20.138.112.25.25.25h3.17a.75.75%200%200%201%200%201.5H2.75A1.75%201.75%200%200%201%201%2013.25V1.75C1%20.784%201.784%200%202.75%200h8.5C12.216%200%2013%20.784%2013%201.75v7.736a.75.75%200%200%201-1.5%200V1.75a.25.25%200%200%200-.25-.25h-8.5a.25.25%200%200%200-.25.25m13.274%209.537zl-4.557%204.45a.75.75%200%200%201-1.055-.008l-1.943-1.95a.75.75%200%200%201%201.062-1.058l1.419%201.425%204.026-3.932a.75.75%200%201%201%201.048%201.074M4.75%204h4.5a.75.75%200%200%201%200%201.5h-4.5a.75.75%200%200%201%200-1.5M4%207.75A.75.75%200%200%201%204.75%207h2a.75.75%200%200%201%200%201.5h-2A.75.75%200%200%201%204%207.75%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.5%207.75A.75.75%200%200%201%207.25%207h1a.75.75%200%200%201%20.75.75v2.75h.25a.75.75%200%200%201%200%201.5h-2a.75.75%200%200%201%200-1.5h.25v-2h-.25a.75.75%200%200%201-.75-.75M8%206a1%201%200%201%201%200-2%201%201%200%200%201%200%202%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3.499.75a.75.75%200%200%201%201.5%200v.996C5.9%202.903%206.793%203.65%207.662%204.376l.24.202c-.036-.694.055-1.422.426-2.163C9.1.873%2010.794-.045%2012.622.26%2014.408.558%2016%201.94%2016%204.25c0%201.278-.954%202.575-2.44%202.734l.146.508.065.22c.203.701.412%201.455.476%202.226.142%201.707-.4%203.03-1.487%203.898C11.714%2014.671%2010.27%2015%208.75%2015h-6a.75.75%200%200%201%200-1.5h1.376a4.5%204.5%200%200%201-.563-1.191%203.84%203.84%200%200%201-.05-2.063%204.65%204.65%200%200%201-2.025-.293.75.75%200%200%201%20.525-1.406c1.357.507%202.376-.006%202.698-.318l.009-.01a.747.747%200%200%201%201.06%200%20.75.75%200%200%201-.012%201.074c-.912.92-.992%201.835-.768%202.586.221.74.745%201.337%201.196%201.621H8.75c1.343%200%202.398-.296%203.074-.836.635-.507%201.036-1.31.928-2.602-.05-.603-.216-1.224-.422-1.93l-.064-.221c-.12-.407-.246-.84-.353-1.29a2.4%202.4%200%200%201-.507-.441%203.1%203.1%200%200%201-.633-1.248.75.75%200%200%201%201.455-.364c.046.185.144.436.31.627.146.168.353.305.712.305.738%200%201.25-.615%201.25-1.25%200-1.47-.95-2.315-2.123-2.51-1.172-.196-2.227.387-2.706%201.345-.46.92-.27%201.774.019%203.062l.042.19.01.05c.348.443.666.949.94%201.553a.75.75%200%201%201-1.365.62c-.553-1.217-1.32-1.94-2.3-2.768L6.7%205.527c-.814-.68-1.75-1.462-2.692-2.619a3.7%203.7%200%200%200-1.023.88c-.406.495-.663%201.036-.722%201.508.116.122.306.21.591.239.388.038.797-.06%201.032-.19a.75.75%200%200%201%20.728%201.31c-.515.287-1.23.439-1.906.373-.682-.067-1.473-.38-1.879-1.193L.75%205.677V5.5c0-.984.48-1.94%201.077-2.664.46-.559%201.05-1.055%201.673-1.353z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M13.78%204.22a.75.75%200%200%201%200%201.06l-7.25%207.25a.75.75%200%200%201-1.06%200L2.22%209.28a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018L6%2010.94l6.72-6.72a.75.75%200%200%201%201.06%200%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.92%206.085h.001a.749.749%200%201%201-1.342-.67c.169-.339.436-.701.849-.977C6.845%204.16%207.369%204%208%204a2.76%202.76%200%200%201%201.637.525c.503.377.863.965.863%201.725%200%20.448-.115.83-.329%201.15-.205.307-.47.513-.692.662-.109.072-.22.138-.313.195l-.006.004a6%206%200%200%200-.26.16%201%201%200%200%200-.276.245.75.75%200%200%201-1.248-.832c.184-.264.42-.489.692-.661q.154-.1.313-.195l.007-.004c.1-.061.182-.11.258-.161a1%201%200%200%200%20.277-.245C8.96%206.514%209%206.427%209%206.25a.61.61%200%200%200-.262-.525A1.27%201.27%200%200%200%208%205.5c-.369%200-.595.09-.74.187a1%201%200%200%200-.34.398M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.457%201.047c.659-1.234%202.427-1.234%203.086%200l6.082%2011.378A1.75%201.75%200%200%201%2014.082%2015H1.918a1.75%201.75%200%200%201-1.543-2.575Zm1.763.707a.25.25%200%200%200-.44%200L1.698%2013.132a.25.25%200%200%200%20.22.368h12.164a.25.25%200%200%200%20.22-.368Zm.53%203.996v2.5a.75.75%200%200%201-1.5%200v-2.5a.75.75%200%200%201%201.5%200M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.344%202.343za8%208%200%200%201%2011.314%2011.314A8.002%208.002%200%200%201%20.234%2010.089a8%208%200%200%201%202.11-7.746m1.06%2010.253a6.5%206.5%200%201%200%209.108-9.275%206.5%206.5%200%200%200-9.108%209.275M6.03%204.97%208%206.94l1.97-1.97a.749.749%200%200%201%201.275.326.75.75%200%200%201-.215.734L9.06%208l1.97%201.97a.749.749%200%200%201-.326%201.275.75.75%200%200%201-.734-.215L8%209.06l-1.97%201.97a.749.749%200%200%201-1.275-.326.75.75%200%200%201%20.215-.734L6.94%208%204.97%206.03a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9.504.43a1.516%201.516%200%200%201%202.437%201.713L10.415%205.5h2.123c1.57%200%202.346%201.909%201.22%203.004l-7.34%207.142a1.25%201.25%200%200%201-.871.354h-.302a1.25%201.25%200%200%201-1.157-1.723L5.633%2010.5H3.462c-1.57%200-2.346-1.909-1.22-3.004zm1.047%201.074L3.286%208.571A.25.25%200%200%200%203.462%209H6.75a.75.75%200%200%201%20.694%201.034l-1.713%204.188%206.982-6.793A.25.25%200%200%200%2012.538%207H9.25a.75.75%200%200%201-.683-1.06l2.008-4.418.003-.006-.004-.009-.006-.006-.008-.001q-.005%200-.009.004%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.72.22a.75.75%200%200%201%201.06%200l1%20.999a3.5%203.5%200%200%201%202.441%200l.999-1a.748.748%200%200%201%201.265.332.75.75%200%200%201-.205.729l-.775.776c.616.63.995%201.493.995%202.444v.327q0%20.15-.025.292c.408.14.764.392%201.029.722l1.968-.787a.75.75%200%200%201%20.556%201.392L13%207.258V9h2.25a.75.75%200%200%201%200%201.5H13v.5q-.002.615-.141%201.186l2.17.868a.75.75%200%200%201-.557%201.392l-2.184-.873A5%205%200%200%201%208%2016a5%205%200%200%201-4.288-2.427l-2.183.873a.75.75%200%200%201-.558-1.392l2.17-.868A5%205%200%200%201%203%2011v-.5H.75a.75.75%200%200%201%200-1.5H3V7.258L.971%206.446a.75.75%200%200%201%20.558-1.392l1.967.787c.265-.33.62-.583%201.03-.722a1.7%201.7%200%200%201-.026-.292V4.5c0-.951.38-1.814.995-2.444L4.72%201.28a.75.75%200%200%201%200-1.06m.53%206.28a.75.75%200%200%200-.75.75V11a3.5%203.5%200%201%200%207%200V7.25a.75.75%200%200%200-.75-.75ZM6.173%205h3.654A.17.17%200%200%200%2010%204.827V4.5a2%202%200%201%200-4%200v.327c0%20.096.077.173.173.173%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%205.782V2.5h-.25a.75.75%200%200%201%200-1.5h6.5a.75.75%200%200%201%200%201.5H11v3.282l3.666%205.76C15.619%2013.04%2014.543%2015%2012.767%2015H3.233c-1.776%200-2.852-1.96-1.899-3.458Zm-2.4%206.565a.75.75%200%200%200%20.633%201.153h9.534a.75.75%200%200%200%20.633-1.153L12.225%2010.5h-8.45ZM9.5%202.5h-3V6c0%20.143-.04.283-.117.403L4.73%209h6.54L9.617%206.403A.75.75%200%200%201%209.5%206Z%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1.75%202.5h10.5a.75.75%200%200%201%200%201.5H1.75a.75.75%200%200%201%200-1.5m4%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5m0%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5M2.5%207.75v6a.75.75%200%200%201-1.5%200v-6a.75.75%200%200%201%201.5%200%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Quicksand";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#devioarchivesfluks" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Documentation Dev I/O" class="md-header__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation Dev I/O
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DevioArchivesFluks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Accueil
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Commencer/Commencer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Commencer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../IA/DEVIOOPCUAServer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Exploitation/Autoconfiguration.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Utilisation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/firststep.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Référence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../about.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  À propos
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Documentation Dev I/O" class="md-nav__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentation Dev I/O
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Accueil
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Accueil
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Commencer
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Commencer
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Commencer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Creation%20de%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Création de votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Demarrer%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Démarrer votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Configuration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces applicatives
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces applicatives
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IA/DEVIOOPCUAServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOOPCUAServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IA/DEVIOMQTTServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOMQTTServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IA/DEVIOIoTHubServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIoTHubServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IA/DevIOLuaServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOLuaServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IA/DEVIOThingWorks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOThingworks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces d'échanges
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces d'échanges
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIELacbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIELacbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEDNP3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEDNP3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEModbus_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEModbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIESigfox_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIESigfox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOTRSII.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIETRSII
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEBacnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEBacnet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEJSONMQTTv2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEJSONMQTTv2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEHttpRest.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEHttpRest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIELoRaWan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELoRaWan
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOPCClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIESQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESQL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEDLLThingworx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDLLThingworx
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOPCUAClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCUAClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEPerax.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEPerax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIETorqBee.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIETorqBee
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOpenProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOpenProtocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOZWx72.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOZWx72
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEEventHub.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEEventHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOneToo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOneToo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEDynaSAM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDynaSAM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIELacbusPC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELacbusPC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIESevbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESevbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Outils
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Outils
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/DecodeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DecodeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/ChangeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ChangeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/remdupli.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Remdupli
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces canaux
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces canaux
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICSocket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICSocket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICMqtt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICMqtt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICModem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICModem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Redondance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Module d'archive
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Module d'archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOArchiveADO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveADO
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOArchiveODBC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveODBC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DevioArchivesKafka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesKafka
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DevIOArchivesCSV.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesCSV
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesFluks
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="DevioArchivesFluks.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesFluks
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-et-fonctionnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Architecture et fonctionnement
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture et fonctionnement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#composants-principaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Composants principaux
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hierarchie-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hiérarchie des données
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processus-darchivage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processus d'archivage
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fichier-devioarchivesfluksini" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichier DevioArchivesFluks.ini
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fichier DevioArchivesFluks.ini">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structure-du-fichier" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure du fichier
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametres-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramètres de configuration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-des-donnees-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format des données DevIO
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Format des données DevIO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemples-de-nommage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemples de nommage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transformation-des-noms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Transformation des noms
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fichiers-generes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichiers générés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fichiers générés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-mesurescsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. mesures.csv
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. mesures.csv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-des-colonnes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure des colonnes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sitecsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. site.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-installationscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. installations.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-equipementscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. equipements.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-timelastsent" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. TimeLastSent
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planification-temporelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Planification temporelle
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Planification temporelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-des-creneaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration des créneaux
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logique-de-declenchement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logique de déclenchement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-des-retards" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gestion des retards
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-de-donnees-supportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types de données supportés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types de données supportés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#types-numeriques-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types numériques DevIO
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-non-supportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types non supportés
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conversion-des-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conversion des valeurs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-via-devio-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration via DevIO Studio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration via DevIO Studio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-activation-du-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Activation du module
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-parametres-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Paramètres de base
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-configuration-du-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Configuration du planning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-organisation-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Organisation des données
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemples-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemples de configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemples de configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-usine-de-traitement-deau" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration usine de traitement d'eau
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-station-de-pompage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration station de pompage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-installation-industrielle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration installation industrielle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure-des-donnees-dexemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure des données d'exemple
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure des données d&#39;exemple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hierarchie-type-usine-de-traitement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hiérarchie type usine de traitement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables-devio-correspondantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variables DevIO correspondantes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-et-journalisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Monitoring et journalisation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Monitoring et journalisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fichiers-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichiers de log
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contenu-des-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contenu des logs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messages-derreur-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      Messages d'erreur courants
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thread-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      Thread de supervision
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thread de supervision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fonctionnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fonctionnement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-de-traitement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cycle de traitement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-avec-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Intégration avec Fluks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intégration avec Fluks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Import des fichiers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-attendu-par-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format attendu par Fluks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Synchronisation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimisation-des-performances" class="md-nav__link">
+    <span class="md-ellipsis">
+      Optimisation des performances
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimisation des performances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametres-recommandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramètres recommandés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paramètres recommandés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#haute-frequence-5-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Haute fréquence (&lt; 5 min)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequence-standard-horaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fréquence standard (horaire)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequence-faible-quotidienne" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fréquence faible (quotidienne)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limites-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limites techniques
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-et-depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      FAQ et dépannage
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FAQ et dépannage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q-les-fichiers-fluks-ne-sont-pas-generes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Les fichiers Fluks ne sont pas générés ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-les-donnees-ne-remontent-pas-dans-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Les données ne remontent pas dans Fluks ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-le-planning-denvoi-ne-fonctionne-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Le planning d'envoi ne fonctionne pas ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-performance-degradee-avec-beaucoup-dequipements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Performance dégradée avec beaucoup d'équipements ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-erreur-bad-data-name-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Erreur "Bad data name format" ?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexes-et-references-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Annexes et références utiles
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexes et références utiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Documentation Fluks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outils-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      Outils de supervision
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#industries-compatibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Industries compatibles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      Documentation technique
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DevIOArchivesHDFS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesHDFS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Utilisation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Utilisation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Autoconfiguration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AutoConfiguration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Pilotage de base
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            Pilotage de base
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Autoconfiguraftion.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Référence
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Référence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/firststep.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mes premiers pas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Variables%20internes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables interne
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Statuts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Statuts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/tableau_correspondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Formats
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Données IoT
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Données IoT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/dataIoT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ENLESS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ENLESS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ATIM%20%28ACW%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ATIM (ACW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Connit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connit
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/DHIEL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DHIEL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ELSYS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ELSYS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/EVVOS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EVVOS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/EXEM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EXEM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/INS%20%28INEO%20SENSE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    INS (INEO SENSE)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Kamstrup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kamstrup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/MClimate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MClimate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Nexelec.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Nexelec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/NKE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NKE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/SENSUS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SENSUS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Skiply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skiply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/SOFREL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SOFREL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/STREGA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    STREGA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    À propos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-et-fonctionnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Architecture et fonctionnement
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture et fonctionnement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#composants-principaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Composants principaux
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hierarchie-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hiérarchie des données
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processus-darchivage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processus d'archivage
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fichier-devioarchivesfluksini" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichier DevioArchivesFluks.ini
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fichier DevioArchivesFluks.ini">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structure-du-fichier" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure du fichier
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametres-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramètres de configuration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-des-donnees-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format des données DevIO
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Format des données DevIO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemples-de-nommage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemples de nommage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transformation-des-noms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Transformation des noms
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fichiers-generes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichiers générés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fichiers générés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-mesurescsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. mesures.csv
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. mesures.csv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-des-colonnes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure des colonnes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sitecsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. site.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-installationscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. installations.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-equipementscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. equipements.csv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-timelastsent" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. TimeLastSent
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planification-temporelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Planification temporelle
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Planification temporelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-des-creneaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration des créneaux
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logique-de-declenchement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logique de déclenchement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-des-retards" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gestion des retards
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-de-donnees-supportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types de données supportés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types de données supportés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#types-numeriques-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types numériques DevIO
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-non-supportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Types non supportés
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conversion-des-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conversion des valeurs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-via-devio-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration via DevIO Studio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration via DevIO Studio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-activation-du-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Activation du module
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-parametres-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Paramètres de base
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-configuration-du-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Configuration du planning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-organisation-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Organisation des données
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemples-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemples de configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemples de configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-usine-de-traitement-deau" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration usine de traitement d'eau
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-station-de-pompage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration station de pompage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-installation-industrielle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration installation industrielle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure-des-donnees-dexemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure des données d'exemple
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure des données d&#39;exemple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hierarchie-type-usine-de-traitement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hiérarchie type usine de traitement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables-devio-correspondantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variables DevIO correspondantes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-et-journalisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Monitoring et journalisation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Monitoring et journalisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fichiers-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fichiers de log
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contenu-des-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contenu des logs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messages-derreur-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      Messages d'erreur courants
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thread-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      Thread de supervision
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thread de supervision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fonctionnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fonctionnement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-de-traitement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cycle de traitement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-avec-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Intégration avec Fluks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intégration avec Fluks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Import des fichiers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-attendu-par-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Format attendu par Fluks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Synchronisation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimisation-des-performances" class="md-nav__link">
+    <span class="md-ellipsis">
+      Optimisation des performances
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimisation des performances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametres-recommandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramètres recommandés
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paramètres recommandés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#haute-frequence-5-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Haute fréquence (&lt; 5 min)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequence-standard-horaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fréquence standard (horaire)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequence-faible-quotidienne" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fréquence faible (quotidienne)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limites-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limites techniques
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-et-depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      FAQ et dépannage
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FAQ et dépannage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q-les-fichiers-fluks-ne-sont-pas-generes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Les fichiers Fluks ne sont pas générés ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-les-donnees-ne-remontent-pas-dans-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Les données ne remontent pas dans Fluks ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-le-planning-denvoi-ne-fonctionne-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Le planning d'envoi ne fonctionne pas ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-performance-degradee-avec-beaucoup-dequipements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Performance dégradée avec beaucoup d'équipements ?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q-erreur-bad-data-name-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q : Erreur "Bad data name format" ?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexes-et-references-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Annexes et références utiles
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexes et références utiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation-fluks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Documentation Fluks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outils-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      Outils de supervision
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#industries-compatibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Industries compatibles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      Documentation technique
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="devioarchivesfluks">DevioArchivesFluks</h1>
+<h2 id="introduction">Introduction</h2>
+<p><strong>DevioArchivesFluks</strong> est un <strong>module d'archive spécialisé</strong> qui permet l'intégration de DevIO avec le système <strong>Fluks</strong>. Ce module génère des fichiers CSV structurés selon le format attendu par Fluks, avec gestion automatique des sites, installations, équipements, et mesures. Il inclut un système de planification temporelle pour l'envoi programmé des données.</p>
+<p>Le module est conçu pour l'industrie de l'eau et des fluides, où Fluks est utilisé pour la supervision et la gestion des installations de traitement et de distribution.</p>
+<h2 id="architecture-et-fonctionnement">Architecture et fonctionnement</h2>
+<h3 id="composants-principaux">Composants principaux</h3>
+<ul>
+<li><strong>Gestionnaire de sites</strong> : Organisation hiérarchique Site → Installation → Équipement</li>
+<li><strong>Collecteur de mesures</strong> : Fichier CSV des données temporelles</li>
+<li><strong>Planificateur temporel</strong> : Envoi programmé selon planning configurable</li>
+<li><strong>Thread de supervision</strong> : Surveillance et traitement automatique</li>
+<li><strong>Système de fichiers</strong> : Génération automatique des fichiers de configuration Fluks</li>
+</ul>
+<h3 id="hierarchie-des-donnees">Hiérarchie des données</h3>
+<div class="highlight"><pre><span></span><code>Site (Station)
+├── Installation 1
+│   ├── Équipement A
+│   │   ├── Bloc 1 → Données
+│   │   └── Bloc 2 → Données
+│   └── Équipement B
+└── Installation 2
+    └── Équipement C
+</code></pre></div>
+<h3 id="processus-darchivage">Processus d'archivage</h3>
+<ol>
+<li><strong>Initialisation</strong> : Lecture du fichier <code>DevioArchivesFluks.ini</code></li>
+<li><strong>Collecte</strong> : Réception des données DevIO avec parsing du format <code>Équipement:Bloc:Donnée</code></li>
+<li><strong>Structuration</strong> : Organisation selon la hiérarchie Fluks</li>
+<li><strong>Archivage</strong> : Écriture dans <code>mesures.csv</code> avec horodatage</li>
+<li><strong>Planification</strong> : Vérification des créneaux d'envoi programmés</li>
+<li><strong>Génération</strong> : Création des fichiers de métadonnées Fluks</li>
+</ol>
+<h2 id="configuration">Configuration</h2>
+<h3 id="fichier-devioarchivesfluksini">Fichier DevioArchivesFluks.ini</h3>
+<p>Le module utilise un fichier de configuration INI situé dans le répertoire DevIO.</p>
+<h4 id="structure-du-fichier">Structure du fichier</h4>
+<div class="highlight"><pre><span></span><code><span class="na">DIR_CSV</span><span class="o">=</span><span class="s">C:\Fluks\CSV</span>
+<span class="na">DIR_MESURE</span><span class="o">=</span><span class="s">C:\Fluks\Mesures</span>
+<span class="na">DATE_TIME</span><span class="o">=</span><span class="s">08:00</span><span class="c1">;12:00;16:00;20:00</span>
+<span class="na">SITE</span><span class="o">=</span><span class="s">Station_Traitement_Eau|STE001</span>
+</code></pre></div>
+<h3 id="parametres-de-configuration">Paramètres de configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Description</th>
+<th>Exemple</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIR_CSV</code></td>
+<td>Répertoire des fichiers CSV Fluks</td>
+<td><code>C:\Fluks\CSV</code></td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td><code>DIR_MESURE</code></td>
+<td>Répertoire des fichiers de mesures</td>
+<td><code>C:\Fluks\Mesures</code></td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td><code>DATE_TIME</code></td>
+<td>Planning d'envoi (HH:MM séparés par <code>;</code>)</td>
+<td><code>08:00;12:00;16:00;20:00</code></td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td><code>SITE</code></td>
+<td>Nom et code du site (séparés par <code>|</code>)</td>
+<td><code>Station_Principale|SP001</code></td>
+<td><strong>Oui</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="format-des-donnees-devio">Format des données DevIO</h3>
+<p>Les données DevIO doivent respecter le format : <code>Équipement:Bloc:Donnée</code></p>
+<h4 id="exemples-de-nommage">Exemples de nommage</h4>
+<div class="highlight"><pre><span></span><code>Pompe01:Mesures:Debit
+Pompe01:Alarmes:Defaut_Moteur
+Reservoir:Niveau:Hauteur_Eau
+Chloration:Dosage:Concentration_Cl2
+</code></pre></div>
+<h4 id="transformation-des-noms">Transformation des noms</h4>
+<p>Le module applique des transformations automatiques :</p>
+<ul>
+<li><strong>Préfixes de blocs</strong> : <code>B_Mesures</code> → <code>Mesures</code></li>
+<li><strong>Préfixes de données</strong> : <code>B_Temp_Eau</code> → <code>Temp_Eau_B</code></li>
+<li><strong>Séparateurs</strong> : Conversion <code>:</code> vers format Fluks</li>
+</ul>
+<h2 id="fichiers-generes">Fichiers générés</h2>
+<h3 id="1-mesurescsv">1. mesures.csv</h3>
+<p>Fichier principal contenant toutes les mesures avec horodatage.</p>
+<h4 id="format">Format</h4>
+<div class="highlight"><pre><span></span><code>Pompe01:Mesures:Debit;2024-12-01 14:30:00;125.67
+Pompe01:Alarmes:Defaut_Moteur;2024-12-01 14:30:00;0
+Reservoir:Niveau:Hauteur_Eau;2024-12-01 14:30:00;3.45
+Chloration:Dosage:Concentration_Cl2;2024-12-01 14:30:00;0.8
+</code></pre></div>
+<h4 id="structure-des-colonnes">Structure des colonnes</h4>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifiant</td>
+<td><code>Équipement:Bloc:Donnée</code></td>
+<td><code>Pompe01:Mesures:Debit</code></td>
+</tr>
+<tr>
+<td>Horodatage</td>
+<td><code>AAAA-MM-JJ HH:MM:SS</code></td>
+<td><code>2024-12-01 14:30:00</code></td>
+</tr>
+<tr>
+<td>Valeur</td>
+<td>Valeur numérique ou texte</td>
+<td><code>125.67</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-sitecsv">2. site.csv</h3>
+<p>Fichier de définition du site Fluks.</p>
+<div class="highlight"><pre><span></span><code>id;name;description
+STE001;Station_Traitement_Eau;Station principale de traitement des eaux
+</code></pre></div>
+<h3 id="3-installationscsv">3. installations.csv</h3>
+<p>Fichier de définition des installations.</p>
+<div class="highlight"><pre><span></span><code>id;name;description;siteName
+INST001;Installation_Pompage;Installation de pompage principal;Station_Traitement_Eau
+INST002;Installation_Traitement;Installation de traitement chimique;Station_Traitement_Eau
+</code></pre></div>
+<h3 id="4-equipementscsv">4. equipements.csv</h3>
+<p>Fichier de définition des équipements avec leurs caractéristiques.</p>
+<div class="highlight"><pre><span></span><code>id;InstallationId;name;description;type;unit;valAlarm;levelAlarm;numDecimal;lowAlarm;highAlarm
+POMPE01;INST001;Pompe principale;Pompe centrifuge 50m³/h;PUMP;m³/h;0;1;2;0;60
+RESERVOIR;INST001;Réservoir stockage;Réservoir 1000m³;TANK;m;0;1;2;0;5
+CHLORE;INST002;Dosage chlore;Système de chloration;DOSING;mg/L;0;1;1;0;2
+</code></pre></div>
+<h3 id="5-timelastsent">5. TimeLastSent</h3>
+<p>Fichier de sauvegarde de la dernière date d'envoi.</p>
+<div class="highlight"><pre><span></span><code>2024-12-01 16:00:00
+</code></pre></div>
+<h2 id="planification-temporelle">Planification temporelle</h2>
+<h3 id="configuration-des-creneaux">Configuration des créneaux</h3>
+<p>Le paramètre <code>DATE_TIME</code> définit les heures d'envoi programmé :</p>
+<div class="highlight"><pre><span></span><code><span class="na">DATE_TIME</span><span class="o">=</span><span class="s">06:00</span><span class="c1">;12:00;18:00;00:00</span>
+</code></pre></div>
+<h3 id="logique-de-declenchement">Logique de déclenchement</h3>
+<p>Le module déclenche l'envoi si :</p>
+<ol>
+<li><strong>Heure courante</strong> correspond à un créneau programmé (±15 minutes)</li>
+<li><strong>Délai écoulé</strong> depuis le dernier envoi &gt; 15 minutes</li>
+<li><strong>Nouvelles données</strong> disponibles depuis le dernier envoi</li>
+</ol>
+<h3 id="gestion-des-retards">Gestion des retards</h3>
+<ul>
+<li><strong>Tolérance</strong> : ±15 minutes autour de l'heure programmée</li>
+<li><strong>Rattrapage</strong> : Envoi automatique si créneau manqué</li>
+<li><strong>Sauvegarde</strong> : Mémorisation de la dernière date d'envoi</li>
+</ul>
+<h2 id="types-de-donnees-supportes">Types de données supportés</h2>
+<h3 id="types-numeriques-devio">Types numériques DevIO</h3>
+<table>
+<thead>
+<tr>
+<th>Type DevIO</th>
+<th>Format Fluks</th>
+<th>Exemple</th>
+<th>Précision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOL</code></td>
+<td><code>0</code> ou <code>1</code></td>
+<td><code>1</code></td>
+<td>Entier</td>
+</tr>
+<tr>
+<td><code>BYTE</code></td>
+<td>Entier 0-255</td>
+<td><code>142</code></td>
+<td>Entier</td>
+</tr>
+<tr>
+<td><code>SHORT</code></td>
+<td>Entier 16 bits</td>
+<td><code>1250</code></td>
+<td>Entier</td>
+</tr>
+<tr>
+<td><code>INT</code></td>
+<td>Entier 32 bits</td>
+<td><code>125000</code></td>
+<td>Entier</td>
+</tr>
+<tr>
+<td><code>LONG</code></td>
+<td>Entier 64 bits</td>
+<td><code>9876543210</code></td>
+<td>Entier</td>
+</tr>
+<tr>
+<td><code>FLOAT</code></td>
+<td>Réel simple</td>
+<td><code>25.67</code></td>
+<td>20 chiffres significatifs</td>
+</tr>
+<tr>
+<td><code>DOUBLE</code></td>
+<td>Réel double</td>
+<td><code>123.456789012345</code></td>
+<td>20 chiffres significatifs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="types-non-supportes">Types non supportés</h3>
+<ul>
+<li><strong><code>ARRAY</code></strong> : Tableaux de données</li>
+<li><strong><code>STRING</code></strong> : Chaînes de caractères</li>
+<li><strong><code>STRUCTURE</code></strong> : Données structurées</li>
+</ul>
+<h3 id="conversion-des-valeurs">Conversion des valeurs</h3>
+<p>Le module utilise la fonction <code>DevIOValue2Text</code> pour convertir tous les types DevIO vers le format texte Fluks avec une précision de 20 chiffres significatifs pour les réels.</p>
+<h2 id="configuration-via-devio-studio">Configuration via DevIO Studio</h2>
+<h3 id="1-activation-du-module">1. Activation du module</h3>
+<ol>
+<li>Ouvrir le projet avec <strong>DevIO Studio</strong></li>
+<li>Aller dans <strong>Configuration</strong> → <strong>Archives</strong></li>
+<li>Ajouter une nouvelle archive de type <strong>Fluks</strong></li>
+<li>Configurer les paramètres de base</li>
+</ol>
+<h3 id="2-parametres-de-base">2. Paramètres de base</h3>
+<div class="highlight"><pre><span></span><code>Nom de l&#39;archive : Fluks_Export
+Type : DevioArchivesFluks
+Site : Station_Principale|SP001
+Répertoire CSV : C:\Fluks\CSV
+Répertoire Mesures : C:\Fluks\Mesures
+</code></pre></div>
+<h3 id="3-configuration-du-planning">3. Configuration du planning</h3>
+<div class="highlight"><pre><span></span><code>Créneaux d&#39;envoi : 08:00;12:00;16:00;20:00
+Tolérance : ±15 minutes
+Sauvegarde état : Automatique
+</code></pre></div>
+<h3 id="4-organisation-des-donnees">4. Organisation des données</h3>
+<p>Configurer les variables DevIO selon la hiérarchie :</p>
+<div class="highlight"><pre><span></span><code>Équipement : Pompe01, Pompe02, Reservoir
+Blocs : Mesures, Alarmes, Commandes
+Données : Debit, Pression, Temperature, Defaut
+</code></pre></div>
+<h2 id="exemples-de-configuration">Exemples de configuration</h2>
+<h3 id="configuration-usine-de-traitement-deau">Configuration usine de traitement d'eau</h3>
+<div class="highlight"><pre><span></span><code><span class="na">DIR_CSV</span><span class="o">=</span><span class="s">C:\Fluks\StationEau\CSV</span>
+<span class="na">DIR_MESURE</span><span class="o">=</span><span class="s">C:\Fluks\StationEau\Mesures</span>
+<span class="na">DATE_TIME</span><span class="o">=</span><span class="s">06:00</span><span class="c1">;10:00;14:00;18:00;22:00;02:00</span>
+<span class="na">SITE</span><span class="o">=</span><span class="s">Station_Traitement_Municipal|STM001</span>
+</code></pre></div>
+<h3 id="configuration-station-de-pompage">Configuration station de pompage</h3>
+<div class="highlight"><pre><span></span><code><span class="na">DIR_CSV</span><span class="o">=</span><span class="s">\\serveur\fluks\pompage\csv</span>
+<span class="na">DIR_MESURE</span><span class="o">=</span><span class="s">\\serveur\fluks\pompage\mesures</span>
+<span class="na">DATE_TIME</span><span class="o">=</span><span class="s">08:00</span><span class="c1">;20:00</span>
+<span class="na">SITE</span><span class="o">=</span><span class="s">Station_Pompage_Nord|SPN001</span>
+</code></pre></div>
+<h3 id="configuration-installation-industrielle">Configuration installation industrielle</h3>
+<div class="highlight"><pre><span></span><code><span class="na">DIR_CSV</span><span class="o">=</span><span class="s">D:\Supervision\Fluks\CSV</span>
+<span class="na">DIR_MESURE</span><span class="o">=</span><span class="s">D:\Supervision\Fluks\Mesures</span>
+<span class="na">DATE_TIME</span><span class="o">=</span><span class="s">07:00</span><span class="c1">;11:00;15:00;19:00;23:00;03:00</span>
+<span class="na">SITE</span><span class="o">=</span><span class="s">Usine_Chimique_A|UCA001</span>
+</code></pre></div>
+<h2 id="structure-des-donnees-dexemple">Structure des données d'exemple</h2>
+<h3 id="hierarchie-type-usine-de-traitement">Hiérarchie type usine de traitement</h3>
+<div class="highlight"><pre><span></span><code>Station_Traitement_Eau (Site)
+├── Installation_Captage
+│   ├── Pompe_Captage_01
+│   │   ├── Mesures → Debit, Pression, Puissance
+│   │   └── Alarmes → Defaut_Moteur, Surcharge
+│   └── Pompe_Captage_02
+├── Installation_Traitement
+│   ├── Floculateur
+│   │   ├── Mesures → Vitesse_Agitation, pH
+│   │   └── Commandes → Marche_Arret
+│   ├── Decanteur
+│   │   └── Mesures → Turbidite, Niveau_Boues
+│   └── Filtre_Sable
+│       └── Mesures → Perte_Charge, Debit
+└── Installation_Distribution
+    ├── Reservoir_Stockage
+    │   └── Mesures → Niveau, Temperature
+    └── Station_Chloration
+        ├── Mesures → Concentration_Cl2, Debit_Dosage
+        └── Alarmes → Niveau_Bas_Produit
+</code></pre></div>
+<h3 id="variables-devio-correspondantes">Variables DevIO correspondantes</h3>
+<div class="highlight"><pre><span></span><code>Pompe_Captage_01:Mesures:Debit
+Pompe_Captage_01:Mesures:Pression
+Pompe_Captage_01:Mesures:Puissance
+Pompe_Captage_01:Alarmes:Defaut_Moteur
+Pompe_Captage_01:Alarmes:Surcharge
+Floculateur:Mesures:Vitesse_Agitation
+Floculateur:Mesures:pH
+Floculateur:Commandes:Marche_Arret
+Decanteur:Mesures:Turbidite
+Decanteur:Mesures:Niveau_Boues
+Filtre_Sable:Mesures:Perte_Charge
+Filtre_Sable:Mesures:Debit
+Reservoir_Stockage:Mesures:Niveau
+Reservoir_Stockage:Mesures:Temperature
+Station_Chloration:Mesures:Concentration_Cl2
+Station_Chloration:Mesures:Debit_Dosage
+Station_Chloration:Alarmes:Niveau_Bas_Produit
+</code></pre></div>
+<h2 id="monitoring-et-journalisation">Monitoring et journalisation</h2>
+<h3 id="fichiers-de-log">Fichiers de log</h3>
+<p>Le module génère des logs détaillés :
+<div class="highlight"><pre><span></span><code>C:\DevIO\log\DevioArchivesFluks1733058672.log
+</code></pre></div></p>
+<h3 id="contenu-des-logs">Contenu des logs</h3>
+<div class="highlight"><pre><span></span><code>01/12/2024-14:30:00    Log File Created
+01/12/2024-14:30:01    File DevioArchivesFluks.ini Read Parameters : DIR_CSV=C:\Fluks\CSV DIR_MESURE=C:\Fluks\Mesures Name_Station=Station_Principale Code_Station=SP001
+01/12/2024-14:30:02    Thread Timer Created
+01/12/2024-14:30:05    Data : Pompe01:Mesures:Debit
+01/12/2024-14:30:05    EnterCriticalSection DevIOArchivesDBRecord
+01/12/2024-14:30:05    Values written in Mesures file
+01/12/2024-14:30:05    LeaveCriticalSection DevIOArchivesDBRecord
+01/12/2024-14:32:00    Send Now triggered - Schedule time reached
+01/12/2024-14:32:01    Equipment files generated successfully
+01/12/2024-14:32:02    Installation files generated successfully
+01/12/2024-14:32:03    Site files generated successfully
+01/12/2024-14:32:04    TimeLastSent updated : 01/12/2024-14:32:00
+</code></pre></div>
+<h3 id="messages-derreur-courants">Messages d'erreur courants</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Read File DevioArchivesFluks.ini Failed</code></td>
+<td>Fichier INI manquant</td>
+<td>Créer le fichier de configuration</td>
+</tr>
+<tr>
+<td><code>Bad data name format</code></td>
+<td>Format nom incorrect</td>
+<td>Utiliser <code>Équipement:Bloc:Donnée</code></td>
+</tr>
+<tr>
+<td><code>Failed to create Mesures file</code></td>
+<td>Droits d'accès insuffisants</td>
+<td>Vérifier permissions répertoire</td>
+</tr>
+<tr>
+<td><code>No schedule found</code></td>
+<td>Planning mal configuré</td>
+<td>Vérifier format <code>HH:MM;HH:MM</code></td>
+</tr>
+<tr>
+<td><code>Bad data type</code></td>
+<td>Type non supporté</td>
+<td>Exclure ARRAY et STRING</td>
+</tr>
+</tbody>
+</table>
+<h2 id="thread-de-supervision">Thread de supervision</h2>
+<h3 id="fonctionnement">Fonctionnement</h3>
+<p>Le module lance un thread <code>DevIOThreadTimer</code> qui :</p>
+<ol>
+<li><strong>Surveille</strong> les créneaux horaires programmés</li>
+<li><strong>Vérifie</strong> les nouvelles données depuis le dernier envoi</li>
+<li><strong>Déclenche</strong> la génération des fichiers Fluks</li>
+<li><strong>Met à jour</strong> le fichier <code>TimeLastSent</code></li>
+<li><strong>Gère</strong> les installations en attente</li>
+</ol>
+<h3 id="cycle-de-traitement">Cycle de traitement</h3>
+<div class="highlight"><pre><span></span><code>Démarrage Thread
+    ↓
+Vérification Heure Courante
+    ↓
+Comparaison Planning
+    ↓
+Si Créneau Atteint
+    ↓
+Génération Fichiers CSV
+    ↓
+Mise à Jour TimeLastSent
+    ↓
+Attente Cycle Suivant
+</code></pre></div>
+<h2 id="integration-avec-fluks">Intégration avec Fluks</h2>
+<h3 id="import-des-fichiers">Import des fichiers</h3>
+<p>Fluks utilise les fichiers générés pour :</p>
+<ol>
+<li><strong>site.csv</strong> → Configuration du site de supervision</li>
+<li><strong>installations.csv</strong> → Définition des zones fonctionnelles</li>
+<li><strong>equipements.csv</strong> → Catalogue des équipements et leurs paramètres</li>
+<li><strong>mesures.csv</strong> → Données historiques et temps réel</li>
+</ol>
+<h3 id="format-attendu-par-fluks">Format attendu par Fluks</h3>
+<p>Les fichiers respectent le format CSV standard Fluks avec :
+- <strong>Séparateur</strong> : Point-virgule (<code>;</code>)
+- <strong>Encodage</strong> : UTF-8
+- <strong>En-têtes</strong> : Première ligne avec noms de colonnes
+- <strong>Horodatage</strong> : Format <code>AAAA-MM-JJ HH:MM:SS</code></p>
+<h3 id="synchronisation">Synchronisation</h3>
+<ul>
+<li><strong>Temps réel</strong> : Fichier <code>mesures.csv</code> mis à jour en continu</li>
+<li><strong>Métadonnées</strong> : Fichiers de structure générés à chaque envoi</li>
+<li><strong>État</strong> : Sauvegarde de la dernière synchronisation</li>
+</ul>
+<h2 id="optimisation-des-performances">Optimisation des performances</h2>
+<h3 id="parametres-recommandes">Paramètres recommandés</h3>
+<h4 id="haute-frequence-5-min"><strong>Haute fréquence</strong> (&lt; 5 min)</h4>
+<p><div class="highlight"><pre><span></span><code><span class="na">DATE_TIME</span><span class="o">=</span><span class="s">00:05</span><span class="c1">;00:10;00:15;00:20;00:25;00:30;00:35;00:40;00:45;00:50;00:55</span>
+</code></pre></div>
+- Envois très fréquents
+- Surveillance continue</p>
+<h4 id="frequence-standard-horaire"><strong>Fréquence standard</strong> (horaire)</h4>
+<p><div class="highlight"><pre><span></span><code><span class="na">DATE_TIME</span><span class="o">=</span><span class="s">00:00</span><span class="c1">;01:00;02:00;03:00;04:00;05:00;06:00;07:00;08:00;09:00;10:00;11:00;12:00;13:00;14:00;15:00;16:00;17:00;18:00;19:00;20:00;21:00;22:00;23:00</span>
+</code></pre></div>
+- Équilibre performance/données
+- Usage industriel standard</p>
+<h4 id="frequence-faible-quotidienne"><strong>Fréquence faible</strong> (quotidienne)</h4>
+<p><div class="highlight"><pre><span></span><code><span class="na">DATE_TIME</span><span class="o">=</span><span class="s">08:00</span><span class="c1">;20:00</span>
+</code></pre></div>
+- Applications de supervision générale
+- Archivage long terme</p>
+<h3 id="limites-techniques">Limites techniques</h3>
+<ul>
+<li><strong>Thread unique</strong> : Un seul thread de supervision</li>
+<li><strong>Format fixe</strong> : Nommage <code>Équipement:Bloc:Donnée</code> obligatoire</li>
+<li><strong>Types supportés</strong> : Numériques uniquement</li>
+<li><strong>Tolérance planning</strong> : ±15 minutes fixe</li>
+<li><strong>Synchronisation</strong> : Section critique pour accès fichiers</li>
+</ul>
+<h2 id="faq-et-depannage">FAQ et dépannage</h2>
+<h3 id="q-les-fichiers-fluks-ne-sont-pas-generes">Q : Les fichiers Fluks ne sont pas générés ?</h3>
+<p><strong>R :</strong> Vérifier :
+- Configuration du planning dans <code>DATE_TIME</code>
+- Droits d'écriture sur les répertoires <code>DIR_CSV</code> et <code>DIR_MESURE</code>
+- Format des noms de variables DevIO (<code>Équipement:Bloc:Donnée</code>)
+- Logs d'erreur dans le répertoire <code>log\</code></p>
+<h3 id="q-les-donnees-ne-remontent-pas-dans-fluks">Q : Les données ne remontent pas dans Fluks ?</h3>
+<p><strong>R :</strong> Contrôler :
+- Format des fichiers CSV générés (séparateur <code>;</code>)
+- Cohérence des identifiants entre fichiers
+- Horodatage au format <code>AAAA-MM-JJ HH:MM:SS</code>
+- Configuration d'import dans Fluks</p>
+<h3 id="q-le-planning-denvoi-ne-fonctionne-pas">Q : Le planning d'envoi ne fonctionne pas ?</h3>
+<p><strong>R :</strong> Vérifier :
+- Format <code>HH:MM</code> dans <code>DATE_TIME</code>
+- Séparateurs <code>;</code> entre les créneaux
+- Heure système du serveur DevIO
+- Tolérance de ±15 minutes</p>
+<h3 id="q-performance-degradee-avec-beaucoup-dequipements">Q : Performance dégradée avec beaucoup d'équipements ?</h3>
+<p><strong>R :</strong> Optimiser :
+- Réduire la fréquence d'envoi
+- Utiliser des répertoires sur disque rapide (SSD)
+- Limiter le nombre de variables archivées
+- Surveiller l'utilisation mémoire du thread</p>
+<h3 id="q-erreur-bad-data-name-format">Q : Erreur "Bad data name format" ?</h3>
+<p><strong>R :</strong> S'assurer que :
+- Le format est exactement <code>Équipement:Bloc:Donnée</code>
+- Les noms ne contiennent pas de caractères spéciaux
+- Il y a exactement deux séparateurs <code>:</code>
+- Aucun champ n'est vide</p>
+<h2 id="annexes-et-references-utiles">Annexes et références utiles</h2>
+<h3 id="documentation-fluks">Documentation Fluks</h3>
+<ul>
+<li><strong>Format CSV</strong> : Spécification des fichiers d'import Fluks</li>
+<li><strong>Hiérarchie</strong> : Organisation Site → Installation → Équipement</li>
+<li><strong>API d'import</strong> : Méthodes d'intégration des données</li>
+</ul>
+<h3 id="outils-de-supervision">Outils de supervision</h3>
+<ul>
+<li><strong>Fluks</strong> : Plateforme de supervision industrielle</li>
+<li><strong>SCADA</strong> : Systèmes de supervision et acquisition</li>
+<li><strong>Historian</strong> : Bases de données historiques</li>
+</ul>
+<h3 id="industries-compatibles">Industries compatibles</h3>
+<ul>
+<li><strong>Traitement des eaux</strong> : Stations d'épuration, distribution</li>
+<li><strong>Industrie chimique</strong> : Processus continus, batch</li>
+<li><strong>Énergie</strong> : Centrales, réseaux de distribution</li>
+<li><strong>Agroalimentaire</strong> : Chaînes de production</li>
+</ul>
+<h3 id="documentation-technique">Documentation technique</h3>
+<ul>
+<li><a href="../index.md">Configuration des archives DevIO</a></li>
+<li><a href="../../Installation/Installation.html">Gestion des threads DevIO</a></li>
+<li><a href="../../Exploitation/index.md">Optimisation des performances</a></li>
+<li><a href="../../about.html">Supervision industrielle</a> </li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      TECHNILOG 1985-2025
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.path", "navigation.top", "content.code.copy", "content.tabs.links", "navigation.indexes", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
