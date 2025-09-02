@@ -1,0 +1,4557 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="TECHNILOG">
+      
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>DEVIOMQTTServer - Documentation Dev I/O</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+  
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%207.775V2.75C1%201.784%201.784%201%202.75%201h5.025c.464%200%20.91.184%201.238.513l6.25%206.25a1.75%201.75%200%200%201%200%202.474l-5.026%205.026a1.75%201.75%200%200%201-2.474%200l-6.25-6.25A1.75%201.75%200%200%201%201%207.775m1.5%200c0%20.066.026.13.073.177l6.25%206.25a.25.25%200%200%200%20.354%200l5.025-5.025a.25.25%200%200%200%200-.354l-6.25-6.25a.25.25%200%200%200-.177-.073H2.75a.25.25%200%200%200-.25.25ZM6%205a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.5%201.75v11.5c0%20.138.112.25.25.25h3.17a.75.75%200%200%201%200%201.5H2.75A1.75%201.75%200%200%201%201%2013.25V1.75C1%20.784%201.784%200%202.75%200h8.5C12.216%200%2013%20.784%2013%201.75v7.736a.75.75%200%200%201-1.5%200V1.75a.25.25%200%200%200-.25-.25h-8.5a.25.25%200%200%200-.25.25m13.274%209.537zl-4.557%204.45a.75.75%200%200%201-1.055-.008l-1.943-1.95a.75.75%200%200%201%201.062-1.058l1.419%201.425%204.026-3.932a.75.75%200%201%201%201.048%201.074M4.75%204h4.5a.75.75%200%200%201%200%201.5h-4.5a.75.75%200%200%201%200-1.5M4%207.75A.75.75%200%200%201%204.75%207h2a.75.75%200%200%201%200%201.5h-2A.75.75%200%200%201%204%207.75%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.5%207.75A.75.75%200%200%201%207.25%207h1a.75.75%200%200%201%20.75.75v2.75h.25a.75.75%200%200%201%200%201.5h-2a.75.75%200%200%201%200-1.5h.25v-2h-.25a.75.75%200%200%201-.75-.75M8%206a1%201%200%201%201%200-2%201%201%200%200%201%200%202%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3.499.75a.75.75%200%200%201%201.5%200v.996C5.9%202.903%206.793%203.65%207.662%204.376l.24.202c-.036-.694.055-1.422.426-2.163C9.1.873%2010.794-.045%2012.622.26%2014.408.558%2016%201.94%2016%204.25c0%201.278-.954%202.575-2.44%202.734l.146.508.065.22c.203.701.412%201.455.476%202.226.142%201.707-.4%203.03-1.487%203.898C11.714%2014.671%2010.27%2015%208.75%2015h-6a.75.75%200%200%201%200-1.5h1.376a4.5%204.5%200%200%201-.563-1.191%203.84%203.84%200%200%201-.05-2.063%204.65%204.65%200%200%201-2.025-.293.75.75%200%200%201%20.525-1.406c1.357.507%202.376-.006%202.698-.318l.009-.01a.747.747%200%200%201%201.06%200%20.75.75%200%200%201-.012%201.074c-.912.92-.992%201.835-.768%202.586.221.74.745%201.337%201.196%201.621H8.75c1.343%200%202.398-.296%203.074-.836.635-.507%201.036-1.31.928-2.602-.05-.603-.216-1.224-.422-1.93l-.064-.221c-.12-.407-.246-.84-.353-1.29a2.4%202.4%200%200%201-.507-.441%203.1%203.1%200%200%201-.633-1.248.75.75%200%200%201%201.455-.364c.046.185.144.436.31.627.146.168.353.305.712.305.738%200%201.25-.615%201.25-1.25%200-1.47-.95-2.315-2.123-2.51-1.172-.196-2.227.387-2.706%201.345-.46.92-.27%201.774.019%203.062l.042.19.01.05c.348.443.666.949.94%201.553a.75.75%200%201%201-1.365.62c-.553-1.217-1.32-1.94-2.3-2.768L6.7%205.527c-.814-.68-1.75-1.462-2.692-2.619a3.7%203.7%200%200%200-1.023.88c-.406.495-.663%201.036-.722%201.508.116.122.306.21.591.239.388.038.797-.06%201.032-.19a.75.75%200%200%201%20.728%201.31c-.515.287-1.23.439-1.906.373-.682-.067-1.473-.38-1.879-1.193L.75%205.677V5.5c0-.984.48-1.94%201.077-2.664.46-.559%201.05-1.055%201.673-1.353z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M13.78%204.22a.75.75%200%200%201%200%201.06l-7.25%207.25a.75.75%200%200%201-1.06%200L2.22%209.28a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018L6%2010.94l6.72-6.72a.75.75%200%200%201%201.06%200%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.92%206.085h.001a.749.749%200%201%201-1.342-.67c.169-.339.436-.701.849-.977C6.845%204.16%207.369%204%208%204a2.76%202.76%200%200%201%201.637.525c.503.377.863.965.863%201.725%200%20.448-.115.83-.329%201.15-.205.307-.47.513-.692.662-.109.072-.22.138-.313.195l-.006.004a6%206%200%200%200-.26.16%201%201%200%200%200-.276.245.75.75%200%200%201-1.248-.832c.184-.264.42-.489.692-.661q.154-.1.313-.195l.007-.004c.1-.061.182-.11.258-.161a1%201%200%200%200%20.277-.245C8.96%206.514%209%206.427%209%206.25a.61.61%200%200%200-.262-.525A1.27%201.27%200%200%200%208%205.5c-.369%200-.595.09-.74.187a1%201%200%200%200-.34.398M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.457%201.047c.659-1.234%202.427-1.234%203.086%200l6.082%2011.378A1.75%201.75%200%200%201%2014.082%2015H1.918a1.75%201.75%200%200%201-1.543-2.575Zm1.763.707a.25.25%200%200%200-.44%200L1.698%2013.132a.25.25%200%200%200%20.22.368h12.164a.25.25%200%200%200%20.22-.368Zm.53%203.996v2.5a.75.75%200%200%201-1.5%200v-2.5a.75.75%200%200%201%201.5%200M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.344%202.343za8%208%200%200%201%2011.314%2011.314A8.002%208.002%200%200%201%20.234%2010.089a8%208%200%200%201%202.11-7.746m1.06%2010.253a6.5%206.5%200%201%200%209.108-9.275%206.5%206.5%200%200%200-9.108%209.275M6.03%204.97%208%206.94l1.97-1.97a.749.749%200%200%201%201.275.326.75.75%200%200%201-.215.734L9.06%208l1.97%201.97a.749.749%200%200%201-.326%201.275.75.75%200%200%201-.734-.215L8%209.06l-1.97%201.97a.749.749%200%200%201-1.275-.326.75.75%200%200%201%20.215-.734L6.94%208%204.97%206.03a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9.504.43a1.516%201.516%200%200%201%202.437%201.713L10.415%205.5h2.123c1.57%200%202.346%201.909%201.22%203.004l-7.34%207.142a1.25%201.25%200%200%201-.871.354h-.302a1.25%201.25%200%200%201-1.157-1.723L5.633%2010.5H3.462c-1.57%200-2.346-1.909-1.22-3.004zm1.047%201.074L3.286%208.571A.25.25%200%200%200%203.462%209H6.75a.75.75%200%200%201%20.694%201.034l-1.713%204.188%206.982-6.793A.25.25%200%200%200%2012.538%207H9.25a.75.75%200%200%201-.683-1.06l2.008-4.418.003-.006-.004-.009-.006-.006-.008-.001q-.005%200-.009.004%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.72.22a.75.75%200%200%201%201.06%200l1%20.999a3.5%203.5%200%200%201%202.441%200l.999-1a.748.748%200%200%201%201.265.332.75.75%200%200%201-.205.729l-.775.776c.616.63.995%201.493.995%202.444v.327q0%20.15-.025.292c.408.14.764.392%201.029.722l1.968-.787a.75.75%200%200%201%20.556%201.392L13%207.258V9h2.25a.75.75%200%200%201%200%201.5H13v.5q-.002.615-.141%201.186l2.17.868a.75.75%200%200%201-.557%201.392l-2.184-.873A5%205%200%200%201%208%2016a5%205%200%200%201-4.288-2.427l-2.183.873a.75.75%200%200%201-.558-1.392l2.17-.868A5%205%200%200%201%203%2011v-.5H.75a.75.75%200%200%201%200-1.5H3V7.258L.971%206.446a.75.75%200%200%201%20.558-1.392l1.967.787c.265-.33.62-.583%201.03-.722a1.7%201.7%200%200%201-.026-.292V4.5c0-.951.38-1.814.995-2.444L4.72%201.28a.75.75%200%200%201%200-1.06m.53%206.28a.75.75%200%200%200-.75.75V11a3.5%203.5%200%201%200%207%200V7.25a.75.75%200%200%200-.75-.75ZM6.173%205h3.654A.17.17%200%200%200%2010%204.827V4.5a2%202%200%201%200-4%200v.327c0%20.096.077.173.173.173%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%205.782V2.5h-.25a.75.75%200%200%201%200-1.5h6.5a.75.75%200%200%201%200%201.5H11v3.282l3.666%205.76C15.619%2013.04%2014.543%2015%2012.767%2015H3.233c-1.776%200-2.852-1.96-1.899-3.458Zm-2.4%206.565a.75.75%200%200%200%20.633%201.153h9.534a.75.75%200%200%200%20.633-1.153L12.225%2010.5h-8.45ZM9.5%202.5h-3V6c0%20.143-.04.283-.117.403L4.73%209h6.54L9.617%206.403A.75.75%200%200%201%209.5%206Z%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1.75%202.5h10.5a.75.75%200%200%201%200%201.5H1.75a.75.75%200%200%201%200-1.5m4%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5m0%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5M2.5%207.75v6a.75.75%200%200%201-1.5%200v-6a.75.75%200%200%201%201.5%200%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Quicksand";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#deviomqttserver" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Documentation Dev I/O" class="md-header__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation Dev I/O
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DEVIOMQTTServer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Accueil
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Commencer/Commencer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Commencer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="DEVIOOPCUAServer.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Exploitation/Autoconfiguration.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Utilisation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/firststep.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Référence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../about.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  À propos
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Documentation Dev I/O" class="md-nav__button md-logo" aria-label="Documentation Dev I/O" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentation Dev I/O
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Accueil
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Accueil
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Commencer
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Commencer
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Commencer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Creation%20de%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Création de votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Commencer/Demarrer%20votre%20projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Démarrer votre projet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Configuration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces applicatives
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces applicatives
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOOPCUAServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOOPCUAServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOMQTTServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOMQTTServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOIoTHubServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIoTHubServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DevIOLuaServer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOLuaServer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEVIOThingWorks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOThingworks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces d'échanges
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces d'échanges
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIELacbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIELacbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEDNP3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEDNP3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEModbus_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEModbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIESigfox_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIESigfox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOTRSII.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIETRSII
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEBacnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEBacnet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEJSONMQTTv2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEJSONMQTTv2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DEVIOIEHttpRest.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOIEHttpRest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIELoRaWan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELoRaWan
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOPCClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIESQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESQL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEDLLThingworx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDLLThingworx
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOPCUAClient.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOPCUAClient
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEPerax.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEPerax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIETorqBee.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIETorqBee
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOpenProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOpenProtocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOZWx72.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOZWx72
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEEventHub.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEEventHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEOneToo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEOneToo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIEDynaSAM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIEDynaSAM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIELacbusPC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIELacbusPC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IE/DevIOIESevbus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOIESevbus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Outils
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Outils
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/DecodeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DecodeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/ChangeDB.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ChangeDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Outils/remdupli.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Remdupli
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Interfaces canaux
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Interfaces canaux
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICSocket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICSocket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICMqtt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICMqtt
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IC/DEVIOICModem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOICModem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Redondance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Module d'archive
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Module d'archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DEVIOArchiveADO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveADO
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DEVIOArchiveODBC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DEVIOArchiveODBC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DevioArchivesKafka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesKafka
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DevIOArchivesCSV.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesCSV
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DevioArchivesFluks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevioArchivesFluks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archives/DevIOArchivesHDFS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DevIOArchivesHDFS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Utilisation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Utilisation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Autoconfiguration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AutoConfiguration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Pilotage de base
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            Pilotage de base
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Autoconfiguraftion.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Pilotage%20des%20%C3%A9quipements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connexion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Référence
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Référence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/firststep.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mes premiers pas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Variables%20internes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables interne
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Exploitation/Statuts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Statuts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/tableau_correspondance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Formats
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Données IoT
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Données IoT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/dataIoT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ENLESS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ENLESS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ATIM%20%28ACW%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ATIM (ACW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Connit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Connit
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/DHIEL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DHIEL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/ELSYS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ELSYS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/EVVOS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EVVOS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/EXEM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EXEM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/INS%20%28INEO%20SENSE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    INS (INEO SENSE)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Kamstrup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kamstrup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/MClimate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MClimate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Nexelec.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Nexelec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/NKE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NKE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/SENSUS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SENSUS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/Skiply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skiply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/SOFREL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SOFREL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../R%C3%A9f%C3%A9rences/STREGA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    STREGA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    À propos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parametres-et-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramètres et configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paramètres et configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activation-de-linterface-applicative" class="md-nav__link">
+    <span class="md-ellipsis">
+      Activation de l'interface applicative
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-des-equipements-dans-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      CONFIGURATION DES ÉQUIPEMENTS DANS DEVIO
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-des-donnees-dans-devio" class="md-nav__link">
+    <span class="md-ellipsis">
+      CONFIGURATION DES DONNÉES DANS DEVIO
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#description-du-fichier-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      DESCRIPTION DU FICHIER DE CONFIGURATION
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DESCRIPTION DU FICHIER DE CONFIGURATION">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemple-de-fichier-xml-fonctionnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemple de fichier XML fonctionnel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xml-la-partie-connexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      XML la partie connexion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xml-la-partie-publication" class="md-nav__link">
+    <span class="md-ellipsis">
+      XML la partie publication
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attributs-de-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      Attributs de &lt;Model&gt;
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Attributs de &lt;Model&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attributs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Attributs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balise-publishmessage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Balise &lt;PublishMessage&gt;
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Balise &lt;PublishMessage&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemple :
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables-de-messages-ou-de-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variables de messages ou de topics
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balise-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      Balise &lt;Date&gt;
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balise-ignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      Balise &lt;Ignore&gt;
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Balise &lt;Ignore&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comportement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comportement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remarque-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Remarque importante
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lastwill" class="md-nav__link">
+    <span class="md-ellipsis">
+      LastWill
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-de-configuration-subscribetopics" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemple de configuration : &lt;SubscribeTopics&gt;
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple de configuration : &lt;SubscribeTopics&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deviomqttserverscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      DevIOMqttServer.Script
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principe-de-fonctionnement-de-lauto-decouverte" class="md-nav__link">
+    <span class="md-ellipsis">
+      PRINCIPE DE FONCTIONNEMENT DE L’AUTO DÉCOUVERTE
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PRINCIPE DE FONCTIONNEMENT DE L’AUTO DÉCOUVERTE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-decouverte-mqtt-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      Auto-découverte MQTT (Discovery)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-du-message-discovery-recu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structure du message Discovery reçu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#format-des-messages-de-commandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      FORMAT DES MESSAGES DE COMMANDES
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FORMAT DES MESSAGES DE COMMANDES">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ecriture-de-commandes-mqtt-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Écriture de commandes MQTT (Commands)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-de-liot-hub-azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      CONFIGURATION DE L’IOT HUB AZURE
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CONFIGURATION DE L’IOT HUB AZURE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametrage-du-serveur-deviostudio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramétrage du serveur «DevIOStudio»
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paramétrage du serveur «DevIOStudio»">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametrage-du-serveur-fichier-de-configuration-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paramétrage du serveur «fichier de configuration xml»
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#certificat-x509-auto-signe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Certificat X.509 auto-signé
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conditions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="deviomqttserver">DEVIOMQTTServer</h1>
+<h2 id="parametres-et-configuration">Paramètres et configuration</h2>
+<h3 id="activation-de-linterface-applicative">Activation de l'interface applicative</h3>
+<details class="question">
+<summary>Comment déclarer l'interface applicative ?</summary>
+<ol>
+<li>Ouvrir votre projet avec <strong>Dev I/O Studio</strong></li>
+<li>Réalisez l'<strong>import base binaire</strong> si nécessaire</li>
+<li>Basculer le projet en <strong>lecture/écriture</strong></li>
+<li>Cliquez-droit sur <strong>Serveur</strong>, puis <strong>Propriétés...</strong></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Assurez-vous que le service Dev I/O soit arrêté.</p>
+</div>
+</details>
+<p><img alt="DEVIOIAMQTT_serveur" src="serveurMQTT.png" /></p>
+<p>Dans l'onglet <strong>MQTT</strong>, cochez <strong>Activation du serveur MQTT</strong> ou renseignez <code>-MQTT</code> dans les arguments additionnels</p>
+<details class="warning">
+<summary>[depreciated] Arguments complémentaires</summary>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client ID</strong></td>
+<td>Client ID</td>
+</tr>
+<tr>
+<td><strong>Port MQTT</strong></td>
+<td>Port TCP utilisé pour la connexion</td>
+</tr>
+<tr>
+<td><strong>Adresse MQTT</strong></td>
+<td>IP ou hostname du broker MQTT</td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td>Active la communication via WS</td>
+</tr>
+</tbody>
+</table>
+<p>Priviligiez l'utilisation du fichier <strong>DevIOMQTTServer.xml</strong></p>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Remarque</p>
+<ul>
+<li>Des <strong>paramètres de connexion avancés</strong> sont disponibles dans le fichier XML .</li>
+<li>Le fichier <code>DevIOMqttServer.xml</code> doit être placé dans le <strong>répertoire d’exécution de DevI/O</strong> pour être pris en compte.</li>
+<li>L’interface DevI/O permet aussi une configuration manuelle en activant le serveur MQTT, puis en renseignant les 4 paramètres ci-dessus.</li>
+</ul>
+</div>
+<h2 id="configuration-des-equipements-dans-devio">CONFIGURATION DES ÉQUIPEMENTS DANS DEVIO</h2>
+<details class="question">
+<summary>Comment déclarer un équipement?</summary>
+<ol>
+<li>Ouvrir votre projet avec <strong>Dev I/O Studio</strong></li>
+<li>Réalisez l'<strong>import base binaire</strong> si nécessaire</li>
+<li>Basculer le projet en <strong>lecture/écriture</strong></li>
+<li>Cliquez-droit sur un <strong>interface d'échange</strong>, puis <strong>Nouvel équipement...</strong>."</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Assurez-vous que le service Dev I/O soit arrêté.</p>
+</div>
+</details>
+<p>Le paramétrage suivant permet de définir le modèle des messages envoyés.</p>
+<p><img alt="DEVIOIAMQTT_équipement" src="equipementMQTT.png" /></p>
+<p>Dans certains cas, il est nécessaire de filtrer les messages entrants selon leur origine, notamment par identifiant client MQTT.</p>
+<p>Pour cela, le fichier de configuration XML doit contenir les attributs suivants :</p>
+<p><code>filterKey="-CLIENTID"</code> 
+<code>filterValue="111"</code></p>
+<p><strong>Pourquoi les utiliser ?</strong></p>
+<ul>
+<li>
+<p>filterKey="-CLIENTID" : indique que le filtre doit s’appliquer sur l'identifiant client (ClientId) de l'émetteur du message MQTT.</p>
+</li>
+<li>
+<p>filterValue="111" : précise la valeur attendue du ClientId (dans cet exemple, 111).</p>
+</li>
+</ul>
+<p>✅ Cela permet d’accepter uniquement les messages provenant d’un client spécifique, améliorant ainsi la sécurité ou la gestion multi-clients.</p>
+<h2 id="configuration-des-donnees-dans-devio">CONFIGURATION DES DONNÉES DANS DEVIO</h2>
+<details class="question">
+<summary>Comment déclarer une donnée?</summary>
+<ol>
+<li>Ouvrir votre projet avec <strong>Dev I/O Studio</strong></li>
+<li>Réalisez l'<strong>import base binaire</strong> si nécessaire</li>
+<li>Basculer le projet en <strong>lecture/écriture</strong></li>
+<li>Cliquez-gauche sur les menu déroulant de <strong>l'interface d'échange</strong>, puis de <strong>l'équipement</strong> </li>
+<li>Cliquez-droit sur  <strong>Données</strong>, puis <strong>Nouvelle donnée</strong>, puis selectionner le type de donné voulu.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Assurez-vous que le service Dev I/O soit arrêté.</p>
+</div>
+</details>
+<p>Les données utilisables par MqttServer doivent être configurées pour utiliser le <strong>Serveur OPC</strong> :</p>
+<p><img alt="DEVIOIAMQTT_Donnée" src="DonnéeMQTT.png" /></p>
+<h2 id="description-du-fichier-de-configuration">DESCRIPTION DU FICHIER DE CONFIGURATION</h2>
+<p>Il est possible de configurer un fichier XML pour récupérer et nommer des données. Ce fichier se trouve dans le répertoire <code>BIN</code> de <strong>DevIO</strong>.</p>
+<p>Le fichier s'appelle <code>Model_DevIOMqttServer.xml</code>. Il s'agit d'un <strong>modèle</strong> contenant des commentaires pour vous aider à comprendre la structure et le fonctionnement du code.</p>
+<p>Vous avez deux options : <br />
+- <strong>Modifier directement</strong> ce fichier modèle et le renommer en <code>DevIOMqttServer.xml</code>. <br />
+- <strong>Le copier</strong> et le renommer en <code>DevIOMqttServer.xml</code> pour créer votre propre configuration personnalisée.</p>
+<hr />
+<h4 id="exemple-de-fichier-xml-fonctionnel">Exemple de fichier XML fonctionnel</h4>
+<p>Voici un exemple de fichier XML valide. Nous allons ensuite vous expliquer chaque partie du fichier afin que vous puissiez le modifier selon vos besoins.</p>
+<details class="abstract">
+<summary> exemple de XML</summary>
+<div class="highlight"><pre><span></span><code><span class="w">      </span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<span class="w">     </span><span class="nt">&lt;DevIOMqttServer</span><span class="w"> </span><span class="na">server=</span><span class="s">&quot;DevIOMQTTServer&quot;</span><span class="w"> </span><span class="na">user =</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">password=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">endpoint=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">certStore=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">caCertificate=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">clientCertificate=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">clientPrivateKey=</span><span class="s">&quot;&quot;</span>
+<span class="w">           </span><span class="na">clientPrivateKeyPassword=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">cleanSession=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">minInterval=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">maxInterval=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">ack=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">keepaliveInterval=</span><span class="s">&quot;30&quot;</span><span class="w"> </span><span class="na">connectTimeout=</span><span class="s">&quot;30&quot;</span><span class="w"> </span><span class="na">logFlush=</span><span class="s">&quot;true&quot;</span>
+<span class="w">           </span><span class="na">hostname=</span><span class="s">&quot;localhost&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;1883&quot;</span><span class="w"> </span><span class="na">clientId=</span><span class="s">&quot;client_id&quot;</span><span class="w"> </span><span class="na">websockets=</span><span class="s">&quot;false&quot;</span><span class="nt">&gt;</span>
+<span class="w">     </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">filterKey=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">filterValue=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">publishTopic =</span><span class="s">&quot;Technilog/Data/$EquipmentName/$DataName&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">ignoreOnError=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{&quot;$Value&quot;:&quot;$Timestamp&quot;<span class="w">  </span>}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">equipmentName=</span><span class="s">&quot;MODEL&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">       </span><span class="nt">&lt;/Model&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;registerEqt&quot;</span><span class="w"> </span><span class="na">publishTopic =</span><span class="s">&quot;jsonMQTT/registerEqt&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{<span class="w"> </span>&quot;eq&quot;:&quot;$EquipmentName&quot;<span class="w"> </span>}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">equipmentName=</span><span class="s">&quot;MODEL&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">     </span><span class="nt">&lt;/Model&gt;</span>
+<span class="w">     </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;unregisterEqt&quot;</span><span class="w"> </span><span class="na">publishTopic =</span><span class="s">&quot;jsonMQTT/unregisterEqt&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{<span class="w"> </span>&quot;eq&quot;:&quot;$EquipmentName&quot;<span class="w"> </span>}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">equipmentName=</span><span class="s">&quot;MODEL&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">     </span><span class="nt">&lt;/Model&gt;</span>
+<span class="w">     </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;connected&quot;</span><span class="w"> </span><span class="na">publishTopic=</span><span class="s">&quot;jsonMQTT/connected&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">PoD=</span><span class="s">&quot;10&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{&quot;timestamp&quot;:&quot;$NowISO&quot;,&quot;server&quot;:&quot;$ServerName&quot;,<span class="w"> </span>&quot;connected&quot;:&quot;true&quot;}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">          </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">     </span><span class="nt">&lt;/Model&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;closing&quot;</span><span class="w"> </span><span class="na">publishTopic=</span><span class="s">&quot;jsonMQTT/connected&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">PoD=</span><span class="s">&quot;10&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{&quot;timestamp&quot;:&quot;$NowISO&quot;,&quot;server&quot;:&quot;$ServerName&quot;,<span class="w"> </span>&quot;connected&quot;:&quot;false&quot;}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">          </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/Model&gt;</span>
+<span class="w">       </span><span class="nt">&lt;LastWill</span><span class="w"> </span><span class="na">topic=</span><span class="s">&quot;jsonMQTT/connected&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>{&quot;connected&quot;:&quot;false&quot;,&quot;server&quot;:&quot;$ServerName&quot;,&quot;lastWill&quot;:&quot;true&quot;}<span class="nt">&lt;/LastWill&gt;</span>
+<span class="w">       </span><span class="nt">&lt;SubscribeTopics&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Topic</span><span class="w"> </span><span class="na">type =</span><span class="s">&quot;Discovery&quot;</span><span class="w"> </span><span class="na">name =</span><span class="s">&quot;jsonMQTT/discover/request&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Topic</span><span class="w"> </span><span class="na">type =</span><span class="s">&quot;Commands&quot;</span><span class="w"> </span><span class="na">name =</span><span class="s">&quot;jsonMQTT/write&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">update=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+<span class="w">             </span><span class="nt">&lt;script&gt;</span>
+<span class="w">                 </span><span class="cp">&lt;![CDATA[</span>
+<span class="cp">         -- objet interface</span>
+<span class="cp">               devio = DevIO.new()</span>
+
+<span class="cp">         -- le message entrant est sérialisé dans la table incoming_message</span>
+<span class="cp">          -- le topic entrant est dans la chaine incoming_topic</span>
+<span class="cp">               local msgId = incoming_message.id;</span>
+<span class="cp">               local equipmentName = incoming_message.nodeId;</span>
+<span class="cp">               local request = incoming_message.value.req;</span>
+<span class="cp">               local ackMode = incoming_message.ackMode;</span>
+<span class="cp">               local dataArray = {}</span>
+<span class="cp">               for k, v in pairs(incoming_message.value.arg) do</span>
+<span class="cp">                   local element = {dataName = k, dataValue = v}</span>
+<span class="cp">                   table.insert(dataArray, element)</span>
+<span class="cp">               end</span>
+
+<span class="cp">         -- écriture de données sans information de bloc avec devio:writeData</span>
+<span class="cp">               devio:writeData(equipmentName, dataArray, true)</span>
+
+<span class="cp">        -- écriture des données d&#39;un bloc avec devio:writeBloc</span>
+<span class="cp">             -- devio:writeBloc(equipmentName, blocName, dataArray, true, true)</span>
+
+<span class="cp">              if ackMode == &quot;APPLICATIVE&quot; then</span>
+<span class="cp">                 out_msg = {id = msgId, nodeId = equipmentName}</span>
+<span class="cp">                 out_topic = &quot;connector/v1/responses/command&quot;</span>
+
+<span class="cp">         -- si des informations sont retournées, le premier résultat est un topic, </span>
+<span class="cp">         --   le deuxième est le message à envoyer pour acquittement </span>
+<span class="cp">         --   et l&#39;éventuel troisième est la QOS</span>
+<span class="cp">                 return out_topic, out_msg</span>
+<span class="cp">             end</span>
+<span class="cp">       ]]&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/script&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/Topic&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/SubscribeTopics&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;_CNX&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;_CNX_CMD&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;_DATA_UPDATED&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;_HISTO_PENDING&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;_SERVER_WATCHDOG&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">     </span><span class="nt">&lt;/DevIOMqttServer&gt;</span>
+</code></pre></div>
+</details>
+<h3 id="xml-la-partie-connexion">XML la partie connexion</h3>
+<details class="abstract">
+<summary>exemple de XML </summary>
+<div class="highlight"><pre><span></span><code><span class="w">      </span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<span class="w">      </span><span class="nt">&lt;DevIOMqttServer</span><span class="w"> </span><span class="na">server=</span><span class="s">&quot;DevIOMQTTServer&quot;</span><span class="w"> </span><span class="na">user =</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">password=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">endpoint=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">certStore=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">caCertificate=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">clientCertificate=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">clientPrivateKey=</span><span class="s">&quot;&quot;</span>
+<span class="w">           </span><span class="na">clientPrivateKeyPassword=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">cleanSession=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">minInterval=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">maxInterval=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">ack=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">keepaliveInterval=</span><span class="s">&quot;30&quot;</span><span class="w"> </span><span class="na">connectTimeout=</span><span class="s">&quot;30&quot;</span><span class="w"> </span><span class="na">logFlush=</span><span class="s">&quot;true&quot;</span>
+<span class="w">           </span><span class="na">hostname=</span><span class="s">&quot;localhost&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;1883&quot;</span><span class="w"> </span><span class="na">clientId=</span><span class="s">&quot;client_id&quot;</span><span class="w"> </span><span class="na">websockets=</span><span class="s">&quot;false&quot;</span><span class="nt">&gt;</span>
+</code></pre></div>
+</details>
+<p>Voici les différents attributs de la balise <code>&lt;DevIOMqttServer&gt;</code> et leur rôle :</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server</code></td>
+<td>Nom du serveur DevIO MQTT à utiliser.</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Nom d'utilisateur pour l’authentification (laisser vide si non requis).</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Mot de passe pour l’authentification (laisser vide si non requis).</td>
+</tr>
+<tr>
+<td><code>endpoint</code></td>
+<td>???</td>
+</tr>
+<tr>
+<td><code>certStore</code></td>
+<td>le chemin par le quelle devIO doit passer pour trouver les certificats</td>
+</tr>
+<tr>
+<td><code>caCertificate</code></td>
+<td>le certificat d'autorité celui qui nous cert pour valider les certificats client et pour le bon fonctionnement de devIO il faut que le fichier passe en <code>.pem</code></td>
+</tr>
+<tr>
+<td><code>clientCertificate</code></td>
+<td>le certificat du client et pour le bon fonctionnement de devIO il faut que le fichier passe en <code>.pem</code></td>
+</tr>
+<tr>
+<td><code>clientPrivateKey</code></td>
+<td>la clé priver du client et pour defini par son certificat pour le bon fonctionnement de devIO il faut que le fichier passe en <code>.pem</code></td>
+</tr>
+<tr>
+<td><code>clientPrivateKeyPassword</code></td>
+<td>le mdp de la clé priver si celle ci a ete cryper</td>
+</tr>
+<tr>
+<td><code>cleanSession</code></td>
+<td>Permet de ne pas sauvegarder la session du client dans le serveur MQTT. Les messages reçus lorsque DevI/O est hors ligne sont perdus.</td>
+</tr>
+<tr>
+<td><code>minInterval</code></td>
+<td>Intervalle de relance minimum d’une reconnexion en seconde. Doubler à chaque tentative échouée</td>
+</tr>
+<tr>
+<td><code>maxInterval</code></td>
+<td>Intervalle de relance maximal d’une reconnexion en seconde. Le doublage s'arrête ici lors de tentatives infructueuses</td>
+</tr>
+<tr>
+<td><code>ack</code></td>
+<td>Activation de l’envoi non automatique des acquittements. par défaut, le mode d’acquittement automatique des messages est utilisé. Cela signifie qu’un acquittement est envoyé avant le traitement des données.</td>
+</tr>
+<tr>
+<td><code>keepaliveInterval</code></td>
+<td>Intervalle de keep-alive MQTT (en secondes).</td>
+</tr>
+<tr>
+<td><code>connectTimeout</code></td>
+<td>Délai maximal de connexion (en secondes).</td>
+</tr>
+<tr>
+<td><code>logFlush</code></td>
+<td>Force l’écriture de chaque message de log pour permettre   l’ouverture et la consultation du fichier pendant le fonctionnement</td>
+</tr>
+<tr>
+<td><code>hostname</code></td>
+<td>Adresse du serveur MQTT (ex. <code>localhost</code>).</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>Port de connexion MQTT (par défaut <code>1883</code>).</td>
+</tr>
+<tr>
+<td><code>clientId</code></td>
+<td>Identifiant unique du client MQTT.</td>
+</tr>
+<tr>
+<td><code>websockets</code></td>
+<td>Si <code>true</code>, utilise une connexion via WebSockets au lieu de TCP.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="xml-la-partie-publication">XML la partie publication</h3>
+<details class="abstract">
+<summary>exemple de publication </summary>
+<div class="highlight"><pre><span></span><code><span class="w">      </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name =</span><span class="w"> </span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">filterKey=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">filterValue=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">publishTopic =</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">ignoreOnError=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;PublishMessage&gt;</span>{&quot;$Value&quot;:&quot;$Timestamp&quot;<span class="w">  </span>}<span class="nt">&lt;/PublishMessage&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Date</span><span class="w"> </span><span class="na">format =</span><span class="w"> </span><span class="s">&quot;ISO&quot;</span><span class="w"> </span><span class="na">msSeparator =</span><span class="s">&quot;.&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">equipmentName=</span><span class="s">&quot;MODEL&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+</details>
+<p>Cette balise permet de définir une règle de publication des données vers un <strong>topic MQTT</strong>.</p>
+<h3 id="attributs-de-model">Attributs de <code>&lt;Model&gt;</code></h3>
+<p>L’élément « Model » permet de regrouper l’ensemble des attributs et éléments essentiels pour l’encodage et l’envoie des données remontées.</p>
+<h4 id="attributs">Attributs</h4>
+<p>Modèles de publication MQTT (<code>&lt;Model&gt;</code>)</p>
+<p>Les modèles <code>&lt;Model&gt;</code> permettent de définir <strong>comment les messages sont publiés</strong> vers le broker MQTT. Ils peuvent être filtrés selon les équipements et configurés pour différentes situations (connexion, déconnexion, enregistrement...).</p>
+<details class="abstract">
+<summary>Attribut principaux</summary>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+<th>Valeurs possibles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Type de modèle utilisé</td>
+<td><code>data</code>, <code>registerEqt</code>, <code>unregisterEqt</code>, <code>connected</code>, <code>closing</code></td>
+</tr>
+<tr>
+<td><code>filterKey</code></td>
+<td>indique que le filtre doit s’appliquer sur l'identifiant client  de l'émetteur du message  MQTT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>filterValue</code></td>
+<td>précise la valeur attendue du ClientId</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>publishTopic</code></td>
+<td>Topic MQTT utilisé pour publier les messages. Peut inclure des variables dynamiques (voir ci-dessous).</td>
+<td>Exemple : <code>devio/data/$EquipmentName</code></td>
+</tr>
+<tr>
+<td><code>qos</code></td>
+<td>Qualité de Service MQTT</td>
+<td><code>0</code>, <code>1</code>, <code>2</code> (typiquement <code>1</code>)</td>
+</tr>
+<tr>
+<td><code>ignoreOnError</code></td>
+<td>Si <code>true</code>, ignore les erreurs de publication sans interrompre le processus.</td>
+<td><code>true</code> ou <code>fals</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note</strong> : Vous pouvez insérer des variables dynamiques dans <code>publishTopic</code> avec le <code>$</code> au début de la variable
+  comme :<br />
+<code>$EquipmentName</code>, <code>$DataName</code>, <code>$Type</code>, etc. </p>
+</details>
+<p>Types de modèles (<code>name</code>)</p>
+<details class="abstract">
+<summary>Types disponibles et leur fonction</summary>
+<table>
+<thead>
+<tr>
+<th>Type (<code>name</code>)</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>Modèle principal pour la publication des données. Un modèle de ce type est <strong>obligatoire</strong>.</td>
+</tr>
+<tr>
+<td><code>registerEqt</code></td>
+<td>Sert à publier un message <strong>d'enregistrement</strong> des équipements lors du démarrage ou de la création à chaud.</td>
+</tr>
+<tr>
+<td><code>unregisterEqt</code></td>
+<td>Envoie un message de <strong>désenregistrement</strong> des équipements à l'arrêt de DevIO.</td>
+</tr>
+<tr>
+<td><code>connected</code></td>
+<td>Message de <strong>démarrage</strong> de DevIO.</td>
+</tr>
+<tr>
+<td><code>closing</code></td>
+<td>Message de <strong>fermeture</strong> de DevIO.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p>Exemples de <code>publishTopic</code></p>
+<details class="abstract">
+<summary>Cas d’usage fréquents</summary>
+<table>
+<thead>
+<tr>
+<th><code>publishTopic</code></th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>devio/data</code></td>
+<td>Tous les messages sont publiés sur un <strong>topic unique</strong>.</td>
+</tr>
+<tr>
+<td><code>devio/data/$EquipmentName</code></td>
+<td>Un topic différent est utilisé <strong>par équipement</strong>.</td>
+</tr>
+<tr>
+<td><code>devio/data/$EquipmentName/$DataName</code></td>
+<td>Un topic par <strong>équipement + donnée</strong>.</td>
+</tr>
+<tr>
+<td><code>devio/data/$DataName</code></td>
+<td>Les mêmes données de plusieurs équipements se retrouvent dans un <strong>topic commun</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note</strong> : Vous pouvez insérer des variables dynamiques dans <code>publishTopic</code> avec le <code>$</code> au début de la variable</p>
+</details>
+<p>Exemple <code>filterKey</code> / <code>filterValue</code></p>
+<p>Filtrer selon les équipements</p>
+<p>Si vos équipements ont un paramètre <code>-EQPT</code> avec pour valeurs possibles <code>LS</code> ou <code>S500</code>, vous pouvez définir deux modèles distincts :</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">filterKey=</span><span class="s">&quot;EQPT&quot;</span><span class="w"> </span><span class="na">filterValue=</span><span class="s">&quot;LS&quot;</span><span class="w"> </span><span class="na">publishTopic=</span><span class="s">&quot;devio/data/LS&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Model</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">filterKey=</span><span class="s">&quot;EQPT&quot;</span><span class="w"> </span><span class="na">filterValue=</span><span class="s">&quot;S500&quot;</span><span class="w"> </span><span class="na">publishTopic=</span><span class="s">&quot;devio/data/S500&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+<h3 id="balise-publishmessage">Balise <code>&lt;PublishMessage&gt;</code></h3>
+<p>La balise <code>&lt;PublishMessage&gt;</code> permet de définir <strong>le contenu du message MQTT</strong> que l’on souhaite publier.</p>
+<p>Ce contenu doit être au <strong>format JSON</strong>. Comme ce JSON est intégré dans un document XML, il est important d’utiliser une <strong>section CDATA</strong> pour éviter les conflits de syntaxe entre les caractères spéciaux du JSON (<code>{}</code>, <code>"</code>, etc.) et le langage XML.</p>
+<h4 id="exemple">Exemple :</h4>
+<p>Bonnes pratiques</p>
+<ul>
+<li>
+<p>Le contenu de <code>&lt;PublishMessage&gt;</code> est publié sur les topics configurés dans <code>&lt;PublishTopics&gt;</code>.</p>
+</li>
+<li>
+<p>Utiliser le format JSON strictement valide.</p>
+</li>
+<li>
+<p>L’encapsulation CDATA est obligatoire pour que les symboles JSON ({}, :, "…) ne perturbent pas la lecture du fichier XML.</p>
+</li>
+</ul>
+<p>Variables dynamiques </p>
+<p>Il est possible d’utiliser des variables dynamiques dans le message JSON. Ces variables seront automatiquement remplacées par leur valeur réelle lors de l’envoi :</p>
+<details class="abstract">
+<summary> Liste des variables</summary>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DataValue</code></td>
+<td>Valeur de la donnée transmise</td>
+</tr>
+<tr>
+<td><code>$DataName</code></td>
+<td>Nom de la donnée</td>
+</tr>
+<tr>
+<td><code>$Equipment</code></td>
+<td>Nom de l’équipement</td>
+</tr>
+<tr>
+<td><code>$Timestamp</code></td>
+<td>Horodatage de la donnée (si configuré dans <code>&lt;Date&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>$BlocName</code></td>
+<td>Nom du bloc (si applicable)</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="variables-de-messages-ou-de-topics">Variables de messages ou de topics</h3>
+<p>Variables disponibles dans les messages et topics MQTT</p>
+<p>Lors du formatage d’un <strong>message JSON</strong> ou de la <strong>chaîne de topic</strong>, différentes variables peuvent être utilisées. Certaines servent à identifier de manière unique les messages (clé de message), d’autres fournissent des données de contexte temporel ou technique.</p>
+<details class="abstract">
+<summary> Liste des variables</summary>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+<th>Type</th>
+<th>Sert de clé de message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$Year</code></td>
+<td>Année</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Month</code></td>
+<td>Mois</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Day</code></td>
+<td>Jour</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Hours</code></td>
+<td>Heure</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Minutes</code></td>
+<td>Minutes</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Seconds</code></td>
+<td>Secondes</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Millisecs</code></td>
+<td>Millisecondes</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Timestamp</code></td>
+<td>Timestamp (ms depuis 01/01/1970 UTC)</td>
+<td>Int</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$Date</code></td>
+<td>Format de la date</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$Now</code></td>
+<td>Timestamp actuel (secondes)</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$NowISO</code></td>
+<td>Horodatage ISO 8601</td>
+<td>Str</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Value</code></td>
+<td>Valeur de la donnée</td>
+<td>Selon donnée</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$State</code></td>
+<td>Statut de la donnée</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$ObjectType</code></td>
+<td>Type de la donnée</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$Type</code></td>
+<td>Type d’accès à la donnée</td>
+<td>Int</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$EquipmentName</code></td>
+<td>Nom de l’équipement</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$EquipmentParameters</code></td>
+<td>Paramètres de l’équipement</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$EquipmentAddress</code></td>
+<td>Adresse de l’équipement</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$DataName</code></td>
+<td>Nom de la donnée</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$DataAddress</code></td>
+<td>Adresse de la donnée</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$BlocName</code></td>
+<td>Nom du bloc</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$ServerName</code></td>
+<td>Nom du serveur</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$ServerVersion</code></td>
+<td>Version du serveur</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$IsHisto</code></td>
+<td>Indique si la donnée est historique</td>
+<td>Bool</td>
+<td>❌Non</td>
+</tr>
+<tr>
+<td><code>$RecordType</code></td>
+<td>Type d’enregistrement de la donnée</td>
+<td>Int</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$HistoValue</code></td>
+<td>Valeur lue depuis les historiques</td>
+<td>Bool</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$Alarm</code></td>
+<td>Donnée marquée comme alarme</td>
+<td>Bool</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$Internal</code></td>
+<td>Donnée interne DevIO (ex: <code>_CNX</code>)</td>
+<td>Bool</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$Family</code></td>
+<td>Numéro de famille</td>
+<td>Int</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$AlarmFamily</code></td>
+<td>Indique si la donnée appartient à une famille d’alarme</td>
+<td>Bool</td>
+<td>✅ Oui</td>
+</tr>
+<tr>
+<td><code>$ObjectTypeName</code></td>
+<td>Libellé du type de donnée</td>
+<td>Str</td>
+<td>✅ Oui</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<p>Remarques importantes</p>
+<ul>
+<li>Lorsqu’un <strong>tableau de données</strong> est présent dans un message JSON, il permet <strong>l'accumulation de plusieurs valeurs</strong> dans un seul message.</li>
+<li>Si <strong>aucun tableau n'est défini</strong>, seule la <strong>dernière valeur est retenue</strong> par période de consolidation (<code>period</code> de <code>DevIOMqttServer</code>).</li>
+<li>Un message est généré à partir des informations clés extraites juste avant le tableau JSON .</li>
+</ul>
+<details class="abstract">
+<summary> Exemple de message JSON (<code>JSONMQTT</code>)</summary>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">&quot;equipmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$EquipmentName&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;values&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">     </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$DataName&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$Timestamp&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;dataValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$Value&quot;</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<h3 id="balise-date">Balise <code>&lt;Date&gt;</code></h3>
+<p>L’élément <Date> permet de spécifier le format des dates utilisées dans les messages échangés. Il accepte plusieurs styles de formats selon les besoins de l’application.</p>
+<p>Détails des attributs</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+<th>Obligatoire</th>
+<th>Valeurs possibles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td>Définit le format de la date à utiliser.</td>
+<td>✅ Oui</td>
+<td>- <code>ISO</code> : format standard <code>AAAA-mm-jjThh:mi:ss.msZ</code><br>- <code>UNIX</code> : timestamp en secondes depuis le 01/01/1970 à 00:00 UTC<br>- Format personnalisé utilisant les variables : <code>$Year</code>, <code>$Month</code>, <code>$Day</code>, <code>$Hours</code>, <code>$Minutes</code>, <code>$Seconds</code>, <code>$Millisecs</code>, <code>$Timestamp</code></td>
+</tr>
+<tr>
+<td><code>msSeparator</code></td>
+<td>Spécifie le séparateur des millisecondes (uniquement utile avec le format <code>ISO</code>). Optionnel.</td>
+<td>❌ Non</td>
+<td>Chaîne de caractères, par exemple <code>"."</code>, <code>","</code>, etc.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Remarques :</p>
+<ul>
+<li>
+<p>Le format personnalisé permet une flexibilité totale sur la forme de la date, en combinant les variables listées.</p>
+</li>
+<li>
+<p>L’attribut msSeparator ne doit être utilisé que si le format choisi est ISO.</p>
+</li>
+<li>
+<p>Pour le format UNIX, seule la valeur numérique des secondes depuis l’époque (epoch) est attendue.</p>
+</li>
+</ul>
+</div>
+<h3 id="balise-ignore">Balise <code>&lt;Ignore&gt;</code></h3>
+<p>L’élément <code>&lt;Ignore&gt;</code> permet de <strong>filtrer des données spécifiques</strong> afin qu’elles soient <strong>exclues des actions de lecture ou d’écriture</strong> via MQTT.</p>
+<p>Syntaxe</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;Ignore</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;nom_de_la_donnée&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Nom de l’équipement à ignorer (ex. <code>"MODEL"</code>).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="comportement">Comportement</h4>
+<p>-Toutes les données spécifiées via un ou plusieurs éléments <Ignore> seront ignorées lors des opérations de lecture et d’écriture.</p>
+<p>-Il est possible d'utiliser plusieurs balises <Ignore> pour exclure plusieurs données.</p>
+<h4 id="remarque-importante">Remarque importante</h4>
+<p>La donnée spéciale <strong>_CNX</strong> ne doit pas être ignorée si vous souhaitez gérer les connexions/déconnexions distantes entre :</p>
+<ul>
+<li>une instance DevIO utilisant le module <strong>MqttServer</strong> et une instance utilisant <strong>JSONMQTTV2</strong></li>
+</ul>
+<h3 id="lastwill">LastWill</h3>
+<details class="abstract">
+<summary>exemple de LastWill </summary>
+<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="nt">&lt;LastWill</span><span class="w"> </span><span class="na">topic=</span><span class="s">&quot;jsonMQTT/connected&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>{&quot;connected&quot;:&quot;false&quot;,&quot;server&quot;:&quot;$ServerName&quot;,&quot;lastWill&quot;:&quot;true&quot;}<span class="nt">&lt;/LastWill&gt;</span>
+</code></pre></div>
+</details>
+<p>Le <strong>testament MQTT</strong> est un message enregistré lors de la connexion au broker MQTT. Il est automatiquement diffusé par le broker aux clients abonnés si DevIO est déconnecté de manière inattendue :</p>
+<ul>
+<li>
+<p>Perte de communication</p>
+</li>
+<li>
+<p>Arrêt inopiné du service</p>
+</li>
+</ul>
+<details class="abstract">
+<summary> Attributs de l’élément</summary>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topic</code></td>
+<td>Le <strong>topic</strong> sur lequel le message de testament sera publié</td>
+</tr>
+<tr>
+<td><code>qos</code></td>
+<td>La <strong>qualité de service (QoS)</strong> utilisée pour diffuser le message</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Le contenu du message de testament est un modèle JSON pouvant contenir une seule variable : $ServerName.</p>
+<p>Cela s’explique par le fait que le message est enregistré dès la connexion, avant que d’autres variables soient disponibles.</p>
+</div>
+<h2 id="exemple-de-configuration-subscribetopics">Exemple de configuration : <code>&lt;SubscribeTopics&gt;</code></h2>
+<p>Cette section permet de définir les <strong>topics MQTT en écoute</strong>, ainsi que les scripts de traitement des messages reçus.</p>
+<details class="abstract">
+<summary>exemple de suscription </summary>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">&lt;SubscribeTopics&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Topic</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;Discovery&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;jsonMQTT/discover/request&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Topic</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;Commands&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;jsonMQTT/write&quot;</span><span class="w"> </span><span class="na">qos=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">update=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+<span class="w">       </span><span class="nt">&lt;script&gt;</span>
+<span class="w">       </span><span class="cp">&lt;![CDATA[</span>
+<span class="cp">        -- Objet interface</span>
+<span class="cp">        devio = DevIO.new()</span>
+
+<span class="cp">        -- Le message entrant est désérialisé dans la table `incoming_message`</span>
+<span class="cp">        -- Le topic d’origine est contenu dans la chaîne `incoming_topic`</span>
+<span class="cp">        local msgId = incoming_message.id</span>
+<span class="cp">        local equipmentName = incoming_message.nodeId</span>
+<span class="cp">        local request = incoming_message.value.req</span>
+<span class="cp">        local ackMode = incoming_message.ackMode</span>
+<span class="cp">        local dataArray = {}</span>
+
+<span class="cp">        for k, v in pairs(incoming_message.value.arg) do</span>
+<span class="cp">             local element = {dataName = k, dataValue = v}</span>
+<span class="cp">            table.insert(dataArray, element)</span>
+<span class="cp">        end</span>
+
+<span class="cp">        -- Écriture des données sans information de bloc</span>
+<span class="cp">        devio:writeData(equipmentName, dataArray, true)</span>
+
+<span class="cp">        -- Pour écrire un bloc complet, utilisez :</span>
+<span class="cp">        -- devio:writeBloc(equipmentName, blocName, dataArray, true, true)</span>
+
+<span class="cp">        if ackMode == &quot;APPLICATIVE&quot; then</span>
+<span class="cp">            out_msg = {id = msgId, nodeId = equipmentName}</span>
+<span class="cp">            out_topic = &quot;connector/v1/responses/command&quot;</span>
+
+<span class="cp">            -- Si des informations sont retournées :</span>
+<span class="cp">            -- - Le premier résultat est le topic</span>
+<span class="cp">            -- - Le deuxième est le message à envoyer</span>
+<span class="cp">            -- - Le troisième (optionnel) est la QoS</span>
+<span class="cp">            return out_topic, out_msg</span>
+<span class="cp">        end</span>
+<span class="cp">                    ]]&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/script&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/Topic&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/SubscribeTopics&gt;</span>
+</code></pre></div>
+</details>
+<p>Attributs de <code>&lt;Topic&gt;</code></p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>Type du topic : <code>Discovery</code>, <code>Commands</code>, etc.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Nom du topic MQTT à écouter.</td>
+</tr>
+<tr>
+<td><code>qos</code></td>
+<td>Qualité de service du topic MQTT (0, 1 ou 2).</td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>Si présent et à <code>1</code>, permet la mise à jour automatique à la réception.</td>
+</tr>
+</tbody>
+</table>
+<p>Balise <code>&lt;script&gt;</code></p>
+<p>La balise <code>&lt;script&gt;</code> contient un script Lua exécuté à chaque réception de message sur le topic.
+Le message MQTT reçu est analysé, puis traité par la logique définie dans ce script.</p>
+<p>Principales variables utilisées :</p>
+<ul>
+<li>
+<p>incoming_message : contient le message JSON reçu, converti en table Lua.</p>
+</li>
+<li>
+<p>incoming_topic : contient le nom du topic MQTT ayant reçu le message.</p>
+</li>
+<li>
+<p>devio : interface de communication DevIO (lecture/écriture de données).</p>
+</li>
+</ul>
+<p>Le script peut retourner :</p>
+<ul>
+<li>
+<p>out_topic : le topic MQTT de réponse.</p>
+</li>
+<li>
+<p>out_msg : le message JSON à publier en réponse.</p>
+</li>
+</ul>
+<h3 id="deviomqttserverscript">DevIOMqttServer.Script</h3>
+<p>Cet élément permet de spécifier un script LUA destiné à préparer dynamiquement les paramètres de connexion au serveur MQTT, dans le cas où ceux-ci ne sont pas connus à l’avance.</p>
+<p>Les attributs de la balise <DevIOMqttServer.Script> sont libres.</p>
+<p>Chaque attribut devient une variable Lua accessible dans le script.</p>
+<p>Le script doit retourner un tableau associatif (table Lua) contenant les attributs calculés à injecter dans le bloc DevIOMqttServer.</p>
+<details class="abstract">
+<summary>exemple de script calculant <code>&lt;user&gt;</code> et <code>&lt;password&gt;</code></summary>
+<pre><code>       ``` LUA
+            &lt;DevIOMqttServer.Script key="xxxx" device="TestDevIOGW"&gt;&lt;![CDATA[
+            local sha256 = require("sha256")
+            local base64 = require("base64")
+
+            -- Création du nom d’utilisateur à partir des paramètres
+            local user = key .. '/' .. device
+
+            -- Calcul du mot de passe (exemple fictif avec HMAC-SHA256)
+            local password = sha256.hmac_sha256(base64.decode(key))
+
+            -- Retour des paramètres calculés
+            return {
+            user = user,
+            password = password
+            }
+            ]]&gt;&lt;/DevIOMqttServer.Script&gt;
+       ```
+</code></pre>
+</details>
+<h2 id="principe-de-fonctionnement-de-lauto-decouverte">PRINCIPE DE FONCTIONNEMENT DE L’AUTO DÉCOUVERTE</h2>
+<h4 id="auto-decouverte-mqtt-discovery">Auto-découverte MQTT (<code>Discovery</code>)</h4>
+<p>Le module <code>MqttServer</code> permet une <strong>auto-découverte</strong> des équipements ou des données disponibles. Cette fonctionnalité repose sur la réception de messages sur un topic configuré avec le type <code>Discovery</code>. </p>
+<p>Lorsqu’un message est reçu sur un tel topic, DevIO répond automatiquement sur un topic spécifié (<code>responseTopic</code>) selon le contenu du champ <code>equipmentName</code>.</p>
+<h4 id="structure-du-message-discovery-recu">Structure du message <code>Discovery</code> reçu</h4>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;equipmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nom_de_l_equipement&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;responseTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;topic/de/reponse&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equipmentName</code></td>
+<td>Le nom de l’équipement dont on souhaite obtenir les détails.</td>
+</tr>
+<tr>
+<td><code>responseTopic</code></td>
+<td>Le topic sur lequel DevIO doit publier la réponse à cette demande.</td>
+</tr>
+</tbody>
+</table>
+<p>Réponses possibles</p>
+<ul>
+<li>Découverte des données d’un équipement</li>
+</ul>
+<p>Si equipmentName est spécifié et reconnu par DevIO, celui-ci renvoie la liste des données associées à cet équipement, groupées par blocs si applicable.</p>
+<details class="abstract">
+<summary> Exemple de réponse JSON </summary>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">&quot;dataDiscover&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">&quot;NomDuBloc&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NomDeLaDonnee&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;histo&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w"> </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">&quot;equipmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NomDeLEquipement&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<details class="abstract">
+<summary> Description des champs </summary>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataName</code></td>
+<td>Nom de la donnée.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Format de la donnée (voir tableau ci-dessous).</td>
+</tr>
+<tr>
+<td><code>histo</code></td>
+<td>Présence de la donnée dans l’historique (<code>1 = oui</code>, <code>0 = non</code>).</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Type d’accès à la donnée :<br> <code>0 = lecture seule</code>, <code>1 = écriture seule</code>, <code>2 = lecture/écriture</code>.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="abstract">
+<summary> Formats de données (format) </summary>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Type de données</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>booléen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>octet (byte)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>entier long non signé (uint32)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>entier long signé (int32)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>entier non signé 16 bits (uint16)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>entier signé 16 bits (int16)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>flottant</td>
+</tr>
+<tr>
+<td>19</td>
+<td>réel (flottant)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>tableau</td>
+</tr>
+<tr>
+<td>22</td>
+<td>chaîne de caractères (string/char)</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si la donnée est un tableau ou une chaîne, d'autres champs comme size ou element peuvent être précisés pour décrire leur structure.</p>
+</div>
+<p>Découverte de la liste des équipements</p>
+<p>Si le champ equipmentName est vide, le module retourne la liste complète des équipements connus par DevIO.</p>
+<p>Exemple de réponse JSON
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;equipments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;Equipement1&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;Equipement2&quot;</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<div class="admonition warnig">
+<p class="admonition-title">Remarques</p>
+<p>Cette fonctionnalité est utile pour intégrer dynamiquement les équipements dans des systèmes externes via MQTT, sans configuration manuelle.</p>
+</div>
+<p>Les topics Discovery doivent être déclarés avec type="Discovery" dans la configuration <SubscribeTopics>.</p>
+<h2 id="format-des-messages-de-commandes">FORMAT DES MESSAGES DE COMMANDES</h2>
+<h4 id="ecriture-de-commandes-mqtt-commands">Écriture de commandes MQTT (<code>Commands</code>)</h4>
+<p>Les messages reçus sur un topic de type <code>Commands</code> permettent de déclencher des <strong>écritures de données</strong> dans un équipement DevIO via MQTT. Ce type de message est utilisé pour modifier des valeurs à distance, individuellement ou par bloc.</p>
+<hr />
+<details class="abstract">
+<summary> Structure attendue du message <code>Commands</code> </summary>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;equipmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nom_de_l_equipement&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;blocName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nom_du_bloc&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">       </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nom_de_la_donnee&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="nt">&quot;dataValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;valeur&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;true&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<details class="abstract">
+<summary> Paramètres : </summary>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equipmentName</code></td>
+<td>Le nom de l’équipement cible.</td>
+</tr>
+<tr>
+<td><code>blocName</code></td>
+<td>(Optionnel) Le nom du bloc de données. Si vide, les données ne sont pas associées à un bloc.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Liste des données à écrire, chacune avec son nom et sa valeur.</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>Booléen (<code>true</code> ou <code>false</code>) indiquant si la donnée spéciale <code>_State</code> du bloc doit être écrite.<br>- <code>false</code> si le bloc contient <code>-SINGLEWRITE</code> dans ses paramètres.<br>- <code>true</code> sinon.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p>Exemple complet :
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;equipmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;001&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;blocName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bloc&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Temperature&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;dataValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;20&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Luminosite&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;dataValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;false&quot;</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Les données internes suivantes doivent être préfixées par REMOTE_ lorsqu’elles sont utilisées avec un équipement DevIO via le module MqttServer :</p>
+<pre><code>CNX, CNX_CMD, CNX_IN, CNX_OUT, Polling, IOCTRL, IOCTRL_STATE, IOCTRL_STATE_H, CNX_CHANNEL, ChannelState, ChannelName, State
+</code></pre>
+</div>
+<p>Exemple : </p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;dataName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;REMOTE_CNX&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;dataValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Cette structure permet de piloter précisément un ou plusieurs équipements à distance via MQTT, avec un comportement configurable par bloc.</p>
+<h2 id="configuration-de-liot-hub-azure">CONFIGURATION DE L’IOT HUB AZURE</h2>
+<p>Le paramétrage de la connexion MQTT avec <strong>l’iot hub</strong> azure est décrit ci-dessous :</p>
+<h3 id="parametrage-du-serveur-deviostudio">Paramétrage du serveur «DevIOStudio»</h3>
+<p>Pour établir une communication entre le module <code>MqttServer</code> et <strong>Azure IoT Hub</strong>, voici les paramètres à utiliser :</p>
+<p>IMAGE</p>
+<details class="abstract">
+<summary> Paramètres </summary>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur attendue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adresse MQTT</strong></td>
+<td><code>{iothub host name}.azure-devices.net</code></td>
+</tr>
+<tr>
+<td><strong>Port MQTT</strong></td>
+<td><code>8883</code></td>
+</tr>
+<tr>
+<td><strong>Client ID</strong></td>
+<td><code>{device id}</code> (identifiant unique de l'équipement)</td>
+</tr>
+<tr>
+<td><strong>Websockets</strong></td>
+<td><code>Non</code> (la connexion doit être effectuée <strong>sans Websockets</strong>)</td>
+</tr>
+</tbody>
+</table>
+</details>
+<blockquote>
+<p>Le <code>device id</code> doit correspondre au nom exact de l’appareil enregistré dans Azure IoT Hub.</p>
+</blockquote>
+<hr />
+<p>Ces paramètres sont indispensables pour assurer une <strong>connexion sécurisée</strong> en TLS avec le cloud Azure via le protocole MQTT.</p>
+<h4 id="parametrage-du-serveur-fichier-de-configuration-xml">Paramétrage du serveur «fichier de configuration xml»</h4>
+<p>La connexion au service <strong>Azure IoT Hub</strong> peut se faire via une <strong>authentification par certificats X.509</strong>. Le type de certificat utilisé détermine les paramètres de configuration requis.</p>
+<hr />
+<h4 id="certificat-x509-auto-signe">Certificat X.509 auto-signé</h4>
+<blockquote>
+<p>Cette méthode repose sur l'utilisation d’un <strong>certificat auto-signé</strong>, c’est-à-dire généré localement sans autorité externe. Azure IoT Hub valide ce certificat via <strong>l’empreinte numérique (thumbprint)</strong>.</p>
+</blockquote>
+<p>IMAGE</p>
+<h4 id="conditions">Conditions</h4>
+<ul>
+<li>Fonctionne <strong>uniquement</strong> avec l’<strong>authentification par empreinte numérique</strong>.</li>
+<li>L’empreinte doit être <strong>déclarée lors de la création du device</strong> dans Azure IoT Hub.</li>
+</ul>
+<details class="abstract">
+<summary> Paramètres requis dans le fichier XML : </summary>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>caCertificate</code></td>
+<td>Certificat CA (exemple : DigiCert Baltimore Root). Utilisé pour sécuriser la connexion TLS.</td>
+</tr>
+<tr>
+<td><code>selfSignedCertificate</code></td>
+<td>Le certificat X.509 auto-signé (incluant <strong>clé publique et privée</strong>).</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Format : <code>{iothub host name}.azure-devices.net/{deviceId}</code></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Vide (<code>""</code>) – <strong>non utilisé</strong>.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="abstract">
+<summary> Exemple de certificat <code>caCertificate</code> </summary>
+<div class="highlight"><pre><span></span><code>-----BEGIN CERTIFICATE-----
+MIIDdzCCAl+gAwIBAgIEAgAAuTANBgkqhkiG9w0BAQUFADBaMQswCQYDVQQGEwJJ
+RTESMBAGA1UEChMJQmFsdGltb3JlMRMwEQYDVQQLEwpDeWJlclRydXN0MSIwIAYD
+VQQDExlCYWx0aW1vcmUgQ3liZXJUcnVzdCBSb290MB4XDTAwMDUxMjE4NDYwMFoX
+DTI1MDUxMjIzNTkwMFowWjELMAkGA1UEBhMCSUUxEjAQBgNVBAoTCUJhbHRpbW9y
+ZTETMBEGA1UECxMKQ3liZXJUcnVzdDEiMCAGA1UEAxMZQmFsdGltb3JlIEN5YmVy
+VHJ1c3QgUm9vdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKMEuyKr
+mD1X6CZymrV51Cni4eiVgLGw41uOKymaZN+hXe2wCQVt2yguzmKiYv60iNoS6zjr
+IZ3AQSsBUnuId9Mcj8e6uYi1agnnc+gRQKfRzMpijS3ljwumUNKoUMMo6vWrJYeK
+mpYcqWe4PwzV9/lSEy/CG9VwcPCPwBLKBsua4dnKM3p31vjsufFoREJIE9LAwqSu
+XmD+tqYF/LTdB1kC1FkYmGP1pWPgkAx9XbIGevOF6uvUA65ehD5f/xXtabz5OTZy
+dc93Uk3zyZAsuT3lySNTPx8kmCFcB5kpvcY67Oduhjprl3RjM71oGDHweI12v/ye
+jl0qhqdNkNwnGjkCAwEAAaNFMEMwHQYDVR0OBBYEFOWdWTCCR1jMrPoIVDaGezq1
+BE3wMBIGA1UdEwEB/wQIMAYBAf8CAQMwDgYDVR0PAQH/BAQDAgEGMA0GCSqGSIb3
+DQEBBQUAA4IBAQCFDF2O5G9RaEIFoN27TyclhAO992T9Ldcw46QQF+vaKSm2eT92
+9hkTI7gQCvlYpNRhcL0EYWoSihfVCr3FvDB81ukMJY2GQE/szKN+OMY3EU/t3Wgx
+jkzSswF07r51XgdIGn9w/xZchMB5hbgF/X++ZRGjD8ACtPhSNzkE1akxehi/oCr0
+Epn3o0WC4zxe9Z2etciefC7IpJ5OCBRLbf1wbWsaY71k5h+3zvDyny67G7fyUIhz
+ksLi4xaNmjICq44Y3ekQEe5+NauQrz4wlHrQMz2nZQ/1/I6eYs9HRCwBXbsdtTLS
+R9I4LtD+gdwyah617jzV/OeBHRnDJELqYzmp
+-----END CERTIFICATE-----
+</code></pre></div>
+</details>
+<p>Cette méthode repose sur un certificat émis par une autorité reconnue (ex. DigiCert, Let's Encrypt...).</p>
+<p>Conditions</p>
+<p>L’IoT Hub valide automatiquement la chaîne de confiance du certificat.</p>
+<p>L’empreinte n’a pas besoin d’être enregistrée manuellement.</p>
+<p>IMAGE</p>
+<p>Paramètres requis dans le fichier XML :</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>caCertificate</code></td>
+<td>Certificat CA utilisé pour la chaîne de confiance.</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Format : <code>{iothub host name}.azure-devices.net/{deviceId}</code></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Vide (<code>""</code>) – <strong>non utilisé</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Remarques importantes</p>
+<p>Le certificat doit être encodé en PEM, incluant les balises :</p>
+<p>-----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----</p>
+<p>Pour les auto-signés : aussi -----BEGIN PRIVATE KEY----- ... -----END PRIVATE KEY-----</p>
+<p>Assurez-vous que le deviceId utilisé dans user correspond exactement à celui déclaré dans Azure IoT Hub.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      TECHNILOG 1985-2025
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.path", "navigation.top", "content.code.copy", "content.tabs.links", "navigation.indexes", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
