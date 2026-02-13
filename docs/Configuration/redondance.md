@@ -122,7 +122,7 @@ En cours de fonctionnement, les changements de valeurs des entités sur un poste
 
 ### Etape 1: Configuration du poste principal
 
-#### Etape 1.2: Modifier les propriétés du serveur
+**Etape 1.2: Modifier les propriétés du serveur**
 
 
 !!! tip "A partir de votre projet Dev I/O Studio"
@@ -145,7 +145,7 @@ En cours de fonctionnement, les changements de valeurs des entités sur un poste
 
 ---
 
-#### Etape 1.3: Modifier le fichier DevioRedundancy.ini
+**Etape 1.3: Modifier le fichier DevioRedundancy.ini**
 
 
 Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de texte
@@ -168,7 +168,7 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 
 ---
 
-#### Etape 1.4: Création et partage DEVIORDSHARE
+**Etape 1.4: Création et partage DEVIORDSHARE**
 
 === "Mode interactif"
 
@@ -234,14 +234,14 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 
 ---
 
-#### Etape 2.1: Copie du projet Dev I/O
+**Etape 2.1: Copie du projet Dev I/O**
 
 Copier le projet DevI/O préalablement configuré sur le poste principal vers le poste de secours.  
 Exemple ``C:\Program Files\DevIO\Data\Bases\DEMO``
 
 ---
 
-#### Etape 2.2: Modifier le fichier DevioRedundancy.ini
+**Etape 2.2: Modifier le fichier DevioRedundancy.ini**
 
 Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de texte
 
@@ -261,7 +261,7 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 
 ---
 
-#### Etape 2.3: Création et partage DEVIORDSHARE sur le poste de secours
+**Etape 2.3: Création et partage DEVIORDSHARE sur le poste de secours**
 
 === "Mode interactif"
 
@@ -321,7 +321,7 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
     Write-Host "Configuration du partage DEVIORDSHARE terminee."
     ```
 
-#### Etape 2.4: Création et partage DEVIORDSHARE_[POSTE_PRINCIPAL] sur le poste de secours
+**Etape 2.4: Création et partage DEVIORDSHARE_[POSTE_PRINCIPAL] sur le poste de secours**
 
 À réaliser sur l'ensemble des bases redondées présentes sur le poste de secours. Pour **chaque base redondée** (Exemple : `C:\Program Files\DevIO\Data\Bases\DEMO\DEMO_DB_BIN`) :
 
