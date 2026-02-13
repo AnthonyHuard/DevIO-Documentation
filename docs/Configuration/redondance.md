@@ -160,7 +160,7 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 
 === "Exemple"
     ``` ini
-    -RDDB 'C:\Program Files\DevIO\Data\Bases\DEMO\DEMO_DB_BIN'
+    -RDDB "C:\Program Files\DevIO\Data\Bases\DEMO\DEMO_DB_BIN"
     -EXCMDUNZ "C:\Program Files\7-Zip\7z.exe" x -y "%s" -o"%s"
     -EXCMDZ "C:\Program Files\7-Zip\7z.exe" a -y -r -xr!History* "%s"\"%s" -ssw "%s\*"
 
@@ -201,37 +201,31 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 === "Powershell"
 
     ``` powershell
-
-    # INIT
-    $folderPath = Read-Host "Entrez le chemin du dossier (par défaut: C:\Program Files\DevIO\Data\DEVIORDSHARE)"
+    # Configuration
+    $folderPath = Read-Host "Chemin du dossier (defaut: C:\Program Files\DevIO\Data\DEVIORDSHARE)"
     if ([string]::IsNullOrWhiteSpace($folderPath)) {
         $folderPath = "C:\Program Files\DevIO\Data\DEVIORDSHARE"
     }
-    $devioUser = Read-Host "compte de service <devioUser>"
-
-    # Etape 1: Création du dossier
-    New-Item -Path $folderPath -ItemType Directory
-
-    # Etape 2: Configurer le partage
+    $devioUser = Read-Host "Compte de service devioUser"
     $shareName = "DEVIORDSHARE"
 
-    # Créer le partage
-    net share $shareName=$folderPath /GRANT:$devioUser,CHANGE
+    # Creation du dossier
+    if (!(Test-Path $folderPath)) {
+        New-Item -Path $folderPath -ItemType Directory | Out-Null
+    }
 
-    # Configurer les autorisations de partage
+    # Configuration du partage
+    net share $shareName=$folderPath /GRANT:$devioUser,FULL
+
+    # Configuration des permissions NTFS
     $acl = Get-Acl -Path $folderPath
-    $accessRule = New-Object System.Security.AccessControl.FileSystemAccessRule($devioUser, "FullControl", "Allow")
+    $accessRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+        $devioUser, "FullControl", "ContainerInherit,ObjectInherit", "None", "Allow"
+    )
     $acl.SetAccessRule($accessRule)
     Set-Acl -Path $folderPath -AclObject $acl
 
-    # Etape 3: Configurer les paramètres de sécurité
-    $security = Get-Acl -Path $folderPath
-    $securityRule = New-Object System.Security.AccessControl.FileSystemAccessRule($devioUser, "FullControl", "Allow")
-    $security.SetAccessRule($securityRule)
-    Set-Acl -Path $folderPath -AclObject $security
-
-    Write-Host "Configuration terminée avec succès."
-
+    Write-Host "Configuration du partage DEVIORDSHARE terminee."
     ```
 
 ---
@@ -267,10 +261,119 @@ Editez **``..\DevIO\Bin\DevioRedundancy.ini``** à l’aide d’un éditeur de t
 
 ---
 
-## Partage de fichier
+#### Etape 2.3: Création et partage DEVIORDSHARE sur le poste de secours
 
-TODO
+=== "Mode interactif"
 
+    **Etape 2.3.1: Création du dossier**
+
+    1. Créez un dossier **DEVIORDSHARE** sur le poste de secours.
+    Exemple ``C:\Program Files\DevIO\Data\DEVIORDSHARE``
+    2. Faites un clic droit sur le dossier **DEVIORDSHARE**.
+    3. Cliquez sur **Propriétés**.
+
+    **Etape 2.3.2: Configurer le partage**
+
+    4. Allez dans l'onglet **Partage**.
+    5. Cliquez sur **Partage avancé...**.
+    6. Cochez **Partager ce dossier**.
+    7. Entrez le nom de partage : **DEVIORDSHARE**.
+    8. Cliquez sur **Autorisations**.
+    9. Autorisez **Contrôle total** pour le compte de service **``<devioUser>``**.
+    10. Validez en cliquant sur **OK**.
+
+    ---
+    **Etape 2.3.3: Configurer les paramètres de sécurité**
+
+    11. Allez dans l'onglet **Sécurité**.
+    12. Cliquez sur **Modifier...**.
+    13. Ajoutez l'utilisateur **``<devioUser>``**.
+    14. Autorisez **Contrôle total** pour cet utilisateur.
+    15. Validez en cliquant sur **OK**.
+
+=== "Powershell"
+
+    ``` powershell
+    # Configuration
+    $folderPath = Read-Host "Chemin du dossier (defaut: C:\Program Files\DevIO\Data\DEVIORDSHARE)"
+    if ([string]::IsNullOrWhiteSpace($folderPath)) {
+        $folderPath = "C:\Program Files\DevIO\Data\DEVIORDSHARE"
+    }
+    $devioUser = Read-Host "Compte de service devioUser"
+    $shareName = "DEVIORDSHARE"
+
+    # Creation du dossier
+    if (!(Test-Path $folderPath)) {
+        New-Item -Path $folderPath -ItemType Directory | Out-Null
+    }
+
+    # Configuration du partage
+    net share $shareName=$folderPath /GRANT:$devioUser,FULL
+
+    # Configuration des permissions NTFS
+    $acl = Get-Acl -Path $folderPath
+    $accessRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+        $devioUser, "FullControl", "ContainerInherit,ObjectInherit", "None", "Allow"
+    )
+    $acl.SetAccessRule($accessRule)
+    Set-Acl -Path $folderPath -AclObject $acl
+
+    Write-Host "Configuration du partage DEVIORDSHARE terminee."
+    ```
+
+#### Etape 2.4: Création et partage DEVIORDSHARE_[POSTE_PRINCIPAL] sur le poste de secours
+
+À réaliser sur l'ensemble des bases redondées présentes sur le poste de secours. Pour **chaque base redondée** (Exemple : `C:\Program Files\DevIO\Data\Bases\DEMO\DEMO_DB_BIN`) :
+
+=== "Mode interactif"
+
+    **Etape 2.4.1: Configurer le partage**
+
+    1. Effectuez un clic droit > **Propriétés** > onglet **Partage**.
+    2. Cliquez sur **Partage avancé**.
+    3. Cochez **Partager ce dossier**.
+    4. Entrez le nom de partage : **DEVIORDSHARE_[`HOSTNAME_POSTE_PRINCIPAL`]**.
+    5. Cliquez sur **Autorisations**.
+    6. Autorisez **Contrôle total** pour le compte de service **``<devioUser>``**.
+    7. Validez en cliquant sur **OK**.
+
+    ---
+    **Etape 2.4.2: Configurer les paramètres de sécurité**
+
+    8. Allez dans l'onglet **Sécurité**.
+    9. Cliquez sur **Modifier...**.
+    10. Ajoutez l'utilisateur **``<devioUser>``**.
+    11. Autorisez **Contrôle total** pour cet utilisateur.
+    12. Validez en cliquant sur **OK**.
+
+=== "Powershell"
+
+    ``` powershell
+    # Configuration
+    $basePath = Read-Host "Chemin de la base DB_BIN (ex: C:\Program Files\DevIO\Data\Bases\DEMO\DEMO_DB_BIN)"
+    $hostnamePrincipal = Read-Host "Hostname du poste principal"
+    $devioUser = Read-Host "Compte de service devioUser"
+    $shareName = "DEVIORDSHARE_$hostnamePrincipal"
+
+    # Verification du dossier
+    if (!(Test-Path $basePath)) {
+        Write-Host "Erreur: Le dossier $basePath n'existe pas." -ForegroundColor Red
+        exit 1
+    }
+
+    # Configuration du partage
+    net share $shareName=$basePath /GRANT:$devioUser,FULL
+
+    # Configuration des permissions NTFS
+    $acl = Get-Acl -Path $basePath
+    $accessRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+        $devioUser, "FullControl", "ContainerInherit,ObjectInherit", "None", "Allow"
+    )
+    $acl.SetAccessRule($accessRule)
+    Set-Acl -Path $basePath -AclObject $acl
+
+    Write-Host "Configuration du partage $shareName terminee."
+    ```
 
 ---
 
