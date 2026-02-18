@@ -140,7 +140,7 @@ En cours de fonctionnement, les changements de valeurs des entités sur un poste
 | `-RDPORT <tcp_port>`         | Port TCP             | Indique le port TCP de communication des modules de redondance. Valeur par défaut : `801`                        |
 | `-RDHOST <hostname_secours>` | Poste secours        | Hostname du poste de secours.                                                                                    |
 | `-RDWD <keepalive>`          | Surveillance serveur | Indique la période de surveillance du serveur DevI/O par le module de redondance (valeur en seconde, > `0`)      |
-| `-RDC <type_redondance>`     | Type                 | Précise le type de redondance (`0`: désactivée,`1`: configuration uniquement, `2`: configuration et temps-réel). |
+| `-RDC <type_redondance>`     | Type                 | Précise le type de redondance (`0`: désactivée,`2`: configuration et temps-réel, `6`: configuration uniquement). |
                                                                   |
 
 ---
