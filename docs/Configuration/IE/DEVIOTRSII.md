@@ -294,7 +294,7 @@ Les paramètres suivants décrivent les champs à remplir pour la configuration 
 
  
 ??? abstract "Appels sortants"
-     Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux/Generalite.md) pour en ajouter
+     Associer un ou plusieurs canaux disponible. Veuillez vous référer à la page IC pour en ajouter
 
 ??? warning "Identité unique requise pour chaque équipement"
     Chaque équipement doit posséder une **identité unique** (*adresse au sens DevI/O*) afin d’être identifié lors d’un **appel entrant**.

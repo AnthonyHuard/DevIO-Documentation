@@ -115,7 +115,7 @@ L'interface d'échange **DEVIOIELacbus** supporte les services propres au dialog
     |``-LOG``|Active les traces|
 
 ??? abstract "Appels sortants"
-     Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux/Generalite.md) pour en ajouter
+     Associer un ou plusieurs canaux disponible. Veuillez vous référer à la page IC pour en ajouter
 
 
 

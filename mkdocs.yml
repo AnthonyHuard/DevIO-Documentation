@@ -83,8 +83,11 @@ nav:
 
   - Commencer:
       - Installation: Commencer/Commencer.md
+      - Activer licence: Commencer/ActivateLicence.md
       - Création de votre projet: Commencer/Creation de votre projet.md
       - Démarrer votre projet: Commencer/Demarrer votre projet.md
+      - Exemple Projet: Commencer/Exemple.md
+      
 
   - Configuration:
       - Interfaces applicatives:
@@ -95,8 +98,8 @@ nav:
       - Interfaces d'échanges:
           - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
-          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus_v2.md
-          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox_v2.md
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
           - DEVIOIETRSII: Configuration/IE/DEVIOTRSII.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
@@ -115,14 +118,13 @@ nav:
           - DevIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
           - DevIOIELacbusPC: 'Configuration/IE/DevIOIELacbusPC.md'
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
+      - Interfaces canaux:
+          - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
+          - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
       - Outils:
           - DecodeDB: Outils/DecodeDB.md
           - ChangeDB: Outils/ChangeDB.md
           - Remdupli: Outils/remdupli.md
-      - Interfaces canaux:
-          - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
-          - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
-          - DEVIOICModem: Configuration/IC/DEVIOICModem.md
       - Redondance: Configuration/redondance.md
       - Module d'archive: 
           - DEVIOArchiveADO: Configuration/archives/DEVIOArchiveADO.md
@@ -136,12 +138,10 @@ nav:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
       - Pilotage de base:
           - Connexion: Exploitation/Pilotage des équipements.md
-          - Lecture: Exploitation/Autoconfiguraftion.md
-          - Ecriture: Exploitation/Pilotage des équipements.md
-          - Planning Horaire: Exploitation/Pilotage des équipements.md
+          - Lecture: 
 
   - Référence:
-      - Mes premiers pas: reference/firststep.md
+      #- Mes premiers pas: reference/firststep.md
       - Variables interne: Exploitation/Variables internes.md
       - Tableau de correspondance : reference/tableau_correspondance.md
       - Données IoT: 
@@ -164,5 +164,7 @@ nav:
           - STREGA: Références/STREGA.md   
 
   - À propos: about.md
+  
+ 
   
 

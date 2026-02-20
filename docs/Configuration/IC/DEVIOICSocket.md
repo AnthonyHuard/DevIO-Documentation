@@ -217,7 +217,7 @@ Activer les traces détaillées avec :
 - **openssl** : Test des connexions SSL/TLS
 
 ### Documentation technique
-- [Configuration des canaux DevIO](../index.md)
+- [Configuration des canaux DevIO](../../index.md)
 - [Sécurité SSL/TLS dans DevIO](../../about.md)
 - [Optimisation des performances réseau](../../about.md)
 

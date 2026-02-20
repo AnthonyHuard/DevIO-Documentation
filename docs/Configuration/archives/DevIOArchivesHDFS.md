@@ -388,7 +388,7 @@ largeFileConfig.m_sFileOutputFormat = "csv.gz";  // Compression
 
 ### Documentation technique
 
-- [Configuration des archives DevIO](../index.md)
+- [Configuration des archives DevIO](../../index.md)
 - [Apache Hadoop HDFS Documentation](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)
 - [WebHDFS REST API](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/WebHDFS.html)
 - [Sécurité Big Data avec DevIO](../../about.md) 

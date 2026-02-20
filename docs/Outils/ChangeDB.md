@@ -100,5 +100,5 @@ changedb -dbpath C:\Program Files\DevIO\Data\Bases\MONPROJET_DB_BIN -class equip
 ## Voir aussi
 
 - [DecodeDB – Exploration des bases binaires](DecodeDB.md)
-- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)
+<!--- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)-->
 - [Outils d’administration DevI/O](../about.md) 
