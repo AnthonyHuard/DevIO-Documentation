@@ -138,7 +138,7 @@ nav:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
       - Pilotage de base:
           - Connexion: Exploitation/Pilotage des équipements.md
-          - Lecture: 
+          
 
   - Référence:
       #- Mes premiers pas: reference/firststep.md
