@@ -175,7 +175,7 @@ DevIOIEOZWx72.exe -SERVER MonServeur -NAME OZWx72_Interface -VERBOSE -HTTP
 - [Protocoles de gestion énergétique](https://www.iso.org/standard/51869.html)
 - [cURL Library Documentation](https://curl.se/libcurl/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
+- [Configuration des canaux industriels](../IC/IC.md)
 - Standards IEC 62056 pour comptage énergétique
 - Protocoles DLMS/COSEM pour smart meters
 - Technologies de visualisation web industrielle

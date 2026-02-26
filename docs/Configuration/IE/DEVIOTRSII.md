@@ -238,7 +238,7 @@ Les paramètres suivants décrivent les champs à remplir pour la configuration 
     1.  Ouvrir votre projet avec **Dev I/O Studio**
     2.  Réalisez l'**import base binaire** si nécessaire
     3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Interfaces d'échanges** [**DEVIOIETRSII**](#declaration-de-linterface-dechange) préalablement déclaré et sélectionnez **Nouvel equipement**
+    4.  Cliquez-droit sur **Interfaces d'échanges** [**DEVIOIETRSII**](#configuration-de-linterface-devioietrsii) préalablement déclaré et sélectionnez **Nouvel equipement**
 
     !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
@@ -350,5 +350,5 @@ DEVIOIETRSII.exe -SERVER MonServeur -NAME TRSII_Interface -TEQUI EASY -CHECKSUM
 
 - [Documentation protocole TRSII Sofrel](https://www.sofrel.fr/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux série](../IC/)
+- [Configuration des canaux série](../IC/IC.md)
 - Documentation technique des équipements Sofrel

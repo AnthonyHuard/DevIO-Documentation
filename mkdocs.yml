@@ -82,6 +82,7 @@ nav:
       - Release Notes: release.md
 
   - Commencer:
+      - Prérequis: Commencer/prerequis.md
       - Installation: Commencer/Commencer.md
       - Activer licence: Commencer/ActivateLicence.md
       - Création de votre projet: Commencer/Creation de votre projet.md
@@ -96,6 +97,7 @@ nav:
           - DEVIOIoTHubServer: Configuration/IA/DEVIOIoTHubServer.md
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
+          - IE: Configuration/IE/IE.md
           - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
@@ -119,6 +121,7 @@ nav:
           - DevIOIELacbusPC: 'Configuration/IE/DevIOIELacbusPC.md'
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
       - Interfaces canaux:
+          - IC: Configuration/IC/IC.md
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
           - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
       - Outils:

@@ -274,5 +274,5 @@ DevIOIEModbus.exe -SERVER MonServeur -NAME Modbus_Interface -DLL TCPIP -MOD 1
 
 - [Spécification Modbus TCP](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux](../IC/)
+- [Configuration des canaux](../IC/IC.md)
 - Documentation technique des équipements Modbus 

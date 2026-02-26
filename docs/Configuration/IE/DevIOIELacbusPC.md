@@ -187,7 +187,7 @@ DevIOIELacbusPC.exe -SERVER MonServeur -NAME LacbusPC_Interface -VERBOSE -PP 200
 - [Solutions SOFREL - Télémétrie industrielle](https://www.lacroix-environment.com/fr/gestion-des-reseaux-d-eau/)
 - [LACROIX Environment - Gestion des réseaux d'eau](https://www.lacroix-environment.com/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
+- [Configuration des canaux industriels](../IC/IC.md)
 - Standards de télémétrie industrielle
 - Protocoles SCADA et supervision
 - Gestion des réseaux APN et VPN

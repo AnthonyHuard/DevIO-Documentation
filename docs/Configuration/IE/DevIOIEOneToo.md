@@ -169,7 +169,7 @@ DevIOIEOneToo.exe -SERVER MonServeur -NAME OneToo_Interface -VERBOSE -KA 15
 - [Clés dynamométriques - Bonnes pratiques](https://www.techniques-ingenieur.fr/base-documentaire/mesures-analyses-th1/metrologie-dimensionnelle-42385210/cles-dynamometriques-r1810/)
 - [Protocoles de vissage automatisé](https://www.vdi.de/richtlinien/details/vdi-2230-blatt-1-systematische-berechnung-hochbeanspruchter-schraubenverbindungen-zylindrische-einschraubenverbindungen)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
+- [Configuration des canaux industriels](../IC/IC.md)
 - Normes ISO 6789 pour clés dynamométriques
 - Standards industriels de contrôle qualité vissage
 - Support technique Technilog pour configuration avancée 

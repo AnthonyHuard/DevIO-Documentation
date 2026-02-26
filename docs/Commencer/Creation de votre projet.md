@@ -33,15 +33,11 @@ Exécutez **Dev I/O Studio** en **mode Administrateur** 🛡️ afin de garantir
 
 L’Interface d’Échange définit le **protocole de communication** utilisé entre Dev I/O Studio et l’équipement.
 
----
-
 ### Étape 1 : Créer une nouvelle Interface d’Échange
 
 1. Dans l’arborescence, ouvrez **Interfaces d’échanges**.
 2. Clic droit → **Nouvelle interface d’échange** ➕
 3. Une fenêtre de configuration apparaît.
-
----
 
 ### Étape 2 : Définir le mnémonique
 
@@ -50,15 +46,11 @@ Dans le champ **Mnémonique**, saisissez un identifiant clair.
 Convention recommandée :  
 **IE_NomDeLInterface**
 
----
-
 ### Étape 3 : Sélectionner l’exécutable
 
 1. Ouvrez la liste **Programme / Exécutable**.
 2. Sélectionnez l’exécutable correspondant au protocole utilisé par vos équipements.
 3. Liste disponible via : **Configuration → Interface d’échange**
-
----
 
 ### Étape 4 : Définir les arguments (optionnel)
 
@@ -68,8 +60,6 @@ Pour consulter les paramètres possibles :
 **Référence → Variables internes → Interface**
 
 👉 Si vous n’êtes pas sûr, laissez vide.
-
----
 
 ### Étape 5 : Paramétrer la communication
 
@@ -82,8 +72,6 @@ Conservez les valeurs par défaut :
 Cochez :  
 ✔️ **Traces écran**
 
----
-
 ### Étape 6 : Options supplémentaires (optionnel)
 
 Options possibles :
@@ -93,8 +81,6 @@ Options possibles :
 - Dernière valeur  
 
 👉 À activer uniquement si nécessaire.
-
----
 
 ### Étape 7 : Valider
 
@@ -106,14 +92,10 @@ Cliquez sur **Appliquer**.
 
 Un équipement représente l’appareil ou le module avec lequel l’IE communique.
 
----
-
 ### Étape 1 : Créer un équipement
 
 1. Dans votre IE : clic droit → **Nouvel équipement**.
 2. Une fenêtre s’ouvre.
-
----
 
 ### Étape 2 : Définir le mnémonique
 
@@ -122,16 +104,12 @@ Convention recommandée :
 
 Ce premier équipement sert généralement de **modèle**.
 
----
-
 ### Étape 3 : Définir l’adresse
 
 Dans le champ **Adresse**, saisir :
 
 - le **même nom que le mnémonique**, ou  
 - le **nom réel de l’appareil**
-
----
 
 ### Étape 4 : Paramétrage de l’équipement
 
@@ -141,8 +119,6 @@ Vous pouvez définir :
 - un **utilisateur / mot de passe** si requis 🔐,  
 - des valeurs personnalisées pour les temps d’attente et réessais.
 
----
-
 ### Étape 5 : Associer un canal (IC)
 
 ⚠️ L’Interface Canal doit être créée au préalable.
@@ -151,15 +127,11 @@ Vous pouvez définir :
 2. Cliquez sur **→** pour l’associer.
 3. Saisissez l’**adresse d’appel** (ex. IP + port).
 
----
-
 ### Étape 6 : Options supplémentaires (optionnel)
 
 - Serveur OPC  
 - Archives  
 - Dernière valeur  
-
----
 
 ### Étape 7 : Valider
 
@@ -171,35 +143,25 @@ Cliquez sur **Appliquer**.
 
 L’Interface Canal définit la **connexion physique** (TCP, série, socket, etc.).
 
----
-
 ### Étape 1 : Créer une Interface / Canal
 
 1. Dans l’arborescence : **Interfaces / Canaux**.
 2. Clic droit → **Nouvelle interface / canal** ➕
 3. Une fenêtre s’ouvre.
 
----
-
 ### Étape 2 : Définir le mnémonique
 
 Convention recommandée :  
 **IC_NomDuCanal**
-
----
 
 ### Étape 3 : Sélectionner l’exécutable
 
 1. Dans **Programme / Exécutable**, choisissez l’exécutable approprié.
 2. Référence : **Configuration → Interfaces / Canaux**
 
----
-
 ### Étape 4 : Arguments (optionnel)
 
 Laissez vide si vous ne connaissez pas les paramètres.
-
----
 
 ### Étape 5 : Options supplémentaires (optionnel)
 
@@ -207,13 +169,9 @@ Laissez vide si vous ne connaissez pas les paramètres.
 - Archives  
 - Dernière valeur  
 
----
-
 ### Étape 6 : Valider l’interface
 
 Cliquez sur **Appliquer**.
-
----
 
 ### Étape 7 : Créer un canal
 
@@ -223,8 +181,6 @@ Cliquez sur **Appliquer**.
 3. Dans **Adresse**, saisissez le même nom que le mnémonique.
 4. Ajoutez des arguments si nécessaire.
 5. Cliquez sur **Appliquer**.
-
----
 
 ### Étape 8 : Associer le canal à l’IE
 

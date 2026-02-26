@@ -157,6 +157,6 @@ DevIOIEOpenProtocol.exe -SERVER MonServeur -NAME OpenProtocol_Interface -REV 3 -
 - [Stanley Assembly Technologies](https://www.stanleyengineeredfastening.com/)
 - [Open Protocol Specification](https://www.atlascopco.com/content/dam/atlas-copco/industrial-technique/general/documents/open-protocol/9836-0288-01_OpenProtocol.pdf)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
+- [Configuration des canaux industriels](../IC/IC.md)
 - Documentation technique des contrôleurs de vissage
 - Support technique Technilog pour configuration avancée 
