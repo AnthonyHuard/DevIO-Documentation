@@ -89,8 +89,8 @@ Chaque fournisseur génère des variables DevIO typées :
 
 ## Voir aussi
 
-- [Configuration Sigfox](../Configuration/IE/DEVIOIESigfox_v2.md)
-- [Interfaces d'échanges IoT](../Configuration/IE/)
+- [Configuration Sigfox](../Configuration/IE/DEVIOIESigfox.md)
+- [Interfaces d'échanges IoT](../Configuration/IE/IE.md)
 - [Variables internes DevIO](../Exploitation/Variables%20internes.md)
 
 

@@ -190,7 +190,7 @@ DevIOIEDynaSAM.exe -SERVER MonServeur -NAME DynaSAM_Interface -VERBOSE -AS
 - [Protocoles TCP/IP pour outils connectés](https://tools.ietf.org/html/rfc793)
 - [Standards de vissage intelligent](https://www.iso.org/standard/45544.html)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
+- [Configuration des canaux industriels](../IC/IC.md)
 - Normes ISO 6789 pour clés dynamométriques
 - Standards WiFi industriel IEEE 802.11
 - Protocoles de streaming temps réel

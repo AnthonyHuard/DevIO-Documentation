@@ -17,7 +17,7 @@ python --version
 
 1. Installation
 ```sh
-pip install mkdocs
+pip install pymdown-extensions mkdocs mkdocs-material 
 ```
 2. Cette commande démarre le serveur de développement intégré.
 Accédez à http://127.0.0.1:8000/ pour voir la page d'accueil par défaut.

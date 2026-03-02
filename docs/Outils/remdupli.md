@@ -74,5 +74,5 @@ remdupli C:\Program Files\DevIO\Data\Bases\MONPROJET_DB_BIN -w -d
 
 - [DecodeDB – Exploration des bases binaires](DecodeDB.md)
 - [ChangeDB – Modification des bases binaires](ChangeDB.md)
-- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)
+<!--- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)-->
 - [Outils d’administration DevI/O](../about.md) 

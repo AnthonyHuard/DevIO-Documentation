@@ -1,6 +1,0 @@
-LIBRARY DEVIOTRACESVIEWER
-	DESCRIPTION 'Technilog Interface C VB'
-		EXPORTS
-			DevioTraceViewerVB
-			TraceViewerExtractIEVB
-			TraceViewerExtractChannelVB

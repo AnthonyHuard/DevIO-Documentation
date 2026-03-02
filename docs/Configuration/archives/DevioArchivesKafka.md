@@ -512,7 +512,7 @@ kafka-run-class.sh kafka.tools.JmxTool \
 
 ### Documentation technique
 
-- [Configuration des archives DevIO](../index.md)
+- [Configuration des archives DevIO](../../index.md)
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
 - [Apache Avro Documentation](https://avro.apache.org/docs/current/)
 - [Streaming temps réel avec DevIO](../../about.md) 
