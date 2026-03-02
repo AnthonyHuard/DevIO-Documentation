@@ -1,43 +1,50 @@
 # DEVIOMQTTServer
 
-L'interface applicative **DEVIOMQTTServer** permet de configurer une passerelle MQTT pour les échanges entre équipements Dev I/O et un broker MQTT.  
+L'interface **DEVIOMQTTServer** transforme un serveur Dev I/O en passerelle MQTT. Elle est utile lorsque :
 
-Elle est notemment utile lorsqu'un serveur Dev I/O à besoin de partager tout ou une partie de ces informations vers un ou plusieurs serveur Dev I/O. Dans ce cas de figure, les Dev I/O distants auront besoin de l'interface d'échange **DeIOIEJSONMqtt**
+- un serveur Dev I/O doit *publier* des données vers un broker MQTT 💬
+- plusieurs serveurs Dev I/O s’échangent des informations via MQTT (les clients distants utilisent **DevIOIEJSONMqtt**)
 
-## Paramètres et configuration
+> 💡 L’interface n’est pas installée par défaut. Il faut l’activer et, souvent, la paramétrer via un fichier XML.
 
-### Activation de l'interface applicative
+---
 
-??? question "Comment déclarer l'interface applicative ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Serveur**, puis **Propriétés...**
+## Activation dans Dev I/O Studio 
 
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
+1. Ouvrez votre projet avec **Dev I/O Studio**
+2. (si besoin) importez la base binaire
+3. passez le projet en **lecture/écriture**
+4. clic-droit sur **Serveur** → **Propriétés…**
 
-![DEVIOIAMQTT_serveur](serveurMQTT.png)
+> ⚠️ Assurez‑vous que le service Dev I/O est arrêté avant de modifier la configuration.
 
-Dans l'onglet **MQTT**, cochez **Activation du serveur MQTT** ou renseignez ``-MQTT`` dans les arguments additionnels
+Visualisation stylisée de l’onglet **MQTT** :
 
-??? warning "[depreciated] Paramètres avancés"
+L’écran de l’onglet MQTT se présente de la façon suivante (aperçu textuel) :
 
-     | Paramètre        | Description                                |
-     | ---------------- | ------------------------------------------ |
-     | **Client ID**    | Client ID           |
-     | **Port MQTT**    | Port TCP utilisé pour la connexion         |
-     | **Adresse MQTT** | IP ou hostname du broker MQTT   |
-     | **WebSocket**    | Active la communication via WS |
+```
+MQTT
+──────────────────────────────────────────────────────────────────────────────
+Activation du serveur MQTT :  [x]
+Adresse MQTT               :  
+Port MQTT                  :  1883
+Id client                  :  id_client
+Utiliser les websockets    :  [ ]
+──────────────────────────────────────────────────────────────────────────────
+```
 
-     Priviligiez l'utilisation du fichier **DevIOMQTTServer.xml**
+> (représentation textuelle de la fenêtre de configuration vue à l’écran)
+
+- Dans l’onglet **MQTT**, cochez **Activation du serveur MQTT**
+- Vous pouvez aussi ajouter `-MQTT` aux arguments de démarrage
+
+> 🔧 Les « paramètres avancés » de l’onglet sont dépréciés : privilégiez la configuration via le fichier **DevIOMQTTServer.xml**.
 
 
-### DevIOMqttServer.xml
+## Configuration par fichier XML 
 
-La configuration du module DevIOMqttServer est effectuée à l’aide d’un fichier XML nommé **DevIOMqttServer.xml**. 
-Ce dernier doit être disposé dans le répertoire des fichiers exécutables de DevI/O (../DevIO/Bin) pour être pris en compte.
-
-A titre d'exemple, un fichier modèle est à disposition **Model_DevIOMqttServer.xml** dans ce même dossier.
+La véritable configuration se fait dans **DevIOMQTTServer.xml**, placé dans le répertoire des exécutables (`…\DevIO\Bin`).
+Un modèle nommé `Model_DevIOMqttServer.xml` est fourni avec le produit.
 
 #### Paramètres de connexion (`<DevIOMqttServer>`)
 
