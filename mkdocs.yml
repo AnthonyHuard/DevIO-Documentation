@@ -98,28 +98,28 @@ nav:
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
           - IE: Configuration/IE/IE.md
-          - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
-          - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
-          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
-          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
-          - DEVIOIETRSII: Configuration/IE/DEVIOTRSII.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
-          - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
-          - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
-          - DevIOIELoRaWan: 'Configuration/IE/DevIOIELoRaWan.md'
-          - DevIOIEOPCClient: 'Configuration/IE/DevIOIEOPCClient.md'
-          - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
+          - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
+          - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
+          - DEVIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
           - DevIOIEDLLThingworx: 'Configuration/IE/DevIOIEDLLThingworx.md'
+          - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
+          - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
+          - DEVIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
+          - DEVIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
           - DevIOIEOPCUAClient: 'Configuration/IE/DevIOIEOPCUAClient.md'
-          - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
-          - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
-          - DevIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
-          - DevIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
-          - DevIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
+          - DEVIOIEOPCClient: 'Configuration/IE/DevIOIEOPCClient.md'
           - DevIOIEOneToo: 'Configuration/IE/DevIOIEOneToo.md'
-          - DevIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
+          - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
           - DevIOIELacbusPC: 'Configuration/IE/DevIOIELacbusPC.md'
+          - DevIOIELoRaWan: 'Configuration/IE/DevIOIELoRaWan.md'
+          - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
+          - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
+          - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
+          - DEVIOTRSII: Configuration/IE/DEVIOTRSII.md
       - Interfaces canaux:
           - IC: Configuration/IC/IC.md
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
