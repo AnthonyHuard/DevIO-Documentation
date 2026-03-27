@@ -24,8 +24,8 @@ Elles sont déclarées au niveau de la commande de démarrage ou via DevIO Studi
 
 Cliquez pour accéder à la documentation détaillée :
 
-- 📡 [DevIOICSocket](DEVIOICSocket.md) — Communication réseau via sockets (TCP/UDP/TLS).
-- ☁️ [DevIOICMqtt](DEVIOICMqtt.md) — Pont MQTT pour publication/abonnement vers un broker.
+- [DevIOICSocket](DEVIOICSocket.md) — Communication réseau via sockets (TCP/UDP/TLS).
+- [DevIOICMqtt](DEVIOICMqtt.md) — Pont MQTT pour publication/abonnement vers un broker.
 
 De nouvelles IC peuvent être ajoutées au fil des versions ; vérifiez le fichier de configuration ou la documentation de la release pour en connaître la liste complète.
 

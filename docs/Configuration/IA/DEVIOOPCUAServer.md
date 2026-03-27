@@ -31,7 +31,7 @@ Avant de démarrer, assurez-vous d'avoir :
 ### Activation de l'interface applicative
 
 ??? question "Comment déclarer l'interface applicative ?"
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur 🛡️.
+    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
     2. Réalisez l'**import base binaire** si nécessaire.
     3. Basculez le projet en **Lecture/Écriture**.
     4. Clic droit sur **Serveur** → **Propriétés…** → onglet **OPC**.
@@ -185,7 +185,7 @@ Par défaut, les connexions **anonymes** sont autorisées. Pour imposer un ident
 ```
 
 !!! warning
-    Ne saisissez jamais un mot de passe en clair. Utilisez **DevIOPasswordEncryption** pour générer les valeurs chiffrées 🚫.
+    Ne saisissez jamais un mot de passe en clair. Utilisez **DevIOPasswordEncryption** pour générer les valeurs chiffrées.
 
 ---
 
@@ -227,7 +227,7 @@ finally:
 
 - **Le client refuse le certificat**  
   → Placer le certificat du client dans `TrustList\certs` côté serveur.  
-  → Vérifier la synchronisation date/heure sur les deux machines (NTP) ⏱️.
+  → Vérifier la synchronisation date/heure sur les deux machines (NTP).
 
 - **L'authentification échoue**  
   → Vérifier le chemin `SecretFile` et la présence du `secret.xml`.  
@@ -239,7 +239,7 @@ finally:
 
 - **Pas d'historiques disponibles**  
   → S'assurer que **Désactivation historiques** est décoché.  
-  → Ajuster **Temporisation historiques** selon le volume de données 📈.
+  → Ajuster **Temporisation historiques** selon le volume de données.
 
 ---
 

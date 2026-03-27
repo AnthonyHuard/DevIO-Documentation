@@ -2,7 +2,7 @@
 
 ## Dev I/O Studio
 
-Exécutez **Dev I/O Studio** en **mode Administrateur** 🛡️ afin de garantir l’accès complet aux composants et répertoires nécessaires.
+Exécutez **Dev I/O Studio** en **mode Administrateur** afin de garantir l’accès complet aux composants et répertoires nécessaires.
 
 ---
 
@@ -13,7 +13,7 @@ Exécutez **Dev I/O Studio** en **mode Administrateur** 🛡️ afin de garantir
 
 !!! note
     Il est recommandé de créer votre projet dans :  
-    `<repertoire d'installation>/Data/Bases` 📁
+    `<repertoire d'installation>/Data/Bases` 
 
 ---
 
@@ -22,10 +22,10 @@ Exécutez **Dev I/O Studio** en **mode Administrateur** 🛡️ afin de garantir
 1. Effectuez un clic droit sur **Serveur**, puis sélectionnez **Propriétés...**.
 2. Dans **Arguments additionnels**, laissez le champ vide ou ajoutez uniquement les paramètres nécessaires.  
    Liste des arguments disponibles :  
-   [Variables internes](../Exploitation/Variables%20internes.md) 📄  
+   [Variables internes](../Exploitation/Variables%20internes.md)  
    ou via **Référence → Variable interne**.
 3. Cliquez sur **Remplacer** pour définir la base comme **courante**.
-4. Cliquez sur **Appliquer**. ✅
+4. Cliquez sur **Appliquer**. 
 
 ---
 
@@ -59,8 +59,6 @@ Le champ **Arguments** est facultatif.
 Pour consulter les paramètres possibles :  
 **Référence → Variables internes → Interface**
 
-👉 Si vous n’êtes pas sûr, laissez vide.
-
 ### Étape 5 : Paramétrer la communication
 
 Conservez les valeurs par défaut :
@@ -70,7 +68,7 @@ Conservez les valeurs par défaut :
 - Services empilés : **3**
 
 Cochez :  
-✔️ **Traces écran**
+**Traces écran**
 
 ### Étape 6 : Options supplémentaires (optionnel)
 
@@ -79,8 +77,6 @@ Options possibles :
 - Serveur OPC  
 - Archives  
 - Dernière valeur  
-
-👉 À activer uniquement si nécessaire.
 
 ### Étape 7 : Valider
 
@@ -116,12 +112,12 @@ Dans le champ **Adresse**, saisir :
 Vous pouvez définir :
 
 - des paramètres propres au type d’équipement,  
-- un **utilisateur / mot de passe** si requis 🔐,  
+- un **utilisateur / mot de passe** si requis,  
 - des valeurs personnalisées pour les temps d’attente et réessais.
 
 ### Étape 5 : Associer un canal (IC)
 
-⚠️ L’Interface Canal doit être créée au préalable.
+L’Interface Canal doit être créée au préalable.
 
 1. Dans **Canaux disponibles**, sélectionnez le canal souhaité.
 2. Cliquez sur **→** pour l’associer.

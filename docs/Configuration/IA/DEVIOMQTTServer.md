@@ -32,7 +32,7 @@ Avant de démarrer, assurez-vous d'avoir :
 ### Activation de l'interface applicative
 
 ??? question "Comment déclarer l'interface applicative ?"
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur 🛡️.
+    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
     2. Réalisez l'**import base binaire** si nécessaire.
     3. Basculez le projet en **Lecture/Écriture**.
     4. Clic droit sur **Serveur** → **Propriétés…** → onglet **MQTT**.
@@ -297,7 +297,7 @@ Le certificat est signé par une autorité de certification enregistrée dans Az
 ## Vérifier que ça fonctionne
 
 1. **Redémarrez** le service Dev I/O.  
-2. Lancez Dev I/O **en mode console** pour voir les traces en direct 🧪.  
+2. Lancez Dev I/O **en mode console** pour voir les traces en direct.  
 3. Dans les traces, recherchez des lignes contenant `MQTT` — elles confirment que le module est actif et connecté.
 4. Côté broker, vérifiez la réception des messages sur le topic configuré (ex. avec un client MQTT comme MQTT Explorer).
 

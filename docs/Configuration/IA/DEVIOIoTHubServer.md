@@ -29,7 +29,7 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur 🛡️.
+    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
     2. Réalisez l'**import base binaire** si nécessaire.
     3. Basculez le projet en **Lecture/Écriture**.
     4. Clic droit sur **Serveur** → **Propriétés…**
@@ -58,13 +58,13 @@ La configuration complète se fait dans `DevIOIoTHubServer.xml`, à créer dans 
 
 Dev I/O agit comme un **seul équipement** côté IoT Hub. Toutes les données de tous vos équipements terrain sont envoyées vers un unique `deviceId` (typiquement `DevioIoTHubServer`).
 
-👉 À utiliser quand vous avez peu d'équipements ou que la distinction par équipement n'est pas nécessaire côté Azure.
+À utiliser quand vous avez peu d'équipements ou que la distinction par équipement n'est pas nécessaire côté Azure.
 
 #### Mode Équipements
 
 Dev I/O crée **autant d'équipements IoT Hub que d'équipements Dev I/O**. Chaque équipement terrain a son propre `deviceId` dans Azure.
 
-👉 À utiliser pour une supervision fine par équipement dans Azure.
+À utiliser pour une supervision fine par équipement dans Azure.
 
 !!! note
     Le mode Équipements requiert `protocol="amqp"` ou `protocol="amqp_ws"` et `deviceId="$EquipmentName"`.
@@ -199,7 +199,7 @@ Le fichier XML définit le **format du message** envoyé à Azure via l'élémen
 ## Vérifier que ça fonctionne
 
 1. **Redémarrez** le service Dev I/O.  
-2. Lancez Dev I/O **en mode console** pour voir les traces en direct 🧪.  
+2. Lancez Dev I/O **en mode console** pour voir les traces en direct.  
 3. Dans les traces, recherchez des lignes contenant `IOTHUB` — elles confirment que le module est actif.
 4. Côté Azure, vérifiez la réception dans votre IoT Hub → *Vue d'ensemble* → **Messages reçus**.
 
