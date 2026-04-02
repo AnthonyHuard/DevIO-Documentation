@@ -29,13 +29,17 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
-??? question "Comment déclarer l'interface applicative ?"
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur 🛡️.
-    2. Réalisez l'**import base binaire** si nécessaire.
-    3. Basculez le projet en **Lecture/Écriture**.
-    4. Clic droit sur **Serveur** → **Propriétés…** → section **Thingworx**.
 
-    !!! warning "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
+Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
+
+Réalisez l'**import base binaire** si nécessaire.
+
+Basculez le projet en **Lecture/Écriture**.
+
+Clic droit sur **Serveur** → **Propriétés…** → section **Thingworx**.
+
+!!! warning 
+    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
 
 Renseignez les quatre paramètres de connexion, puis cliquez sur **Appliquer** :
 

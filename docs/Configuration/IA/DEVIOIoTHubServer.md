@@ -29,12 +29,16 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
-    2. Réalisez l'**import base binaire** si nécessaire.
-    3. Basculez le projet en **Lecture/Écriture**.
-    4. Clic droit sur **Serveur** → **Propriétés…**
+Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
 
-    !!! warning "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
+Réalisez l'**import base binaire** si nécessaire.
+
+Basculez le projet en **Lecture/Écriture**.
+
+Clic droit sur **Serveur** → **Propriétés…**
+
+!!! warning 
+    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
 
 Renseignez `-IOTHUB` dans le champ **Arguments additionnels**, puis cliquez sur **Appliquer**.
 

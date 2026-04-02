@@ -30,13 +30,17 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
-??? question "Comment déclarer l'interface applicative ?"
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
-    2. Réalisez l'**import base binaire** si nécessaire.
-    3. Basculez le projet en **Lecture/Écriture**.
-    4. Clic droit sur **Serveur** → **Propriétés…** → onglet **OPC**.
 
-    !!! warning "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
+Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
+
+Réalisez l'**import base binaire** si nécessaire.
+
+Basculez le projet en **Lecture/Écriture**.
+
+Clic droit sur **Serveur** → **Propriétés…** → onglet **OPC**.
+
+!!! warning 
+    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
 
 Dans l'onglet **OPC**, cochez **Serveur UA**, puis cliquez sur **Appliquer**.
 
@@ -73,7 +77,7 @@ Laissez le **port 2525** par défaut, ou choisissez un autre port libre.
 
 ### Certificats auto-signés (par défaut)
 
-Dev I/O crée et gère automatiquement ses certificats. C'est le mode le plus simple, adapté aux environnements internes ou de test.
+Dev I/O crée et gère automatiquement ses certificats. C'est le mode le plus adapté aux environnements internes ou de test.
 
 Les certificats sont stockés dans :
 ```

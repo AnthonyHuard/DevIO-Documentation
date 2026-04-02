@@ -31,30 +31,20 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
-??? question "Comment déclarer l'interface applicative ?"
-    1. Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
-    2. Réalisez l'**import base binaire** si nécessaire.
-    3. Basculez le projet en **Lecture/Écriture**.
-    4. Clic droit sur **Serveur** → **Propriétés…** → onglet **MQTT**.
+Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
 
-    !!! warning "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
+Réalisez l'**import base binaire** si nécessaire.
 
-L'onglet MQTT se présente de la façon suivante :
+Basculez le projet en **Lecture/Écriture**.
 
-```
-MQTT
-──────────────────────────────────────────────────────────────────────────────
-Activation du serveur MQTT :  [x]
-Adresse MQTT               :  
-Port MQTT                  :  1883
-Id client                  :  id_client
-Utiliser les websockets    :  [ ]
-──────────────────────────────────────────────────────────────────────────────
-```
+Clic droit sur **Serveur** → **Propriétés…** → onglet **MQTT**.
+
+!!! warning 
+    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
 
 Cochez **Activation du serveur MQTT**, puis cliquez sur **Appliquer**.
 
-> Vous pouvez également ajouter `-MQTT` aux **Arguments additionnels** du serveur.
+> Vous pouvez sinon ajouter `-MQTT` aux **Arguments additionnels** du serveur.
 
 !!! note
     Les paramètres avancés de l'onglet sont dépréciés : privilégiez la configuration via le fichier **DevIOMQTTServer.xml**.

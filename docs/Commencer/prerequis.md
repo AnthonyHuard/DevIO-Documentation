@@ -1,4 +1,6 @@
-# Compatibilité
+# Prérequis
+
+## Système d'exploitation
 
 Dev I/O s'éxecute exlusivement sur des systèmes d'exploitation Windows.
 

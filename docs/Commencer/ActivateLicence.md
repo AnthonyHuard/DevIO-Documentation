@@ -20,7 +20,7 @@ Deux manières d’ouvrir l’application d’activation de licence :
   C’est l’**identifiant machine** nécessaire pour générer la clé.
 
 ### Etape 3 : Demander la clé à Technilog
-- Envoyer un e‑mail à **support@technilog.com** 
+- Faire la demande via notre platforme [Jira](https://technilog.atlassian.net/servicedesk/customer/portal/5/group/6/create/22)
 - Objet recommandé : `Demande de clé DEVIO`
 - Informations à fournir :
   - **Produit** : DEVIO
@@ -53,4 +53,4 @@ Deux manières d’ouvrir l’application d’activation de licence :
 
 !!! warning
     Ne pas partager publiquement les informations de licence.  
-    En cas d’échec répété, contacter **support@technilog.com**.
+    En cas d’échec répété, contacter Technilog via la platforme [Jira](https://technilog.atlassian.net/servicedesk/customer/portal/5/group/6).

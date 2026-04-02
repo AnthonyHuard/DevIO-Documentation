@@ -20,10 +20,11 @@ Exécutez **Dev I/O Studio** en **mode Administrateur** afin de garantir l’acc
 ## Paramétrage du serveur
 
 1. Effectuez un clic droit sur **Serveur**, puis sélectionnez **Propriétés...**.
-2. Dans **Arguments additionnels**, laissez le champ vide ou ajoutez uniquement les paramètres nécessaires.  
-   Liste des arguments disponibles :  
-   [Variables internes](../Exploitation/Variables%20internes.md)  
-   ou via **Référence → Variable interne**.
+2. Dans **Arguments additionnels**, renseignez :
+   ```
+   -LOG -NO_POLLING -CNXINEQ -CNXOUTEQ -OPCSH -UASM -WD 0 5 -NO_TZ
+   ```  
+   ou se référer aux autres arguments disponible dans **Référence → Argument serveur**.
 3. Cliquez sur **Remplacer** pour définir la base comme **courante**.
 4. Cliquez sur **Appliquer**. 
 
@@ -31,12 +32,12 @@ Exécutez **Dev I/O Studio** en **mode Administrateur** afin de garantir l’acc
 
 ## Déclaration d’une Interface d’Échange (IE)
 
-L’Interface d’Échange définit le **protocole de communication** utilisé entre Dev I/O Studio et l’équipement.
+L’Interface d’Échange définit le **protocole de communication** utilisé entre Dev I/O et l’équipement.
 
 ### Étape 1 : Créer une nouvelle Interface d’Échange
 
 1. Dans l’arborescence, ouvrez **Interfaces d’échanges**.
-2. Clic droit → **Nouvelle interface d’échange** ➕
+2. Clic droit → **Nouvelle interface d’échange** 
 3. Une fenêtre de configuration apparaît.
 
 ### Étape 2 : Définir le mnémonique
@@ -142,7 +143,7 @@ L’Interface Canal définit la **connexion physique** (TCP, série, socket, etc
 ### Étape 1 : Créer une Interface / Canal
 
 1. Dans l’arborescence : **Interfaces / Canaux**.
-2. Clic droit → **Nouvelle interface / canal** ➕
+2. Clic droit → **Nouvelle interface / canal** 
 3. Une fenêtre s’ouvre.
 
 ### Étape 2 : Définir le mnémonique

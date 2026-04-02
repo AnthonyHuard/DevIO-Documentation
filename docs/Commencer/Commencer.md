@@ -7,17 +7,17 @@ Cette section détaille l’installation de Dev I/O et de ses différents comp
 Généralement, le contenu d'un kit d'installation se présente de la manière suivante, selon vos options commandées.
 
 ``` powershell
-📦 setup-devio-x64-b17.5-r_____
+ setup-devio-x64-b17.5-r_____
 │
-├── 🖥️ setup_all.exe
-├── 🖥️ setup_DevIO.exe
+├──  setup_all.exe
+├──  setup_DevIO.exe
 │
-└── 📁 Interfaces
-    ├── 🖥️ setup_DevIO-Studio.exe
-    ├── 🖥️ setup_DevIOIEModbus.exe
-    ├── 🖥️ setup_DevIO_ConfigurationXML.exe
-    ├── 🖥️ setup_DevIO_OpcUAServer.exe
-    └── 🖥️ setup_Redundancy.exe
+└──  Interfaces
+    ├──  setup_DevIO-Studio.exe
+    ├──  setup_DevIOIEModbus.exe
+    ├──  setup_DevIO_ConfigurationXML.exe
+    ├──  setup_DevIO_OpcUAServer.exe
+    └──  setup_Redundancy.exe
 ```
 
 A minima, le kit est composé de plusieurs "setup" incluant:
@@ -56,11 +56,11 @@ Les composants suivants peuvent être activés :
 
 | Composant                                   | Description                                                                                 | Recommandation |
 |---------------------------------------------|---------------------------------------------------------------------------------------------|----------------|
-| Agent SNMP                                  | Active Dev I/O en tant qu’agent SNMP *(fonction obsolète / deprecated)*                    | ❌ Non recommandé |
+| Agent SNMP                                  | Active Dev I/O en tant qu’agent SNMP *(fonction obsolète / deprecated)*                    |  Non recommandé |
 | Archivage ADO                               | Active le module d’archivage **DevIOArchiveADO**                                            | Selon besoin |
 | Archivage ODBC                              | Active le module d’archivage **DevIOArchiveODBC**                                           | Selon besoin |
-| Suppression automatique des logs serveur [^1]    | Active la purge automatique des journaux serveur *(tâche planifiée)*                        | ✅ Recommandé |
-| Suppression automatique des logs protocole [^2] | Active la purge automatique des journaux protocolaires *(tâche planifiée)*                  | ✅ Recommandé |
+| Suppression automatique des logs serveur [^1]    | Active la purge automatique des journaux serveur *(tâche planifiée)*                        |  Recommandé |
+| Suppression automatique des logs protocole [^2] | Active la purge automatique des journaux protocolaires *(tâche planifiée)*                  |  Recommandé |
 
 Cliquer sur **Suivant** pour poursuivre l'installation.
   
@@ -91,9 +91,6 @@ En fonction du type de composant, se reporter au chapitre associé pour obtenir 
 
 - A la fin de l'installation, vous êtes invité à redemmarrer votre ordinateur (recommandé).
 - Cliquez sur **Terminer**
-
-
-
 
 
 
