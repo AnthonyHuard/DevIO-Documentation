@@ -62,6 +62,27 @@ Configurer rapidement une interface BACnet, ses équipements et les entités ass
 
 ## Paramètres et configuration
 
+### Exemples de configuration XML
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DevioDbUpdate DevIO="17.5.16008.3" DLL="1.0" DateTime="2026/04/14 16:53:57" ResultatDecouverte="0">
+    <IE Mnemonic="IE_BACnet" Description="" Program="DevIOIEBACnet.exe" Arguments="-LOG -RBT 30000 -HCS 1000 -DOI 1060 -LOGLEVEL 1 -IT 0 -PWSZ 1 -DDP 1000 -DHP 1000 -DSS 128 -DESC -DB" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0" />
+    <IC Mnemonic="IC_Socket" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+       <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+           <In Interface="IE_BACnet" Parameters="" ResultatDecouverte="0" />
+        </Channel>
+    </IC>
+    <Device Mnemonic="Modele_Bacnet" Address="??" Modele="Modele_Bacnet" Interface="DEVIOSRVIE_BACnet" NumeroTelephone="??:47808" ResultatDecouverte="0">
+         <DeviceParameters Description="" Parameters="-AUTOCNX -OSET 17 -IT 0 -PWSZ 1 -DDP 1000 -DHP 1000 -DSS 128 -DESC" Timeout="0" Retries="0" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0" />
+         <Parameters>
+             <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S ?? 47808" />
+         </Parameters>
+         <NoBlocks />
+    </Device>
+ </DevioDbUpdate>
+```
+
 ### Principe de fonctionnement
 
 Au démarrage, l'interface peut découvrir les équipements BACnet via les échanges `Who-Is` / `I-Am`, puis compléter l'identification via `Who-Has` / `I-Have`.
