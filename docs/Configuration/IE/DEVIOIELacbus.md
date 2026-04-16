@@ -38,17 +38,17 @@ L'interface d'échange **DEVIOIELacbus** supporte les services propres au dialog
 
     ```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <DevioDbUpdate DevIO="17.5.15287" DLL="1.0" DateTime="2026/04/13 15:00:00" ResultatDecouverte="0">
+    <DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/16 10:49:07" ResultatDecouverte="0">
       <IE Mnemonic="IE_LACBUS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
       <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
         <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
           <In Interface="IE_LACBUS" Parameters="-TCP 502" ResultatDecouverte="0"/>
         </Channel>
       </IC>
-      <Device Mnemonic="S500_LACBUS_IP" Address="??" Modele="S500_LACBUS_IP" Interface="DEVIOSRVIE_LACBUS" NumeroTelephone="??:502" ResultatDecouverte="0">
-        <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S500" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
+    <Device Mnemonic="S500_LACBUS_IP" Address="??" Modele="S500_LACBUS_IP" NumeroTelephone="??:502" ResultatDecouverte="0">
+        <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S500 -TFLOW 1000 -PC 1" Timeout="5000" Retries="3" Event="6" OPC="0" Archive="0" LastValue="0" SNMP="0"/>
         <Parameters>
-          <Connection Channel="Canal_TCP" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 502" ResultatDecouverte="0"/>
+          <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S ?? 502"/>
         </Parameters>
         <NoBlocks/>
       </Device>

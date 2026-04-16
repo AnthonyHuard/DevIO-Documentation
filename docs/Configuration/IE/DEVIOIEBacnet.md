@@ -151,6 +151,9 @@ Après découverte de l'objet `Device`, les autres objets sont accédés en poin
 
 #### Types d'adresse d'équipement (`-AT`)
 
+Type du champ Adresse des équipements. La valeur <texte> doit être une de celles décrites dans la table 
+des types d’adresse des équipements ci-après. 
+
 | Valeur `-AT` | Champ BACnet correspondant |
 |--------------|----------------------------|
 | non renseigné | numéro d'instance de `Object_Identifier` en décimal |
