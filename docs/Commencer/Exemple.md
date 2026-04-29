@@ -1,63 +1,122 @@
-# Quickstart
+Ci-dessous, une liste d'interface et d'équipement modèle "préconfiguré". Il s'agit d'une configuration minimal et doit-être utilisé en tant qu'exemple.
+Pour importer la configuration, créer un fichier xml et importer le dans le repertoire d'échange XML de votre projet **``..\Data\Base\<projet>_DB_BIN_XML\Update\Request``**
 
-## Dev I/O Studio
+!!! warning
+    **Ne pas executer ces QuickStart sur un environnement de production.**
+    Le choix des mnemoniques et de la configuration peuvent avoir un impact sur un projet existante.
 
-Exécutez **Dev I/O Studio** en mode **Administrateur**.
+???- example "DevIOIETRSII"
 
-## Nouveau projet
+      ```xml
 
-1. Dans l'onglet **Général**, cliquez sur **Nouveau projet**.
-2. Choisissez un emplacement et un nom pour votre projet.
+        <?xml version="1.0" encoding="UTF-8"?>
+        <DevioDbUpdate DevIO="17.5" DLL="1.0">
+          <IE Mnemonic="IE_WIT" Program="DevIOIETRSII.exe" Arguments="-LOG -IHDC" Services="3" Timeout="5000" Retries="3" />
+          <IC Mnemonic="IC_Socket" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1">
+            <Channel Mnemonic="Canal_TCP" Address="Canal_TCP" ChannelParameters="Param_TCPIP">
+              <In Interface="IE_WIT" Parameters="-TCP 50001" />
+            </Channel>
+          </IC>
+          <Device Mnemonic="Modele_easy" Address="REDY_TECH" NumeroTelephone="??:50001">
+            <DeviceParameters Parameters="-TEQUI EASY -CHECKSUM" Timeout="5000" Retries="3" />
+            <Parameters>
+              <Connection Channel="Canal_TCP" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 50001" />
+            </Parameters>
+          </Device>
+        </DevioDbUpdate>
+      ```
+      
 
-> Par convention, créez votre projet dans `<repertoire d'installation>/Data/Bases`.
+???- example "Lacbus TCP/IP"
 
-## Paramètres serveur
+    ```xml
 
-1. Clic droit sur **Serveur** > **Propriétés...**.
-2. Dans **Arguments additionnels**, renseignez :
-   ```
-   -LOG -NO_POLLING -CNXINEQ -CNXOUTEQ -OPCSH -UASM -WD 0 5 -NO_TZ
-   ```
-3. Cliquez sur **Remplacer** pour déclarer le projet en tant que base courante.
-4. Cliquez sur **Appliquer**.
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/16 10:49:07" ResultatDecouverte="0">
+      <IE Mnemonic="IE_LACBUS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
+      <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+        <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+          <In Interface="IE_LACBUS" Parameters="-TCP 502" ResultatDecouverte="0"/>
+        </Channel>
+      </IC>
+    <Device Mnemonic="S500_LACBUS_IP" Address="??" Modele="S500_LACBUS_IP" NumeroTelephone="??:502" ResultatDecouverte="0">
+        <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S500 -TFLOW 1000 -PC 1" Timeout="5000" Retries="3" Event="6" OPC="0" Archive="0" LastValue="0" SNMP="0"/>
+        <Parameters>
+          <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S ?? 502"/>
+        </Parameters>
+        <NoBlocks/>
+      </Device>
+    </DevioDbUpdate>
+    ```
 
-## Exemples
+???- example "Lacbus TLS"
 
-Configurations modèles "préconfigurées" à titre d'exemple. Pour importer, créez un fichier XML et déposez-le dans :
+    ```xml
 
-```
-..\Data\Base\<projet>_DB_BIN_XML\Update\Request
-```
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <DevioDbUpdate DevIO="17.5.15287" DLL="1.0" DateTime="2026/04/13 15:00:00" ResultatDecouverte="0">
+      <IE Mnemonic="IE_LACBUS_TLS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL Canal_TCP_Secure*:TCPIP,Canal_TCP_Secure_2*:TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
+      <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+        <Channel Mnemonic="Canal_TCP_Secure" Description="" Address="Canal_TCP_Secure" Parameters="" Arguments="-LOG -CERT scada.devIO -MODE sofrel -LM -NOCRL" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+          <In Interface="IE_LACBUS_TLS" Parameters="-TLS 802" ResultatDecouverte="0"/>
+        </Channel>
+        <Channel Mnemonic="Canal_TCP_Secure_2" Description="" Address="Canal_TCP_Secure_2" Parameters="" Arguments="-LOG -CERT scada.devIO2 -MODE sofrel -LM -NOCRL" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+          <In Interface="IE_LACBUS_TLS" Parameters="-TLS 802" ResultatDecouverte="0"/>
+        </Channel>
+      </IC>
+      <Device Mnemonic="S500_LACBUS_Model_Secure_1" Address="??" Modele="S500_LACBUS_Model_Secure_1" Interface="DEVIOSRVIE_LACBUS" NumeroTelephone="" ResultatDecouverte="0">
+        <DeviceParameters Description="" Parameters="-OSEC 17 -UPDTIME -FULLHISTO -ACQALARM -EQPT S500" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
+        <Parameters>
+          <Connection Channel="Canal_TCP_Secure" Parameters="Param_TCPIP" DeviceCall="-TLS S ?? 802" ResultatDecouverte="0"/>
+        </Parameters>
+        <NoBlocks/>
+      </Device>
+    </DevioDbUpdate>
+    ```
 
-> **Attention** : ne pas utiliser sur un environnement de production. Les mnémoniques et la configuration peuvent impacter un projet existant.
+???- example "DevIOIEModbus"
 
-### DevIOIELacbus
-
-Configuration minimale pour le dialogue avec les équipements S500, S4W et S4TH de LACROIX SOFREL.
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<DevioDbUpdate DevIO="17.5.15287" DLL="1.0" DateTime="2025/03/25 01:58:31" ResultatDecouverte="0">
-  <IE Mnemonic="IE_LACBUS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
-  <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-    <Channel Mnemonic="Canal_TCPIP_S" Description="" Address="Canal_TCPIP_S" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
-    <Channel Mnemonic="Canal_TCPIP_E" Description="" Address="Canal_TCPIP_E" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-      <In Interface="IE_LACBUS" Parameters="-TCP 502" ResultatDecouverte="0"/>
-    </Channel>
-  </IC>
-  <Device Mnemonic="S500_LACBUS_IP" Address="??" Modele="S500_LACBUS_IP" Interface="DEVIOSRVIE_LACBUS" NumeroTelephone="??:502" ResultatDecouverte="0">
-    <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S500" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
-    <Parameters>
-      <Connection Channel="Canal_TCPIP_S" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 502" ResultatDecouverte="0"/>
-    </Parameters>
-    <NoBlocks/>
-  </Device>
-  <Device Mnemonic="S4_LACBUS_IP" Address="??" Modele="S4_LACBUS_IP" Interface="DEVIOSRVIE_LACBUS" NumeroTelephone="??:502" ResultatDecouverte="0">
-    <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S4" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
-    <Parameters>
-      <Connection Channel="Canal_TCPIP_S" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 502" ResultatDecouverte="0"/>
-    </Parameters>
-    <NoBlocks/>
-  </Device>
-</DevioDbUpdate>
-```
+    ```xml
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/13 14:16:11" ResultatDecouverte="11">
+      <IE Mnemonic="IE_Modbus" Description="" Program="DevIOIEModbus.exe" Arguments="-LOG -DLL TCPIP -ONE" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
+      <IC Mnemonic="IC_Socket" Description="" Program="DevIOICSocket.exe" Arguments="" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+        <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="-LOG" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+          <In Interface="IE_Modbus" Parameters="" ResultatDecouverte="0"/>
+        </Channel>
+      </IC>
+      <Device Mnemonic="Test" Address="Test" Modele="Test" NumeroTelephone="localhost:502" ResultatDecouverte="11">
+        <DeviceParameters Description="" Parameters="-AUTOCNX -MOD 255" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
+        <Parameters>
+          <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S localhost 502" ResultatDecouverte="0"/>
+        </Parameters>
+        <NoBlocks/>
+        <AllBlocks>
+          <Blocks Mnemonic="REGISTRES" Description="" Event="7" OPC="1" Archive="0" LastValue="0" Address="H1/50" Parameters="-SINGLEWRITE" Periodicity="2000" IOType="2" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0">
+            <IO Mnemonic="REGISTRE4" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W3]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE5" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W4]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE6" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W5]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE7" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W6]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE8" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W7]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGSITER9" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W8]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE1" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W0]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE2" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W1]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE3" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W2]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE10" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W9]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+          </Blocks>
+          <Blocks Mnemonic="BOOLEEN" Description="" Event="7" OPC="1" Archive="0" LastValue="0" Address="C1/50" Parameters="-SINGLEWRITE" Periodicity="2000" IOType="2" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0">
+            <IO Mnemonic="BOOLEEN4" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/3]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN5" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/4]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN6" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/5]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN7" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/6]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN8" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/7]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN9" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[1/0]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN10" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[1/1]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN1" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/0]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN2" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/1]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN3" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/2]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+          </Blocks>
+        </AllBlocks>
+      </Device>
+    </DevioDbUpdate>
+    ```

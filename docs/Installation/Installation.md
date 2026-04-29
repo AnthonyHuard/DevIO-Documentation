@@ -57,8 +57,8 @@ Les composants suivants peuvent être activés :
 | Composant                                   | Description                                                                                 | Recommandation |
 |---------------------------------------------|---------------------------------------------------------------------------------------------|----------------|
 | Agent SNMP                                  | Active Dev I/O en tant qu’agent SNMP *(fonction obsolète / deprecated)*                    |  Non recommandé |
-| Archivage ADO                               | Active le module d’archivage **DevIOArchiveADO**                                            | Selon besoin |
-| Archivage ODBC                              | Active le module d’archivage **DevIOArchiveODBC**                                           | Selon besoin |
+| Archivage ADO                               | Active le module d’archivage [DevIOArchiveADO](..\Configuration\archives\DEVIOArchiveADO.md)                                            | Selon besoin |
+| Archivage ODBC                              | Active le module d’archivage [DevIOArchiveODBC](../Configuration/Archives/DEVIOArchiveODBC.md)                                           | Selon besoin |
 | Suppression automatique des logs serveur [^1]    | Active la purge automatique des journaux serveur *(tâche planifiée)*                        |  Recommandé |
 | Suppression automatique des logs protocole [^2] | Active la purge automatique des journaux protocolaires *(tâche planifiée)*                  |  Recommandé |
 

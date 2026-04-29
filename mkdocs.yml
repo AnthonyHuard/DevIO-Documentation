@@ -81,13 +81,15 @@ nav:
       - Introduction: index.md
       - Release Notes: release.md
 
+  - Installation:
+      - Prérequis: Installation/prerequis.md
+      - Installation: Installation/Installation.md
+      - Activer licence: Installation/ActivateLicence.md
+
   - Commencer:
-      - Prérequis: Commencer/prerequis.md
-      - Installation: Commencer/Commencer.md
-      - Activer licence: Commencer/ActivateLicence.md
       - Création de votre projet: Commencer/Creation de votre projet.md
       - Démarrer votre projet: Commencer/Demarrer votre projet.md
-      - Quickstart: Commencer/Exemple.md
+      - Exemple: Commencer/Exemple.md
       
 
   - Configuration:
@@ -97,7 +99,6 @@ nav:
           - DEVIOIoTHubServer: Configuration/IA/DEVIOIoTHubServer.md
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
-          - IE: Configuration/IE/IE.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
@@ -121,7 +122,6 @@ nav:
           - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
           - DEVIOTRSII: Configuration/IE/DEVIOTRSII.md
       - Interfaces canaux:
-          - IC: Configuration/IC/IC.md
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
           - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
       - Outils:

@@ -97,7 +97,7 @@ C:\ProgramData\OPC Foundation\CertificateStores\
 
 !!! important "Confiance mutuelle"
     Le client et le serveur doivent approuver le certificat de l'autre.  
-    Des horloges désynchronisées font souvent échouer la confiance — vérifiez l'heure NTP ⏱️.
+    Des horloges désynchronisées font souvent échouer la confiance — vérifiez l'heure NTP.
 
 ??? note "Modifier les chemins des certificats"
     Les chemins sont configurables dans `DevIOOpcUAServer.config.xml` :
@@ -197,7 +197,7 @@ Par défaut, les connexions **anonymes** sont autorisées. Pour imposer un ident
 
 L'endpoint de connexion est :
 ```
-opc.tcp://<adresse_ip_ou_nom_machine>:2525
+opc.tcp://<adresse_ip_ou_nom_machine>:numéro de port
 ```
 
 **UAExpert (Windows)**
@@ -211,7 +211,7 @@ opc.tcp://<adresse_ip_ou_nom_machine>:2525
 ```python
 from opcua import Client
 
-client = Client("opc.tcp://localhost:2525")
+client = Client("opc.tcp://localhost:numéro de port")
 
 # Si authentification activée :
 # client.set_user("Client1")
