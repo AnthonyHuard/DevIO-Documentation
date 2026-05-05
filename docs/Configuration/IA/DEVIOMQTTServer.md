@@ -1,137 +1,207 @@
 # DEVIOMQTTServer
 
-> **En quelques mots** : ce module transforme Dev I/O en **passerelle MQTT**. Les données terrain remontent automatiquement vers un broker MQTT au format JSON. Plusieurs serveurs Dev I/O peuvent également s'échanger des informations via MQTT.
+L'interface applicative **DEVIOMQTTServer** permet de configurer une passerelle MQTT pour les échanges entre équipements Dev I/O et un broker MQTT.
+
+Elle est notemment utile lorsqu'un serveur Dev I/O a besoin de partager tout ou une partie de ses informations vers un ou plusieurs autres serveurs Dev I/O 
+— les Dev I/O distants utiliseront alors l'interface d'échange **DeIOIEJSONMqtt**.
 
 ---
 
-### Sommaire
+## Activation de l'interface applicative
 
-- [Avant de commencer](#avant-de-commencer)
-- [Paramètres et configuration](#parametres-et-configuration)
-- [Définir quelles données envoyer](#definir-quelles-donnees-envoyer)
-- [Recevoir des commandes](#recevoir-des-commandes)
-- [Utilisation avec Azure IoT Hub](#utilisation-avec-azure-iot-hub)
-- [Vérifier que ça fonctionne](#verifier-que-ca-fonctionne)
-- [Dépannage](#depannage)
-- [Référence avancée](#reference-avancee)
+??? question "Comment déclarer l'interface applicative ?"
+    1.  Ouvrir votre projet avec **Dev I/O Studio**
+    2.  Réaliser l'**import base binaire** si nécessaire
+    3.  Basculer le projet en **lecture/écriture**
+    4.  Cliquer-droit sur **Serveur**, puis **Propriétés...**
 
----
+    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
-## Avant de commencer
-
-Avant de démarrer, assurez-vous d'avoir :
-
-- Dev I/O installé et fonctionnel avec un projet existant.  
-- Une licence Dev I/O activée.  
-- L'adresse et le port de votre broker MQTT (ex : `localhost:1883`).
+    Dans l'onglet **MQTT**, cochez **Activation du serveur MQTT** ou renseignez ``-MQTT`` dans les arguments additionnels.
 
 ---
 
-## Paramètres et configuration
+## Configuration des données et équipements dans Dev I/O
 
-### Activation de l'interface applicative
+Les données utilisables par MqttServer doivent être configurées pour utiliser le **Serveur OPC** (case à cocher dans les propriétés de la donnée).
 
-Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
-
-Réalisez l'**import base binaire** si nécessaire.
-
-Basculez le projet en **Lecture/Écriture**.
-
-Clic droit sur **Serveur** → **Propriétés…** → onglet **MQTT**.
-
-!!! warning 
-    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
-
-Cochez **Activation du serveur MQTT**, puis cliquez sur **Appliquer**.
-
-> Vous pouvez sinon ajouter `-MQTT` aux **Arguments additionnels** du serveur.
-
-!!! note
-    Les paramètres avancés de l'onglet sont dépréciés : privilégiez la configuration via le fichier **DevIOMQTTServer.xml**.
+Pour filtrer les messages par équipement, les paramètres de l'équipement doivent contenir les clés attendues par `filterKey` / `filterValue`. Par exemple, un équipement avec le paramètre `-CLIENTID 111` sera ciblé par `filterKey="-CLIENTID"` et `filterValue="111"` dans le modèle correspondant.
 
 ---
 
-### DevIOMQTTServer.xml
+## Fichier de configuration : DevIOMqttServer.xml
 
-La configuration complète se fait dans `DevIOMQTTServer.xml`, à créer dans le répertoire d'installation de Dev I/O (`…\DevIO\Bin`). Un modèle nommé `Model_DevIOMqttServer.xml` est fourni avec le produit.
+Toute la configuration du module est portée par un fichier XML nommé **DevIOMqttServer.xml**, à placer dans le répertoire des fichiers exécutables de Dev I/O (`../DevIO/Bin`). Un fichier modèle **Model_DevIOMqttServer.xml** est disponible dans ce même dossier.
 
-#### Connexion au broker
+La structure du fichier suit ce squelette :
 
-Voici un modèle prêt à l'emploi. Remplacez les valeurs en `[MAJUSCULES]` :
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DevIOMqttServer server="DevIOMQTTServer" user="" password="" hostname="" port="" clientId=""
+                 cleanSession="false" minInterval="60" maxInterval="60" ack="false"
+                 keepaliveInterval="30" logFlush="false" websockets="false">
 
-```xml title="Configuration type"
-<DevIOMqttServer server="DevIOMQTTServer"
-  hostname="[ADRESSE-DU-BROKER]"
-  port="1883"
-  clientId="[MON-CLIENT-ID]"
-  user=""
-  password=""
-  cleanSession="false"
-  keepaliveInterval="30"
-  connectTimeout="30"
-  logFlush="false">
-
-  <Model name="data" publishTopic="devio/data/$EquipmentName" qos="1">
-    <PublishMessage>{"eq":"$EquipmentName","data":[{"name":"$DataName","value":"$Value","time":"$NowISO"}]}</PublishMessage>
-    <Date format="ISO" msSeparator="."/>
+  <Model name="data" filterKey="" filterValue="" publishTopic="" qos="1">
+    <PublishMessage><![CDATA[ { } ]]></PublishMessage>
+    <Date format="" msSeparator=""/>
+    <Ignore equipmentName="" />
   </Model>
+
+  <Model name="registerEqt" publishTopic="" qos="1"> ... </Model>
+  <Model name="unregisterEqt" publishTopic="" qos="1"> ... </Model>
+  <Model name="connected" publishTopic="" qos="0" PoD=""> ... </Model>
+  <Model name="closing" publishTopic="" qos="0" PoD=""> ... </Model>
+
+  <LastWill topic="" qos=""> [JSON] </LastWill>
+
+  <SubscribeTopics>
+    <Topic type="Discovery" name="" qos=""/>
+    <Topic type="Commands" name="" qos="">
+      <Script>[script LUA]</Script>
+    </Topic>
+  </SubscribeTopics>
+
+  <Ignore name="" />
 
 </DevIOMqttServer>
 ```
 
-#### Authentification
-
-Si votre broker requiert une authentification, renseignez `user` et `password` dans la balise `<DevIOMqttServer>`.
-
-Pour une connexion **TLS** (broker sécurisé) :
-
-| Attribut | Description |
-|---|---|
-| `certStore` | Chemin vers le répertoire contenant les certificats |
-| `caCertificate` | Nom du certificat CA (sans extension, format `.pem`) |
-| `clientCertificate` | Nom du certificat client (sans extension, format `.pem`) |
-| `clientPrivateKey` | Nom de la clé privée (sans extension, format `.pem`) |
-| `clientPrivateKeyPassword` | Mot de passe de la clé privée (chiffré via DevIOPasswordEncryption) |
-
-!!! warning
-    Ne saisissez jamais un mot de passe en clair. Utilisez **DevIOPasswordEncryption** pour générer les valeurs chiffrées 🚫.
+Les éléments `Model > PublishMessage` et `Model > Date` sont **obligatoires**. Les éléments `SubscribeTopics` et `Ignore` (au niveau racine) sont **optionnels**.
 
 ---
 
-#### Modèles de publication `<Model>`
+### Paramètres de connexion (`<DevIOMqttServer>`)
 
-Chaque modèle est associé à un type d'événement :
+#### Connexion au broker
 
-| Nom du modèle | Déclencheur |
-|---|---|
-| `data` | Publication des données de mesure |
-| `registerEqt` | Ajout d'un équipement dans Dev I/O |
-| `unregisterEqt` | Suppression d'un équipement dans Dev I/O |
-| `connected` | Connexion du serveur Dev I/O au broker |
-| `closing` | Déconnexion volontaire du serveur Dev I/O |
+| Attribut                   | Description                                                                                                  | Défaut  |
+|----------------------------|--------------------------------------------------------------------------------------------------------------|---------|
+| `hostname`                 | Adresse du broker MQTT (ex. `localhost`, `mqtt.example.com`).                                               |         |
+| `port`                     | Port de connexion (par défaut `1883`, ou `8883` en TLS).                                                    |         |
+| `clientId`                 | Identifiant unique du client MQTT.                                                                           |         |
+| `user`                     | Nom d'utilisateur pour l'authentification (laisser vide si non requis).                                     |         |
+| `password`                 | Mot de passe pour l'authentification (laisser vide si non requis).                                          |         |
+| `endpoint`                 | URI de connexion complet vers le broker (utilisé notamment pour WebSockets ou configurations avancées).     |         |
+| `websockets`               | Active le protocole WebSocket pour la connexion.                                                             | `false` |
+| `cleanSession`             | Si `false`, les abonnements et messages en attente sont conservés entre les sessions.                        | `false` |
+| `keepaliveInterval`        | Intervalle de keep-alive MQTT (en secondes).                                                                 | `30`    |
+| `minInterval`              | Intervalle minimal (en secondes) entre deux tentatives de reconnexion. Doublé à chaque échec.               | `60`    |
+| `maxInterval`              | Intervalle maximal (en secondes) entre deux tentatives de reconnexion.                                       | `60`    |
+| `ack`                      | Désactive l'acquittement automatique des messages. Par défaut, l'acquittement est envoyé avant le traitement des données. | `false` |
+| `connectTimeout`           | Durée maximale (en secondes) pour établir une connexion.                                                     |         |
+
+#### Certificats TLS
+
+| Attribut                   | Description                                                                                              |
+|----------------------------|----------------------------------------------------------------------------------------------------------|
+| `certStore`                | Chemin vers le répertoire contenant les certificats (vide si TLS non requis).                           |
+| `caCertificate`            | Nom du fichier PEM du certificat racine (sans extension), situé dans `certStore`.                       |
+| `clientCertificate`        | Nom du fichier PEM du certificat client (sans extension), situé dans `certStore`.                       |
+| `clientPrivateKey`         | Nom du fichier PEM de la clé privée client (sans extension), situé dans `certStore`.                    |
+| `clientPrivateKeyPassword` | Mot de passe de la clé privée (à chiffrer via DevIOPasswordEncryption).                                 |
+
+#### Fonctionnement du module
+
+| Attribut              | Description                                                                                      | Défaut            |
+|-----------------------|--------------------------------------------------------------------------------------------------|-------------------|
+| `server`              | Nom relatif du module MqttServer, pour différencier plusieurs Dev I/O sur le même broker.       | `DevIOMQTTServer` |
+| `period`              | Période de consolidation des événements de changement de valeurs (en ms).                        | `45`              |
+| `maxValuesPerMessage` | Limite le nombre de valeurs incluses dans un même message (la taille en octets dépend du modèle). | `2000`            |
+| `logFlush`            | Force l'écriture immédiate de chaque entrée de log, pour consultation en temps réel.            | `false`           |
+
+---
+
+### Script de connexion dynamique (`<DevIOMqttServer.Script>`)
+
+Cet élément permet de spécifier un script **LUA** pour calculer dynamiquement les paramètres de connexion lorsqu'ils ne sont pas connus à l'avance (par exemple, un `user` ou `password` dérivé d'une clé secrète). Les attributs déclarés sur l'élément sont accessibles comme variables LUA dans le script. Le script doit retourner un tableau associatif contenant les attributs à initialiser.
+
+```xml
+<DevIOMqttServer.Script key="xxxx" device="TestDevIOGW"><![CDATA[
+  local sha256 = require("sha256")
+  local base64 = require("base64")
+  local user = key..'/'..device
+  return { user = user,
+           password = sha256.hmac_sha256(base64.decode(key)) }
+]]></DevIOMqttServer.Script>
+```
+
+---
+
+### Modèles de publication (`<Model>`)
+
+Chaque modèle définit le format d'un message publié vers le broker, selon un type d'événement.
+
+#### Types de modèles
+
+| `name`          | Déclencheur                                                                                                          |
+|-----------------|----------------------------------------------------------------------------------------------------------------------|
+| `data`          | Publication des données de mesure. **Obligatoire.** `filterKey` / `filterValue` permettent d'associer différents modèles à différents équipements. |
+| `registerEqt`   | Publication lors de l'ajout d'un équipement dans Dev I/O (au démarrage ou à chaud).                                 |
+| `unregisterEqt` | Publication lors de la suppression d'un équipement dans Dev I/O.                                                     |
+| `connected`     | Publication lors de la connexion du serveur Dev I/O au broker.                                                       |
+| `closing`       | Publication lors de la déconnexion volontaire du serveur Dev I/O.                                                    |
+
+#### Attributs du modèle
+
+| Attribut        | Description                                                                                                          |
+|-----------------|----------------------------------------------------------------------------------------------------------------------|
+| `filterKey`     | Nom du paramètre d'équipement permettant de sélectionner ce modèle (optionnel).                                     |
+| `filterValue`   | Valeur attendue du paramètre ci-dessus pour déclencher ce modèle (optionnel).                                       |
+| `publishTopic`  | Topic MQTT de publication. Supporte les wildcards (voir tableau). Exemples : `devio/data`, `devio/data/$EquipmentName`, `devio/data/$EquipmentName/$DataName`. |
+| `qos`           | Qualité de service MQTT (0, 1 ou 2).                                                                                 |
+
+#### Exemples de modèles
 
 ```xml title="data"
 <Model name="data" filterKey="-CLIENTID" filterValue="111"
-  publishTopic="jsonMQTT/read/$EquipmentName" qos="1" ignoreOnError="true">
-  <PublishMessage>{"eq":"$EquipmentName","data":[{"name":"$DataName","value":"$Value","time":"$Timestamp"}]}</PublishMessage>
+       publishTopic="jsonMQTT/read/$EquipmentName" qos="1" ignoreOnError="true">
+  <PublishMessage>{ "eq":"$EquipmentName", "data":[{ "name":"$DataName", "value":"$Value", "time":"$Timestamp" }] }</PublishMessage>
   <Date format="ISO" msSeparator="."/>
-  <Ignore equipmentName="MODEL"/>
+  <Ignore equipmentName="MODEL" />
 </Model>
 ```
 
-```xml title="connected / closing"
-<Model name="connected" publishTopic="jsonMQTT/connected" qos="0">
+```xml title="registerEqt"
+<Model name="registerEqt" publishTopic="jsonMQTT/registerEqt" qos="1">
+  <PublishMessage>{ "eq":"$EquipmentName" }</PublishMessage>
+  <Date format="ISO" msSeparator="."/>
+  <Ignore equipmentName="MODEL" />
+</Model>
+```
+
+```xml title="connected"
+<Model name="connected" publishTopic="jsonMQTT/connected" qos="0" PoD="10">
   <PublishMessage>{"timestamp":"$NowISO","server":"$ServerName","connected":"true"}</PublishMessage>
-</Model>
-
-<Model name="closing" publishTopic="jsonMQTT/connected" qos="0">
-  <PublishMessage>{"timestamp":"$NowISO","server":"$ServerName","connected":"false"}</PublishMessage>
+  <Date format="ISO" msSeparator="."/>
 </Model>
 ```
 
-#### Last Will and Testament `<LastWill>`
+```xml title="closing"
+<Model name="closing" publishTopic="jsonMQTT/connected" qos="0" PoD="10">
+  <PublishMessage>{"timestamp":"$NowISO","server":"$ServerName","connected":"false"}</PublishMessage>
+  <Date format="ISO" msSeparator="."/>
+</Model>
+```
 
-Message publié automatiquement par le broker si Dev I/O se déconnecte brutalement (perte réseau, arrêt inopiné).
+#### PublishMessage
+
+Le corps du message est un JSON valide, décrit dans la balise `<PublishMessage>`. Les valeurs fixes et les wildcards (voir tableau ci-dessous) peuvent y être combinées librement. Le contenu doit être encapsulé dans une section `<![CDATA[...]]>` pour éviter les conflits avec la syntaxe XML.
+
+Lorsqu'un tableau JSON est présent dans le message, plusieurs données peuvent être accumulées dans un même message. Sans tableau, la dernière valeur écrase la précédente sur la période de consolidation définie par `period`. Un message est généré par combinaison des champs marqués comme « clé de message » dans le tableau des wildcards.
+
+#### Format de date (`<Date>`)
+
+```xml
+<Date format="ISO" msSeparator="."/>
+```
+
+L'attribut `format` accepte : `ISO` (AAAA-MM-JJThh:mi:ss.msZ), `UNIX` (secondes depuis le 01/01/1970 UTC), ou un format construit à partir des variables `$Year`, `$Month`, `$Day`, `$Hours`, `$Minutes`, `$Seconds`, `$Millisecs`, `$Timestamp`. L'attribut `msSeparator` est optionnel et ne s'applique qu'au format ISO.
+
+---
+
+### Last Will and Testament (`<LastWill>`)
+
+Le **Last Will** est le message que le broker publiera automatiquement si Dev I/O se déconnecte de manière inattendue (perte réseau, arrêt inopiné du service). Seule la variable `$ServerName` est utilisable dans ce message, car il est enregistré au moment de la connexion.
 
 ```xml
 <LastWill topic="jsonMQTT/connected" qos="1">
@@ -141,34 +211,133 @@ Message publié automatiquement par le broker si Dev I/O se déconnecte brutalem
 
 ---
 
-## Définir quelles données envoyer
+### Souscriptions (`<SubscribeTopics>`)
 
-Par défaut, **aucune donnée n'est envoyée** tant qu'elle n'est pas explicitement activée.
+`SubscribeTopics` définit les topics sur lesquels le module écoute les messages entrants. Plusieurs éléments `<Topic>` sont autorisés.
 
-Pour chaque donnée que vous souhaitez publier vers le broker :
+```xml
+<SubscribeTopics>
+  <Topic type="Discovery" name="jsonMQTT/discover/request" qos="1"/>
+  <Topic type="Commands" name="jsonMQTT/write" qos="1">
+    <Script>[script LUA]</Script>
+  </Topic>
+</SubscribeTopics>
+```
 
-1. Dans Dev I/O Studio, double-cliquez sur la donnée.
-2. Cochez **Serveur OPC** ✔️ dans ses propriétés.
-3. Cliquez sur **Appliquer**.
+L'attribut `type` distingue deux usages :
 
-!!! note "Qu'est-ce qu'une donnée dans Dev I/O ?"
-    Une donnée représente une mesure ou un état issu d'un équipement terrain (ex : température, pression, état d'une vanne…).  
+- **`Discovery`** : traitement des demandes d'auto-découverte.
+- **`Commands`** : traitement des demandes d'écriture de données.
+
+Le script LUA associé à un topic `Commands` reçoit le message entrant dans la variable `incoming_message` et dispose de deux fonctions d'écriture :
+
+- `DevIO.writeData(equipmentName, dataArray, update)` — écriture d'une ou plusieurs données.
+- `DevIO.writeBloc(equipmentName, blocName, dataArray, writeState, update)` — écriture d'un bloc de données.
+
+!!! info "Topics par défaut"
+    Si aucune configuration n'est présente côté JSONMQTT, les demandes d'auto-découverte arrivent sur `jsonMQTT/discover/request` et les demandes d'écriture sur `jsonMQTT/write`.
 
 ---
 
+### Exclusions (`<Ignore>`)
 
-## Recevoir des commandes
+L'élément `<Ignore>` permet d'exclure une donnée des actions de lecture/écriture. Plusieurs éléments `Ignore` peuvent être déclarés.
 
-Dev I/O peut s'abonner à des topics MQTT pour recevoir des commandes depuis un système externe. Cette fonctionnalité est configurée via `<SubscribeTopics>` dans le fichier XML.
+```xml
+<Ignore name="nom_de_la_donnee" />
+```
 
-### Topics de commandes (`Commands`)
+!!! warning
+    Pour que les connexions/déconnexions distantes fonctionnent correctement entre l'interface MqttServer et l'IE JSONMQTTV2, la donnée `_CNX` **ne doit pas** être ignorée.
 
-Les messages reçus doivent respecter ce format JSON :
+---
+
+### Wildcards
+
+Les wildcards suivants peuvent être utilisés dans les topics (`publishTopic`) et dans les corps de messages (`PublishMessage`).
+
+| Variable               | Description                                                               | Type         | Dans topic | Dans message |
+|------------------------|---------------------------------------------------------------------------|--------------|:----------:|:------------:|
+| `$Year`                | Année                                                                     | Int          | ❌         | ✅           |
+| `$Month`               | Mois                                                                      | Int          | ❌         | ✅           |
+| `$Day`                 | Jour                                                                      | Int          | ❌         | ✅           |
+| `$Hours`               | Heure                                                                     | Int          | ❌         | ✅           |
+| `$Minutes`             | Minutes                                                                   | Int          | ❌         | ✅           |
+| `$Seconds`             | Secondes                                                                  | Int          | ❌         | ✅           |
+| `$Millisecs`           | Millisecondes                                                             | Int          | ❌         | ✅           |
+| `$Timestamp`           | Millisecondes depuis le 01/01/1970 UTC                                    | Int          | ✅         | ✅           |
+| `$Date`                | Format de date défini dans `<Date>`                                       | Str          | ✅         | ✅           |
+| `$Now`                 | Timestamp actuel (secondes)                                               | Int          | ❌         | ✅           |
+| `$NowISO`              | Horodatage ISO 8601                                                       | Str          | ❌         | ✅           |
+| `$Value`               | Valeur de la donnée                                                       | Selon donnée | ❌         | ✅           |
+| `$State`               | Statut de la donnée                                                       | Int          | ❌         | ✅           |
+| `$ObjectType`          | Type de la donnée                                                         | Int          | ❌         | ✅           |
+| `$Type`                | Type d'accès à la donnée                                                  | Int          | ❌         | ✅           |
+| `$EquipmentName`       | Nom de l'équipement                                                       | Str          | ✅         | ✅           |
+| `$EquipmentParameters` | Paramètres de l'équipement                                                | Str          | ✅         | ✅           |
+| `$EquipmentAddress`    | Adresse de l'équipement                                                   | Str          | ✅         | ✅           |
+| `$DataName`            | Nom de la donnée                                                          | Str          | ✅         | ✅           |
+| `$DataAddress`         | Adresse de la donnée                                                      | Str          | ✅         | ✅           |
+| `$BlocName`            | Nom du bloc                                                               | Str          | ✅         | ✅           |
+| `$ServerName`          | Nom du serveur                                                            | Str          | ✅         | ✅           |
+| `$ServerVersion`       | Version du serveur                                                        | Str          | ✅         | ✅           |
+| `$IsHisto`             | Indique si la donnée est historique                                       | Bool         | ❌         | ✅           |
+| `$RecordType`          | Type d'enregistrement de la donnée                                        | Int          | ✅         | ✅           |
+| `$HistoValue`          | Valeur lue depuis les historiques                                         | Bool         | ✅         | ✅           |
+| `$Alarm`               | Donnée marquée comme alarme                                               | Bool         | ✅         | ✅           |
+| `$Internal`            | Donnée interne Dev I/O (ex. `_CNX`)                                       | Bool         | ✅         | ✅           |
+| `$Family`              | Numéro de famille                                                         | Int          | ✅         | ✅           |
+| `$AlarmFamily`         | Indique si la donnée appartient à une famille d'alarme                    | Bool         | ✅         | ✅           |
+| `$ObjectTypeName`      | Libellé du type de donnée                                                 | Str          | ✅         | ✅           |
+
+---
+
+## Auto-découverte
+
+Lorsqu'un message est reçu sur un topic de type **Discovery**, le module répond sur le topic indiqué dans `responseTopic`.
+
+**Format de la requête :**
+```json
+{
+  "equipmentName": "nom_de_l_équipement",
+  "responseTopic": "topic/de/réponse"
+}
+```
+
+- Si `equipmentName` est renseigné et reconnu → le module retourne la liste des données disponibles pour cet équipement.
+- Si `equipmentName` est vide → le module retourne la liste de tous les équipements disponibles.
+
+**Réponse : liste des données d'un équipement**
+```json
+{
+  "dataDiscover": {
+    "nom_du_bloc": [
+      { "dataName": "nom_de_la_donnée", "format": 18, "histo": 1, "type": 2 }
+    ]
+  },
+  "equipmentName": "nom_de_l_équipement"
+}
+```
+
+Les valeurs possibles pour `format` sont : `8` (booléen), `9` (byte), `12` (uint32), `13` (int32), `14` (uint16), `15` (int16), `18` (float), `19` (double), `20` (tableau), `22` (string/char). Pour `type` : `0` (lecture seule), `1` (écriture seule), `2` (lecture/écriture).
+
+**Réponse : liste des équipements**
+```json
+{
+  "equipments": ["équipement1", "équipement2"]
+}
+```
+
+---
+
+## Format des messages de commandes
+
+Les messages reçus sur un topic de type **Commands** doivent respecter la structure suivante :
 
 ```json
 {
-  "equipmentName": "nom_equipement",
-  "blocName": "nom_bloc",
+  "equipmentName": "nom_de_l_équipement",
+  "blocName": "nom_du_bloc",
   "data": [
     { "dataName": "Temperature", "dataValue": "20" },
     { "dataName": "Luminosite",  "dataValue": "10" }
@@ -177,197 +346,41 @@ Les messages reçus doivent respecter ce format JSON :
 }
 ```
 
-- `blocName` : laisser vide si les données n'appartiennent à aucun bloc.
-- `write` : `true` écrit également la donnée `_State` du bloc.
+`blocName` peut être vide si les données n'appartiennent à aucun bloc. `write` contrôle l'écriture de la donnée `_State` du bloc (`false` si le paramètre `-SINGLEWRITE` est présent, `true` sinon).
 
-!!! warning "Données système à préfixer"
-    Les données (CNX, CNX_CMD, CNX_IN, CNX_OUT, Polling, IOCTRL, IOCTRL_STATE, CNX_CHANNEL, ChannelState, ChannelName, State) doivent être préfixées par `REMOTE_` dans les messages de commande.
-
-Le script Lua associé au topic traite chaque message reçu. Deux fonctions sont disponibles :
-
-**Écriture d'une donnée unique :**
-```lua
-DevIO.writeData(equipmentName, dataArray, update)
-```
-
-**Écriture d'un bloc de données :**
-```lua
-DevIO.writeBloc(equipmentName, blocName, dataArray, writeState, update)
-```
-
-Configuration XML type :
-
-```xml
-<SubscribeTopics>
-  <Topic type="Commands" name="jsonMQTT/write" qos="1">
-    <Script><![CDATA[
-      local equipmentName = incoming_message.equipment
-      local dataArray = {}
-      for k, v in pairs(incoming_message.values) do
-        table.insert(dataArray, {dataName=k, dataValue=v})
-      end
-      DevIO.writeData(equipmentName, dataArray, false)
-    ]]></Script>
-  </Topic>
-</SubscribeTopics>
-```
-
-!!! note
-    Plusieurs éléments `<Topic>` peuvent être déclarés pour souscrire à plusieurs topics simultanément.  
-    Si aucune configuration n'est présente, les commandes sont écoutées sur `jsonMQTT/write` par défaut.
-
-### Auto-découverte (`Discovery`)
-
-Le module peut répondre à des requêtes de découverte : un système externe demande la liste des données ou des équipements disponibles dans Dev I/O.
-
-**Format de la requête :**
-```json
-{
-  "equipmentName": "nom_equipement",
-  "responseTopic": "topic/de/reponse"
-}
-```
-
-- Si `equipmentName` est renseigné → Dev I/O retourne les données de cet équipement.
-- Si `equipmentName` est vide → Dev I/O retourne la liste de tous les équipements.
-
-**Configuration XML :**
-```xml
-<SubscribeTopics>
-  <Topic type="Discovery" name="jsonMQTT/discover/request" qos="1"/>
-</SubscribeTopics>
-```
-
-!!! note
-    Si aucune configuration n'est définie, les demandes d'auto-découverte sont écoutées sur `jsonMQTT/discover/request` par défaut.
+!!! warning "Préfixe REMOTE_"
+    Les données internes de l'interface d'équipement (`CNX`, `CNX_CMD`, `CNX_IN`, `CNX_OUT`, `Polling`, `IOCTRL`, `IOCTRL_STATE`, `IOCTRL_STATE_H`, `CNX_CHANNEL`, `ChannelState`, `ChannelName`, `State`) doivent être préfixées par **`REMOTE_`** dans les messages de commande.
 
 ---
 
-## Utilisation avec Azure IoT Hub
+## Configuration Azure IoT Hub
 
-Le module MQTT peut se connecter directement à **Azure IoT Hub** sans passer par le module IoTHubServer dédié.
+### Paramètres DevIO Studio
 
-### Paramètres dans Dev I/O Studio
+| Champ                 | Valeur                                    |
+|-----------------------|-------------------------------------------|
+| Adresse MQTT          | `{iothub_host_name}.azure-devices.net`    |
+| Port MQTT             | `8883`                                    |
+| Id client             | `{device_id}`                             |
+| Utiliser les websockets | Non                                     |
 
-| Paramètre | Valeur |
-|---|---|
-| Adresse MQTT | `[iothub-name].azure-devices.net` |
-| Port MQTT | `8883` |
-| Id client | `[device-id]` (nom du device dans Azure) |
-| Utiliser les websockets | Non |
+### Paramètres dans le fichier XML
 
-### Authentification par certificat X.509 auto-signé
+Deux modes d'authentification sont disponibles.
 
-Azure authentifie le device par **empreinte numérique**. L'empreinte doit être renseignée lors de la création du device (*X.509 Self-Signed*) dans le portail Azure.
+**Certificat X.509 auto-signé** (authentification par empreinte numérique) — 4 attributs obligatoires :
 
-Le fichier XML doit contenir :
+| Attribut                 | Valeur                                                        |
+|--------------------------|---------------------------------------------------------------|
+| `caCertificate`          | Certificat DigiCert Baltimore Root (voir azure-iot-sdk-c)    |
+| `selfSignedCertificate`  | Certificat X.509 auto-signé + clé privée (format PEM)        |
+| `user`                   | `{iothub_host_name}.azure-devices.net/{device_id}`           |
+| `password`               | *(vide)*                                                      |
 
-| Attribut | Valeur |
-|---|---|
-| `caCertificate` | Certificat racine DigiCert Baltimore Root (format PEM inline) |
-| `selfSignedCertificate` | Certificat X.509 auto-signé + clé privée (format PEM inline) |
-| `user` | `[iothub-name].azure-devices.net/[device-id]` |
-| `password` | Laisser vide |
+**Certificat X.509 signé par une autorité de certification** — 3 attributs obligatoires :
 
-### Authentification par certificat X.509 signé par une CA
-
-Le certificat est signé par une autorité de certification enregistrée dans Azure IoT Hub (*X.509 CA Signed*).
-
-| Attribut | Valeur |
-|---|---|
-| `caCertificate` | Certificat X.509 signé par la CA (format PEM inline) |
-| `user` | `[iothub-name].azure-devices.net/[device-id]` |
-| `password` | Laisser vide |
-
-!!! tip "Conseil"
-    Pour une intégration Azure complète (provisioning DPS, messages Cloud→Device, états de connexion), préférez le module **DEVIOIoTHubServer** dédié.  
-
----
-
-## Vérifier que ça fonctionne
-
-1. **Redémarrez** le service Dev I/O.  
-2. Lancez Dev I/O **en mode console** pour voir les traces en direct.  
-3. Dans les traces, recherchez des lignes contenant `MQTT` — elles confirment que le module est actif et connecté.
-4. Côté broker, vérifiez la réception des messages sur le topic configuré (ex. avec un client MQTT comme MQTT Explorer).
-
----
-
-## Dépannage
-
-- **Pas de connexion au broker**  
-  → Vérifier `hostname` et `port` dans le fichier XML.  
-  → Vérifier que le broker est accessible depuis la machine Dev I/O (ping, firewall).
-
-- **Aucun message publié**  
-  → Vérifier que **Serveur OPC** est coché sur les données concernées.  
-  → Vérifier que le `publishTopic` du modèle `data` est correct.
-
-- **Erreur d'authentification**  
-  → Vérifier `user` et `password` dans le fichier XML.  
-  → Si TLS : vérifier les chemins et noms des certificats dans `certStore`.
-
-- **Reconnexion en boucle**  
-  → Vérifier `minInterval` et `maxInterval` (intervalles de reconnexion).  
-  → Vérifier la stabilité du réseau vers le broker.
-
----
-
-## Référence avancée
-
-??? abstract "Tous les attributs de `<DevIOMqttServer>`"
-
-    | Attribut | Description | Valeur par défaut |
-    |---|---|---|
-    | `server` | Nom du serveur Dev I/O — différencie plusieurs Dev I/O sur le même broker | `DevIOMQTTServer` |
-    | `period` | Période de consolidation des changements de valeurs avant envoi (ms) | `45` |
-    | `hostname` | Adresse du broker MQTT | `localhost` |
-    | `port` | Port de connexion | `1883` |
-    | `clientId` | Identifiant unique du client MQTT | — |
-    | `user` | Nom d'utilisateur (laisser vide si non requis) | — |
-    | `password` | Mot de passe (laisser vide si non requis) | — |
-    | `endpoint` | URI complet de connexion (WebSockets ou configurations avancées) | — |
-    | `websockets` | `true` : utilise WebSocket pour la connexion | `false` |
-    | `cleanSession` | `false` : conserve les abonnements entre sessions | `false` |
-    | `keepaliveInterval` | Intervalle de keep-alive MQTT (secondes) | `30` |
-    | `connectTimeout` | Durée maximale pour établir une connexion (secondes) | `30` |
-    | `minInterval` | Intervalle minimal entre deux reconnexions (secondes) | `60` |
-    | `maxInterval` | Intervalle maximal entre deux reconnexions (secondes) | `60` |
-    | `ack` | Acquittement des messages | `false` |
-    | `logFlush` | Écrit les traces en temps réel dans le fichier de log | `false` |
-    | `certStore` | Chemin vers le répertoire des certificats TLS | — |
-    | `caCertificate` | Certificat CA (sans extension, format `.pem`) | — |
-    | `clientCertificate` | Certificat client (sans extension, format `.pem`) | — |
-    | `clientPrivateKey` | Clé privée (sans extension, format `.pem`) | — |
-    | `clientPrivateKeyPassword` | Mot de passe de la clé privée (chiffré) | — |
-
-??? abstract "Variables disponibles dans `<PublishMessage>` et `publishTopic`"
-
-    | Variable | Type | Dans `publishTopic` | Dans `PublishMessage` |
-    |---|---|:---:|:---:|
-    | `$EquipmentName` | Str | ✅ | ✅ |
-    | `$DataName` | Str | ✅ | ✅ |
-    | `$Value` | Selon donnée | ❌ | ✅ |
-    | `$State` | Int | ❌ | ✅ |
-    | `$Timestamp` | Int | ✅ | ✅ |
-    | `$Date` | Str | ✅ | ✅ |
-    | `$NowISO` | Str | ❌ | ✅ |
-    | `$Now` | Int | ❌ | ✅ |
-    | `$Year` / `$Month` / `$Day` | Int | ❌ | ✅ |
-    | `$Hours` / `$Minutes` / `$Seconds` / `$Millisecs` | Int | ❌ | ✅ |
-    | `$DataAddress` | Str | ✅ | ✅ |
-    | `$BlocName` | Str | ✅ | ✅ |
-    | `$EquipmentAddress` | Str | ✅ | ✅ |
-    | `$EquipmentParameters` | Str | ✅ | ✅ |
-    | `$ServerName` | Str | ✅ | ✅ |
-    | `$ServerVersion` | Str | ✅ | ✅ |
-    | `$ObjectType` | Int | ❌ | ✅ |
-    | `$ObjectTypeName` | Str | ✅ | ✅ |
-    | `$Type` | Int | ❌ | ✅ |
-    | `$RecordType` | Int | ✅ | ✅ |
-    | `$IsHisto` | Bool | ❌ | ✅ |
-    | `$HistoValue` | Bool | ✅ | ✅ |
-    | `$Alarm` | Bool | ✅ | ✅ |
-    | `$AlarmFamily` | Bool | ✅ | ✅ |
-    | `$Family` | Int | ✅ | ✅ |
-    | `$Internal` | Bool | ✅ | ✅ |
+| Attribut        | Valeur                                                        |
+|-----------------|---------------------------------------------------------------|
+| `caCertificate` | Certificat X.509 généré et signé par l'autorité (format PEM) |
+| `user`          | `{iothub_host_name}.azure-devices.net/{device_id}`           |
+| `password`      | *(vide)*                                                      |

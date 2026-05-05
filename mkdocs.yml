@@ -99,6 +99,7 @@ nav:
           - DEVIOIoTHubServer: Configuration/IA/DEVIOIoTHubServer.md
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
+          - Liste des protocoles: Configuration/IE/liste des protocoles.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'

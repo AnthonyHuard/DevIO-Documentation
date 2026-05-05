@@ -1,28 +1,8 @@
-# DEVIOOPCUAServer
+﻿# DEVIOOPCUAServer
 
-> **En quelques mots** : ce module expose les données Dev I/O via le protocole **OPC UA**, standard industriel pour l'échange de données entre équipements terrain et systèmes de supervision (SCADA, MES, IoT). Il remplace avantageusement l'ancien protocole OPC DA.
+## Introduction
 
----
-
-### Sommaire
-
-- [Avant de commencer](#avant-de-commencer)
-- [Paramètres et configuration](#parametres-et-configuration)
-- [Sécurité et certificats](#securite-et-certificats)
-- [Authentification](#authentification)
-- [Se connecter depuis un client OPC UA](#se-connecter-depuis-un-client-opc-ua)
-- [Dépannage](#depannage)
-- [Référence avancée](#reference-avancee)
-
----
-
-## Avant de commencer
-
-Avant de démarrer, assurez-vous d'avoir :
-
-- Dev I/O installé et fonctionnel avec un projet existant.  
-- Une licence Dev I/O activée.  
-- Un client OPC UA pour tester la connexion (ex : UAExpert, script Python).
+DevIO OPC UA Server expose les données de la plateforme DevIO via le protocole standard OPC UA, facilitant l’interopérabilité avec des systèmes tiers (SCADA, MES, IoT, etc.). Il s’intègre dans l’écosystème industriel pour la supervision, l’acquisition de données et le pilotage d’équipements, tout en offrant sécurité et flexibilité grâce à la gestion avancée des certificats et des accès.
 
 ---
 
@@ -30,105 +10,116 @@ Avant de démarrer, assurez-vous d'avoir :
 
 ### Activation de l'interface applicative
 
+??? question "Comment déclarer l'interface applicative ?"
+    1.  Ouvrir votre projet avec **Dev I/O Studio**
+    2.  Effectuez l'**import base binaire** si nécessaire
+    3.  Basculer le projet en **lecture/écriture**
+    4.  Cliquez-droit sur **Serveur**, puis **Propriétés...**
 
-Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
+    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
-Réalisez l'**import base binaire** si nécessaire.
-
-Basculez le projet en **Lecture/Écriture**.
-
-Clic droit sur **Serveur** → **Propriétés…** → onglet **OPC**.
-
-!!! warning 
-    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
-
-Dans l'onglet **OPC**, cochez **Serveur UA**, puis cliquez sur **Appliquer**.
-
-```
-Serveur
-└── Propriétés
-    └── Onglet OPC
-        ├── [ ] Serveur OPC DA
-        ├── [✔] Serveur UA          ← à cocher
-        └── ...
-```
-
-> Vous pouvez également ajouter `-UASM` aux **Arguments additionnels** du serveur.
-
-Laissez le **port 2525** par défaut, ou choisissez un autre port libre.
+    **Dans l'onglet OPC,** cochez **Serveur UA** afin d'activer le serveur OPC UA. Pour une configuration avancée, renseignez l'argument `-UASM` dans les arguments additionnels.
 
 ??? abstract "Paramètres avancés"
 
-    | Paramètre | Description |
-    |---|---|
-    | **Serveur OPC DA** | Expose un serveur OPC DA hérité pour compatibilité avec d'anciens clients (COM/DCOM). À laisser **désactivé** sauf contrainte legacy. |
-    | **Arrêt automatique en OPC DA** | Met en pause le serveur UA dès qu'un client DA se connecte. À **désactiver** sauf conflit avéré UA/DA. |
-    | **Désactivation historique** | Coupe l'historisation des données pour n'opérer qu'en temps réel. À activer uniquement si aucune archive n'est requise. |
-    | **Désactivation OPC** | Coupe tous les endpoints OPC pour maintenance. Usage **ponctuel** uniquement. |
-    | **Inhibition notification** | Gèle les notifications de changements. Activation **temporaire** uniquement. |
-    | **Écritures identiques** | Force les écritures même sans changement de valeur. À **désactiver** sauf exigence spécifique. |
-    | **Événementiel** | Active le canal d'événements OPC UA (alarmes, journaux, états). |
-    | **Fichier d'attente historique** | Persiste sur disque la file d'attente des historiques pour reprise après redémarrage. |
-    | **Heure locale** | Horodatage en heure locale (non UTC). Préférer **UTC** sauf exigence spécifique. |
 
----
+    | Paramètre                    | Description                                                  |
+    |------------------------------|--------------------------------------------------------------|
+    | Désactivation historiques    | Désactive la remontée OPC des valeurs historisées            |
+    | Ecritures identiques         | Force l'écriture OPC de valeurs identiques                   |
+    | Evénementiel                 | Utilise le serveur UA pour les évènements                    |
+    | Heure locale                 | Utilise l'heure locale pour l'horodatage des valeurs OPC     |
+    | Inhibition notification      | Inhibe le fonctionnement en mode reporting du serveur        |
+    | Noms courts OPC              | Utilise des noms courts dans OPC                             |
+    | Port TCP serveur UA          | Indique le port TCP de connexion du serveur UA (2525 par défaut) |
+    | Sauvegarde historiques UA    | Sauvegarde des informations dans le serveur OPC UA pour le traitement des historiques |
+    | Serveur UA                   | Utilise le serveur OPC UA par défaut                         |
+    | Serveur UA spécifique        | Indique le nom du serveur OPC UA                             |
+    | Temporisation historiques    | Indique la temporisation en millisecondes de la remontée OPC des valeurs historisées |
 
-## Sécurité et certificats
 
-### Certificats auto-signés (par défaut)
+### Sécurité
 
-Dev I/O crée et gère automatiquement ses certificats. C'est le mode le plus adapté aux environnements internes ou de test.
+#### Certificats
 
-Les certificats sont stockés dans :
+##### Auto-signé
+
+Par défaut, les certificats DevIOOPCUAServer sont gérés et auto-signés dans **%CommonApplicationData%\OPC Foundation\CertificateStores**.  
+``%CommonApplicationData%`` est une variable d'environnement Windows (typiquement, elle vaut ``C:\ProgramData``).
+
+Ce mode requiert que les certificats clients OPC UA et DevIO OPCUA Server se fassent confiance mutuellement (Trust). Les certificats auto-signés sont pratiques pour les environnements internes ou de test où la gestion manuelle de la confiance est acceptable.
+
+L'arborescence des certificats est organisée comme suit :
+
 ```
-C:\ProgramData\OPC Foundation\CertificateStores\
-├── PrivateKeys\
-│   ├── certs\      ← certificat serveur (.der)
-│   └── private\    ← clé privée (.pfx)
-└── TrustList\
-    └── certs\      ← certificats clients approuvés (.der)
+C:\PROGRAMDATA\OPC FOUNDATION\CERTIFICATESTORES
++---PrivateKeys
+|   +---certs
+|   |       DevIO OPCUA Server [<thumbprint>].der
+|   |
+|   \---private
+|           DevIO OPCUA Server [<thumbprint>].pfx
+|
+\---TrustList
+    \---certs
+            DevIO OPCUA Server [<thumbprint>].der
 ```
 
-**Pour autoriser un client OPC UA à se connecter :**
+``PrivateKeys/certs`` : Dossier où est stocké le certificat DevIO OPCUA Server au format .der.  
+``PrivateKeys/private`` : Dossier où est stockée la clé privée de DevIO OPCUA Server au format .pfx.  
+``TrustList/certs`` : Contient les certificats de confiance au format .der. (typiquement, les certificats clients OPC UA autorisé à se connecter)
 
-1. Récupérez le certificat du client (format `.der`).
-2. Placez-le dans `TrustList\certs` côté serveur.
-3. Côté client, approuvez le certificat du serveur Dev I/O.
 
-!!! important "Confiance mutuelle"
-    Le client et le serveur doivent approuver le certificat de l'autre.  
-    Des horloges désynchronisées font souvent échouer la confiance — vérifiez l'heure NTP.
+Si vous souhaitez modifier les chemins d'accès, éditez le fichier ``DevIOOpcUAServer.config.xml``
 
-??? note "Modifier les chemins des certificats"
-    Les chemins sont configurables dans `DevIOOpcUAServer.config.xml` :
+``` xml
+  <SecurityConfiguration>
+    <ApplicationCertificate>
+      <StoreType>Directory</StoreType>
+      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\PrivateKeys</StorePath>
+      <SubjectName>DevIO OPCUA Server</SubjectName>
+    </ApplicationCertificate>
+    <TrustedIssuerCertificates>
+      <StoreType>Directory</StoreType>
+      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\CertificateAuthorities</StorePath>
+    </TrustedIssuerCertificates>
+    <TrustedPeerCertificates>
+      <StoreType>Directory</StoreType>
+      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\TrustList</StorePath>
+    </TrustedPeerCertificates>
+  </SecurityConfiguration>
+```
 
-    ```xml
-    <SecurityConfiguration>
-      <ApplicationCertificate>
-        <StoreType>Directory</StoreType>
-        <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\PrivateKeys</StorePath>
-        <SubjectName>DevIO OPCUA Server</SubjectName>
-      </ApplicationCertificate>
-      <TrustedPeerCertificates>
-        <StoreType>Directory</StoreType>
-        <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\TrustList</StorePath>
-      </TrustedPeerCertificates>
-    </SecurityConfiguration>
-    ```
 
-### Certificats signés par une CA (PKI d'entreprise)
 
-Pour les environnements nécessitant une gestion centralisée des certificats.
 
-Le certificat délivré par votre PKI doit respecter :
+##### Certificat d'autorité de confiance. 
 
-- **CN** : `DevIO OPCUA Server`
-- **KeyUsage** : `digitalSignature`, `nonRepudiation`, `keyEncipherment`, `dataEncipherment`
-- **SAN** : `URL=urn:<hostname>:DevIOOPCUA:Server`
+`TrustedIssuerCertificates` Certificat d'autorité de confiance. 
 
-??? note "Générer une CSR avec certreq (Windows)"
-    1. Créez le fichier `DevIOOPCUAServer.inf` :
-    ```ini
+##### Signé par une Autorité (CA)
+
+Pour simplifier la gestion des certificats et/ou dans le cas d'une application nécessitant une confiance externe, il est préférable d'utiliser des certificats signés par une autorité de certification.
+Dans ce cas, le certificat délivré par votre PKI doit respecter les pré-requis suivants:
+
+**CommonName** : ``DevIO OPCUA Server``  
+**KeyUsage** : ``digitalSignature``, ``nonRepudiation``, ``keyEncipherment``, ``dataEncipherment``  
+**SubjectAlternativeName** : ``URL=urn:<hostname>:DevIOOPCUA:Server``
+
+!!! notes
+
+    CommonName (par défaut ``DevIO OPCUA Server``) doit être correspondre au SubjectName du fichier ``DevIOOpcUAServer.config.xml``.  
+    SubjectAlternativeName : remplacer ``<hostname>`` par le hostname, ou l'ip du serveur sur lequel est installé Dev I/O.
+
+##### Requête de signature
+
+Bien que le fichier CSR puisse être généré de diverses manières, voici un exemple avec la commande Windows **certreq**. Cette procédure stocke la clé privée dans le store Windows et génère un fichier CSR à l'emplacement de votre choix.
+
+=== "Etape 1 : Création d'un fichier .inf"
+
+    Éditez un fichier .inf (exemple DevIOOPCUAServer.inf) et collez le contenu ci-dessous en adaptant ``<hostname>``
+
+    ``` ini
     [Version]
     Signature="$Windows NT$"
 
@@ -138,135 +129,159 @@ Le certificat délivré par votre PKI doit respecter :
     KeyLength = 2048
     Exportable = TRUE
     MachineKeySet = TRUE
+    SMIME = FALSE
+    PrivateKeyArchive = FALSE
+    UserProtected = FALSE
+    UseExistingKeySet = FALSE
+    ProviderName = "Microsoft RSA SChannel Cryptographic Provider"
+    ProviderType = 12
     RequestType = PKCS10
-    KeyUsage = 0xF0
+    KeyUsage = 0xF0 ; digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
     HashAlgorithm = SHA256
+
+    [EnhancedKeyUsageExtension]
+    OID=1.3.6.1.5.5.7.3.1 ; Server Authentication
+    OID=1.3.6.1.5.5.7.3.2 ; Client Authentication
 
     [Extensions]
     2.5.29.17 = "{text}"
     _continue_ = "URL=urn:<hostname>:DevIOOPCUA:Server&DNS=<hostname>"
+    2.5.29.19 = "{text}"
+    _continue_ = "CA=FALSE"
     ```
 
-    2. Exécutez en **PowerShell Admin** :
-    ```powershell
-    certreq -new "DevIOOPCUAServer.inf" "DevIOOPCUAServer.csr"
+
+=== "Etape 2 : Création du fichier CSR"
+
+    Exécutez la commande ci-dessous en mode **Administrateur**
+
+    ``` powershell
+    certreq -new "<path du fichier .inf de l'étape 1>" "<path du fichier csr>"
     ```
 
-    3. Faites signer la CSR par votre CA, puis configurez le Store Windows dans `DevIOOpcUAServer.config.xml` :
-    ```xml
-    <ApplicationCertificate>
-      <StoreType>X509Store</StoreType>
-      <StorePath>LocalMachine\My</StorePath>
-      <SubjectName>DevIO OPCUA Server</SubjectName>
-    </ApplicationCertificate>
+
+##### Store Windows
+
+Certaines organisations préfèrent utiliser le Store Windows pour la gestion et le déploiement des certificats OPC UA. 
+Voici un exemple de configuration.
+
+- `My` : Certificats personnels pour l'utilisateur ou la machine locale.
+- `CA` : Certificats des autorités de certification intermédiaires.
+
+``` xml
+<SecurityConfiguration>
+  <ApplicationCertificate>
+    <StoreType>X509Store</StoreType>
+    <StorePath>LocalMachine\My</StorePath>
+    <SubjectName>DevIO OPCUA Server</SubjectName>
+  </ApplicationCertificate>
+  <TrustedIssuerCertificates>
+    <StoreType>X509Store</StoreType>
+    <StorePath>LocalMachine\CA</StorePath>
+  </TrustedIssuerCertificates>
+  <TrustedPeerCertificates>
+    <StoreType>X509Store</StoreType>
+    <StorePath>LocalMachine\UA Applications</StorePath>
+  </TrustedPeerCertificates>
+</SecurityConfiguration>
+```
+
+Il est également possible de remplacer `LocalMachine` par `CurrentUser` si les certificats doivent être exclusivement accessibles au compte de service Dev I/O (ce mode n'est pas compatible avec le compte SYSTEM).
+
+
+#### Authentification
+
+=== "DevIOOpcUAServer.exe.config"
+
+    `RequireLogin` positionné à `True` interdit la connexion anonyme et nécessite un utilisateur et un mot de passe.  
+    Le fichier secret, que l’on peut installer dans le répertoire de la base courante, contient les identifiants autorisés à se connecter.
+
+    ``` xml
+    <setting name="RequireLogin" serializeAs="String">
+      <value>True</value>
+    </setting>
+    <setting name="SecretFile" serializeAs="String">
+      <value>%DEVIO_PATH_BASE%\secret.xml</value>
+    </setting>
     ```
 
----
+=== "SecretFile"
 
-## Authentification
+    L’attribut `IdProperty` est une expression régulière qui indique comment extraire un utilisateur à partir d’une chaîne de paramètres équipement et/ou data.  
+    L’expression valide et extrait le code. Dans l'exemple ci-dessous, la portion ([^ ]*) trouve une suite de caractères différents d’un espace qui suit l’indicateur -CID :
 
-Par défaut, les connexions **anonymes** sont autorisées. Pour imposer un identifiant et un mot de passe :
+      ``` xml
+      <?xml version="1.0" encoding="utf-8"?>
+      <!-- IdProperty = expression régulière permettant d'extraire le code utilisateur parmi les paramètres équipement et/ou data -->
+      <SecretFile IdProperty="(?:^| )-CID ([^ ]*)(?:$| )">
+            <Connections>
+                  <!-- Utiliser PasswordEncryption pour encoder le mot de passe -->
+                  <Connection ConnectionId="Client1" Password="bvqHuLGAh0NNJVKx44bJvw==" /> <!-- P1 -->
+                  <Connection ConnectionId="Client2" Password="5hmwc3ML5D3+M6v641mRCA==" /> <!-- P2 -->
+            </Connections>
+      </SecretFile>
 
-1. Dans `DevIOOpcUAServer.exe.config`, activez le login :
-```xml
-<setting name="RequireLogin" serializeAs="String">
-  <value>True</value>
-</setting>
-<setting name="SecretFile" serializeAs="String">
-  <value>%DEVIO_PATH_BASE%\secret.xml</value>
-</setting>
-```
+      ```
+    ???+ warning
 
-2. Créez le fichier `secret.xml` avec les comptes autorisés :
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<SecretFile IdProperty="(?:^| )-CID ([^ ]*)(?:$| )">
-  <Connections>
-    <Connection ConnectionId="Client1" Password="bvqHuLGAh0NNJVKx44bJvw==" />
-    <Connection ConnectionId="Client2" Password="5hmwc3ML5D3+M6v641mRCA==" />
-  </Connections>
-</SecretFile>
-```
+        Les mots de passe n’apparaissent pas en clair dans le fichier. L'encodage doit être réalisé avec l’outil **DevIOPasswordEncryption** :
 
-!!! warning
-    Ne saisissez jamais un mot de passe en clair. Utilisez **DevIOPasswordEncryption** pour générer les valeurs chiffrées.
+### DevIOOpcUAServer.exe.config
 
----
+??? abstract "DevIOOpcUA.Server.Properties.Settings"
 
-## Se connecter depuis un client OPC UA
 
-L'endpoint de connexion est :
-```
-opc.tcp://<adresse_ip_ou_nom_machine>:numéro de port
-```
+    | **Nom du paramètre**                    | **Type de sérialisation** | **Valeur**                          |
+    |-----------------------------------------|---------------------------|-------------------------------------|
+    | ``TcpPort``                             | String                    | 2525                                |
+    | ``IpAddressOrHostName``                 | String                    | localhost                           |
+    | ``KeepAliveTime``                       | String                    | 5000                                |
+    | ``DevIOServers``                        | Xml                       | DEVIOSRV.OPCServer                  |
+    | ``Legacy``                              | String                    | False                               |
+    | ``ForceNotificationQueueSize``          | String                    | 0                                   |
+    | ``ConfigNodes``                         | String                    | False                               |
+    | ``PlanningNodes``                       | String                    | False                               |
+    | ``IoctrlDelay``                         | String                    | 5000                                |
+    | ``CleanDatabasePeriod_Hour``            | String                    | 0                                   |
+    | ``DeleteReadOnce``                      | String                    | False                               |
+    | ``MaxTotalSampleCount``                 | String                    | 100000000                           |
+    | ``MaxSampleLifetime_Day``               | String                    | 90                                  |
+    | ``PlanningPerEquipmentNodes``           | String                    | False                               |
+    | ``EssaisReconnexion``                   | String                    | 3                                   |
+    | ``TempsReconnexion``                    | String                    | 60000                               |
+    | ``AutoConfig``                          | String                    | False                               |
+    | ``Upgraded``                            | String                    | False                               |
+    | ``ForceMonitoring``                     | String                    | False                               |
+    | ``RequireLogin``                        | String                    | False                               |
+    | ``SecretFile``                          | String                    | %DEVIO_PATH_BASE%\secret.xml        |
+    | ``UncertainAtStart``                    | String                    | None                                |
 
-**UAExpert (Windows)**
+## Exemples de connexion côté client
 
-1. *File → Add Server*
-2. Renseignez l'endpoint ci-dessus.
-3. Acceptez le certificat serveur si demandé.
-4. Si authentification activée : saisissez identifiant + mot de passe.
+### Avec UAExpert (Windows)
+1. Ouvrez UAExpert.
+2. Ajoutez un nouveau serveur OPC UA :
+   - Endpoint : `opc.tcp://<adresse_ip_ou_nom_machine>:2525`
+3. Importez le certificat du serveur si nécessaire.
+4. Connectez-vous avec les identifiants configurés (si l’authentification est activée).
 
-**Python (opcua-client)**
-```python
-from opcua import Client
-
-client = Client("opc.tcp://localhost:numéro de port")
-
-# Si authentification activée :
-# client.set_user("Client1")
-# client.set_password("votre_mot_de_passe")
-
-client.connect()
-try:
-    root = client.get_root_node()
-    print("Objets racine:", root)
-finally:
-    client.disconnect()
-```
 
 ---
 
-## Dépannage
+## FAQ
 
-- **Le client refuse le certificat**  
-  → Placer le certificat du client dans `TrustList\certs` côté serveur.  
-  → Vérifier la synchronisation date/heure sur les deux machines (NTP).
+**Q : Je n’arrive pas à me connecter, le client refuse le certificat.**
+- Vérifiez que le certificat du client est bien ajouté dans le dossier TrustList du serveur.
+- Vérifiez la date/heure système sur les deux machines.
 
-- **L'authentification échoue**  
-  → Vérifier le chemin `SecretFile` et la présence du `secret.xml`.  
-  → Régénérer les mots de passe via **DevIOPasswordEncryption**.
+**Q : L’authentification échoue, que faire ?**
+- Vérifiez le fichier `secret.xml` et l’encodage du mot de passe.
+- Utilisez l’outil `DevIOPasswordEncryption` fourni avec DevIO (voir documentation ou support pour l’emplacement).
 
-- **Le port 2525 est occupé ou bloqué**  
-  → Changer `TcpPort` (ex : 4840) dans les paramètres applicatifs.  
-  → Ouvrir le port entrant dans le pare-feu Windows.
+**Q : Le port 2525 est déjà utilisé ou bloqué.**
+- Modifiez le port dans la configuration et ouvrez-le dans le pare-feu Windows.
 
-- **Pas d'historiques disponibles**  
-  → S'assurer que **Désactivation historiques** est décoché.  
-  → Ajuster **Temporisation historiques** selon le volume de données.
+**Q : Comment activer/désactiver la gestion des historiques ?**
+- Utilisez les paramètres `Désactivation historiques` ou `Sauvegarde historiques UA` dans la configuration avancée.
 
 ---
-
-## Référence avancée
-
-??? abstract "Paramètres applicatifs complets"
-
-    | Paramètre | Valeur par défaut |
-    |---|---|
-    | `TcpPort` | `2525` |
-    | `IpAddressOrHostName` | `localhost` |
-    | `KeepAliveTime` | `5000` |
-    | `RequireLogin` | `False` |
-    | `SecretFile` | `%DEVIO_PATH_BASE%\secret.xml` |
-    | `Legacy` | `False` |
-    | `ForceNotificationQueueSize` | `0` |
-    | `IoctrlDelay` | `5000` |
-    | `CleanDatabasePeriod_Hour` | `0` |
-    | `DeleteReadOnce` | `False` |
-    | `MaxTotalSampleCount` | `100000000` |
-    | `MaxSampleLifetime_Day` | `90` |
-    | `EssaisReconnexion` | `3` |
-    | `TempsReconnexion` | `60000` |
-    | `AutoConfig` | `False` |
-    | `ForceMonitoring` | `False` |
-    | `UncertainAtStart` | `None` |

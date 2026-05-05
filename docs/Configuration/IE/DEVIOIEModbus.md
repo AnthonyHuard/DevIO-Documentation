@@ -2,13 +2,7 @@
 
 ## Introduction
 
-Ce guide présente la configuration de l'interface **DEVIOIEModbus** dans DevIO.
-
-Elle permet de raccorder des équipements compatibles **Modbus TCP/IP** à DevIO pour des échanges en lecture et en écriture sur bits et registres.
-
-## Objectif
-
-Configurer rapidement une interface Modbus, son canal de communication, son modèle d'équipement et ses blocs de données.
+L'interface **DevIOIEModbus** permet l'intégration d'équipements utilisant le protocole Modbus dans l'environnement DevIO. Elle supporte Modbus TCP/IP pour la communication avec des automates, capteurs, variateurs et autres équipements industriels.
 
 ---
 
@@ -60,7 +54,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 >
 > **Assurez-vous que le service Dev I/O soit arrêté.**
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -71,7 +65,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 | Temps attente réponse | `5000` |
 | Réessais | `3` |
 
-#### Arguments
+**Arguments**
 
 | Argument | Commentaire |
 |----------|-------------|
@@ -86,7 +80,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 
 > Dans la plupart des configurations Modbus TCP, les arguments minimum sont `-DLL TCPIP` et, si nécessaire selon l'équipement, `-ONE`.
 
-#### Arguments complémentaires
+**Arguments complémentaires**
 
 | Argument | Commentaire |
 |----------|-------------|
@@ -116,7 +110,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 >
 > **Assurez-vous que le service Dev I/O soit arrêté.**
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -127,7 +121,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 | Temps attente réponse | `5000` |
 | Réessais | `3` |
 
-#### Arguments
+**Arguments**
 
 | Argument | Commentaire |
 |----------|-------------|
@@ -135,7 +129,7 @@ Configurer rapidement une interface Modbus, son canal de communication, son mod�
 | `-MOD <1..255>` | définit l'adresse Modbus de l'esclave |
 | `-LOG` | active les traces |
 
-#### Appels sortants
+**Appels sortants**
 
 Associer un canal TCP/IP disponible puis renseigner l'appel équipement, par exemple :
 
@@ -149,7 +143,7 @@ Ce paramètre correspond à l'hôte et au port du serveur Modbus TCP à joindre.
 
 ### Déclaration de l'interface canal (IC)
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -162,7 +156,7 @@ Ce paramètre correspond à l'hôte et au port du serveur Modbus TCP à joindre.
 
 ### Déclaration du canal
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -172,7 +166,7 @@ Ce paramètre correspond à l'hôte et au port du serveur Modbus TCP à joindre.
 | Paramètres entrants | `_CParam_NULL` |
 | Famille d'événements | `4` |
 
-#### Appels entrants
+**Appels entrants**
 
 | Interface d'échanges | Paramètres |
 |----------------------|------------|
@@ -316,5 +310,4 @@ DevIOIEModbus.exe -SERVER MonServeurDevIO -NAME Modbus_Interface1 -DLL TCPIP -MO
 
 ## Annexes utiles
 
-- [Configuration des canaux](../IC/IC.md)
 - [Spécification Modbus TCP](https://www.modbus.org/file/secure/modbusprotocolspecification.pdf)

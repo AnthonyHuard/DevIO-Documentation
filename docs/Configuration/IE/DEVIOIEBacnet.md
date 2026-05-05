@@ -2,13 +2,7 @@
 
 ## Introduction
 
-Ce guide présente la configuration de l'interface **DEVIOIEBACnet** dans DevIO.
-
-Elle permet de raccorder des équipements **BACnet/IP** et **BACnet/SC** à DevIO pour des échanges en lecture/écriture sur les propriétés des objets, la lecture d'historiques et la gestion des plannings.
-
-## Objectif
-
-Configurer rapidement une interface BACnet, ses équipements et les entités associées dans DevIO Studio.
+L'interface **DEVIOIEBACnet** permet l'intégration d'équipements utilisant le protocole BACnet (Building Automation and Control networks) dans l'environnement DevIO. BACnet est un standard international (ISO 16484-5) dédié à l'automatisation des bâtiments, permettant l'interopérabilité entre équipements de différents fabricants pour la gestion technique (CVC, éclairage, sécurité, etc.).
 
 ---
 
@@ -100,7 +94,7 @@ Après découverte de l'objet `Device`, les autres objets sont accédés en poin
 >
 > **Assurez-vous que le service Dev I/O soit arrêté.**
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -114,7 +108,7 @@ Après découverte de l'objet `Device`, les autres objets sont accédés en poin
 | Attente réponse | non utilisée |
 | Réessais | non utilisés |
 
-#### Arguments
+**Arguments**
 
 | Argument | Commentaire |
 |----------|-------------|
@@ -149,7 +143,7 @@ Après découverte de l'objet `Device`, les autres objets sont accédés en poin
 | `-RD <ms>` | délai avant reconnexion sécurisée |
 | `-EQS` | envoie la liste des équipements à l'interface au démarrage |
 
-#### Types d'adresse d'équipement (`-AT`)
+**Types d'adresse d'équipement (`-AT`)**
 
 Type du champ Adresse des équipements. La valeur <texte> doit être une de celles décrites dans la table 
 des types d’adresse des équipements ci-après. 
@@ -163,7 +157,7 @@ des types d’adresse des équipements ci-après.
 | `ObjectIdentifierHex` | `Object_Identifier` en hexadécimal |
 | `ObjectIdentifierDec` | `Object_Identifier` en décimal |
 
-#### Niveaux de trace
+**Niveaux de trace**
 
 | `-LOGLEVEL` | Niveau |
 |-------------|--------|
@@ -188,7 +182,7 @@ des types d’adresse des équipements ci-après.
 >
 > **Assurez-vous que le service Dev I/O soit arrêté.**
 
-#### Propriétés
+**Propriétés**
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -202,7 +196,7 @@ des types d’adresse des équipements ci-après.
 | Attente réponse | non utilisée |
 | Réessais | non utilisés |
 
-#### Adresse d'équipement
+**Adresse d'équipement**
 
 Le champ `Adresse` correspond à une propriété de l'objet `Device` de l'équipement :
 
@@ -222,7 +216,7 @@ Exemples :
 - `CTA_BAT_A`
 - `203.0.113.10/12345`
 
-#### Arguments
+**Arguments**
 
 | Argument | Commentaire |
 |----------|-------------|
@@ -352,19 +346,19 @@ Types de propriétés supportés :
 
 Les historiques sollicités lisent la propriété `Log_Buffer` des objets `Trend Log`.
 
-#### Adresse de l'historique
+**Adresse de l'historique**
 
 | Argument | Commentaire |
 |----------|-------------|
 | `-ON <nombre>` | numéro d'instance de l'objet `Trend Log` |
 
-#### Paramètres de l'historique
+**Paramètres de l'historique**
 
 | Argument | Commentaire |
 |----------|-------------|
 | `-ALARMS` | indique que l'historique contient des alarmes |
 
-#### Liens d'historique
+**Liens d'historique**
 
 Pour récupérer la valeur enregistrée, l'adresse donnée du lien doit contenir :
 
@@ -487,6 +481,5 @@ Points de configuration importants :
 
 ## Annexes utiles
 
-- [Configuration des canaux](../IC/IC.md)
 - [BACnet International](https://www.bacnet.org/)
 - [Standard ISO 16484-5](https://www.iso.org/standard/71935.html)

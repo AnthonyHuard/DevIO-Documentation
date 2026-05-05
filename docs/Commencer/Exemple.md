@@ -7,6 +7,8 @@ Pour importer la configuration, créer un fichier xml et importer le dans le rep
 
 ???- example "DevIOIETRSII"
 
+    <a href="downloads/DevIOIETRSII.xml" download="DevIOIETRSII.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+
       ```xml
 
         <?xml version="1.0" encoding="UTF-8"?>
@@ -29,6 +31,8 @@ Pour importer la configuration, créer un fichier xml et importer le dans le rep
 
 ???- example "Lacbus TCP/IP"
 
+    <a href="downloads/Lacbus_TCPIP.xml" download="Lacbus_TCPIP.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+
     ```xml
 
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -50,6 +54,8 @@ Pour importer la configuration, créer un fichier xml et importer le dans le rep
     ```
 
 ???- example "Lacbus TLS"
+
+    <a href="downloads/Lacbus_TLS.xml" download="Lacbus_TLS.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
 
     ```xml
 
@@ -75,6 +81,8 @@ Pour importer la configuration, créer un fichier xml et importer le dans le rep
     ```
 
 ???- example "DevIOIEModbus"
+
+    <a href="downloads/DevIOIEModbus.xml" download="DevIOIEModbus.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
 
     ```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
