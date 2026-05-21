@@ -81,10 +81,16 @@ nav:
       - Introduction: index.md
       - Release Notes: release.md
 
+  - Installation:
+      - Prérequis: Installation/prerequis.md
+      - Installation: Installation/Installation.md
+      - Activer licence: Installation/ActivateLicence.md
+
   - Commencer:
-      - Installation: Commencer/Commencer.md
       - Création de votre projet: Commencer/Creation de votre projet.md
       - Démarrer votre projet: Commencer/Demarrer votre projet.md
+      - Exemple: Commencer/Exemple.md
+      
 
   - Configuration:
       - Interfaces applicatives:
@@ -93,36 +99,37 @@ nav:
           - DEVIOIoTHubServer: Configuration/IA/DEVIOIoTHubServer.md
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
-          - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
-          - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
-          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus_v2.md
-          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox_v2.md
-          - DEVIOIETRSII: Configuration/IE/DEVIOTRSII.md
+          - Liste des protocoles: Configuration/IE/liste des protocoles.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
-          - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
-          - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
-          - DevIOIELoRaWan: 'Configuration/IE/DevIOIELoRaWan.md'
-          - DevIOIEOPCClient: 'Configuration/IE/DevIOIEOPCClient.md'
-          - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
+          - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
+          - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
+          - DEVIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
           - DevIOIEDLLThingworx: 'Configuration/IE/DevIOIEDLLThingworx.md'
+          - DEVIOIEFocas: 'Configuration/IE/DEVIOIEFocas.md'
+          - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
+          - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
+          - DEVIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
+          - DEVIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
           - DevIOIEOPCUAClient: 'Configuration/IE/DevIOIEOPCUAClient.md'
-          - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
-          - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
-          - DevIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
-          - DevIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
-          - DevIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
+          - DEVIOIEOPCClient: 'Configuration/IE/DevIOIEOPCClient.md'
           - DevIOIEOneToo: 'Configuration/IE/DevIOIEOneToo.md'
-          - DevIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
+          - DEVIOIELacbus: Configuration/IE/DEVIOIELacbus.md
           - DevIOIELacbusPC: 'Configuration/IE/DevIOIELacbusPC.md'
+          - DevIOIELoRaWan: 'Configuration/IE/DevIOIELoRaWan.md'
+          - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
+          - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
+          - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
+          - DEVIOTRSII: Configuration/IE/DEVIOTRSII.md
+      - Interfaces canaux:
+          - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
+          - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
       - Outils:
           - DecodeDB: Outils/DecodeDB.md
           - ChangeDB: Outils/ChangeDB.md
           - Remdupli: Outils/remdupli.md
-      - Interfaces canaux:
-          - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
-          - DEVIOICMqtt: Configuration/IC/DEVIOICMqtt.md
-          - DEVIOICModem: Configuration/IC/DEVIOICModem.md
       - Redondance: Configuration/redondance.md
       - Module d'archive: 
           - DEVIOArchiveADO: Configuration/archives/DEVIOArchiveADO.md
@@ -136,12 +143,10 @@ nav:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
       - Pilotage de base:
           - Connexion: Exploitation/Pilotage des équipements.md
-          - Lecture: Exploitation/Autoconfiguraftion.md
-          - Ecriture: Exploitation/Pilotage des équipements.md
-          - Planning Horaire: Exploitation/Pilotage des équipements.md
+          
 
   - Référence:
-      - Mes premiers pas: reference/firststep.md
+      #- Mes premiers pas: reference/firststep.md
       - Variables interne: Exploitation/Variables internes.md
       - Tableau de correspondance : reference/tableau_correspondance.md
       - Données IoT: 
@@ -164,5 +169,7 @@ nav:
           - STREGA: Références/STREGA.md   
 
   - À propos: about.md
+  
+ 
   
 
