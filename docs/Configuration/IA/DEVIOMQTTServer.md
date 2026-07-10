@@ -1,7 +1,8 @@
 # DEVIOMQTTServer
 
-L'interface applicative **DEVIOMQTTServer** permet de configurer une passerelle MQTT pour les échanges entre équipements Dev I/O et un broker MQTT.
+## Introduction
 
+L'interface applicative **DEVIOMQTTServer** permet de configurer une passerelle MQTT pour les échanges entre équipements Dev I/O et un broker MQTT.
 Elle est notemment utile lorsqu'un serveur Dev I/O a besoin de partager tout ou une partie de ses informations vers un ou plusieurs autres serveurs Dev I/O 
 — les Dev I/O distants utiliseront alors l'interface d'échange **DeIOIEJSONMqtt**.
 

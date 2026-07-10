@@ -1,262 +1,292 @@
-# DEVIOIELacbus
+# Interface d'échanges LACBUS — DevI/O
 
 ## Introduction
 
-L'interface d'échange **DEVIOIELacbus** supporte les services propres au dialogue entre les postes locaux de la marque **LACROIX Sofrel** et **Dev I/O**.
+Le protocole **LACBUS-RTU** (et son prédécesseur **SOFBUS-PL**) supporte les services propres au dialogue entre les postes locaux **LACROIX Sofrel** et les postes centraux de télégestion. Il permet de paramétrer, contrôler et agir sur les produits de la gamme SOFREL.
+
+L'interface d'échange **DevIOIELacbus** implémente ces protocoles dans l'environnement **Dev I/O**. Elle se définit comme une couche applicative au-dessus d'une couche transport constituée de trames Modbus (lecture/écriture de mots) : LACBUS-RTU est qualifié d'« extension SOFREL de Modbus ».
+
+**Compatibilité par gamme d'équipement :**
+
+| Équipement | Série | RTC | TCP/IP | TCP/IP + TLS |
+|---|:---:|:---:|:---:|:---:|
+| S10 | x | x | | |
+| S50 | x | x | | |
+| S500 | x | x | x | |
+| S4 W/TH | x | x | x | x |
+| LS / LT | | | x | |
+
+> Les équipements S10, S50 et S500 ne supportant pas LACBUS peuvent être exploités en mode de compatibilité **SOFBUS**.
+
+**Fonctions supportées par gamme :**
+
+| Équipement | Temps réel | Historique | Bilan | Mise à l'heure | Planning |
+|---|:---:|:---:|:---:|:---:|:---:|
+| S10 | x | x | x | x | x |
+| S50 | x | x | x | x | x |
+| S500 | x | x | x | x | x |
+| S4 W/TH | x | x | x | x | x |
+| LS / LT | x | x | x | x | |
+
+L'interface peut lire/écrire des données unitaires ou en blocs (Unités d'Informations, UI), réaliser des bilans et historiques, gérer des programmes horaires et des fichiers de badges de contrôle d'accès. Elle joue le rôle de **maître** (initiative des échanges) mais accepte les appels entrants des postes locaux.
 
 ---
 
-## Compatibilité
+## Configuration
 
-|           | Série | RTC | TCPIP | TCPIP/TLS |
-|-----------|:-----:|:---:|:-----:|:---------:|
-| S10       | x     | x   |       |           |
-| S50       | x     | x   |       |           |
-| S500      | x     | x   | x     |           |
-| S4 W/TH   | x     | x   | x     | x         |
-| LS / LT   |       |     | x     |           |
+### 1. Déclaration de l'interface d'échanges (`IE_LACBUS`)
 
-> **Note :** L'interface DEVIOIELacbus offre une compatibilité **SOFBUS** pour les équipements ne supportant pas le protocole **LACBUS** (S10, S50 et S500 en mode compatibilité SOFBUS).
+**Étapes :**
 
----
+1. Ouvrir le projet avec **Dev I/O Studio**.
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
 
-## Fonctions supportées
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-|           | Temps-Réel | Historique | Bilan | Mise à l'heure | Planning |
-|-----------|:----------:|:----------:|:-----:|:--------------:|:--------:|
-| S10       | x          | x          | x     | x              | x        |
-| S50       | x          | x          | x     | x              | x        |
-| S500      | x          | x          | x     | x              | x        |
-| S4 W/TH   | x          | x          | x     | x              | x        |
-| LS / LT   | x          | x          | x     | x              |          |
+**Propriétés :**
 
----
-
-## Paramètres et configuration
-
-### Déclaration de l'interface d'échange
-
-> **Comment déclarer l'interface d'échange ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur **Interfaces d'échanges** et sélectionner **Nouvelle interface d'échange**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
-
-#### Propriétés
-
-| Propriété              | Valeur            |
-|------------------------|-------------------|
-| Mnémonique             | Nom logique de l'interface d'échanges |
-| Description            | Description logique de l'interface d'échanges |
-| Exécutable             | `DevioIELacbus.exe` |
-| Services empilés       | `3` |
-| Temps attente réponse  | `5000` |
-| Réessais               | `3` |
-
-#### Arguments
-
-La liste des arguments est décrite ci-dessous. Chaque paramètre peut être déclaré directement par son acronyme ou via le formulaire accessible par le bouton `[...]`.
-
-| Argument | Commentaire |
-|----------|-------------|
-| `-DLL <RTUMaster> \| <TCPIP>` | Variante Modbus (`RTUMaster` ou `TCPIP`). Une expression régulière permet de spécifier une variante en fonction du canal utilisé. Exemple : `-DLL Modem*:RTUMaster,Tcp*:TCPIP` |
-| `-PC <numéro poste central>` | Numéro de poste central `[1-4]` — spécifie la zone mémoire de l'équipement à interroger par défaut |
-| `-SOFBUS` | Indique à l'interface d'échange de ne communiquer qu'en protocole SOFBUS. Tous les équipements configurés doivent alors être des équipements SOFBUS |
-| `-IHDC` | Indique que les demandes d'autodécouverte ou d'importation de configuration génèrent des items séparés pour les données temps réelles et historiques |
-| `-LOG` | Active les traces |
-
----
-
-### Déclaration d'un modèle d'équipement
-
-> **Comment déclarer un modèle d'équipement ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur l'interface d'échanges **DEVIOIELacbus** préalablement déclarée et sélectionner **Nouvel équipement**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
-
-#### Propriétés
-
-| Propriété             | Valeur |
-|-----------------------|--------|
-| Mnémonique            | Nom logique de l'équipement modèle |
-| Description           | Description logique de l'équipement modèle |
-| Adresse               | `??` |
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `IE_LACBUS` |
+| Description | libre (optionnel) |
+| Exécutable | `DevioIELacbus.exe` |
+| Services empilés | `3` |
 | Temps attente réponse | `5000` |
-| Réessais              | `3` |
-| Utilisateur           | *(selon configuration)* |
-| Mot de passe          | *(selon configuration)* |
+| Réessais | `3` |
 
-> Le **mnémonique** du modèle doit commencer par l'une des chaînes suivantes : `S10`, `S50`, `S500`, `S4`, `LS`.
->
-> Il est recommandé d'adopter un mnémonique permettant d'identifier facilement le type d'équipement, son protocole et sa couche de communication. Exemples :
-> - `S500_LACBUS_IP`
-> - `S500_SOFBUS_IP`
-> - `S4_LACBUS_TLS`
-
-#### Arguments
+**Arguments principaux :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-DLL <RTUMaster> \| <TCPIP>` | Variante Modbus (`RTUMaster` ou `TCPIP`) |
-| `-PC <numéro poste central>` | Numéro de poste central `[1-4]` |
-| `-SOFBUS` | Indique à l'interface d'échange de ne communiquer qu'en protocole SOFBUS |
-| `-IHDC` | Génère des items séparés pour les données temps réelles et historiques |
-| `-LOG` | Active les traces |
+|---|---|
+| `-DLL <filtre>:<RTUMaster\|TCPIP>` | Variante Modbus utilisée par canal ou groupe de canaux (expression régulière possible). Exemple : `-DLL Modem*:RTUMaster,Tcp*:TCPIP` |
+| `-PC <numéro poste central>` | Numéro de poste central `[1-4]`, définit la zone mémoire d'historiques lue par défaut |
+| `-SOFBUS` | Force la communication en protocole SOFBUS-PL uniquement (tous les équipements doivent alors être SOFBUS) |
+| `-IHDC` | Génère des items séparés pour les données temps réel et historiques (double le nombre de points OPC) |
+| `-LOG` | Active les traces de fonctionnement |
+| `-CTO <secondes>` | Temps maximum d'attente de validation de connexion en appel entrant |
+| `-TFLOW <ms>` | Délai minimum avant de considérer une trame Modbus comme terminée |
 
-#### Appels sortants
+### 2. Déclaration du modèle d'équipement
 
-Associer un ou plusieurs canaux disponibles. Se référer à la documentation **Interface canal** pour en ajouter.
+**Étapes :**
 
----
+1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur l'interface d'échanges **`IE_LACBUS`** créée précédemment → **Nouvel équipement**.
 
-## Liaison sécurisée TLS
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-L'interface **DEVIOIELacbus** communique en **LACBUS TLS**. Suivez ces grandes étapes pour une mise en œuvre PKI neutre.
+**Convention de nommage (obligatoire pour l'autoconfiguration) :**
 
-1. Installer ou réutiliser votre CA (Microsoft CA, OpenSSL, EJBCA, Vault, etc.).
-2. Exporter la chaîne de confiance (CA racine et intermédiaire) dans un format compatible (`.CER`, `.CRT`, `.PEM`).
-3. Générer les CSR pour l'équipement et pour Dev I/O (soit depuis l'équipement, soit depuis le serveur SCADA).
-4. Signer les CSR avec la CA et récupérer les certificats signés (+ CRL/OCSP si besoin).
-5. Importer sur l'équipement et Dev I/O : CA, certif signé, CRL/OCSP.
-6. Configurer le canal TLS en mode sécurisé (port TLS, certif lié, connexion TLS sur le canal).
-7. Tester la connexion : réussite TLS ou erreur (en cas d’échec, vérifier chaîne, horodatage, CRL/OCSP, nom commun).
+Le mnémonique du modèle doit commencer par l'une des chaînes suivantes : `S10`, `S15`, `TELBOX`, `CELLBOX`, `S50`, `S500`, `S550`, `LS`.
 
-> Note : l’interface appelle le certificat Dev I/O `scada.*`, mais le nom exact peut dépendre de votre politique d'entreprise.
+Exemples : `S500_SOFBUS`, `S500_LACBUS_RTC`, `S50_R3`.
 
-### Étapes de configuration minimales
+> Pour un S500 en mode LACBUS-RTU, ajouter le mot `LACBUS` au nom du modèle (ex. `S500_LACBUS_MODEL`) afin de le distinguer du format SOFBUS-PL lors des imports depuis l'outil constructeur SOFTOOLS. Par défaut (absence de la mention), le fichier est considéré au format SOFBUS-PL.
 
-- Créer la CA (ou utiliser l'existante).
-- Générer CSR sur équipement et sur Dev I/O.
-- Produire certif signés avec CA.
-- Importer tous les certificats nécessaires et valider la chaîne.
-- Activer TLS sur le canal et tester la liaison.
+**Propriétés :**
 
----
+| Champ | Valeur |
+|---|---|
+| Adresse | `??` — sera renseigné manuellement lors de l'autoconfiguration (triplet MOD, ID1, ID2) |
+| Temps attente réponse | `5000` |
+| Réessais | `3` |
+| Canal sortant (IP, Port) | `??` — sera renseigné manuellement lors de l'autoconfiguration |
 
-### Points clés
+**Paramètres principaux :**
 
-- Utilisez votre propre PKI. Les outils mentionnés (S4-Keys, XCA, CertLM, etc.) sont des exemples uniquement.
-- Assurez la synchronisation horaire entre équipement et serveur pour éviter des erreurs de validité.
-- Gardez une procédure d’expiration/renouvellement en place (certificats, CRL).
+| Paramètre | Commentaire |
+|---|---|
+| `-EQPT <n>` | Type d'équipement (`BOX`, `S10`, `S15`, `S50`, `S500`, `S550`, `LS`) |
+| `-LACBUS` / `-SOFBUS` | Protocole utilisé pour l'échange de données |
+| `-PC <n>` | Numéro mémoire du poste central (1 à 4) |
+| `-UPDTIME` | Mise à l'heure automatique de l'équipement |
+| `-ACQALARM` | Acquittement automatique des alarmes (activé par défaut) |
+| `-AUTOCNX` | connexion automatique de l'équipement |
+| `-FULLHISTO` | Remonte l'historique complet (sinon, uniquement l'historique d'alarmes) |
+| `-USER` / `-PWD` | Identifiant et mot de passe de connexion au poste local |
 
----
-
-### Exemple simplifié de commande de certificat Dev I/O
-
-1. Générer la CSR depuis le serveur Dev I/O (OpenSSL, certreq ou équivalent).
-2. Signer avec la CA.
-3. Importer dans Dev I/O (format accepté: `.PFX` recommandé si clé privée incluse).
-4. Lier le certificat dans la définition du canal TLS.
-
----
-
-### Vérification
-
-- connexion TLS établie
-- certificat non expiré
-- certificat émis par CA de confiance
-- CRL/OCSP correct
+> **Adresse (`-MOD n`)** : correspond au numéro du poste local, également utilisé comme adresse Modbus. Les adresses `254` et `255` ne sont pas autorisées.
+>
+> Chaque équipement doit posséder une identité unique, constituée du triplet **(MOD, ID1, ID2)**, pour être identifié lors d'un appel entrant.
 
 ---
 
-### Rappel interface Dev I/O
+## Détails techniques
 
-- `-DLL ...` et options de canal restent applicables.
-- `-CERT` doit pointer sur le certificat Dev I/O configuré.
+### Modes de fonctionnement
 
----
+**Mode LACBUS-RTU** — blocs disponibles (S500, LS) :
 
-### Configurer le projet dans Dev I/O Studio
+| Bloc | Adresse | Type E/S |
+|---|---|---|
+| UI des états et valeurs instantanés | `UI_I` | E/S |
+| UI des valeurs historiques | `UI_H` | E |
+| Table de contrôle | `TC` | E |
+| Informations Poste Local | `Infos_PL` | E |
 
-#### Paramètres canal
+**Mode SOFBUS-PL** — blocs disponibles selon la gamme (S10/S15, S50, S500, BOX) :
 
-Configurer les paramètres TCP avec une durée de session et un délai d'inactivité adaptés à l'environnement réseau.
+| Bloc | Adresse | Type E/S |
+|---|---|---|
+| UI de consignes | `UI_C` | E/S |
+| UI des états instantanés | `UI_I` | E |
+| UI de réglages | `UI_R` | E/S |
+| UI des valeurs de bilans | `UI_B` | E |
+| UI des valeurs historiques | `UI_H` | E |
+| Table de contrôle | `TC` | E |
 
-| Propriété              | Valeur exemple |
-|------------------------|----------------|
-| Mnémonique             | `Param_TCP` |
-| Durée session maximum  | `900` s |
-| Délai d'inactivité     | `60` s |
+> Au niveau de Dev I/O Studio, les **Unités d'Informations (UI)** correspondent aux **blocs**. Chaque équipement dispose d'une **table de contrôle** décrivant les adresses et longueurs des informations disponibles.
 
-#### Interface canal
+### Règles d'adressage
 
-| Propriété    | Valeur |
-|--------------|--------|
-| Mnémonique   | `IC_Socket` |
-| Exécutable   | `DevIOICSocket.exe` |
-| Liaison      | `TCPIP` |
+**Norme LACBUS** — une adresse de donnée est unique parmi tous les types possibles (si `DI1` existe, ni `AI1` ni `DO1` ne peuvent exister à la même adresse).
 
-#### Canal
+| Donnée | Mnémonique | Format |
+|---|---|---|
+| Entrée logique | `DIx` (I) | BOOL |
+| Entrée analogique | `AIx` (I) | DOUBLE |
+| Sortie logique | `DOx` (I) | BOOL |
+| Sortie analogique | `AOx` (I) | DOUBLE |
+| Compteur | `AIx` (I) | DOUBLE |
+| Apparition/disparition alarme | `DIAlarmx` (H) | BOOL |
+| Numéro du PL | `NPL` (TC) | USHORT |
+| Codes d'identification | `ID1` / `ID2` (TC) | USHORT |
 
-Dans les **Arguments** du canal, préciser le certificat à utiliser :
+**Norme SOFBUS** — une adresse est réutilisable par type de donnée (`TC1`, `TR1`, `TL1` peuvent coexister à la même adresse numérique).
+
+| Donnée | Mnémonique | Format |
+|---|---|---|
+| Consigne TOR | `TCx` (C) | BOOL |
+| TéléSignalisation | `TSx` (I) | BOOL |
+| TéléMesure | `TMx` (I) | (U)SHORT |
+| TéléComptage | `TLx` (I) | UINT |
+| TéléRéglage | `TRx` (R) | (U)SHORT |
+| Moyenne / Min / Max (bilan) | `TMMoyx` / `TMMinx` / `TMMaxx` (B) | (U)SHORT |
+| Apparition/disparition alarme | `TSAlarmx` (H) | BOOL |
+| Numéro du PL | `NPL` (TC) | USHORT |
+
+### Historique
+
+L'historique s'appuie sur le bloc du même nom que celui contenant les variables temps réel correspondantes (`UI_H` par défaut pour S50, S500, LS ou BOX). L'adresse du bloc et des données d'historique reprend celle du bloc et de la donnée correspondants.
+
+| Paramètre | Commentaire |
+|---|---|
+| `-ALARMS` | Inclut les historiques d'alarmes |
+| Répertoire de stockage | dossier de destination des fichiers d'archives |
+
+### Fichier (plannings et badges)
+
+Cette entité gère en lecture/écriture les **programmes horaires**, et, uniquement en LACBUS-RTU, les **fichiers de badges** de contrôle d'accès.
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | doit être strictement `Planning` |
+| Adresse | doit être strictement `Planning` |
+
+**Format des fichiers de badges (CSV) :**
 
 ```
--LOG -KAP 5000 -KAI 15000 -MODE sofrel -CERT scada.devIO
+N° d'information 1;Code hexadécimal du badge 1
+...
+N° d'information n;Code hexadécimal du badge n
 ```
+
+### Liaison sécurisée TLS
+
+L'interface DEVIOIELacbus peut communiquer en **LACBUS TLS**, avec une infrastructure PKI neutre (CA au choix : Microsoft CA, OpenSSL, EJBCA, Vault, etc.).
+
+**Étapes principales :**
+
+1. Installer ou réutiliser une autorité de certification (CA).
+2. Exporter la chaîne de confiance (CA racine et intermédiaire) au format `.CER`, `.CRT` ou `.PEM`.
+3. Générer les CSR pour l'équipement et pour Dev I/O.
+4. Signer les CSR avec la CA (récupérer certificats signés, CRL/OCSP si nécessaire).
+5. Importer sur l'équipement et sur Dev I/O : CA, certificat signé, CRL/OCSP.
+6. Configurer le canal en mode TLS (port, certificat lié).
+7. Tester la connexion (en cas d'échec : vérifier la chaîne de certificats, l'horodatage, la CRL/OCSP, le nom commun).
+
+> Le certificat Dev I/O doit commencer par le préfixe `scada.` (ex. `scada.devIO`).
+
+**Configuration du canal TLS — arguments clés :**
 
 | Argument | Description |
-|----------|-------------|
-| `-LOG` | Active les traces |
-| `-KAP <ms>` | Keep-alive period en millisecondes |
-| `-KAI <ms>` | Keep-alive idle en millisecondes |
-| `-MODE sofrel` | Active le mode LACBUS TLS |
+|---|---|
 | `-CERT <nom>` | Nom du certificat Dev I/O à utiliser (doit commencer par `scada`) |
+| `-MODE sofrel` | Active le mode LACBUS TLS (obligatoire) |
+| `-NOCRL` | Désactive la vérification de la liste de révocation (par défaut) |
+| `-DCRL` | Active la vérification dynamique de la liste de révocation |
+| `-LM` | Recherche les certificats dans le magasin de l'ordinateur local (par défaut : utilisateur actuel) |
+| `-KAP <ms>` | Keep-alive period |
+| `-KAI <ms>` | Keep-alive idle |
 
-Associer l'interface d'échanges **IE_LACBUS** en appels entrants.
+**Gestion multi-certificat :** Dev I/O peut gérer plusieurs CA simultanément. Il faut alors répéter le cycle complet (CA → certificat équipement → certificat Dev I/O) pour chaque autorité, créer un canal par certificat, et nommer chaque certificat Dev I/O avec le préfixe `scada.` (ex. `scada.devIO1`, `scada.devIO2`).
 
-| Propriété             | Valeur exemple |
-|-----------------------|----------------|
-| Mnémonique            | `Canal_TCP_Secure` |
-| Paramètres entrants   | `Param_TCP` |
-| Port                  | `802` |
-| Protocole             | `TLS` |
+### Modules de configuration XML (autoconfiguration)
 
-#### Interface d'échanges
+Le serveur Dev I/O doit être actif pour ces opérations.
 
-| Propriété              | Valeur |
-|------------------------|--------|
-| Mnémonique             | `IE_LACBUS` |
-| Exécutable             | `DevIOIELacbus.exe` |
-| Arguments              | `-LOG -DLL Canal_TCP*:TCPIP -CTO 5` |
-| Temps attente réponse  | `5000` ms |
-| Réessais               | `3` |
-| Services empilés       | `3` |
+**Par autodécouverte** (nécessite une connexion physique à l'équipement) : renseigner Poste local, ID1, ID2, adresse IP, port et mnémonique, puis cliquer sur **Découvrir**.
 
-#### Équipement
+**Par import de fichier** (pour les équipements ne supportant pas l'autodécouverte) : importer le fichier d'export constructeur (SOFTOOLS, format `.txt`), renseigner les mêmes champs, puis cliquer sur **Découvrir** pour une configuration hors connexion.
 
-| Propriété             | Valeur exemple |
-|-----------------------|----------------|
-| Mnémonique            | `S500_LACBUS_SECURE` |
-| Arguments             | `-UPDTIME -FULLHISTO -ACQALARM -EQPT S500 -PC 1` |
-| Canal sortant         | `Canal_TCP_Secure`, port `802`, protocole `TLS` |
-| Temps attente réponse | `10000` ms |
-| Réessais              | `3` |
+### Paramétrage des modems (liaison RTC)
 
-> Le mnémonique de l'équipement doit commencer par l'une des chaînes reconnues : `S10`, `S50`, `S500`, `S4`, `LS`.
+Chaque gamme SOFREL impose une modulation et une vitesse spécifiques :
 
+| Poste Local | Protocole | Modulation | Vitesse (bits/s) |
+|---|---|---|---|
+| S10 | SOFBUS-PL | V21 | 300 |
+| S15 | SOFBUS-PL | V22 | 1200 |
+| S50 modem 1200 | SOFBUS-PL | V22 | 1200 |
+| S50 modem 33,6k | SOFBUS-PL | V32 à V34 | 9600 à 33600 |
+| TelBox | SOFBUS-PL | V23 | 75 / 1200 |
+| CellBox (GSM) | SOFBUS-PL | V32 | 9600 |
+| S500 | SOFBUS-PL et LACBUS-RTU | V32 à V34, TCP/IP | 9600 à 33600 |
+| LS10 / LS42 | LACBUS-RTU | TCP/IP via GPRS uniquement | — |
+
+En communication sortante, le modem piloté par Dev I/O doit être calé sur la modulation imposée par le poste local, via des commandes HAYES spécifiques (paramétrage du canal).
+
+## FAQ et dépannage
+ 
+### Problèmes courants
+ 
+**Q : L'équipement LACBUS/SOFBUS ne répond pas**
+- Vérifier l'adresse IP et le port (802 en TLS, 502 en Modbus TCP classique)
+- Contrôler le triplet d'identité de l'équipement (MOD, ID1, ID2)
+- Vérifier que le mnémonique du modèle commence bien par le préfixe attendu (`S10`, `S50`, `S500`, `S4`, `LS`, etc.)
+- Tester la connectivité réseau (ping)
+
+**Q : L'équipement ne communique qu'en SOFBUS-PL alors qu'il devrait utiliser LACBUS-RTU (ou l'inverse)**
+- Vérifier l'argument `-SOFBUS` sur l'interface d'échanges (force tous les équipements en SOFBUS-PL)
+- Pour panacher les deux modes, ne pas positionner `-SOFBUS` au niveau de l'interface, mais uniquement sur les équipements concernés
+- Vérifier que le protocole (`-LACBUS` / `-SOFBUS`) est bien renseigné dans les paramètres de l'équipement
+
+**Q : Les historiques ou bilans ne remontent pas**
+- Vérifier le numéro de poste central (`-PC`, de 1 à 4)
+- Ajouter `-FULLHISTO` si l'historique complet est attendu (sinon, seul l'historique d'alarmes est remonté)
+- Contrôler que le type d'équipement supporte les bilans (non disponibles sur toutes les gammes)
+
+**Q : La connexion TLS échoue**
+- Vérifier que le certificat Dev I/O commence bien par le préfixe `scada.`
+- Contrôler la validité et la chaîne de confiance du certificat (CA approuvée, non expiré, non révoqué)
+- Vérifier la synchronisation horaire entre l'équipement et le serveur
+- Consulter le code d'erreur retourné par DevIOICSocket (voir Annexes) pour identifier la cause exacte
+
+**Q : Les alarmes ne s'acquittent pas automatiquement**
+- Vérifier l'argument `-ACQALARM` sur l'équipement (activé par défaut)
+- Noter qu'en cas de perte de connexion, l'acquittement n'a pas lieu et le transmetteur poursuit son cycle de report
+### Diagnostic
+ 
+- Utiliser `-LOG` sur l'interface d'échanges pour activer les traces détaillées (nécessite également de cocher « Traces écran »)
+- Vérifier le rôle de l'argument `-CTO` en cas de coupure anormale sur appel entrant (transmetteur non configuré)
+- Utiliser le module de configuration XML (autodécouverte) pour valider la configuration réseau d'un équipement avant intégration définitive
 ---
-
-### Gestion multi-certificat
-
-Dev I/O peut gérer simultanément plusieurs autorités de certification distinctes. Pour cela :
-
-- Répéter le cycle complet (création CA → certificat équipement → certificat Dev I/O) pour chaque autorité
-- Les certificats Dev I/O doivent commencer par `scada.` (ex. : `scada.devIO1`, `scada.devIO2`)
-- Installer l'ensemble des CA et certificats Dev I/O sur le poste Dev I/O (un certificat par CA)
-- Créer **un canal par certificat** dans Dev I/O Studio et associer les modèles d'équipement aux canaux correspondants
-- Modifier la configuration des équipements existants si la gestion multi-CA n'avait pas été anticipée initialement
-
----
-
-### Démarrage et auto-configuration
-
-1. Lancer le serveur Dev I/O en **mode console** ou en **service Windows**
-2. Ouvrir le **module de configuration XML** de Dev I/O
-3. Lancer une **auto-découverte** de l'équipement Sofrel S4, suivie d'une **auto-configuration**
+ 
+## Annexes et références utiles
+ 
+- Codes d'erreur de connexion sécurisée (DevIOICSocket) : certificat non approuvé, expiré, révoqué, chaîne de révocation inaccessible, etc.
+- Documentation technique des équipements LACROIX Sofrel (SOFTOOLS)

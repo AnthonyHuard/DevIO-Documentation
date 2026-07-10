@@ -1,27 +1,8 @@
 # DEVIOIoTHubServer
 
-> **En quelques mots** : ce module permet à Dev I/O d'envoyer automatiquement vos données terrain vers le cloud **Microsoft Azure IoT Hub**, sans configuration OPC. Les données remontent en temps réel au format JSON, et Azure peut également renvoyer des commandes vers vos équipements.
+## Introduction
 
----
-
-### Sommaire
-
-- [Avant de commencer](#avant-de-commencer)
-- [Paramètres et configuration](#parametres-et-configuration)
-- [Définir quelles données envoyer](#definir-quelles-donnees-envoyer)
-- [Vérifier que ça fonctionne](#verifier-que-ca-fonctionne)
-- [Dépannage](#depannage)
-- [Référence avancée](#reference-avancee)
-
----
-
-## Avant de commencer
-
-Avant de démarrer, assurez-vous d'avoir :
-
-- Dev I/O installé et fonctionnel avec un projet existant.  
-- Une licence Dev I/O activée.  
-- Les informations de connexion à votre hub Azure IoT (adresse, clé d'accès ou certificat).
+**DEVIOIoTHubServer** permet à Dev I/O d'envoyer automatiquement vos données terrain vers le cloud **Microsoft Azure IoT Hub**, sans configuration OPC. Les données remontent en temps réel au format JSON, et Azure peut également renvoyer des commandes vers vos équipements.
 
 ---
 
@@ -181,7 +162,7 @@ Par défaut, **aucune donnée n'est envoyée** tant qu'elle n'est pas explicitem
 Pour chaque donnée que vous souhaitez publier vers Azure :
 
 1. Dans Dev I/O Studio, double-cliquez sur la donnée.
-2. Cochez **Serveur OPC** ✔️ dans ses propriétés.
+2. Cochez **Serveur OPC** dans ses propriétés.
 3. Cliquez sur **Appliquer**.
 
 !!! note "Qu'est-ce qu'une donnée dans Dev I/O ?"
@@ -335,7 +316,7 @@ Le fichier XML définit le **format du message** envoyé à Azure via l'élémen
 
     | Code | Description |
     |---|---|
-    | `Connection_Ok` | Le client est connecté ✅ |
+    | `Connection_Ok` | Le client est connecté |
     | `Communication_Error` | Déconnecté — `Disconnected` (erreur définitive) ou `Disconnected_Retrying` (reconnexion en cours) |
     | `Device_Disabled` | L'appareil a été supprimé ou désactivé dans Azure |
     | `Bad_Credential` | Identifiants incorrects |

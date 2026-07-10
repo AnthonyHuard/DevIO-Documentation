@@ -1,485 +1,312 @@
-# DEVIOIEBACnet
+# Interface d'échanges BACnet — DevI/O
 
 ## Introduction
 
-L'interface **DEVIOIEBACnet** permet l'intégration d'équipements utilisant le protocole BACnet (Building Automation and Control networks) dans l'environnement DevIO. BACnet est un standard international (ISO 16484-5) dédié à l'automatisation des bâtiments, permettant l'interopérabilité entre équipements de différents fabricants pour la gestion technique (CVC, éclairage, sécurité, etc.).
+L'interface **DevIOIEBACnet** implémente le protocole **BACnet** (Building Automation and Control networks), standard international ISO 16484-5 dédié à l'automatisation des bâtiments. Elle permet l'interopérabilité avec des équipements de gestion technique (CVC, éclairage, sécurité, etc.) de différents fabricants.
 
----
+Cette interface permet :
 
-## Compatibilité
+- la découverte des stations du réseau (par diffusion `Who-Is` / `I-Am`) ;
+- l'autoconfiguration d'une station, identifiée par son nom, son numéro d'instance ou son numéro d'objet (avec ou sans adresse IP connue) ;
+- la lecture et l'écriture des données temps réel configurées ;
+- la lecture des historiques (`Trend Log`) ;
+- la lecture et l'écriture des programmes horaires (`Calendar`, `Schedule`) ;
+- la réception d'alarmes et d'événements non sollicités.
 
-| Mode / fonction | Support |
-|-----------------|:-------:|
+**Compatibilité et fonctions supportées :**
+
+| Fonction | Support |
+|---|:---:|
 | BACnet/IP | x |
-| BACnet/SC | x |
 | Découverte réseau | x |
 | Auto-configuration | x |
-| Historiques Trend Log | x |
+| Historiques `Trend Log` | x |
 | Programmes horaires | x |
 | Alarmes/événements non sollicités | x |
 | NAT / multi-NAT | x |
 | BBMD intégré | x |
-| Redondance via port forwarding | x |
+| Redondance via serveur de redirection de port | x |
+| BACnet/SC | x — *voir note en fin de document* |
 
-### Prérequis
+> **BACnet/SC** (BACnet Secure Connect) est également supporté par l'interface. Cette partie sécurisée du protocole n'est pas encore détaillée dans le présent document et sera complétée ultérieurement.
 
-- DevIO installé sur un environnement Windows compatible.
-- Équipements compatibles BACnet/IP et, si nécessaire, BACnet/SC.
-- Accès réseau entre le serveur DevIO et les équipements.
-- Autorisation réseau sur le port UDP BACnet `0xBAC0` (`47808`) ou le port configuré.
-- Certificats adaptés si l'architecture utilise **BACnet/SC**.
+**Prérequis :**
 
-### Cas d'usage typiques
+- Dev I/O installé sur un environnement Windows compatible.
+- Équipements compatibles BACnet/IP.
+- Accès réseau entre le serveur Dev I/O et les équipements.
+- Autorisation réseau sur le port UDP BACnet `0xBAC0` (`47808`), ou le port configuré.
 
-- Supervision d'équipements GTB, CVC, éclairage ou sûreté.
-- Lecture/écriture de propriétés BACnet standard.
-- Collecte d'historiques `Trend Log`.
-- Import et export de plannings `Calendar` et `Schedule`.
-- Réception d'alarmes et d'événements BACnet non sollicités.
-
----
-
-## Fonctions supportées
-
-| Fonction | Lecture | Écriture | Remarques |
-|----------|:-------:|:--------:|-----------|
-| Propriétés d'objets BACnet | x | x | accès unitaire aux propriétés |
-| Historiques `Trend Log` sollicités | x | | via `ReadRange` |
-| Alarmes / événements non sollicités | x | | `Intrinsic Reporting` et `Algorithmic Change Reporting` |
-| Programmes horaires | x | x | objets `Calendar` et `Schedule` |
-| Topologie réseau | x | | export vers fichier |
-| Auto-découverte | x | | découverte par diffusion ou IP connue |
-
-> L'interface n'utilise pas d'interface canal DevIO classique : le nombre de canaux est `0`.
-
----
-
-## Paramètres et configuration
-
-### Exemples de configuration XML
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<DevioDbUpdate DevIO="17.5.16008.3" DLL="1.0" DateTime="2026/04/14 16:53:57" ResultatDecouverte="0">
-    <IE Mnemonic="IE_BACnet" Description="" Program="DevIOIEBACnet.exe" Arguments="-LOG -RBT 30000 -HCS 1000 -DOI 1060 -LOGLEVEL 1 -IT 0 -PWSZ 1 -DDP 1000 -DHP 1000 -DSS 128 -DESC -DB" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0" />
-    <IC Mnemonic="IC_Socket" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-       <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-           <In Interface="IE_BACnet" Parameters="" ResultatDecouverte="0" />
-        </Channel>
-    </IC>
-    <Device Mnemonic="Modele_Bacnet" Address="??" Modele="Modele_Bacnet" Interface="DEVIOSRVIE_BACnet" NumeroTelephone="??:47808" ResultatDecouverte="0">
-         <DeviceParameters Description="" Parameters="-AUTOCNX -OSET 17 -IT 0 -PWSZ 1 -DDP 1000 -DHP 1000 -DSS 128 -DESC" Timeout="0" Retries="0" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0" />
-         <Parameters>
-             <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S ?? 47808" />
-         </Parameters>
-         <NoBlocks />
-    </Device>
- </DevioDbUpdate>
-```
+**Cas d'usage typiques :** supervision GTB/CVC/éclairage/sûreté, lecture/écriture de propriétés BACnet, collecte d'historiques `Trend Log`, import/export de plannings, réception d'alarmes non sollicitées.
 
 ### Principe de fonctionnement
 
-Au démarrage, l'interface peut découvrir les équipements BACnet via les échanges `Who-Is` / `I-Am`, puis compléter l'identification via `Who-Has` / `I-Have`.
+Au démarrage, un équipement BACnet émet un message `Who-Is` en diffusion. Les équipements déjà connectés répondent par `I-Am`, ce qui permet de reconstituer la topologie réseau (adresse IP + numéro d'instance de chaque `Device`). Une requête `Who-Has` / réponses `I-Have` permet ensuite de collecter les noms publics des équipements.
 
-Après découverte de l'objet `Device`, les autres objets sont accédés en point-à-point par lecture ou écriture de propriétés.
+Après découverte de l'objet `Device` d'un équipement, l'accès aux autres objets s'effectue en point-à-point, par lecture ou écriture de propriétés.
 
-### Déclaration de l'interface d'échange
+> L'interface BACnet n'utilise pas d'interface canal Dev I/O classique : le nombre de canaux est `0`.
 
-> **Comment déclarer l'interface d'échange ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur **Interfaces d'échanges** puis sélectionner **Nouvelle interface d'échange**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
+---
 
-**Propriétés**
+## Configuration
 
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | `IE_BACNET` |
-| Description | `Interface BACnet` |
-| Exécutable | `DevIOIEBACnet.exe` |
+### 1. Déclaration de l'interface d'échanges (`IE_BACNET`)
+
+**Étapes :**
+
+1. Ouvrir le projet avec **Dev I/O Studio**.
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
+
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
+
+**Propriétés :**
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `IE_BACNET` |
 | Carte | `CARTE_UC` |
-| Services empilés | `3` |
-| Version | non utilisée |
-| Adresse esclave | non utilisée |
-| Attente réponse | non utilisée |
-| Réessais | non utilisés |
+| Description | libre (optionnel) |
+| Exécutable | `DevIOIEBACnet.exe` |
+| Services empilés | `3` (par défaut) |
+| Version, Adresse esclave, Attente réponse, Réessais | non utilisés |
 
-**Arguments**
+**Arguments principaux :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-LOG` | active les traces |
-| `-LOGLEVEL <0..4>` | niveau de détail des traces |
-| `-UDP <port>` | port UDP BACnet, par défaut `0xBAC0` |
-| `-RBT <ms>` | temps pendant lequel un routeur BACnet est considéré occupé |
-| `-HCS <nombre>` | nombre d'enregistrements lus par requête `ReadRange` |
-| `-IT <ms>` | inactivité maximum avant déconnexion non sollicitée, `0` = infini |
-| `-PWSZ <nombre>` | `Proposed Window Size` BACnet |
-| `-DDP <ms>` | périodicité des données auto-découvertes |
-| `-DHP <ms>` | périodicité des historiques d'alarme auto-découverts |
-| `-DSS <nombre>` | taille des chaînes auto-découvertes |
-| `-AT <type>` | définit comment interpréter le champ `Adresse` des équipements |
-| `-DOI <nombre>` | numéro d'instance du `Device Object` de l'interface |
-| `-DON <texte>` | nom du `Device Object` de l'interface |
-| `-DB` | auto-découverte des données BACnet dans un bloc `BLOC_DATA` |
-| `-BMS <nombre>` | nombre de propriétés lues simultanément dans le bloc temps réel |
-| `-DMS <nombre>` | nombre de propriétés lues simultanément lors de l'auto-découverte |
-| `-BIND <ip>` | force l'interface réseau locale à utiliser |
-| `-NAT <ip[:port]>` | active le mode NAT |
-| `-NATMAP` | active le multi-NAT via fichier `*_NatMap.dvo` |
-| `-BBMD <ip[:port]>` | active le BBMD intégré |
-| `-PFW <ip[:port]>` | utilise un serveur de redirection de port |
-| `-CN <texte>` | nom commun du certificat BACnet/SC |
-| `-AU` | accepte les certificats auto-signés |
-| `-CU` | cherche les certificats dans le magasin utilisateur courant |
-| `-DC` | active les connexions directes entrantes BACnet/SC |
-| `-DURI <texte>` | URI de connexion directe BACnet/SC |
-| `-UUID <texte>` | UUID du nœud BACnet/SC |
-| `-CSC` | ferme les connexions sécurisées au départ du dernier équipement |
-| `-RD <ms>` | délai avant reconnexion sécurisée |
-| `-EQS` | envoie la liste des équipements à l'interface au démarrage |
+|---|---|
+| `-LOG` | Active les traces de fonctionnement |
+| `-LOGLEVEL <0..4>` | Niveau de détail des traces (voir tableau ci-dessous) |
+| `-UDP <port>` | Port UDP BACnet, par défaut `0xBAC0` |
+| `-RBT <ms>` | Temps pendant lequel un routeur BACnet est considéré occupé (par défaut : `30000`) |
+| `-HCS <nombre>` | Nombre d'enregistrements lus par requête `ReadRange` (par défaut : `1000`) |
+| `-IT <ms>` | Inactivité maximum avant déconnexion non sollicitée ; `0` = infini |
+| `-PWSZ <nombre>` | `Proposed Window Size` (nombre de trames envoyées avant acquittement) |
+| `-DDP <ms>` | Périodicité des données auto-découvertes (par défaut : `1000`) |
+| `-DHP <ms>` | Périodicité des historiques d'alarme auto-découverts (par défaut : `1000`) |
+| `-DSS <nombre>` | Taille des chaînes auto-découvertes (par défaut : `128`) |
+| `-AT <type>` | Définit comment interpréter le champ `Adresse` des équipements (voir plus bas) |
+| `-DOI <nombre>` | Numéro d'instance du `Device Object` de l'interface (par défaut : `0xDEF10`) |
+| `-DON <texte>` | Nom du `Device Object` de l'interface (par défaut : `DevIO`) |
+| `-DB` | Auto-découverte des données BACnet dans un bloc `BLOC_DATA` |
+| `-BMS <nombre>` | Nombre de propriétés lues simultanément dans le bloc temps réel (par défaut : `40`) |
+| `-DMS <nombre>` | Nombre de propriétés lues simultanément lors de l'auto-découverte (par défaut : `20`) |
+| `-BIND <ip>` | Force l'interface réseau locale à utiliser |
 
-**Types d'adresse d'équipement (`-AT`)**
+> Les arguments liés au NAT, au BBMD, à la redondance et à BACnet/SC sont détaillés dans les sections « Détails techniques » et « BACnet/SC » plus bas.
 
-Type du champ Adresse des équipements. La valeur <texte> doit être une de celles décrites dans la table 
-des types d’adresse des équipements ci-après. 
+**Niveaux de trace (`-LOGLEVEL`) :**
+
+| Valeur | Niveau de détail |
+|:---:|---|
+| `0` | Requêtes Dev I/O |
+| `1` | Requêtes BACnet |
+| `2` | Couche BACnet Application |
+| `3` | Couche BACnet Network |
+| `4` | Couche BACnet DataLink |
+
+**Types d'adresse d'équipement (`-AT`) :**
 
 | Valeur `-AT` | Champ BACnet correspondant |
-|--------------|----------------------------|
-| non renseigné | numéro d'instance de `Object_Identifier` en décimal |
+|---|---|
+| non renseigné | Numéro d'instance de `Object_Identifier`, en décimal |
 | `ObjectName` | `Object_Name` |
-| `InstanceNumberHex` | numéro d'instance de `Object_Identifier` en hexadécimal |
-| `InstanceNumberDec` | numéro d'instance de `Object_Identifier` en décimal |
-| `ObjectIdentifierHex` | `Object_Identifier` en hexadécimal |
-| `ObjectIdentifierDec` | `Object_Identifier` en décimal |
+| `InstanceNumberHex` | Numéro d'instance de `Object_Identifier`, en hexadécimal |
+| `InstanceNumberDec` | Numéro d'instance de `Object_Identifier`, en décimal |
+| `ObjectIdentifierHex` | `Object_Identifier` complet, en hexadécimal |
+| `ObjectIdentifierDec` | `Object_Identifier` complet, en décimal |
 
-**Niveaux de trace**
+### 2. Déclaration d'un modèle d'équipement
 
-| `-LOGLEVEL` | Niveau |
-|-------------|--------|
-| `0` | requêtes DevIO |
-| `1` | requêtes BACnet |
-| `2` | couche BACnet Application |
-| `3` | couche BACnet Network |
-| `4` | couche BACnet DataLink |
+**Étapes :**
 
-> `-NAT` et `-BBMD` sont exclusifs.
+1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur l'interface d'échanges **`IE_BACNET`** créée précédemment → **Nouvel équipement**.
 
----
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-### Déclaration d'un modèle d'équipement
+**Propriétés :**
 
-> **Comment déclarer un modèle d'équipement ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur l'interface d'échanges **DEVIOIEBACnet** puis sélectionner **Nouvel équipement**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
-
-**Propriétés**
-
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | nom logique de l'équipement |
-| Description | description logique de l'équipement |
-| Adresse | identifiant BACnet selon `-AT` |
-| Paramètres | paramètres BACnet de l'équipement |
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, nom logique de l'équipement |
+| Description | libre (optionnel) |
+| Adresse | identifiant BACnet, selon `-AT` (voir ci-dessus) |
+| Paramètres | paramètres BACnet de l'équipement (voir ci-dessous) |
 | Canaux | non utilisés pour BACnet |
-| Délai d'inactivité | non utilisé |
-| Délai maximum de session | non utilisé |
-| Attente réponse | non utilisée |
-| Réessais | non utilisés |
+| Délai d'inactivité, délai max de session, attente réponse, réessais | non utilisés |
 
-**Adresse d'équipement**
+**Adresse d'équipement — exemples :**
 
-Le champ `Adresse` correspond à une propriété de l'objet `Device` de l'équipement :
+- `12345` (numéro d'instance en décimal, cas par défaut)
+- `CTA_BAT_A` (avec `-AT ObjectName`)
+- `?GET_TOPOLOGY` (équipement virtuel utilisé pour lire la topologie réseau)
 
-- par défaut, le numéro d'instance BACnet en décimal
-- avec `-AT ObjectName`, le nom BACnet de l'équipement
-- avec `-AT ObjectIdentifierHex` ou `ObjectIdentifierDec`, l'identifiant d'objet complet
-
-Cas particulier :
-
-- `?GET_TOPOLOGY` crée un équipement virtuel utilisé pour lire la topologie réseau.
-
-En mode NAT, l'adresse doit être préfixée par l'adresse IP publique du routeur NAT, suivie de `/`.
-
-Exemples :
-
-- `12345`
-- `CTA_BAT_A`
-- `203.0.113.10/12345`
-
-**Arguments**
+**Arguments principaux :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-IT <ms>` | surcharge locale du délai d'inactivité |
-| `-PWSZ <nombre>` | surcharge locale du `Proposed Window Size` |
-| `-DDP <ms>` | surcharge locale de la périodicité des données auto-découvertes |
-| `-DHP <ms>` | surcharge locale de la périodicité des historiques d'alarme auto-découverts |
-| `-DSS <nombre>` | surcharge locale de la taille des chaînes auto-découvertes |
-| `-IP <ip[:port]>` | adresse IP de l'équipement, paramètre obsolète |
-| `-DB` | auto-découverte dans un bloc `BLOC_DATA` |
-| `-BMS <nombre>` | nombre de propriétés lues simultanément dans le bloc temps réel |
-| `-DMS <nombre>` | nombre de propriétés lues simultanément lors de l'auto-découverte |
-| `-CN <texte>` | nom commun du certificat BACnet/SC |
-| `-AU` | accepte les certificats auto-signés |
-| `-CU` | utilise le magasin de certificats utilisateur courant |
-| `-SC <H|D>` | mode BACnet/SC, hub (`H`) ou connexion directe (`D`) |
-| `-PATH <texte>` | partie `path` de l'URL de connexion BACnet/SC |
-| `-CSC` | ferme les connexions sécurisées au départ du dernier équipement |
-| `-NCS` | n'ouvre pas la connexion au démarrage avec `-EQS` |
+|---|---|
+| `-AUTOCNX` | Connexion automatique de l'équipement |
+| `-IT <ms>` | Surcharge locale du délai d'inactivité |
+| `-PWSZ <nombre>` | Surcharge locale du `Proposed Window Size` |
+| `-DDP <ms>` / `-DHP <ms>` / `-DSS <nombre>` | Surcharges locales des périodicités et tailles d'auto-découverte |
+| `-DB` | Auto-découverte dans un bloc `BLOC_DATA` |
+| `-BMS <nombre>` / `-DMS <nombre>` | Surcharges locales du nombre de propriétés lues simultanément |
 
 ---
 
-## Déclaration des données BACnet
+## Détails techniques
 
-Les données unitaires permettent d'accéder aux propriétés des objets BACnet.
+### Données unitaires (propriétés d'objets)
 
-### Adresse d'une donnée
+Les données unitaires permettent d'accéder en lecture ou en écriture aux propriétés des objets BACnet.
 
-Le champ `Adresse` doit contenir les arguments suivants :
+**Adresse d'une donnée :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-OT <BACnetObjectType>` | type de l'objet |
-| `-ON <nombre>` | numéro d'instance de l'objet |
-| `-PI <BACnetPropertyIdentifier>` | identifiant de la propriété |
-| `-PAI <nombre>` | indice de tableau, optionnel |
+|---|---|
+| `-OT <BACnetObjectType>` | Type de l'objet |
+| `-ON <nombre>` | Numéro d'instance de l'objet |
+| `-PI <BACnetPropertyIdentifier>` | Identifiant de la propriété |
+| `-PAI <nombre>` | Indice de tableau (optionnel, pour les propriétés de type tableau/liste) |
 
-Exemple :
+Exemple — `Present_Value` d'un `Analog Input` d'instance `1` :
 
-```text
+```
 -OT 0 -ON 1 -PI 85
 ```
 
-Cet exemple vise `Present_Value` d'un objet `Analog Input` d'instance `1`.
-
-### Paramètres d'une donnée
+**Paramètres d'une donnée :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-PT <texte>` | type de la propriété |
-| `-WP <nombre>` | priorité d'écriture, par défaut `16` |
-| `-RR` | tient compte de la propriété `Reliability` du même objet |
+|---|---|
+| `-PT <texte>` | Type de la propriété |
+| `-WP <nombre>` | Priorité d'écriture (par défaut : `16`) |
+| `-RR` | Tient compte de la propriété `Reliability` du même objet |
 
-### Formats et types de propriétés
+**Formats disponibles :** numériques (`BOOL`, `BYTE`, `UCHAR`, `CHAR`, `USHORT`, `SHORT`, `UINT`, `INT`, `ULONG`, `LONG`, `FLOAT`, `DOUBLE`) et chaînes (tableau de `BYTE`, `UCHAR` ou `CHAR`), selon le type de propriété (`-PT`).
 
-Formats numériques possibles :
+**Objets et propriétés courants :**
 
-- `BOOL`
-- `BYTE`
-- `UCHAR`
-- `CHAR`
-- `USHORT`
-- `SHORT`
-- `UINT`
-- `INT`
-- `ULONG`
-- `LONG`
-- `FLOAT`
-- `DOUBLE`
+| Objet BACnet | `-OT` | Propriétés courantes (`-PI`) |
+|---|:---:|---|
+| Analog Input / Output / Value | `0` / `1` / `2` | `Present_Value (85)`, `Event_State (36)` |
+| Binary Input / Output / Value | `3` / `4` / `5` | `Present_Value (85)`, `Event_State (36)` |
+| Calendar | `6` | `Present_Value (85)` |
+| Command | `7` | `Present_Value (85)`, `In_Process (47)`, `All_Writes_Successful (9)` |
+| Event Enrollment | `9` | `Event_State (36)` |
+| Loop | `12` | `Present_Value (85)`, `Controlled_Variable_Value (21)`, `SetPoint (108)` |
+| Multi-State Input / Output / Value | `13` / `14` / `19` | `Present_Value (85)`, `Event_State (36)` |
+| Program | `16` | `Program_State (92)`, `Program_Change (90)`, `Reason_For_Halt (100)` |
+| Averaging | `18` | `Minimum_Value (136)`, `Average_Value (125)`, `Variance_Value (151)`, `Maximum_Value (135)` |
+| Trend Log | `20` | `Event_State (36)` |
+| Life Safety Point / Zone | `21` / `22` | `Present_Value (85)`, `Event_State (36)`, `Tracking_Value (164)`, `Mode (160)` |
+| Accumulator | `23` | `Present_Value (85)`, `Event_State (36)` |
+| Pulse Converter | `24` | `Present_Value (85)`, `Event_State (36)`, `Adjust_Value (176)`, `Count (177)` |
 
-Formats chaîne possibles :
+> `-RR` permet, pour de nombreux objets, de refléter la fiabilité de mesure via la propriété `Reliability` si elle est disponible.
 
-- tableau de `BYTE`
-- tableau de `UCHAR`
-- tableau de `CHAR`
+### Historiques
 
-Types de propriétés supportés :
+**Historiques sollicités** — lecture de la propriété `Log_Buffer` des objets `Trend Log` :
 
-| `-PT` | Type |
-|-------|------|
-| `Boolean` | numérique |
-| `UnsignedInteger` | numérique |
-| `SignedInteger` | numérique |
-| `Real` | numérique |
-| `Double` | numérique |
-| `CharacterString` | chaîne |
-| `BACnetBinaryPV` | numérique ou chaîne |
-| `BACnetEventState` | numérique ou chaîne |
-| `BACnetLifeSafetyState` | numérique ou chaîne |
-| `BACnetLifeSafetyMode` | numérique ou chaîne |
-| `BACnetProgramState` | numérique ou chaîne |
-| `BACnetProgramRequest` | numérique ou chaîne |
-| `BACnetProgramError` | numérique ou chaîne |
+| Champ | Contenu |
+|---|---|
+| Adresse | `-ON <nombre>` (instance de l'objet `Trend Log`) |
+| Paramètres | `-ALARMS` (optionnel, indique un historique d'alarmes) |
 
-### Objets et propriétés courants
-
-| Objet BACnet | `-OT` | Propriétés courantes |
-|--------------|:-----:|----------------------|
-| `Analog Input` | `0` | `Present_Value (85)`, `Event_State (36)` |
-| `Analog Output` | `1` | `Present_Value (85)`, `Event_State (36)` |
-| `Analog Value` | `2` | `Present_Value (85)`, `Event_State (36)` |
-| `Binary Input` | `3` | `Present_Value (85)`, `Event_State (36)` |
-| `Binary Output` | `4` | `Present_Value (85)`, `Event_State (36)` |
-| `Binary Value` | `5` | `Present_Value (85)`, `Event_State (36)` |
-| `Calendar` | `6` | `Present_Value (85)` |
-| `Command` | `7` | `Present_Value (85)`, `In_Process (47)`, `All_Writes_Successful (9)` |
-| `Event Enrollment` | `9` | `Event_State (36)` |
-| `Loop` | `12` | `Present_Value (85)`, `Controlled_Variable_Value (21)`, `SetPoint (108)` |
-| `Multi-State Input` | `13` | `Present_Value (85)`, `Event_State (36)` |
-| `Multi-State Output` | `14` | `Present_Value (85)`, `Event_State (36)` |
-| `Program` | `16` | `Program_State (92)`, `Program_Change (90)`, `Reason_For_Halt (100)` |
-| `Averaging` | `18` | `Minimum_Value (136)`, `Average_Value (125)`, `Variance_Value (151)`, `Maximum_Value (135)` |
-| `Multi-State Value` | `19` | `Present_Value (85)`, `Event_State (36)` |
-| `Trend Log` | `20` | `Event_State (36)` |
-| `Life Safety Point` | `21` | `Present_Value (85)`, `Event_State (36)`, `Tracking_Value (164)`, `Mode (160)` |
-| `Life Safety Zone` | `22` | `Present_Value (85)`, `Event_State (36)`, `Tracking_Value (164)`, `Mode (160)` |
-| `Accumulator` | `23` | `Present_Value (85)`, `Event_State (36)` |
-| `Pulse Converter` | `24` | `Present_Value (85)`, `Event_State (36)`, `Adjust_Value (176)`, `Count (177)` |
-
-> Pour plusieurs de ces objets, `-RR` permet de refléter la fiabilité de mesure si la propriété `Reliability` est disponible.
-
----
-
-## Historiques BACnet
-
-### Historiques sollicités
-
-Les historiques sollicités lisent la propriété `Log_Buffer` des objets `Trend Log`.
-
-**Adresse de l'historique**
+Lien d'historique (valeur) :
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-ON <nombre>` | numéro d'instance de l'objet `Trend Log` |
+|---|---|
+| `-HV` | Valeur de l'enregistrement |
+| `-PT <texte>` | Type de la propriété enregistrée |
+| `-RR` | Fiabilité de mesure si disponible |
+| `-HVA` | La valeur enregistrée est une alarme |
 
-**Paramètres de l'historique**
+Lien d'historique (état d'alarme) : `-HA` (champ alarme du statut de l'enregistrement).
 
-| Argument | Commentaire |
-|----------|-------------|
-| `-ALARMS` | indique que l'historique contient des alarmes |
+**Historiques non sollicités** — réception d'alarmes/événements via `Intrinsic Reporting` et `Algorithmic Change Reporting` :
 
-**Liens d'historique**
+| Champ Adresse | Contenu |
+|---|---|
+| `UnsolicitedAlarm` | Réception des alarmes non sollicitées |
+| `UnsolicitedEvent` | Réception des événements non sollicités |
 
-Pour récupérer la valeur enregistrée, l'adresse donnée du lien doit contenir :
+Lien d'historique associé : `-OT <BACnetObjectType>` et `-ON <nombre>` (objet émetteur). Le format de la donnée référencée doit être `BOOL`.
 
-| Argument | Commentaire |
-|----------|-------------|
-| `-HV` | valeur de l'enregistrement |
-| `-PT <texte>` | type de la propriété enregistrée |
-| `-RR` | tient compte de la fiabilité si disponible |
-| `-HVA` | indique que la valeur enregistrée est une alarme |
+### Fichiers
 
-Pour récupérer le champ alarme du statut enregistré :
-
-| Argument | Commentaire |
-|----------|-------------|
-| `-HA` | état d'alarme de l'enregistrement |
-
-### Historiques non sollicités
-
-Les historiques non sollicités reçoivent les alarmes et événements BACnet via `Intrinsic Reporting` et `Algorithmic Change Reporting`.
-
-Le champ `Adresse` doit contenir l'une des valeurs suivantes :
-
-- `UnsolicitedAlarm`
-- `UnsolicitedEvent`
-
-Pour les liens d'historique associés, l'adresse donnée doit contenir :
-
-| Argument | Commentaire |
-|----------|-------------|
-| `-OT <BACnetObjectType>` | type de l'objet émetteur |
-| `-ON <nombre>` | numéro d'instance de l'objet émetteur |
-
-> Le format de la donnée référencée doit être `BOOL`.
-
----
-
-## Fichiers BACnet
-
-### Programmes horaires
-
-Les fichiers de programmes horaires donnent accès en lecture ou en écriture aux propriétés des objets `Schedule` et `Calendar`.
+**Programmes horaires** — accès en lecture/écriture aux objets `Schedule` et `Calendar` :
 
 | Champ | Valeur |
-|-------|--------|
+|---|---|
 | Adresse | `PLANNING` |
 | Rep. Stock. Source | chemin du fichier à lire ou écrire |
 
-### Topologie réseau
-
-Il est possible de récupérer la topologie BACnet dans un fichier dédié.
+**Topologie réseau** — export de la topologie BACnet découverte :
 
 | Champ | Valeur |
-|-------|--------|
+|---|---|
 | Adresse | `GET_TOPOLOGY` |
 | Rep. Stock. Source | chemin du fichier contenant la topologie lue |
 
----
-
-## BACnet/SC et architectures réseau
-
-### BACnet/SC
-
-BACnet/SC ajoute une couche sécurisée TLS au protocole BACnet. Chaque nœud doit maintenir une connexion sortante vers un hub et peut, si nécessaire, établir des connexions directes avec d'autres nœuds.
-
-Points de configuration importants :
-
-- certificat défini par `-CN`
-- acceptation éventuelle des certificats auto-signés avec `-AU`
-- magasin utilisateur courant avec `-CU`
-- connexion directe entrante avec `-DC`
-- URI de connexion avec `-DURI`
-- UUID de nœud avec `-UUID`
-- reconnexion avec `-RD`
-- activation au démarrage avec `-EQS`
-
 ### NAT, BBMD et redondance
 
-- `-NAT` permet de communiquer avec des équipements derrière un routeur NAT.
-- `-NATMAP` permet de gérer plusieurs NAT via un fichier `*_NatMap.dvo`.
-- `-BBMD` active le BBMD intégré avec un fichier `<MnemoniqueIE>.BBMD.ini` dans la base DevIO.
-- `-PFW` permet d'utiliser un serveur de redirection de port, notamment en architecture DevIO redondée.
+| Argument | Commentaire |
+|---|---|
+| `-NAT <ip[:port]>` | Communication avec des équipements derrière un routeur NAT (préfixer l'adresse d'équipement par l'IP publique du routeur, suivie de `/`) |
+| `-NATMAP` | Gestion multi-NAT via un fichier `<Mnémonique_IE>_NatMap.dvo` (association plage IP → adresse NAT) |
+| `-BBMD <ip[:port]>` | Active le BBMD intégré (nécessite un fichier `<Mnémonique_IE>.BBMD.ini` listant les BBMD distants) |
+| `-PFW <ip[:port]>` | Utilise un serveur de redirection de port (architecture Dev I/O redondée) |
+
+> `-NAT` et `-BBMD` sont mutuellement exclusifs.
+
+**Redondance du serveur Dev I/O :** dans une architecture redondée (serveur principal + serveur de secours), un serveur de redirection de port (`DevIOBACnetPortForward.exe`) sert d'intermédiaire entre les équipements et le serveur Dev I/O actif, via une adresse IP unique. Ce serveur doit être installé sur un poste dédié (aucune autre application BACnet ne doit occuper les ports redirigés `0xBAC0` / `0xBAC1`), et autorisé à travers les pare-feu. Les serveurs Dev I/O référencent ensuite ce serveur via l'argument `-PFW`.
 
 ---
 
-## Mise en service et supervision
+## BACnet/SC (en cours) 
 
-- Démarrer DevIO puis vérifier la découverte ou la connexion des équipements.
-- Activer `-LOG` et ajuster `-LOGLEVEL` pendant la mise au point.
-- Vérifier en priorité le port UDP BACnet, les paramètres d'adresse d'équipement et les arguments BACnet/SC si utilisés.
-- Pour la découverte réseau, s'assurer que la diffusion BACnet n'est pas filtrée.
-- Pour la redondance, vérifier que le serveur `DevIOBACnetPortForward.exe` est autorisé dans les pare-feu.
-
-### Bonnes pratiques
-
-- Choisir une convention claire pour `-AT` et la conserver sur tout le projet.
-- Utiliser des mnémoniques explicites pour interfaces, équipements, données et historiques.
-- Limiter le niveau de trace en exploitation.
-- Documenter les couples `-OT`, `-PI` et `-PT` utilisés pour chaque donnée.
-- Vérifier les certificats et l'horodatage des postes en BACnet/SC.
+BACnet/SC (BACnet Secure Connect) ajoute une couche sécurisée TLS au protocole, avec une architecture reposant sur un ou plusieurs Hubs de routage, une redondance primaire/secours, et la possibilité de connexions directes pair-à-pair. L'interface DevIOIEBACnet supporte ce mode, mais sa configuration détaillée (certificats, connexions directes entrantes, UUID de nœud, reconnexion sécurisée, etc.)
 
 ---
 
-## FAQ dépannage rapide
+## FAQ et dépannage
 
-- Aucun équipement découvert : vérifier la diffusion BACnet, le port UDP, le réseau local et l'absence de filtrage broadcast.
-- Équipement trouvé mais données non lues : contrôler `-AT`, l'adresse d'équipement, `-OT`, `-ON`, `-PI` et `-PT`.
-- Écriture refusée : vérifier la priorité `-WP`, le droit d'écriture de la propriété et le type exact de la propriété.
-- Historique vide : contrôler le numéro d'instance du `Trend Log`, la présence de données dans `Log_Buffer` et le type `-PT`.
-- BACnet/SC en échec : vérifier `-CN`, le magasin de certificats, l'URI, l'UUID, le hub et la validité des certificats.
-- Redondance non fonctionnelle : vérifier la configuration `-PFW` et l'accessibilité du serveur `DevIOBACnetPortForward`.
+### Problèmes courants
+
+**Q : Aucun équipement BACnet découvert**
+- Vérifier la configuration réseau (IP, masque, routage)
+- Contrôler que le port UDP 47808 n'est pas bloqué
+- Tester avec des outils BACnet tiers (VTS, YABE)
+
+**Q : Erreurs de lecture/écriture**
+- Vérifier les Device ID des équipements
+- Contrôler les références d'objets (type:instance)
+- Vérifier les priorités d'écriture BACnet
+
+**Q : Timeouts fréquents**
+- Augmenter le timeout de l'interface
+- Vérifier la charge réseau
+- Contrôler la configuration des équipements BACnet
 
 ### Diagnostic
 
-- Utiliser `-LOG` et `-LOGLEVEL 1..4` pour localiser le niveau de panne.
-- Contrôler les équipements avec un outil tiers
-- Vérifier les propriétés réellement exposées par l'équipement BACnet cible.
-- En environnement BACnet/SC, confirmer la bonne chaîne de certificats côté hub et côté nœud.
+- Consulter les logs DevIO pour les erreurs de communication
+- Analyser les trames BACnet avec Wireshark
+- Tester la connectivité avec des outils BACnet standard
 
 ---
 
-## Annexes utiles
+## Annexes et références utiles
 
 - [BACnet International](https://www.bacnet.org/)
 - [Standard ISO 16484-5](https://www.iso.org/standard/71935.html)
+- [Outils de test BACnet (VTS, YABE)](https://sourceforge.net/projects/yetanotherbacnetexplorer/)
+- Documentation technique DevIO BACnet (support Technilog)
+- Support technique Technilog pour configuration avancée

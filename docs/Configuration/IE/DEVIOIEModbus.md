@@ -1,313 +1,230 @@
-﻿# DEVIOIEModbus
+﻿# Interface d'échanges Modbus — DevI/O
 
 ## Introduction
 
-L'interface **DevIOIEModbus** permet l'intégration d'équipements utilisant le protocole Modbus dans l'environnement DevIO. Elle supporte Modbus TCP/IP pour la communication avec des automates, capteurs, variateurs et autres équipements industriels.
+Le protocole **Modbus** est une messagerie industrielle (créée en 1979 par Modicon) permettant des communications maître-esclave / client-serveur entre équipements. C'est le standard le plus répandu dans l'industrie.
+
+L'interface **DevIOIEModbus** implémente ce protocole dans l'environnement **DevI/O**, via TCP/IP. Elle permet :
+
+- la lecture/écriture unitaire de bits ou de mots,
+- la lecture/écriture de blocs de bits ou de mots,
+- l'éclatement des données vers des structures plus complexes,
+- la gestion de l'ordre des octets/mots (nombres réels, doubles mots).
+
+Elle s'appuie sur l'interface canal **DevIOICSocket** pour gérer les connexions/déconnexions.
 
 ---
 
-## Compatibilité
+## Configuration
 
-| Transport | Support |
-|-----------|:-------:|
-| Modbus TCP/IP | x |
+### 1. Déclaration de l'interface d'échanges (`IE_MODBUS`)
 
-> Cette page est orientée **Modbus TCP/IP** via `DevIOICSocket.exe`, qui correspond au cas d'usage le plus courant dans DevIO.
+**Étapes :**
 
-### Prérequis
+1. Ouvrir le projet avec **Dev I/O Studio**.
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
 
-- DevIO installé sur un environnement Windows compatible.
-- Équipement disposant d'une interface Ethernet et supportant Modbus TCP/IP.
-- Accès réseau entre le serveur DevIO et l'équipement cible.
-- Connaissance de la base d'adressage de l'équipement : `0` ou `1`.
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-### Cas d'usage typiques
+**Propriétés :**
 
-- Supervision d'automates industriels.
-- Collecte de données sur capteurs ou modules d'E/S distants.
-- Lecture et écriture de registres sur variateurs, compteurs ou actionneurs.
-- Intégration rapide d'équipements tiers exposant une cartographie Modbus.
-
----
-
-## Fonctions supportées
-
-| Type | Lecture | Écriture | Accès par bloc | Accès unitaire |
-|------|:-------:|:--------:|:--------------:|:--------------:|
-| Coils (`C`) | x | x | x | x |
-| Discrete Inputs (`D`) | x | | x | x |
-| Input Registers (`I`) | x | | x | x |
-| Holding Registers (`H`) | x | x | x | x |
-
----
-
-## Paramètres et configuration
-
-### Déclaration de l'interface d'échange
-
-> **Comment déclarer l'interface d'échange ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur **Interfaces d'échanges** puis sélectionner **Nouvelle interface d'échange**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
-
-**Propriétés**
-
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | `EI_Modbus` |
-| Description | `Interface Modbus` |
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `IE_MODBUS` |
+| Description | libre (optionnel) |
 | Exécutable | `DevIOIEModbus.exe` |
 | Services empilés | `3` |
 | Temps attente réponse | `5000` |
 | Réessais | `3` |
+| Serveur OPC | accès OPC aux données temps réel (optionnel) |
+| Archives | journalisation des données reçues (optionnel) |
+| Dernière valeur | conservation de la dernière valeur reçue (optionnel) |
 
-**Arguments**
-
-| Argument | Commentaire |
-|----------|-------------|
-| `-DLL TCPIP` | active le transport Modbus TCP/IP |
-| `-ONE` | utilise une base d'adressage à `1` |
-| `-USEADR` | force l'utilisation explicite des adresses |
-| `-CB` | active le mode callback |
-| `-HASFTP` | active les fonctions FTP si utilisées par l'équipement |
-| `-NDE` | évite la déconnexion sur erreur |
-| `-ALARMS` | active la récupération d'alarmes |
-| `-LOG` | active les traces |
-
-> Dans la plupart des configurations Modbus TCP, les arguments minimum sont `-DLL TCPIP` et, si nécessaire selon l'équipement, `-ONE`.
-
-**Arguments complémentaires**
+**Arguments :**
 
 | Argument | Commentaire |
-|----------|-------------|
-| `-1` | force un mode connexion unique |
-| `-FFR` | interdit la réutilisation de connexion FTP |
-| `-FUFA` | force le mode FTP fresh always |
-| `-FUFF` | force le mode FTP fresh on first |
-| `-FMC <n>` | limite le nombre maximum de connexions FTP |
-| `-NET` | précise le réseau FTP |
-| `-ADDR` | précise l'adresse FTP |
-| `-DEL` | supprime le fichier après transfert |
-| `-SEP <car>` | définit le séparateur CSV |
-| `-DEC <car>` | définit le séparateur décimal |
-| `-HEAD` | indique qu'un fichier CSV contient un en-tête |
-| `-RNT <nom>` | renomme le fichier transféré |
+|---|---|
+| `-DLL TCPIP` | **obligatoire**, active le protocole Modbus/TCP |
+| `-LOG` | activer les traces de fonctionnement |
+| `-IHDC` | créer des points dédiés aux historiques |
+| `-NOP` | désactiver le polling des données et des historiques |
+| `-TFLOW` | délai maximum entre deux caractères d'une trame Modbus |
+| `-ONE` | démarrer l'adressage à `1` pour tous les équipements |
 
----
+### 2. Déclaration du modèle d'équipement (`modele_modbus`)
 
-### Déclaration d'un modèle d'équipement
+**Étapes :**
 
-> **Comment déclarer un modèle d'équipement ?**
->
-> 1. Ouvrir votre projet avec **Dev I/O Studio**
-> 2. Réaliser l'**import base binaire** si nécessaire
-> 3. Basculer le projet en **lecture/écriture**
-> 4. Cliquer-droit sur l'interface d'échanges **DEVIOIEModbus** puis sélectionner **Nouvel équipement**
->
-> **Assurez-vous que le service Dev I/O soit arrêté.**
+1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur l'interface d'échanges **`IE_MODBUS`** créée précédemment → **Nouvel équipement**.
 
-**Propriétés**
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | `Test` |
-| Description | `Équipement Modbus` |
-| Adresse | `Test` |
-| Numéro téléphone | `localhost:502` |
+**Propriétés :**
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `modele_modbus` |
+| Description | libre (optionnel) |
+| Adresse | chaîne unique (peut reprendre le mnémonique) |
 | Temps attente réponse | `5000` |
 | Réessais | `3` |
+| Famille d'événement | `6` |
+| Serveur OPC | accès OPC aux données temps réel (optionnel) |
+| Archives | historique des valeurs reçues (optionnel) |
+| Dernière valeur | conservation de la dernière valeur reçue (optionnel) |
 
-**Arguments**
+**Paramètres :**
 
-| Argument | Commentaire |
-|----------|-------------|
-| `-AUTOCNX` | active la connexion automatique |
-| `-MOD <1..255>` | définit l'adresse Modbus de l'esclave |
-| `-LOG` | active les traces |
+| Paramètre | Commentaire |
+|---|---|
+| `-MOD n` | adresse Modbus de l'équipement |
+| `-AUTOCNX` | connexion automatique de l'équipement |
+| `-ONE` | démarrage de l'adressage à `1` |
+| `-PWD` | mot de passe pour sécuriser la connexion |
 
-**Appels sortants**
+> **Adresse Modbus (`-MOD n`)** : pour un équipement connecté directement en TCP/IP, l'adresse Modbus habituelle est **255** (c'est l'adresse IP qui différencie les équipements). Les valeurs 1 à 253 sont utilisées uniquement si l'équipement Modbus est sur un bus série derrière une passerelle TCP/IP.
 
-Associer un canal TCP/IP disponible puis renseigner l'appel équipement, par exemple :
+**Appels sortants :** associer un ou plusieurs canaux (créés à l'étape 2), en renseignant pour chacun l'**adresse IP** et le **port Modbus (502)** de l'équipement.
 
-```text
--TCP S localhost 502
+---
+
+## Détails techniques avancés
+
+### Option `-ONE`
+
+Ajoutée aux arguments de l'interface d'échanges ou de l'équipement, active la numérotation des objets à partir de **1** pour tous les équipements. Par défaut, DevI/O utilise directement les numéros configurés dans le protocole.
+
+### Notion de « Bloc »
+
+Un **bloc** correspond à un message échangé avec l'équipement : lire/écrire une variable du bloc lit/écrit **toutes** les variables du bloc en une seule fois. Pour accéder à une variable sans déclencher d'échange réseau, il faut lire/écrire sa valeur en mémoire.
+
+**Format d'adresse d'un bloc :**
+
+```
+<mnémonique objet><adresse modbus>/<quantité>
 ```
 
-Ce paramètre correspond à l'hôte et au port du serveur Modbus TCP à joindre.
+| Mnémonique | Type d'objet |
+|---|---|
+| `C` | Bits de sortie (*Coils*) |
+| `D` | Bits d'entrée (*Discrete inputs*) |
+| `I` | Mots d'entrée (*Input registers*) |
+| `H` | Mots de sortie (*Holding registers*) |
+
+Exemples :
+- `C1000/45` → bloc de 45 bits (Coils) à partir du bit 1000
+- `H0/16` → bloc de 16 mots à partir du mot 0
+
+Le nombre d'objets doit rester compatible avec la taille maximale d'un message Modbus.
+
+**Adressage d'une variable dans un bloc de mots :**
+
+```
+[W<adresse du mot>]
+[W<adresse du mot>/<numéro de bit>]
+[W<adresse du mot>/<numéro de bit>/<nombre de bits>]
+```
+
+Le champ **Format** de la variable détermine combien de mots/bits sont occupés (ex. un `FLOAT` ou un `ULONG` sur 2 mots avec l'adresse `[W2]` occupe les mots 2 et 3, indexation à partir de 0).
+
+**Adressage d'une variable dans un bloc de bits (formes simplifiées) :**
+
+```
+[<adresse de l'octet>]
+[<adresse de l'octet>/<numéro de bit>]
+[<adresse de l'octet>/<numéro de bit>/<nombre de bits>]
+```
+
+Les bits contigus sont assemblés en octets, permettant d'en extraire des variables de tout format.
+
+### Ordre des mots (endianness)
+
+Modbus est **Big-endian** au niveau des octets (poids fort en premier), mais ne précise **pas** l'ordre des mots entre eux pour les données sur plusieurs mots (flottants, doubles mots).
+
+- Par défaut, DevI/O utilise la convention **INTEL** (*little-endian* entre mots).
+- Ajouter `MOTO` dans le champ **Paramètres** pour utiliser la convention **MOTOROLA** (premier mot = poids fort).
+
+### Accès unitaire (Entrée/Sortie)
+
+Une donnée peut être lue/écrite unitairement (sans passer par un bloc). Seuls les types **BOOL** et **USHORT** sont éligibles à cet accès. Le mécanisme de conversion des blocs est alors inactif.
+
+**Format d'adresse unitaire :**
+
+```
+<mnémonique objet><adresse modbus>
+```
+
+Exemples :
+- `C1000` → bit (Coil) 1000
+- `H0` → mot (Registre) 0
 
 ---
-
-### Déclaration de l'interface canal (IC)
-
-**Propriétés**
-
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | `CI_Socket` |
-| Exécutable | `DevIOICSocket.exe` |
-| Liaison | `TCPIP` |
-| Arguments | (vide) ou `-LOG` |
-
----
-
-### Déclaration du canal
-
-**Propriétés**
-
-| Propriété | Valeur |
-|-----------|--------|
-| Mnémonique | `Socket1_channel` |
-| Adresse | `Socket1_channel` |
-| Arguments | `-LOG` |
-| Paramètres entrants | `_CParam_NULL` |
-| Famille d'événements | `4` |
-
-**Appels entrants**
-
-| Interface d'échanges | Paramètres |
-|----------------------|------------|
-| `EI_Modbus` | (vide) |
-
----
-
-## Blocs Modbus
-
-Un bloc représente une plage d'adresses Modbus lue ou écrite en une seule transaction.
-
-| Type de bloc | Préfixe | Exemple | Usage |
-|--------------|:-------:|---------|-------|
-| Coils | `C` | `C1/50` | bits lecture/écriture |
-| Discrete Inputs | `D` | `D1/50` | bits lecture seule |
-| Input Registers | `I` | `I1/50` | registres lecture seule |
-| Holding Registers | `H` | `H1/50` | registres lecture/écriture |
-
-### Propriétés principales d'un bloc
-
-| Propriété | Exemple |
-|-----------|---------|
-| Mnémonique | `REGISTRES` |
-| Adresse | `H1/50` |
-| Périodicité | `2000` |
-| Paramètres | `-SINGLEWRITE` |
-
-> Avec un bloc `H1/50`, DevIO adresse 50 registres à partir du registre `1`.
-
-### Exemples d'adressage de blocs
-
-- `C50/100` : 100 coils à partir de l'adresse 50.
-- `D10/10` : 10 entrées discrètes à partir de l'adresse 10.
-- `I100/70` : 70 registres d'entrée à partir de l'adresse 100.
-- `H0/16` : 16 holding registers à partir de l'adresse 0.
-
----
-
-## Déclaration des données dans un bloc
-
-Les données sont adressées relativement au début du bloc.
-
-### Adressage des registres
-
-| Adresse interne | Signification |
-|-----------------|---------------|
-| `[W0]` | premier mot du bloc |
-| `[W1]` | deuxième mot du bloc |
-| `[W1/3]` | bit `3` du mot `1` |
-| `[W4/0/8]` | champ de `8` bits à partir du bit `0` du mot `4` |
-
-### Adressage des booléens
-
-| Adresse interne | Signification |
-|-----------------|---------------|
-| `[0/0]` | premier bit du bloc |
-| `[0/3]` | quatrième bit du premier octet |
-| `[1/0]` | premier bit du deuxième octet |
-
-### Types de données supportés
-
-| Format | Taille | Usage courant |
-|--------|:------:|---------------|
-| `byte` | 1 octet | octet non signé |
-| `char` | 1 octet | octet signé |
-| `unsigned char` | 1 octet | octet non signé |
-| `short` | 2 octets | entier signé 16 bits |
-| `unsigned short` | 2 octets | entier non signé 16 bits |
-| `int` | 4 octets | entier signé 32 bits |
-| `unsigned int` | 4 octets | entier non signé 32 bits |
-| `float` | 4 octets | réel simple précision |
-| `double` | 8 octets | réel double précision |
-
-> Le choix du type doit rester cohérent avec la taille réelle des registres lus et l'ordre des mots attendu par l'équipement.
-
-### Exemples issus du module XML
-
-| Bloc | Adresse bloc | Variable | Adresse interne |
-|------|--------------|----------|-----------------|
-| `REGISTRES` | `H1/50` | `REGISTRE1` | `[W0]` |
-| `REGISTRES` | `H1/50` | `REGISTRE10` | `[W9]` |
-| `BOOLEEN` | `C1/50` | `BOOLEEN1` | `[0/0]` |
-| `BOOLEEN` | `C1/50` | `BOOLEEN10` | `[1/1]` |
-
----
-
-## Accès unitaires
-
-En complément des blocs, certaines données peuvent être déclarées en accès direct.
-
-| Type | Exemple |
-|------|---------|
-| Coil | `C1000` |
-| Discrete Input | `D200` |
-| Input Register | `I100` |
-| Holding Register | `H0` |
-
-> Les accès unitaires sont surtout utiles pour des variables isolées. Pour un grand nombre de données, privilégier les blocs pour limiter les transactions.
 
 ---
 
 ## Mise en service et supervision
 
-- Démarrer DevIO puis vérifier que l'interface, le canal et l'équipement passent en état connecté.
-- Activer `-LOG` sur l'interface ou le canal pour diagnostiquer les échanges.
-- Vérifier en priorité l'adresse IP, le port `502`, l'adresse esclave `-MOD` et la base d'adressage `0` ou `1`.
-
-### Démarrage manuel
-
-L'interface peut être lancée automatiquement par DevIO ou, pour diagnostic, manuellement avec une commande de type :
-
-```bash
-DevIOIEModbus.exe -SERVER MonServeurDevIO -NAME Modbus_Interface1 -DLL TCPIP -MOD 1 -ONE
-```
-
-### Bonnes pratiques
-
-- Utiliser des mnémoniques explicites pour les interfaces, équipements, blocs et variables.
-- Documenter la correspondance entre les adresses Modbus terrain et les variables DevIO.
-- Privilégier les blocs pour limiter le nombre de transactions réseau.
-- Vérifier avant mise en service la cohérence entre base d'adressage, type de bloc et format de donnée.
-- Utiliser `-LOG` lors de la mise au point puis réduire la verbosité en exploitation si nécessaire.
+- Vérifier que l'interface canal `DevIOICTCPIP` est configurée et connectée.
+- Contrôler les trames échangées avec l'équipement.
+- Activer les traces `-LOG` pour diagnostiquer les échanges Modbus.
 
 ---
 
-## FAQ dépannage rapide
+## FAQ / Dépannage rapide
 
-- Équipement non joignable : vérifier l'adresse IP, le port TCP et la connectivité réseau.
-- Lecture incohérente : contrôler la base d'adressage et le type de bloc utilisé (`C`, `D`, `I`, `H`).
-- Valeurs décalées : vérifier l'adresse du bloc et les adresses internes des variables (`[W0]`, `[W1]`, etc.).
-- Écriture refusée : vérifier que la zone ciblée est bien inscriptible et que le bloc n'est pas de type lecture seule.
+**L'équipement n'établit pas de connexion.**
+Vérifier que l'adresse IP et le port (502 par défaut) sont corrects, que l'équipement est accessible sur le réseau (ping) et que le service Dev I/O a bien été redémarré après la configuration.
+
+**Les valeurs remontées sont incohérentes (nombres flottants, doubles mots).**
+Vérifier l'ordre des mots : par défaut Dev I/O utilise la convention INTEL. Ajouter `MOTO` dans le champ Paramètres si l'équipement utilise l'ordre MOTOROLA.
+
+**Une variable BOOL extraite d'un mot renvoie une valeur inattendue.**
+Vérifier l'adresse interne utilisée (`[W<mot>/<bit>]`) : l'indexation des mots et des bits commence toujours à 0, indépendamment de l'adresse Modbus du bloc.
+
+**Le bloc ne remonte aucune donnée alors que la configuration semble correcte.**
+Vérifier que la quantité demandée (`/<quantité>`) reste compatible avec la taille maximale d'un message Modbus, et que le type d'objet (`C`, `D`, `I`, `H`) correspond bien à la fonction supportée par l'équipement.
+
+**Comment diagnostiquer un échange qui ne fonctionne pas ?**
+Ajouter l'argument `-LOG` sur l'interface d'échanges pour activer les traces de fonctionnement, puis consulter les journaux générés pour identifier les trames envoyées/reçues.
+
+**Modification de la configuration sans effet.**
+Vérifier que le service Dev I/O a bien été arrêté avant modification, puis redémarré après validation des changements.
+
+---
+
+## FAQ et dépannage
+
+### Problèmes courants
+
+**Q : L'équipement Modbus ne répond pas**
+- Vérifier l'adresse IP et le port (généralement 502)
+- Contrôler l'adresse Modbus de l'esclave (-MOD)
+- Tester la connectivité réseau (ping)
+
+**Q : Erreurs de lecture/écriture**
+- Vérifier les adresses des registres/bobines
+- Contrôler les droits d'accès sur l'équipement
+- Vérifier la base d'adressage (0 ou 1)
+
+**Q : Problèmes de types de données**
+- Vérifier l'ordre des octets (Big/Little endian)
+- Contrôler la taille des registres (16/32 bits)
+- Adapter le type de données DevIO
 
 ### Diagnostic
 
-- Utiliser `-LOG` pour obtenir les traces détaillées de communication.
-- Contrôler les timeouts et le nombre de réessais configurés.
-- Vérifier la cartographie Modbus fournie par le constructeur de l'équipement.
-- En cas de doute, valider les échanges avec un simulateur ou un client Modbus tiers.
+- Utiliser `-LOG` pour activer les traces détaillées
+- Consulter les logs Modbus pour les codes d'erreur
+- Utiliser un simulateur Modbus pour les tests
 
 ---
 
-## Annexes utiles
+## Annexes et références utiles
 
-- [Spécification Modbus TCP](https://www.modbus.org/file/secure/modbusprotocolspecification.pdf)
+- [Spécification Modbus TCP](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf)
+- Documentation technique des équipements Modbus 

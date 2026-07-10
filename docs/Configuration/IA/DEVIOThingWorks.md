@@ -1,236 +1,354 @@
-# Module d'interface Thingworx
 
-> **En quelques mots** : ce module connecte Dev I/O à la plateforme **Thingworx** (PTC), spécialisée dans les applications IoT industrielles. Les équipements terrain remontent leurs données en temps réel et Thingworx peut également envoyer des commandes vers Dev I/O. La communication est **bidirectionnelle**.
+# DevIOThingworxServer
+
+## Introduction
+
+**DevIOThingworxServer** est une **Interface Applicative (IA)** qui permet l'intégration de DevIO avec la plateforme **PTC ThingWorx**. Cette interface établit une connexion entre le serveur DevIO et ThingWorx, permettant la synchronisation des données, la création automatique de Things, et la gestion des propriétés en temps réel.
+
+L'interface utilise le **SDK ThingWorx C** pour communiquer avec la plateforme via des connexions sécurisées et gère automatiquement la création des objets ThingWorx basés sur la structure des équipements DevIO.
+
+## Architecture et fonctionnement
+
+### Composants principaux
+
+- **ThingworxServer** : Serveur principal avec gestion des connexions ThingWorx
+- **Thing** : Représentation des équipements DevIO dans ThingWorx
+- **Property** : Propriétés des Things synchronisées avec les données DevIO
+- **EventManager** : Gestionnaire d'événements asynchrones
+- **Lock** : Système de verrouillage pour la synchronisation des threads
+
+### Intégration OPC
+
+L'interface s'intègre au serveur DevIO via les **points d'entrée OPC** :
+- `OPCInitServer` : Initialisation de l'interface
+- `OPCStartServer` : Démarrage du serveur ThingWorx
+- `OPCCreateVar` : Création des variables/propriétés
+- `OPCWriteVar` : Écriture des valeurs vers ThingWorx
+- `OPCWriteBloc` : Écriture de blocs de données
+
+### Modèle de données
+
+- **Things** : Équipements DevIO mappés en Things ThingWorx
+- **Properties** : Données DevIO synchronisées comme propriétés
+- **DataShapes** : Structures de données complexes
+- **InfoTables** : Tables d'informations pour données tabulaires
+
+## Configuration XML
+
+### Fichier DevIOThingworxServer.xml
+
+La configuration s'effectue via un fichier XML `DevIOThingworxServer.xml` placé dans le répertoire DevIO.
 
----
+#### Structure de base
 
-### Sommaire
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DevIOThingworxServer server="DevIOServer"
+                      thingPrefix=""
+                      host="localhost" 
+                      port="80"
+                      apikey="your-api-key"
+                      gateway=""
+                      encrypted="false"
+                      disableCertValidation="false"
+                      enableTlsHostnameValidation="false"
+                      caCertificate=""
+                      pushPeriod="45"
+                      msgThreadCount="4"
+                      msgThreadIterations="5"
+                      msgThreadPeriod="15"
+                      taskerThreadIterations="5"
+                      taskerThreadPeriod="15">
+    <!-- Configuration des éléments -->
+</DevIOThingworxServer>
+```
 
-- [Avant de commencer](#avant-de-commencer)
-- [Paramètres et configuration](#parametres-et-configuration)
-- [Configuration dans Thingworx](#configuration-dans-thingworx)
-- [Vérifier que ça fonctionne](#verifier-que-ca-fonctionne)
-- [Dépannage](#depannage)
-- [Référence avancée](#reference-avancee)
+### Paramètres de connexion
 
----
+#### Paramètres obligatoires
 
-## Avant de commencer
+| Paramètre | Description | Exemple |
+|-----------|-------------|---------|
+| `server` | Nom du serveur DevIO | `"DevIOServer"` |
+| `host` | Adresse du serveur ThingWorx | `"thingworx.company.com"` |
+| `port` | Port de connexion ThingWorx | `80`, `443` |
+| `apikey` | Clé API ThingWorx | `"your-api-key-here"` |
 
-Avant de démarrer, assurez-vous d'avoir :
+#### Paramètres de sécurité
 
-- Dev I/O installé et fonctionnel avec un projet existant.  
-- Une licence Dev I/O activée.  
-- L'accès à une instance Thingworx (adresse du serveur, port, clé d'API).
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `encrypted` | Connexion HTTPS/TLS | `false` |
+| `disableCertValidation` | Désactiver validation certificat | `false` |
+| `enableTlsHostnameValidation` | Valider hostname TLS | `false` |
+| `caCertificate` | Certificat CA pour validation | Non défini |
 
----
+#### Paramètres de performance
 
-## Paramètres et configuration
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `pushPeriod` | Période de publication (secondes) | `45` |
+| `msgThreadCount` | Nombre de threads de messages | `4` |
+| `msgThreadIterations` | Itérations par thread | `5` |
+| `msgThreadPeriod` | Période des threads (secondes) | `15` |
+| `taskerThreadIterations` | Itérations du tasker | `5` |
+| `taskerThreadPeriod` | Période du tasker (secondes) | `15` |
 
-### Activation de l'interface applicative
+#### Paramètres avancés
+
+| Paramètre | Description | Valeur par défaut |
+|-----------|-------------|-------------------|
+| `thingPrefix` | Préfixe pour noms des Things | Non défini |
+| `gateway` | Gateway ThingWorx | Non défini |
+| `socketSendTimeout` | Timeout d'envoi socket (ms) | Auto |
+| `offlineStoreEnabled` | Stockage hors ligne activé | Auto |
+| `offlineQueueSize` | Taille queue hors ligne | Auto |
+| `connectTimeout` | Timeout de connexion (ms) | Auto |
+| `connectRetries` | Nombre de tentatives | Auto |
+| `maxMsgSize` | Taille max des messages | Auto |
+
+### Éléments de configuration
+
+#### Balise `<Ignore>`
+
+Permet d'ignorer certaines données lors de la synchronisation.
+
+```xml
+<Ignore name="MODEL" path=".*"/>
+<Ignore name="_CNX" path=".*"/>
+<Ignore name="_DATA_UPDATED" path=".*"/>
+```
+
+| Attribut | Description |
+|----------|-------------|
+| `name` | Pattern du nom de variable à ignorer |
+| `path` | Pattern du chemin à ignorer (regex) |
+
+#### Balise `<DataShape>`
+
+Définit des structures de données complexes pour ThingWorx.
+
+```xml
+<DataShape name="SensorData">
+    <Element pattern="Temperature" format="NUMBER"/>
+    <Element pattern="Humidity" format="NUMBER"/>
+    <Element pattern="Timestamp" format="DATETIME"/>
+</DataShape>
+```
+
+#### Balise `<InfoTable>`
+
+Configure des tables d'informations pour données tabulaires.
+
+```xml
+<InfoTable name="AlarmTable" pattern="Alarm_.*"/>
+```
+
+#### Balise `<Json>`
+
+Traitement de données JSON avec JSONPath.
+
+```xml
+<Json path="$.sensors[*]">
+    <Data name="temperature" transform="$1"/>
+    <Data name="humidity" transform="$2"/>
+</Json>
+```
+
+## Activation dans DevIO Studio
+
+### 1. Configuration du serveur
+
+1. Ouvrir le projet avec **DevIO Studio**
+2. Cliquer-droit sur **Serveur** → **Propriétés...**
+3. Dans **Arguments additionnels**, ajouter : `-THINGWORX`
+
+### 2. Placement du fichier XML
+
+Le fichier `DevIOThingworxServer.xml` doit être placé dans :
+- **Répertoire** : `DevIO/Bin/`
+- **Nom exact** : `DevIOThingworxServer.xml`
+
+## Exemples de configuration
+
+### Configuration basique
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DevIOThingworxServer server="DevIOServer"
+                      host="demo.thingworx.com" 
+                      port="443"
+                      apikey="e1d6e1b0-e4c4-4f8b-9f2a-1234567890ab"
+                      encrypted="true"
+                      pushPeriod="30">
+    <Ignore name="MODEL" path=".*"/>
+    <Ignore name="_CNX" path=".*"/>
+</DevIOThingworxServer>
+```
+
+### Configuration avec sécurité avancée
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DevIOThingworxServer server="DevIOServer"
+                      host="secure.thingworx.company.com" 
+                      port="8443"
+                      apikey="your-secure-api-key"
+                      encrypted="true"
+                      enableTlsHostnameValidation="true"
+                      caCertificate="ca-cert.pem"
+                      disableCertValidation="false">
+    <Ignore name="MODEL" path=".*"/>
+    <DataShape name="IoTData">
+        <Element pattern="Value" format="NUMBER"/>
+        <Element pattern="Quality" format="STRING"/>
+        <Element pattern="Timestamp" format="DATETIME"/>
+    </DataShape>
+</DevIOThingworxServer>
+```
+
+### Configuration haute performance
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DevIOThingworxServer server="DevIOServer"
+                      host="thingworx.company.com" 
+                      port="80"
+                      apikey="performance-api-key"
+                      pushPeriod="10"
+                      msgThreadCount="8"
+                      msgThreadIterations="10"
+                      msgThreadPeriod="5"
+                      offlineStoreEnabled="true"
+                      offlineQueueSize="10000">
+    <Ignore name="MODEL" path=".*"/>
+    <InfoTable name="HistoricalData" pattern="History_.*"/>
+</DevIOThingworxServer>
+```
+
+## Utilisation et supervision
+
+### Création automatique des Things
+
+L'interface crée automatiquement des **Things ThingWorx** basés sur :
+- **Équipements DevIO** → Things ThingWorx
+- **Données DevIO** → Properties des Things
+- **Structure hiérarchique** préservée
+
+### Synchronisation des données
+
+- **Temps réel** : Mise à jour automatique des propriétés
+- **Période configurable** : Via `pushPeriod`
+- **Gestion des threads** : Parallélisation des opérations
+- **Stockage hors ligne** : Queue locale si connexion perdue
 
+### Monitoring
 
-Ouvrez votre projet avec **Dev I/O Studio** en mode Administrateur.
+#### Logs ThingWorx
 
-Réalisez l'**import base binaire** si nécessaire.
+Les logs sont générés dans :
+- **Répertoire** : Logs DevIO
+- **Format** : `DevIOThingworxServer_<timestamp>_<count>.log`
+- **Niveaux** : ERROR, WARN, INFO, DEBUG, TRACE
 
-Basculez le projet en **Lecture/Écriture**.
+#### Diagnostic
 
-Clic droit sur **Serveur** → **Propriétés…** → section **Thingworx**.
+L'interface fournit des services de diagnostic :
+- `browseGroups` : Liste des groupes d'équipements
+- `getIndustrialThings` : Liste des Things industriels
+- `browseItems` : Navigation dans les éléments
+- `getDiagnosticDigest` : Résumé de diagnostic
 
-!!! warning 
-    "Assurez-vous que le service Dev I/O est arrêté avant de modifier la configuration."
+## Sécurité et authentification
 
-Renseignez les quatre paramètres de connexion, puis cliquez sur **Appliquer** :
+### Authentification API Key
 
-| Paramètre | Description |
-|---|---|
-| **Serveur Thingworx** | Adresse du serveur Thingworx |
-| **Port Thingworx** | Port de connexion (ex : `80`, `443`) |
-| **Api Key** | Clé d'API générée dans Thingworx pour le compte de connexion |
-| **Cryptage des échanges** | Active le chiffrement des communications (HTTPS/WSS) |
+```xml
+<DevIOThingworxServer apikey="your-api-key-here" ... />
+```
 
-Le module utilise les **SDK Edge Thingworx** et communique via **WebSockets**. Il intervient en remplacement des modules OPC DA ou UA.
+### Connexions sécurisées
 
----
+#### HTTPS/TLS
+```xml
+<DevIOThingworxServer encrypted="true" port="443" ... />
+```
 
-### Définir quelles données envoyer
+#### Validation des certificats
+```xml
+<DevIOThingworxServer enableTlsHostnameValidation="true"
+                      caCertificate="ca-cert.pem"
+                      disableCertValidation="false" ... />
+```
 
-Par défaut, **aucune donnée n'est envoyée** tant qu'elle n'est pas explicitement activée.
+### Bonnes pratiques
 
-Pour chaque donnée que vous souhaitez exposer dans Thingworx :
+1. **API Keys** : Utiliser des clés dédiées avec permissions minimales
+2. **HTTPS** : Toujours utiliser connexions chiffrées en production
+3. **Certificats** : Valider les certificats en production
+4. **Firewall** : Configurer les règles réseau appropriées
 
-1. Dans Dev I/O Studio, double-cliquez sur la donnée.
-2. Cochez **Serveur OPC** ✔️ dans ses propriétés.
-3. Cliquez sur **Appliquer**.
+## Optimisation des performances
 
-!!! note "Qu'est-ce qu'une donnée dans Dev I/O ?"
-    Une donnée représente une mesure ou un état issu d'un équipement terrain (ex : température, pression, état d'une vanne…).  
+### Threads et parallélisme
 
-**Correspondance des types de données :**
+```xml
+<!-- Configuration optimisée pour haute charge -->
+<DevIOThingworxServer msgThreadCount="8"
+                      msgThreadIterations="10"
+                      msgThreadPeriod="5" ... />
+```
 
-| Type Dev I/O | Type Thingworx |
-|---|---|
-| Bool | BOOLEAN |
-| Byte, Char, Ushort, Short, Int, Uint, Ulong, Long | INTEGER |
-| Float, Double | NUMBER |
-| Array of Char | STRING |
-| String | STRING |
+### Gestion hors ligne
 
----
+```xml
+<!-- Stockage local en cas de déconnexion -->
+<DevIOThingworxServer offlineStoreEnabled="true"
+                      offlineQueueSize="50000"
+                      connectRetries="10" ... />
+```
 
-### DevIOThingworxServer.xml (optionnel)
+### Filtrage des données
 
-Par défaut, le module fonctionne sans fichier de configuration supplémentaire : chaque équipement Dev I/O correspond à un **Thing** Thingworx, chaque donnée à une **propriété**.
+```xml
+<!-- Ignorer les données non critiques -->
+<Ignore name="DEBUG_.*" path=".*"/>
+<Ignore name="TEMP_.*" path=".*"/>
+```
 
-Un fichier XML optionnel permet d'aller plus loin en **regroupant des données** sous forme de structures JSON ou d'InfoTables. → Voir [Référence avancée](#reference-avancee).
+## FAQ et dépannage
 
----
+### Q : Erreur de connexion à ThingWorx ?
+**R :** Vérifier l'API key, l'adresse host/port, et la connectivité réseau.
 
-## Configuration dans Thingworx
+### Q : Things non créés automatiquement ?
+**R :** Vérifier les permissions de l'API key et les règles `<Ignore>`.
 
-### Créer un Thing pour chaque équipement
+### Q : Performance dégradée ?
+**R :** Ajuster `pushPeriod`, `msgThreadCount` et utiliser le stockage hors ligne.
 
-Dans Thingworx, chaque équipement Dev I/O doit être représenté par un **Thing** :
+### Q : Certificats SSL non validés ?
+**R :** Configurer `caCertificate` et `enableTlsHostnameValidation="true"`.
 
-- **Nom du Thing** : doit correspondre exactement au **mnémonique Dev I/O** de l'équipement.
-- **Template** : `RemoteThing`
+### Q : Données manquantes dans ThingWorx ?
+**R :** Vérifier les patterns `<Ignore>` et les logs de synchronisation.
 
-### Définir les propriétés
+## Annexes et références utiles
 
-Chaque donnée Dev I/O correspond à une **propriété** du Thing :
-
-- **Type** : `Remote`
-- **Nom** : mnémonique Dev I/O de la donnée
-- **Base Type** : selon la table de correspondance ci-dessus
-- **Read-only** : doit correspondre au type entrée/sortie configuré dans Dev I/O
+### API ThingWorx
 
-!!! note "Conseil d'organisation"
-    Utilisez des **ThingShapes** pour regrouper les propriétés par nature :
-    - `DevIOEquipment` : données de contrôle communes à tous les équipements
-    - Une ThingShape spécifique par type d'équipement
+- **REST API** : Pour configuration manuelle des Things
+- **SDK C** : Documentation technique du SDK utilisé
+- **WebSocket** : Protocole de communication temps réel
 
-### Ajouter des services (optionnel)
+### Outils de diagnostic
 
-Des **Services** JavaScript peuvent être ajoutés pour faire le lien entre un Mashup Thingworx et les commandes disponibles sur l'équipement (ex : `QueryStatus`, `SetTorqueReleasePoint`, `StartStreaming`…).
+- **ThingWorx Composer** : Interface web pour visualiser les Things
+- **Logs DevIO** : Traces détaillées des opérations
+- **Monitoring ThingWorx** : Métriques de performance
 
-Des exports XML de ces objets sont fournis en exemple.
+### Documentation technique
 
----
-
-## Vérifier que ça fonctionne
-
-1. **Redémarrez** le service Dev I/O.  
-2. Lancez Dev I/O **en mode console** pour voir les traces en direct 🧪.  
-3. Dans Thingworx, ouvrez le Thing correspondant à un équipement et vérifiez que les propriétés se mettent à jour.
-
----
-
-## Dépannage
-
-- **Le Thing ne reçoit pas de données**  
-  → Vérifier que le nom du Thing correspond exactement au mnémonique Dev I/O.  
-  → Vérifier que **Serveur OPC** est coché sur les données concernées.  
-  → Vérifier l'adresse du serveur, le port et la clé d'API.
-
-- **Erreur de connexion**  
-  → Vérifier la connectivité réseau vers le serveur Thingworx.  
-  → Si cryptage activé, vérifier que le serveur supporte HTTPS/WSS sur le port configuré.
-
-- **Propriété non mise à jour**  
-  → Vérifier que le `Base Type` de la propriété correspond à la table de correspondance.  
-  → Vérifier que l'attribut `Read-only` est cohérent avec le type entrée/sortie Dev I/O.
-
----
-
-## Référence avancée
-
-??? abstract "Paramètres de `DevIOThingworxServer.xml`"
-
-    Ces paramètres sont regroupés dans la balise `<DevIOThingworxServer>` du fichier `DevIOThingworxServer.xml`, à placer dans le répertoire des exécutables Dev I/O.
-
-    ```xml
-    <DevIOThingworxServer server="DevIOServer"
-      period="45"
-      msgThreadCount="4"
-      msgThreadIterations="5"
-      msgThreadPeriod="15"
-      taskerThreadIterations="5"
-      taskerThreadPeriod="15"
-      flushLog="false"
-      caCertificate="">
-    ```
-
-    | Paramètre | Description |
-    |---|---|
-    | `server` | Nom du Thing représentant l'objet "Server" de Dev I/O. Permet de faire cohabiter plusieurs Dev I/O sur une seule instance Thingworx. |
-    | `period` | Période d'envoi des valeurs vers Thingworx (ms). Dev I/O accumule les données sur ce laps de temps et les envoie en bloc pour optimiser le flux. |
-    | `msgThreadCount` | Nombre de threads alloués au traitement des messages descendants |
-    | `msgThreadIterations` | Nombre de scrutations des messages avant de rendre la main |
-    | `msgThreadPeriod` | Période des threads de messages |
-    | `taskerThreadIterations` | Nombre de fonctions "tasker" démarrées |
-    | `taskerThreadPeriod` | Délai d'attente entre les appels aux fonctions "tasker" |
-    | `flushLog` | Synchronise le fichier de log avec les opérations en temps réel (ralentit les performances) |
-    | `caCertificate` | Chemin complet vers un fichier certificat (format `.pem` ou `.der`) pour sécuriser les communications |
-
-??? abstract "Regroupement en structures JSON"
-
-    Les données d'un bloc Dev I/O peuvent être fusionnées en un unique objet JSON. C'est le **bloc** qui apparaît comme propriété dans Thingworx, avec le type `JSON`.
-
-    **Exemple — avec énumération explicite des champs :**
-    ```xml
-    <Json path=".*:Infos_MID7410">
-      <Data name="TimeCoefficient"/>
-      <Data name="AngleCurve"/>
-      <Data name="TorqueCurve"/>
-    </Json>
-    ```
-
-    **Exemple — avec expression régulière et renommage automatique :**
-    ```xml
-    <Json path=".*:LAST_TORQUING">
-      <Data name="LT_(.*)" transform="$1"/>
-    </Json>
-    ```
-
-    - `path` : nom du bloc (mnémonique d'équipement inclus). Supporte les expressions régulières.
-    - `name` : filtre sur le nom de la donnée.
-    - `transform` : renomme le champ dans l'objet JSON (`$1` extrait le premier groupe capturant).
-
-    !!! warning
-        Veillez à ne pas rendre le filtre `name` trop large, au risque de capturer des données hors du bloc ciblé.
-
-??? abstract "Regroupement en InfoTables"
-
-    Les données d'un bloc peuvent être regroupées dans une propriété de type **InfoTable**, conforme à une **DataShape** Thingworx.
-
-    Ce mode est adapté aux blocs dont toutes les données partagent le même horodatage (ex : un résultat de serrage complet).
-
-    **Exemple de configuration complète :**
-    ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <DevIOThingworxServer>
-
-      <DataShape name="TorquingData">
-        <Element pattern=".*_(TorquingId)"         format="$1"/>
-        <Element pattern=".*_(Year)"               format="$1"/>
-        <Element pattern=".*_(Month)"              format="$1"/>
-        <Element pattern=".*_(TorqueMax)"          format="$1"/>
-        <Element pattern=".*_(TorqueSetPoint)"     format="$1"/>
-        <Element pattern=".*_(AngleMax)"           format="$1"/>
-        <Element pattern=".*_(PreloadingValue)"    format="$1"/>
-      </DataShape>
-
-      <InfoTable name="LastTorquing"   pattern="LT_.*"/>
-      <InfoTable name="UnackTorquing"  pattern="UT_.*"/>
-      <InfoTable name="OldestTorquing" pattern="OT_.*"/>
-
-    </DevIOThingworxServer>
-    ```
-
-    - `<DataShape>` : définit la correspondance entre les mnémoniques Dev I/O et les noms de champs Thingworx via des expressions régulières.
-    - `<InfoTable>` : associe un groupe de données (par préfixe) à une propriété InfoTable dans Thingworx.
-    - Plusieurs `<DataShape>` peuvent être déclarées dans le même fichier.
-
-    !!! note
-        Le fichier doit être présent dans le répertoire des exécutables Dev I/O pour être activé.
+- [PTC ThingWorx Documentation](https://www.ptc.com/en/products/thingworx)
+- [Sécurité IoT avec DevIO](../../about.md)
+- [Intégration plateforme IoT](../../about.md)
