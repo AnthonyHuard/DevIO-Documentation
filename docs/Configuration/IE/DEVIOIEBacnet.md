@@ -281,18 +281,27 @@ BACnet/SC (BACnet Secure Connect) ajoute une couche sécurisée TLS au protocole
 ### Problèmes courants
 
 **Q : Aucun équipement BACnet découvert**
+
 - Vérifier la configuration réseau (IP, masque, routage)
+
 - Contrôler que le port UDP 47808 n'est pas bloqué
+
 - Tester avec des outils BACnet tiers (VTS, YABE)
 
 **Q : Erreurs de lecture/écriture**
+
 - Vérifier les Device ID des équipements
+
 - Contrôler les références d'objets (type:instance)
+
 - Vérifier les priorités d'écriture BACnet
 
 **Q : Timeouts fréquents**
+
 - Augmenter le timeout de l'interface
+
 - Vérifier la charge réseau
+
 - Contrôler la configuration des équipements BACnet
 
 ### Diagnostic

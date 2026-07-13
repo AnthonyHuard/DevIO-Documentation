@@ -15,16 +15,6 @@ Le protocole repose sur des échanges de messages ASCII entre un maître (le PC 
 | Commande | nom de la requête + `!` | `ETAT!` |
 | Statut | — | renseignement sur le dialogue |
 
-**Compatibilité par gamme d'équipement :**
-
-| Équipement | TRSII | TCP/IP | RS485 | Modem |
-|---|:---:|:---:|:---:|:---:|
-| DOMINNO (ACS) | x | x | x | x |
-| CLIP | x | x | x | x |
-| EASY | x | x | x | x |
-| REDY (mode EASY) | x | x | x | x |
-| FORCE | x | x | x | x |
-
 **Fonctions supportées :** temps réel, historique, paramétrage, synchronisation horaire et découverte (autodécouverte).
 
 > L'interface ne supporte pas l'émission de multiples requêtes vers un même équipement : les réponses sont traitées en mode **synchrone**, dans l'ordre des questions posées.
