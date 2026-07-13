@@ -13,14 +13,14 @@ Cette page présente les protocoles et interfaces d'échanges DevIO disponibles 
 | JSON MQTT v2 | [DEVIOIEJSONMQTTv2](DEVIOIEJSONMQTTv2.md) | Brokers (Mosquitto, EMQX, HiveMQ), passerelles IIoT (Ignition/MQTT, Kepware), équipements publish/subscribe |
 | HTTP / REST | [DEVIOIEHttpRest](DEVIOIEHttpRest.md) | API d’équipements (GTB/IoT), API d’énergie/compteurs, services web industriels |
 | OPC UA client | [DevIOIEOPCUAClient](DevIOIEOPCUAClient.md) | Serveurs OPC UA (Siemens, Kepware, Unified Automation), automates, SCADA/MES |
-| OPC client | [DevIOIEOPCClient](DevIOIEOPCClient.md) | Serveurs OPC DA (Kepware, Matrikon), systèmes SCADA legacy |
-| Open Protocol | [DevIOIEOpenProtocol](DevIOIEOpenProtocol.md) | Terminaux de pesage, machines outils compatibles |
+| OPC client | [DevIOIEOPCClient](DevIOIEOPCClient.md) | Systèmes SCADA |
+| Open Protocol | [DevIOIEOpenProtocol](DevIOIEOpenProtocol.md) | Terminaux de pesage, machines outils compatibles (Dessouteur, ...) |
 | LoRaWAN | [DevIOIELoRaWan](DevIOIELoRaWan.md) | Capteurs (Adeunis, Netvox, Milesight), passerelles (Kerlink), réseaux opérés/privés |
 | Sigfox | [DEVIOIESigfox](DEVIOIESigfox.md) | Capteurs/trackers Sigfox (Adeunis, Sens’it), objets connectés bas débit |
 | Perax | [DevIOIEPerax](DevIOIEPerax.md) | Équipements Perax |
 | SeVBus | [DevIOIESevbus](DevIOIESevbus.md) | Bus série SeVBus |
 | OZWx72 | [DevIOIEOZWx72](DevIOIEOZWx72.md) | Concentrateurs OZWx72 |
-| DynaSAM | [DevIOIEDynaSAM](DevIOIEDynaSAM.md) | Systèmes de surveillance DynaSAM |
+| DynaSAM | [DevIOIEDynaSAM](DevIOIEDynaSAM.md) | Clés DynaSAM |
 | EventHub | [DevIOIEEventHub](DevIOIEEventHub.md) | Azure Event Hubs, ingestion IoT/IIoT, pipelines temps réel |
 | ThingWorx | [DEVIOIEDLLThingworx](DevIOIEDLLThingworx.md) | Plateforme PTC ThingWorx, applications IIoT, dashboards/analytics |
 | TorqBee | [DevIOIETorqBee](DevIOIETorqBee.md) | Contrôleurs TorqBee |
