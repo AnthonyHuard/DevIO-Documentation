@@ -441,5 +441,5 @@ Arguments: -PERIOD 60 -FOLDER "C:\DevIO\Realtime" -HEAD -STATE
 
 - [Configuration des archives DevIO](../../index.md)
 - [Format de données DevIO](../../about.md)
-- [Gestion des fichiers temporaires](../../Commencer/Commencer.md)
+Gestion des fichiers temporaires
 <!--- [Optimisation des performances](../../Exploitation/index.md) -->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DevioDbUpdate DevIO="17.5" DLL="1.0">
+  <IE Mnemonic="IE_WIT" Program="DevIOIETRSII.exe" Arguments="-LOG -IHDC" Services="3" Timeout="5000" Retries="3" />
+  <IC Mnemonic="IC_Socket" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1">
+    <Channel Mnemonic="Canal_TCP" Address="Canal_TCP" ChannelParameters="Param_TCPIP">
+      <In Interface="IE_WIT" Parameters="-TCP 50001" />
+    </Channel>
+  </IC>
+  <Device Mnemonic="Modele_easy" Address="REDY_TECH" NumeroTelephone="??:50001">
+    <DeviceParameters Parameters="-TEQUI EASY -CHECKSUM" Timeout="5000" Retries="3" />
+    <Parameters>
+      <Connection Channel="Canal_TCP" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 50001" />
+    </Parameters>
+  </Device>
+</DevioDbUpdate>

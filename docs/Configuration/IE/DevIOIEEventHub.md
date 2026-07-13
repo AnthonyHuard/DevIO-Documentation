@@ -210,7 +210,6 @@ DevIOIEEventHub.exe -SERVER MonServeur -NAME EventHub_Interface -CF config.json 
 - [Webhook Best Practices](https://webhooks.fyi/)
 - [IoT Event-Driven Architecture](https://aws.amazon.com/event-driven-architecture/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/IC.md)
 - Standards IoT pour événements asynchrones
 - Protocoles de notification push
 - Support technique Technilog pour configuration avancée 
