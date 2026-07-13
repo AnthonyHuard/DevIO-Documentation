@@ -1,10 +1,8 @@
-
-
-# DEVIOOPCUAServer
+﻿# DEVIOOPCUAServer
 
 ## Introduction
 
-DevIO OPC UA Server permet d’exposer les données de la plateforme DevIO via le protocole standard OPC UA, facilitant l’interopérabilité avec des systèmes tiers (SCADA, MES, IoT, etc.). Il s’intègre dans l’écosystème industriel pour la supervision, l’acquisition de données et le pilotage d’équipements, tout en garantissant sécurité et flexibilité grâce à la gestion avancée des certificats et des accès.
+DevIO OPC UA Server expose les données de la plateforme DevIO via le protocole standard OPC UA, facilitant l’interopérabilité avec des systèmes tiers (SCADA, MES, IoT, etc.). Il s’intègre dans l’écosystème industriel pour la supervision, l’acquisition de données et le pilotage d’équipements, tout en offrant sécurité et flexibilité grâce à la gestion avancée des certificats et des accès.
 
 ---
 
@@ -14,15 +12,13 @@ DevIO OPC UA Server permet d’exposer les données de la plateforme DevIO via l
 
 ??? question "Comment déclarer l'interface applicative ?"
     1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
+    2.  Effectuez l'**import base binaire** si nécessaire
     3.  Basculer le projet en **lecture/écriture**
     4.  Cliquez-droit sur **Serveur**, puis **Propriétés...**
 
     !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
 
- ![DEVIOOPCUAServer_activate](DEVIOOPCUAServer_activate.png)
-
-Dans l'onglet OPC, cochez **Serveur UA** ou renseignez `-UASM` dans les arguments additionnels
+    **Dans l'onglet OPC,** cochez **Serveur UA** afin d'activer le serveur OPC UA. Pour une configuration avancée, renseignez l'argument `-UASM` dans les arguments additionnels.
 
 ??? abstract "Paramètres avancés"
 
@@ -48,13 +44,12 @@ Dans l'onglet OPC, cochez **Serveur UA** ou renseignez `-UASM` dans les argument
 
 ##### Auto-signé
 
-Par défaut, les certificats DevIOOPCUAServer sont gérés et auto-signé dans **%CommonApplicationData%\OPC Foundation\CertificateStores**.  
+Par défaut, les certificats DevIOOPCUAServer sont gérés et auto-signés dans **%CommonApplicationData%\OPC Foundation\CertificateStores**.  
 ``%CommonApplicationData%`` est une variable d'environnement Windows (typiquement, elle vaut ``C:\ProgramData``).
 
-Ce mode requiert que les certificats clients OPC UA et DevIO OPCUA Server se fasse confiance mutuellement (Trust).
-Les certificats auto-signés sont pratiques pour les environnements internes ou de test où la gestion manuelle de la confiance est acceptable
+Ce mode requiert que les certificats clients OPC UA et DevIO OPCUA Server se fassent confiance mutuellement (Trust). Les certificats auto-signés sont pratiques pour les environnements internes ou de test où la gestion manuelle de la confiance est acceptable.
 
-L'arborescence des certificats se compose de la manière suivante
+L'arborescence des certificats est organisée comme suit :
 
 ```
 C:\PROGRAMDATA\OPC FOUNDATION\CERTIFICATESTORES
@@ -118,11 +113,11 @@ Dans ce cas, le certificat délivré par votre PKI doit respecter les pré-requi
 
 ##### Requête de signature
 
-Bien que le fichier CSR puisse être généré par diverses manière, voici un exemple avec la commande Windows **certreq**. Cette procédure stocke la clé privée dans le store Windows et génère un fichier CSR à l'emplacement de votre choix.
+Bien que le fichier CSR puisse être généré de diverses manières, voici un exemple avec la commande Windows **certreq**. Cette procédure stocke la clé privée dans le store Windows et génère un fichier CSR à l'emplacement de votre choix.
 
 === "Etape 1 : Création d'un fichier .inf"
 
-    Editez un fichier .inf (exemple DevIOOPCUAServer.inf) et coller le contenu ci-dessous en adaptant ``<hostname>``
+    Éditez un fichier .inf (exemple DevIOOPCUAServer.inf) et collez le contenu ci-dessous en adaptant ``<hostname>``
 
     ``` ini
     [Version]
@@ -191,7 +186,7 @@ Voici un exemple de configuration.
 </SecurityConfiguration>
 ```
 
-Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le cas où les certificats doivent être exclusivement accessible pour le compte de service Dev I/O (non compatible avec le compte SYSTEM).
+Il est également possible de remplacer `LocalMachine` par `CurrentUser` si les certificats doivent être exclusivement accessibles au compte de service Dev I/O (ce mode n'est pas compatible avec le compte SYSTEM).
 
 
 #### Authentification
@@ -212,8 +207,8 @@ Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le
 
 === "SecretFile"
 
-    L’attribut `IdProperty` est une expression régulière qui indique comment extraire un utilisateur à partir d’une chaine de paramètres équipement et ou data.  
-    L’expression valide et extrait le code : Dans l'exemple ci-dessous, la portion ([^ ]*) trouve une suite de caractères différents d’un espace qui suit l’indicateur -CID :
+    L’attribut `IdProperty` est une expression régulière qui indique comment extraire un utilisateur à partir d’une chaîne de paramètres équipement et/ou data.  
+    L’expression valide et extrait le code. Dans l'exemple ci-dessous, la portion ([^ ]*) trouve une suite de caractères différents d’un espace qui suit l’indicateur -CID :
 
       ``` xml
       <?xml version="1.0" encoding="utf-8"?>
@@ -270,22 +265,6 @@ Il est également possible de remplacer `LocalMachine` par `CurrentUser` dans le
 3. Importez le certificat du serveur si nécessaire.
 4. Connectez-vous avec les identifiants configurés (si l’authentification est activée).
 
-### Avec Python (opcua-client)
-```python
-from opcua import Client
-
-url = "opc.tcp://localhost:2525"
-client = Client(url)
-# Si authentification activée :
-# client.set_user("Client1")
-# client.set_password("votre_mot_de_passe")
-client.connect()
-try:
-    root = client.get_root_node()
-    print("Objets racine:", root)
-finally:
-    client.disconnect()
-```
 
 ---
 

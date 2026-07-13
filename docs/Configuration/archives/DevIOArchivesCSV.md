@@ -439,7 +439,7 @@ Arguments: -PERIOD 60 -FOLDER "C:\DevIO\Realtime" -HEAD -STATE
 
 ### Documentation technique
 
-- [Configuration des archives DevIO](../index.md)
+- [Configuration des archives DevIO](../../index.md)
 - [Format de données DevIO](../../about.md)
-- [Gestion des fichiers temporaires](../../Installation/Installation.md)
-- [Optimisation des performances](../../Exploitation/index.md) 
+Gestion des fichiers temporaires
+<!--- [Optimisation des performances](../../Exploitation/index.md) -->

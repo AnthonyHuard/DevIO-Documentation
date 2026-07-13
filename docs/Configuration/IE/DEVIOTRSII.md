@@ -1,323 +1,300 @@
-# DEVIOIETRSII
+﻿# Interface d'échanges TRSII — DevI/O
 
 ## Introduction
 
-L'interface **DEVIOIETRSII** permet l'intégration d'équipements utilisant le protocole TRSII dans l'environnement DevIO. Elle supporte les familles d'équipements **DOMINO (ACS)**, **CLIP**, **EASY**, **REDY** et **FORCE** de la gamme Sofrel.
+L'interface **DEVIOIETRSII** permet l'intégration d'équipements utilisant le protocole **TRSII** dans l'environnement Dev I/O. Elle supporte les familles d'équipements **DOMINNO (ACS)**, **CLIP**, **EASY**, **REDY** et **FORCE** de la marque **WIT**.
 
-**Cas d'usage typiques** :
-- Supervision d'équipements de télégestion Sofrel
-- Collecte de données depuis des stations de pompage, postes de relèvement
-- Pilotage d'équipements industriels via protocole TRSII
-- Interfaçage avec des systèmes de télésurveillance
+> Dans Dev I/O, REDY est traité comme EASY.
 
->  **Note importante** :  
-> Pour **DevIO**, un équipement **REDY** est considéré comme un équipement **EASY**.
+Le protocole repose sur des échanges de messages ASCII entre un maître (le PC supportant Dev I/O) et des esclaves. Il autorise 4 types de requêtes :
 
----
+| Type | Représentation | Exemple |
+|---|---|---|
+| Question | nom de la requête + `?` | `ETAT?` |
+| Réponse | nom de la requête + `=` | `ETAT=` |
+| Commande | nom de la requête + `!` | `ETAT!` |
+| Statut | — | renseignement sur le dialogue |
 
-## Compatibilité et prérequis
+**Fonctions supportées :** temps réel, historique, paramétrage, synchronisation horaire et découverte (autodécouverte).
 
-- **Versions supportées** : DevIO v6.0 et supérieures
-- **Environnements** : Windows (toutes versions compatibles DevIO)
-- **Dépendances** : 
-  - Équipements compatibles protocole TRSII (Sofrel DOMINO, CLIP, EASY, REDY, FORCE)
-  - Liaison série, modem ou réseau selon configuration
-  - Droits d'accès appropriés sur les équipements
+> L'interface ne supporte pas l'émission de multiples requêtes vers un même équipement : les réponses sont traitées en mode **synchrone**, dans l'ordre des questions posées.
 
 ---
 
-## Fonctionnalités supportées
+## Configuration
 
-- **Protocole TRSII complet** : Support des familles DOMINO, CLIP, EASY, REDY, FORCE
-- **Communications série/réseau** : Liaison RS232, RS485, modem, TCP/IP
-- **Gestion des niveaux d'accès** : Niveaux 0 à 4 selon équipement
-- **Checksum** : Validation optionnelle des trames
-- **Découverte automatique** : Auto-découverte des points disponibles
-- **Historiques** : Récupération des données historiques
-- **Synchronisation horaire** : Mise à jour de l'heure des équipements
+### 1. Déclaration de l'interface d'échanges (`IE_TRSII`)
+
+**Étapes :**
+
+1. Ouvrir le projet avec **Dev I/O Studio**.
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
+
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
+
+**Propriétés :**
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `IE_TRSII` |
+| Description | libre (optionnel) |
+| Exécutable | `DevioIETRSII.exe` |
+| Services empilés | `3` |
+| Temps attente réponse | `5000` |
+| Réessais | `3` |
+
+**Arguments :**
+
+| Argument | Commentaire |
+|---|---|
+| `-LOG` | Active les traces de fonctionnement du protocole |
+| `-IHDC` | Génère des items séparés pour les données temps réel et historiques (autodécouverte) |
+| `-DIR X` | Lecture du journal d'alarme dans WIT et DOMINNO, direction téléphonique n°X (1 à 5) |
+| `-WIT` | Lecture/écriture des états de ressources et des historiques des équipements configurés avec `DevIOIEWitNet.exe` |
+
+### 2. Déclaration du modèle d'équipement
+
+**Étapes :**
+
+1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur l'interface d'échanges **`IE_TRSII`** créée précédemment → **Nouvel équipement**.
+
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
+
+**Propriétés :**
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `Equip_TRSII` |
+| Description | libre (optionnel) |
+| Adresse | identité de l'équipement sur **20 caractères** (compléter avec des espaces si besoin) |
+| Temps attente réponse | `0` (ms, par défaut) |
+| Réessais | `0` (par défaut) |
+
+**Arguments :**
+
+| Argument | Commentaire |
+|---|---|
+| `-TEQUI <type>` | Type d'équipement : `DOMINNO`, `CLIP`, `EASY` ou `FORCE` |
+| `-CHECKSUM` | Active le checksum (impose alors le séparateur TAB, 0x09) |
+| `-FINTRAME <CR\|ETX>` | Caractère de fin de trame à envoyer |
+| `-PWD <code accès>` | Mot de passe à envoyer |
+| `-SEPAR <ESP>` | Caractère séparateur de champ (`ESP` = 0x20 ; sinon TAB 0x09) |
+| `-STIME` | Met à jour la date et l'heure dans l'équipement lors de la connexion |
+| `-FASTC` | Connexion plus rapide en l'absence d'appels entrants |
 
 ---
 
-## Configuration de l'interface
+## Détails techniques
 
-### Paramètres de ligne de commande
+### Format des trames
 
-| Paramètre | Description | Valeur par défaut |
-|-----------|-------------|-------------------|
-| `-SERVER` | Nom du serveur DevIO | (obligatoire) |
-| `-NAME` | Nom interne de l'interface | (obligatoire) |
-| `-IHDC` | Création de points séparés pour données temps réel et historiques | (flag) |
-| `-DESC` | Découverte avec description | (flag) |
-| `-TEQUI` | Type d'équipement | - |
-| `-SEPAR` | Séparateur de champs | - |
-| `-FINTRAME` | Caractère de fin de trame | `ETX` |
-| `-CHECKSUM` | Activer le checksum | (flag) |
-| `-STIME` | Synchroniser l'heure à la connexion | (flag) |
-| `-FASTC` | Connexion rapide sans appels entrants | (flag) |
-| `-DIR` | Direction de communication | `0` |
-| `-WIT` | Décodage adresses Witnet (ancien) | (flag) |
-| `-ACKJ` | Accusé de réception | `D12345` |
-| `-MAXR` | Maximum de réceptions | `1000` |
-| `-MAXT` | Maximum de transmissions | `1000` |
-| `-AHB` | Alarmes historiques de type BOOL | (flag) |
-| `-CB` | Callback en appel entrant | (flag) |
-| `-NBTR` | Nombre de traces | `0` |
-| `-KAP` | Période Keep-Alive (min) | `5` |
-| `-KAM` | Maximum Keep-Alive | `12` |
-| `-SC` | Simulation de connexion | (flag) |
-| `-LOG` | Activer les logs détaillés | (flag) |
-
-### Exemple de configuration
-
-```bash
-DEVIOIETRSII.exe -SERVER MonServeurDevIO -NAME TRSII_Interface1 -TEQUI EASY -CHECKSUM -STIME -FASTC
+```
+<Nom_requête><ESPACE ou HT><DONNEES><ESPACE ou CHECKSUM><CR ou CR LF ou ETX>
 ```
 
----
+| Mnémonique | Hex | Rôle |
+|---|---|---|
+| ESPACE | 20 | Séparateur de champ |
+| HT (tabulation) | 09 | Séparateur de champ |
+| ETX | 03 | Caractère de fin |
+| CR | 0D | Caractère de fin |
+| CR LF | 0A | Caractère de fin |
 
-## Configuration du modèle d'équipement dans DevIO Studio
+**Calcul du checksum** (facultatif, mais recommandé pour fiabiliser les échanges) :
 
-### Création de l'équipement
+1. Somme des valeurs ASCII de tous les caractères de la requête (hors CR/ETX final).
+2. Modulo 64 de cette somme (reste de la division entière).
+3. Complément à 64 du modulo obtenu.
+4. Ajout de 64 au complément.
 
-1. **Créer un nouvel équipement** dans DevIO Studio
-2. **Sélectionner le type** : Interface d'échange
-3. **Choisir l'interface** : DEVIOIETRSII
-4. **Configurer les paramètres** :
-   - **Type d'équipement** : DOMINO, CLIP, EASY, REDY ou FORCE
-   - **Adresse** : Adresse de l'équipement sur le réseau
-   - **Options de communication** : Checksum, synchronisation horaire
+> Si la requête comporte un checksum, le séparateur de champ doit obligatoirement être le caractère HT (0x09).
 
-### Configuration des canaux
+**Niveaux d'accès :** 0 à 3 pour des fonctions limitées, 4 pour l'accès à toutes les fonctions.
 
-- **Adresse canal** : Adresse TRSII du point de mesure
-- **Type de données** : Correspondant au type TRSII (FLOAT, BOOL, USHORT, etc.)
-- **Niveau d'accès** : Selon les droits requis (0 à 4)
+**Paramétrage recommandé de la transmission série :** 9600 bauds, 7 bits de données, parité paire, 1 bit de stop.
 
----
+### Requêtes TRSII supportées
 
-## Protocole TRSII - Spécifications techniques
+| Fonction | EASY/REDY | CLIP | FORCE |
+|---|:---:|:---:|:---:|
+| Lecture niveau d'accès | `ACCES` | `ACCES` | `ACCES` |
+| Lecture identité équipement | `IDENT?` | `IDENT?` | `IDENT?` |
+| Écriture identité équipement | `IDENT!` | `IDENT!` | `IDENT!` |
+| Lecture version logicielle | — | `REF?` | `REF?` |
+| Lecture plus ancien événement non acquitté | `EVEN?` | `EVEN?` | `EVEN?` |
+| Acquittement plus ancien événement | `EVEN!` | `EVEN!` | `EVEN!` |
+| Lecture des événements | `J?` | `J?` | `J?` |
+| Lecture état d'une ressource | `ETAT?` | `ETAT?` | `ETAT?` |
+| Écriture état d'une ressource | `ETAT!` | `ETAT!` | `ETAT!` |
+| Lecture/écriture date | `DATE?` / `DATE!` | `DATE?` / `DATE!` | `DATE?` / `DATE!` |
+| Lecture/écriture heure | `TIME?` / `TIME!` | `TIME?` / `TIME!` | `TIME?` / `TIME!` |
+| Lecture paramètres d'une ressource | `RESS?` | `RESS?` | `RESS?` |
+| Trace (autodécouverte) | `TP?` | `TP?` | `TRACE?` |
+| Trace (historique) | `T?` | `T?` | `TRACE?` |
+| Planning horaire boucle | — | `PB?` / `PB!` | `PB?` / `PB!` |
+| Planning horaire exception | — | `PE?` / `PE!` | `PE?` / `PE!` |
+| Liste des ressources d'un planning annuel | — | `PA?` / `PA!` | `PA?` / `PA!` |
+| Liste des plannings | `eRESSL?` | — | — |
+| Liste des labels des plannings | `eRESS?` | — | — |
+| Écriture planning quotidien/hebdomadaire | `eRESS!` | — | — |
+
+> Numéros de ressource : 1 à 255 pour CLIP et DOMINNO, 0 à 127 pour FORCE, 0 à 999 pour EASY.
 
-## Échanges ASCII
+### Adressage des équipements
 
-Le protocole repose sur des échanges de **messages ASCII** entre le **maître** et les **esclaves**.  
-Les messages utilisent les caractères de contrôle suivants :
+Le réseau TRSII peut être exploité en mode :
 
- Caractères de contrôle
+- **Parallèle** : l'identité de l'équipement est insérée avant le nom de la requête.
+  Exemple : `<SYSTEME01><ESPACE><DATE?>`
+- **Série** : il faut indiquer le chemin complet jusqu'à l'équipement visé.
+  Exemple, pour atteindre `SYSTEME02` situé derrière `SYSTEME01` : `<SYSTEME01><ESPACE><SYSTEME02><ESPACE><DATE?>`
 
-| Mnémonique | Code hexadécimal | Description         | Rôle                  |
-|------------|------------------|---------------------|------------------------|
-| ESPACE     | 20               | Espace              | Séparateur de champ   |
-| HT         | 09               | Tabulation          | Séparateur de champ   |
-| ETX        | 03               | Fin de texte        | Caractère de fin      |
-| CR         | 0D               | Retour chariot      | Caractère de fin      |
-| CR LF      | 0A               | Saut de ligne       | Caractère de fin      |
+> Une commande transmise sans identité est comprise par tous les équipements reliés au réseau.
 
-Format général d'une requête
+### Blocs, entrées/sorties
 
-Le format général d'une requête est le suivant  
-*(les caractères `<` et `>` sont là pour la lisibilité et ne font pas partie du message)* :
+Chaque équipement est modélisé sous forme d'un ensemble d'entrées/sorties regroupées en **blocs**. Un bloc correspond à un ensemble d'E/S échangées simultanément dans une même trame TRSII.
 
-``<Nom_requête><ESPACE ou HT><DONNEES><ESPACE ou CHECKSUM><CR ou CR LF ou ETX>``
+**Règles générales :**
 
- Utilisation du **Checksum**
+- Les blocs en lecture sont configurés en entrée, ceux en écriture en sortie ; les blocs supportant les deux peuvent être configurés en entrée/sortie.
+- Les adresses des blocs doivent être différentes pour un même équipement.
+- Il ne peut y avoir qu'un seul bloc `J` (lecture des événements) par équipement.
+- Il est conseillé de ne pas dépasser 10 informations par bloc.
 
-L'utilisation du **checksum** n'est **pas obligatoire** au fonctionnement du protocole TRSII, mais il permet de **fiabiliser les communications**.
+**Adresse d'un bloc de ressources :** constituée du plus petit et du plus grand numéro de ressource séparés par un tiret (ex. `1-10`).
 
- Calcul du checksum :
+**Cas particulier DOMINNO** — blocs regroupant certaines ressources spécifiques, adressés par préfixe :
 
-1. Somme des valeurs ASCII de tous les caractères de la requête  
-   *(hors CR ou ETX de fin de message)*  
-2. Calcul du **modulo 64** de cette somme (reste de la division entière)
-3. Calcul du **complément à 64** du modulo
-4. Ajout de **64** au complément final
+| Préfixe | Type de bloc | Exemple |
+|---|---|---|
+| `P_` | PID | `P_13` |
+| `C_` | Courbe de chauffe | `C_12` |
+| `O_` | Optimiseur | `O_11` |
 
-!!! warning
-     Si la requête comporte un checksum, **le séparateur de champ doit obligatoirement être le caractère HT**.
+> Pour DOMINNO, l'écriture dans les ressources de type Optimiseur se fait uniquement via le module de configuration XML (écriture des programmes horaires).
 
+**Correspondance requêtes / adresses (extrait) :**
 
-Niveaux d'accès
+| Requête TRSII | Adresse E/S | Type E/S |
+|---|---|---|
+| `ACCES` | `CODE_ACCES` | E |
+| `IDENT?` | `IDENTITE_IDENT`, `VERSION_SOFT_IDENT`, `TYPE_EQT_IDENT`, `LIBELLE_EQT_IDENT` | E |
+| `IDENT!` | `IDENTITE_IDENT` | S |
+| `ETAT?` / `ETAT!` | N° de ressource | E/S |
+| `RESS?` | N° de ressource | E |
+| `EVEN?` | N° de ressource | E |
+| `EVEN!` | N° de ressource | — |
 
-Chaque requête est régie par un **niveau d'accès** compris entre **0 et 4** :
+> L'écriture de l'identité de l'équipement (`IDENT!`) n'est pas recommandée.
 
-- **Niveau 0 à 3** : Accès partiel selon la requête
-- **Niveau 4** : Permet l’exécution de **toutes les requêtes**
+### Lecture d'historiques
 
-## Requêtes TRSII supportées par DevI/O
+Un historique est adressé dans l'équipement et regroupe des E/S identiques ou différentes ; chaque E/S est archivée avec une valeur, un état et un horodatage à la source.
 
-DevI/O supporte les requêtes **TRSII** suivantes selon les protocoles **EASY**, **CLIP** et **FORCE** :
-
- Tableau des requêtes
-
-| Fonction                                              | Code EASY/REDY | Code CLIP | Code FORCE |
-|-------------------------------------------------------|-----------|-----------|-------------|
-| Lecture du niveau d’accès                             | ACCES     | ACCES     | ACCES       |
-| Lecture de l’identité de l’équipement                 | IDENT?    | IDENT?    | IDENT?      |
-| Demande de la référence de la version logicielle      | —         | REF ?     | REF ?       |
-| Lecture du plus ancien événement non acquitté         | EVEN?     | EVEN?     | EVEN?       |
-| Acquittement du plus ancien événement non acquitté    | EVEN !    | EVEN !    | EVEN !      |
-| Demande des événements                                | J ?       | J ?       | J ?         |
-| Lecture de l’état d’une ressource                     | ETAT?     | ETAT?     | ETAT?       |
-| Écriture de l’état d’une ressource                    | ETAT!     | ETAT!     | ETAT!       |
-| Écriture de l’activité de la ressource horaire        | ETAT!     | ETAT!     | ETAT!       |
-| Lecture de la date                                    | DATE ?    | DATE ?    | DATE ?      |
-| Écriture de la date                                   | DATE !    | DATE !    | DATE !      |
-| Lecture de l’heure                                    | TIME ?    | TIME ?    | TIME ?      |
-| Écriture de l’heure                                   | TIME !    | TIME !    | TIME !      |
-| Lecture des paramètres d’une ressource                | RESS?     | RESS?     | RESS?       |
-| Demande l’état d’une trace (Autodécouverte)           | TP ?      | TP ?      | TRACE ?     |
-| Demande l’état d’une trace (Historique)               | T ?       | T ?       | TRACE ?     |
-| Demande planning horaire d’une boucle                 | —         | PB ?      | PB ?        |
-| Écriture planning horaire d’une boucle                | —         | PB !      | PB !        |
-| Demande planning horaire d’une exception              | —         | PE ?      | PE ?        |
-| Écriture planning horaire d’une exception             | —         | PE !      | PE !        |
-| Demande la liste des ressources d’un planning         | —         | PA ?      | PA ?        |
-| Écriture des ressources d’un planning annuel          | —         | PA !      | PA !        |
-| Demande la liste des plannings                        | eRESSL ?  | —         | —           |
-| Demande la liste des labels des plannings             | eRESS?    | —         | —           |
-| Écriture du planning quotidien / hebdomadaire         | eRESS !   | —         | —           |
-
-
-## Configuration de l’interface DEVIOIETRSII
-
-??? question "Comment déclarer l'interface d'échange ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Interfaces d'échanges** et sélectionnez **Nouvelle interface d'échange**
-
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
-
-Les paramètres suivants décrivent les champs à remplir pour la configuration de l’interface d’échanges **DEVIOIETRSII**.
-
-![DEVIOIETRSII_](./IE_TRSII.png)
-
-
-???- info "Propriétés"
-
-    - **Mnémonique**  
-      Chaîne alphanumérique libre, associée au nom logique de l’interface d’échanges.  
-      *Exemple :* `IE_TRSII`
-
-    - **Description**  
-        Texte libre.
-
-
-    - **Exécutable **  
-      `DevIOIETRSII.exe`
-
-        - **Nb max de services empilés**  
-        `3` *(par défaut)*
-
-        - **Attente réponse par défaut**  
-        `5000` 
-         Temps d’attente d’une **réponse d’un équipement**.
-
-        - **Réessais**  
-        `3`  
-         Nombre de **réessais après une erreur ou une absence de réponse**, avant de déclencher une erreur sur l’équipement.
-
-        - **Trace (Écran)**  
-         Option utile pour la **mise au point** – affiche les traces du protocole en direct.
-
-
-???- abstract "Arguments"
-
-    La lise des arguments est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
-
-    - `-LOG`  
-     Active le **suivi du fonctionnement du protocole** 
-
-    - `-IHDC`  
-     Indique que les demandes **d’autodécouverte** génèrent des **items séparés** pour les **données temps réel** et **historiques**
-
-
-
-## Configuration de équipement TRSII
-
-???- question "Comment déclarer un modèle d'équipement ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Interfaces d'échanges** [**DEVIOIETRSII**](#declaration-de-linterface-dechange) préalablement déclaré et sélectionnez **Nouvel equipement**
-
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
-
-![DEVIOIETRSII_](./Equipement_TRSII.png)
-
-???- info "Propriétés"
-
-    - **Mnémonique**  
-        Chaîne alphanumérique libre, associée au nom logique de l’équipement.
-
-    - **Description**  
-        Texte libre.
-
-    - **Adresse**  
-        Identité de l’équipement .
-
-    - **Mot de passe **  
-        Mot de passe à envoyer à l’équipement. 
-
-    - **Réessais**  
-        `5` 
-
-    - **Attente réponse par défaut**  
-        `5000`   
-        Temps de réponse (en millisecondes) attendu de l’équipement **après une requête**.
-
-???- abstract "Arguments"
-    La lise des arguments est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
-    
-
-    - `–TEQUI <type équipement>`  
-            Représente le type d’équipement.  
-            *Valeurs possibles* : `DOMINNO`, `CLIP`, `EASY`, `REDY` , `FORCE`
-
-    - `–CHECKSUM`  
-            Indique si la requête comporte un **checksum**.  
-            Si le checksum est présent, le caractère séparateur est obligatoirement la **tabulation** (`0x09`).
-
-    - `–FINTRAME <caractère fin trame>`  
-            Définit le **caractère de fin de trame** à envoyer.  
-            *Valeurs possibles* : `CR`, `ETX`
-
-    - `–SEPAR <caractère séparateur>`  
-            Définit le **caractère séparateur des champs** de la trame.  
-            *Valeur par défaut* : `ESP` (`0x20`)  
-            Si ce n’est pas `ESP`, alors le séparateur sera la **tabulation** (`0x09`).
-
-    - `–STIME`  
-            Met à jour **la date et l’heure** dans l’équipement lors de la connexion.
-
-    - `–FASTC`  
-            Permet une connexion plus rapide à l’équipement s’il **n’y a pas d’appels entrants**.
-
- 
-??? abstract "Appels sortants"
-     Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux/Generalite.md) pour en ajouter
-
-??? warning "Identité unique requise pour chaque équipement"
-    Chaque équipement doit posséder une **identité unique** (*adresse au sens DevI/O*) afin d’être identifié lors d’un **appel entrant**.
-
----
-
-## Utilisation et supervision
-
-### Démarrage de l'interface
-
-L'interface se lance automatiquement avec DevIO ou peut être démarrée manuellement :
-
-```bash
-DEVIOIETRSII.exe -SERVER MonServeur -NAME TRSII_Interface -TEQUI EASY -CHECKSUM
-```
-
-### Surveillance des connexions
-
-- **État de connexion** : Visible dans DevIO Studio
-- **Qualité des trames** : Vérification checksum si activé
-- **Keep-Alive** : Surveillance de la connexion via paramètres KAP/KAM
-
----
+| Requête (historique) | Requête (bloc) | Contenu |
+|---|---|---|
+| `EVEN? (J)` | `EVEN? (J)` | N° ressource |
+| `J?` | `J?` | Index ou date du dernier événement connu (vide si aucun) |
+
+### Mise à l'heure et lecture de l'horloge
+
+Ce type d'entité n'appartient à aucun bloc réel : au sens de Dev I/O, il correspond à un « bloc fictif » géré via le paramétrage spécifique de l'entité **Datation**, sans adresse à renseigner.
+
+**Champs de l'entité Datation :**
+
+| Champ adresse | Valeur |
+|---|---|
+| Adr. Jour | `JOUR` |
+| Adr. Mois | `MOIS` |
+| Adr. Année | `ANNEE` |
+| Adr. Heure | `HEURE` |
+| Adr. Minute | `MINUTE` |
+| Adr. Seconde | `SECONDE` |
+| Adr. Jour Semaine | — |
+| Adr. Num. Semaine | — |
+
+### Historique (entité)
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | doit être strictement `Journal` |
+| Adresse | doit être strictement `Journal` |
+| Paramètres | `-ALARMS` (optionnel) |
+
+### Fichier — plannings horaires
+
+| Champ | Valeur |
+|---|---|
+| Mnémonique | doit être strictement `Planning` |
+| Adresse | doit être strictement `PLANNING` |
+| Paramètres | adresses des données de plages horaires, préfixées par `A` (annuel), `H` (hebdomadaire) ou `O` (optimiseur, DOMINNO uniquement). Ex. `A43 H44 O12` — rempli automatiquement lors de l'autodécouverte DOMINNO |
+| Répertoire source | chemin du fichier XML contenant les programmes horaires |
+
+**Règles de nommage par gamme d'équipement :**
+
+- **DOMINNO** : nom du planning sous la forme `O_<NumRessource>`, `H_<NumRessource>` ou `A_<NumRessource>` (ex. `O_12`). Le « mode verrouillé » d'un planning Optimiseur se trouve dans le champ `OffPeriodValue`. Une période non configurée porte la valeur `99` pour les heures/minutes de début et de fin.
+- **CLIP** : 4 plannings numérotés de `01` à `04` (`IDPlanning`). Chaque exception suit le format `ListeXY_ExceptWZ` (ex. `List01_Except01`).
+- **EASY** : le numéro de ressource doit apparaître dans le champ `Name`. Les périodes actives (`InPeriodValue`) et la valeur par défaut (`OffPeriodValue`) utilisent les labels associés.
+- **FORCE** : ne supporte pas les plannings.
+
+### Gestion des appels entrants
+
+Un équipement peut initier une communication (alarme, historique saturé, etc.). Séquence de traitement :
+
+1. Détection de l'appel entrant par l'interface canal (statut `DEVIO_INCOMING_CALL`).
+2. Identification de l'équipement et connexion logique (`DEVIO_EQUIPMENT_CONNECTION`).
+3. Lecture de l'historique des événements.
+4. Démarrage de la lecture des données périodiques.
+
+> La fin de communication est décidée par l'interface de gestion des canaux, après expiration d'un délai d'inactivité paramétrable.
+>
+> Chaque équipement doit posséder une identité unique pour être reconnu lors d'un appel entrant.
+
+### Modes multistations, multicanaux
+
+- **Multistations** : plusieurs équipements peuvent être raccordés à un même canal, en mode multipoints.
+- **Multicanaux** : une même interface TRSII peut gérer simultanément plusieurs équipements répartis sur des canaux différents (RS485, modem, TCP/IP, convertisseurs TCP/IP–RS485).
+
+> Rappel : les réponses restent traitées en mode synchrone, une seule requête en cours par équipement.
+
+### Statuts et codes d'erreur
+
+**Statut de l'interface :**
+
+| Code | Description |
+|---|---|
+| `DEVIO_OK` | Interface opérationnelle |
+| `DEVIO_WAIT_INIT` | Interface en cours d'initialisation |
+| `DEVIO_SYSTEM_ERROR` | Erreur système irrémédiable |
+| `DEVIO_BAD_CONFIG` | Configuration incorrecte (commande inconnue) |
+
+**Statut d'un équipement :**
+
+| Code | Description |
+|---|---|
+| `DEVIO_OK` | Équipement opérationnel |
+| `DEVIO_EQUIPMENT_CONNECTION` | Connexion logique établie, cycles d'échange actifs |
+| `DEVIO_EQUIPMENT_DISCONNECTION` | Déconnexion, plus aucun échange possible tant que non reconnecté |
+| `DEVIO_ACCES_DENIED` | Code d'accès erroné ou manquant |
+
+**État d'une donnée :**
+
+| Code | Description |
+|---|---|
+| `DEVIO_OK` | Donnée correcte |
+| `DEVIO_ILLEGAL` | Type de donnée incorrect |
+| `DEVIO_TIMEOUT_RESPONSE` | Timeout sur donnée apériodique |
+| `DEVIO_BUSY` | Système occupé |
+| `DEVIO_CHECKSUM_ERROR` | Erreur de checksum |
+| `DEVIO_ACCES_DENIED` | Commande rejetée |
+| `DEVIO_BAD_PARAMETERS` | Erreur de paramétrage |
+| `DEVIO_NO_OK` | Donnée invalide |
 
 ## FAQ et dépannage
 
@@ -348,7 +325,4 @@ DEVIOIETRSII.exe -SERVER MonServeur -NAME TRSII_Interface -TEQUI EASY -CHECKSUM
 
 ## Annexes et références utiles
 
-- [Documentation protocole TRSII Sofrel](https://www.sofrel.fr/)
-- [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux série](../IC/)
 - Documentation technique des équipements Sofrel

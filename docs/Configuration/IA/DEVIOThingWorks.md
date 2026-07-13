@@ -1,5 +1,4 @@
 
-
 # DevIOThingworxServer
 
 ## Introduction
@@ -350,7 +349,6 @@ L'interface fournit des services de diagnostic :
 
 ### Documentation technique
 
-- [Configuration des interfaces applicatives](../index.md)
 - [PTC ThingWorx Documentation](https://www.ptc.com/en/products/thingworx)
 - [Sécurité IoT avec DevIO](../../about.md)
 - [Intégration plateforme IoT](../../about.md)

@@ -1,4 +1,4 @@
-# [NOM_INTERFACE]
+<!--# [NOM_INTERFACE]
 
 ## Introduction
 
@@ -170,4 +170,4 @@ A : Vérifier :
 
 - [Autres interfaces d'échanges](../)
 - [Configuration des canaux](../IC/)
-- [Outils d'administration DevIO](../../about.md) 
+- [Outils d'administration DevIO](../../about.md) -->

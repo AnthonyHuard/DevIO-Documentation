@@ -1,486 +1,230 @@
+﻿# Interface d'échanges Modbus — DevI/O
 
+## Introduction
 
-# DEVIOIEModbus
+Le protocole **Modbus** est une messagerie industrielle (créée en 1979 par Modicon) permettant des communications maître-esclave / client-serveur entre équipements. C'est le standard le plus répandu dans l'industrie.
 
-L’interface d’échange **DevIOIEModbus** implémente le protocole Modbus dans l’environnement **DevI/O**, en utilisant les couches **TCP/IP** pour le transport des messages.`
+L'interface **DevIOIEModbus** implémente ce protocole dans l'environnement **DevI/O**, via TCP/IP. Elle permet :
 
-## Compatibilité
+- la lecture/écriture unitaire de bits ou de mots,
+- la lecture/écriture de blocs de bits ou de mots,
+- l'éclatement des données vers des structures plus complexes,
+- la gestion de l'ordre des octets/mots (nombres réels, doubles mots).
 
-Le protocole Modbus TCP/IP offre une largue gamme de compatibliter avec énnormement d'équipements modernes :
+Elle s'appuie sur l'interface canal **DevIOICSocket** pour gérer les connexions/déconnexions.
 
-- Capteurs intelligents,
-- Modules d'E/S déportés,
-- Variateur de vitesse,
-- Interfaces homme-machine(IHM),
-- passerelles industrielles.
+---
 
-!!! note
-    Pour être sure qu'un équipement est compatible il suffit qu'il soit equiper d'un **interface Ethernet** et qu'il supporte le **Modbus TCP/IP**.
+## Configuration
 
-## Fonctions supportées
+### 1. Déclaration de l'interface d'échanges (`IE_MODBUS`)
 
-L’interface **DevIOIEModbus** permet de paramétrer des équipements Modbus TCP/IP esclaves/serveur et permet les opérations suivantes :
+**Étapes :**
 
-- Lecture ou écriture unitaire de **bits** d’entrée ou de sortie,
-- Lecture ou écriture unitaire de **mots** ou de **registres**,
-- Lecture ou écriture de **blocs** de bits ou de mots,
-- Eclatement des données vers des structures de données plus complexes,
-- Gestion de l’ordre des octets et de l’ordre des mots dans les données composées de plusieurs **mots** comme les nombres réels et les **doubles mots**.
+1. Ouvrir le projet avec **Dev I/O Studio**.
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
 
-!!! note
-    L’interface d’échange **DevIOIEModbus** utilise les services de l’interface canal **DevIOICTCPIP** pour gérer les connexions et déconnexions et communiquer avec les équipements.
-## Paramètres et configuration
-### Déclaration de l'interface d'échange
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-??? question "Comment déclarer l'interface d'échange ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Interfaces d'échanges** et sélectionnez **Nouvelle interface d'échange**
+**Propriétés :**
 
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `IE_MODBUS` |
+| Description | libre (optionnel) |
+| Exécutable | `DevIOIEModbus.exe` |
+| Services empilés | `3` |
+| Temps attente réponse | `5000` |
+| Réessais | `3` |
+| Serveur OPC | accès OPC aux données temps réel (optionnel) |
+| Archives | journalisation des données reçues (optionnel) |
+| Dernière valeur | conservation de la dernière valeur reçue (optionnel) |
 
+**Arguments :**
 
-![DEVIOIEModbus_interface_new](./EI_Modbus.png)
+| Argument | Commentaire |
+|---|---|
+| `-DLL TCPIP` | **obligatoire**, active le protocole Modbus/TCP |
+| `-LOG` | activer les traces de fonctionnement |
+| `-IHDC` | créer des points dédiés aux historiques |
+| `-NOP` | désactiver le polling des données et des historiques |
+| `-TFLOW` | délai maximum entre deux caractères d'une trame Modbus |
+| `-ONE` | démarrer l'adressage à `1` pour tous les équipements |
 
-???- abstract "Propriétés"
+### 2. Déclaration du modèle d'équipement (`modele_modbus`)
 
-    **Mnémonique** : Nom logique de l’interface d’échanges  
-    **Description** : Description logique de l’interface d’échanges  
-    **Exécutable** : DEVIOIEModbus.exe  
-    **Services empilés** : 3  
-    **Temps attente réponse** : 5000  
-    **Réessais** : 3  
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.
+**Étapes :**
 
+1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
+2. Réaliser l'**import base binaire** si nécessaire.
+3. Basculer le projet en **lecture/écriture**.
+4. Clic droit sur l'interface d'échanges **`IE_MODBUS`** créée précédemment → **Nouvel équipement**.
 
+> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
 
-**Arguments** : 
+**Propriétés :**
 
-???+ abstract "Liste des arguments"
-    La lise des arguments est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
+| Champ | Valeur |
+|---|---|
+| Mnémonique | libre, ex. `modele_modbus` |
+| Description | libre (optionnel) |
+| Adresse | chaîne unique (peut reprendre le mnémonique) |
+| Temps attente réponse | `5000` |
+| Réessais | `3` |
+| Famille d'événement | `6` |
+| Serveur OPC | accès OPC aux données temps réel (optionnel) |
+| Archives | historique des valeurs reçues (optionnel) |
+| Dernière valeur | conservation de la dernière valeur reçue (optionnel) |
 
-    |Argument|Commentaire|
-    |------- |----|
-    |``-LOG ``  |Activer les traces pour l'interfae équipement|
-    |``-IHDC `` |Création de points dédiés aux historiques|
-    |``-NOP ``  |Désactiver le polling des données et des historiques|
-    |``-DLL TCPIP`` |DLL de codage/décodage du protocole Modbus|
-    |``-TFLOW`` |Délai maximum d'attente entre deux caractères d'une trame Modbus|
-    |``-ONE ``  |L'adressage démarre à 1 pour tous les équipements|
+**Paramètres :**
 
+| Paramètre | Commentaire |
+|---|---|
+| `-MOD n` | adresse Modbus de l'équipement |
+| `-AUTOCNX` | connexion automatique de l'équipement |
+| `-ONE` | démarrage de l'adressage à `1` |
+| `-PWD` | mot de passe pour sécuriser la connexion |
 
+> **Adresse Modbus (`-MOD n`)** : pour un équipement connecté directement en TCP/IP, l'adresse Modbus habituelle est **255** (c'est l'adresse IP qui différencie les équipements). Les valeurs 1 à 253 sont utilisées uniquement si l'équipement Modbus est sur un bus série derrière une passerelle TCP/IP.
 
+**Appels sortants :** associer un ou plusieurs canaux (créés à l'étape 2), en renseignant pour chacun l'**adresse IP** et le **port Modbus (502)** de l'équipement.
 
+---
 
-### Déclaration d'un équipement modèle
+## Détails techniques avancés
 
-???- question "Comment déclarer un modèle d'équipement ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Réalisez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Interfaces d'échanges** [**DEVIOIEModbus**](#declaration-de-linterface-dechange) préalablement déclaré et sélectionnez **Nouvel equipement**
+### Option `-ONE`
 
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
+Ajoutée aux arguments de l'interface d'échanges ou de l'équipement, active la numérotation des objets à partir de **1** pour tous les équipements. Par défaut, DevI/O utilise directement les numéros configurés dans le protocole.
 
-![DEVIOIEModbus_eqpt_new](./Equipement_Modbus.png)
+### Notion de « Bloc »
 
+Un **bloc** correspond à un message échangé avec l'équipement : lire/écrire une variable du bloc lit/écrit **toutes** les variables du bloc en une seule fois. Pour accéder à une variable sans déclencher d'échange réseau, il faut lire/écrire sa valeur en mémoire.
 
-???- abstract "Propriétés"
+**Format d'adresse d'un bloc :**
 
-    **Mnémonique** : Nom logique de l'équipement modèle  
-    **Description** : Description logique de l'équipement modèle  
-    **Adresse** : ??  
-    **Temps attente réponse** : 5000  
-    **Réessais** : 3   
-    **Famille d’évènement** : 6    
-    **Utilisateur** :     
-    **Mot de passe** :   
-    **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-    **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-    **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
+```
+<mnémonique objet><adresse modbus>/<quantité>
+```
 
-    !!! tip
-        D'une façon générale, il est utile de déclarer un mnemonique de modèle d'équipement permettant facilement d'identifer son type, son protocole et sa couche de communication
+| Mnémonique | Type d'objet |
+|---|---|
+| `C` | Bits de sortie (*Coils*) |
+| `D` | Bits d'entrée (*Discrete inputs*) |
+| `I` | Mots d'entrée (*Input registers*) |
+| `H` | Mots de sortie (*Holding registers*) |
 
- 
+Exemples :
+- `C1000/45` → bloc de 45 bits (Coils) à partir du bit 1000
+- `H0/16` → bloc de 16 mots à partir du mot 0
 
-**Paramètres** : 
+Le nombre d'objets doit rester compatible avec la taille maximale d'un message Modbus.
 
-???+ abstract "Liste des Paramètres"
-    La lise des paramètres est décrite ci-dessous, vous pouvez déclarer chaque paramètre directement par leur accronyme ou utiliser le formulaire accesible par le bouton [...]
+**Adressage d'une variable dans un bloc de mots :**
 
-    |Paramètres|Commentaire|
-    |------- |----|
-    |``-MOD n `` |Adresse Modbus |
-    |``-AUTOCNX``|Connexion automatique de l'équipment|
-    |``-ONE ``   |L'adressage des données démarre à 1 pour tous les équipements|
-    |``-PWD``|Ajouter un mot de passe pour securiser la connexion |
+```
+[W<adresse du mot>]
+[W<adresse du mot>/<numéro de bit>]
+[W<adresse du mot>/<numéro de bit>/<nombre de bits>]
+```
 
-    !!! warning
-        Les équipements **directement connectés** en réseau TCP/IP on pour **adresse Modbus 255**, et c’est **l’adresse IP** qui différentie les équipements. Les autres valeurs ( de 1 à 253 ) sont utilisée si la **station Modbus** est sur un bus série derrière une **passerelle connectée** à TCPIP.
-    
- 
-    
+Le champ **Format** de la variable détermine combien de mots/bits sont occupés (ex. un `FLOAT` ou un `ULONG` sur 2 mots avec l'adresse `[W2]` occupe les mots 2 et 3, indexation à partir de 0).
 
+**Adressage d'une variable dans un bloc de bits (formes simplifiées) :**
 
+```
+[<adresse de l'octet>]
+[<adresse de l'octet>/<numéro de bit>]
+[<adresse de l'octet>/<numéro de bit>/<nombre de bits>]
+```
 
-**Appels sortants** : Associer un ou plusieurs canaux disponible. Veuillez vous référer [**Interface canal**](../Interfaces%20canaux) pour en ajouter
+Les bits contigus sont assemblés en octets, permettant d'en extraire des variables de tout format.
 
-### Déclaration d'un bloc
+### Ordre des mots (endianness)
 
+Modbus est **Big-endian** au niveau des octets (poids fort en premier), mais ne précise **pas** l'ordre des mots entre eux pour les données sur plusieurs mots (flottants, doubles mots).
 
+- Par défaut, DevI/O utilise la convention **INTEL** (*little-endian* entre mots).
+- Ajouter `MOTO` dans le champ **Paramètres** pour utiliser la convention **MOTOROLA** (premier mot = poids fort).
 
-Dans DevI/O, un bloc représente un ensemble de données Modbus échangées en une seule fois avec un équipement (par exemple un automate).
-Quand on lit ou écrit une variable d’un bloc, c’est tout le bloc qui est lu ou écrit.
+### Accès unitaire (Entrée/Sortie)
 
-Il existe deux types d'accès :
+Une donnée peut être lue/écrite unitairement (sans passer par un bloc). Seuls les types **BOOL** et **USHORT** sont éligibles à cet accès. Le mécanisme de conversion des blocs est alors inactif.
 
-- Accès mémoire : lecture ou écriture locale, sans envoyer de message à l’équipement.
+**Format d'adresse unitaire :**
 
-- Accès synchrone/asynchrone : déclenche un échange réel avec l’équipement via Modbus.
+```
+<mnémonique objet><adresse modbus>
+```
 
-!!! note
-    Avant d’envoyer un message, il faut d’abord écrire les données dans la mémoire du bloc.
+Exemples :
+- `C1000` → bit (Coil) 1000
+- `H0` → mot (Registre) 0
 
+---
 
-L’adresse d’un bloc est structurée comme ceci :
+---
 
-- ``« mnémonique objet » « adresse modbus » / « quantité »``
+## Mise en service et supervision
 
-Où « mnémonique objet » vaut :
+- Vérifier que l'interface canal `DevIOICTCPIP` est configurée et connectée.
+- Contrôler les trames échangées avec l'équipement.
+- Activer les traces `-LOG` pour diagnostiquer les échanges Modbus.
 
-|Mnémonique|Type Modbus|Description|
-|-------|-------|-------|
-|C|Coils|Bits de sortie|
-|D|Discrete Inputs|Bits d’entrée|
-|I|Input Registers|Mots (16 bits) en lecture|
-|H|Holding Registers|Mots (16 bits) en lecture/écriture|
+---
 
-#### Exemples :
+## FAQ / Dépannage rapide
 
-???- question "Comment configurer un "bloc" ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**.
-    2.  Réalisez l'**import base binaire** si nécessaire.
-    3.  Basculer le projet en **lecture/écriture**.
-    4.  Cliquez sur **Interfaces d'échanges** [**DEVIOIEModbus**](#declaration-de-linterface-dechange) préalablement déclaré .
-    5. Cliquez sur **l'équipement modele** que vous vennez de créer. 
-    6. Cliquez-droit sur bloc et choisiez **"nouveau bloc"** et choisisez celui qui vous conviens.
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
+**L'équipement n'établit pas de connexion.**
+Vérifier que l'adresse IP et le port (502 par défaut) sont corrects, que l'équipement est accessible sur le réseau (ping) et que le service Dev I/O a bien été redémarré après la configuration.
 
+**Les valeurs remontées sont incohérentes (nombres flottants, doubles mots).**
+Vérifier l'ordre des mots : par défaut Dev I/O utilise la convention INTEL. Ajouter `MOTO` dans le champ Paramètres si l'équipement utilise l'ordre MOTOROLA.
 
-=== "Coils"
+**Une variable BOOL extraite d'un mot renvoie une valeur inattendue.**
+Vérifier l'adresse interne utilisée (`[W<mot>/<bit>]`) : l'indexation des mots et des bits commence toujours à 0, indépendamment de l'adresse Modbus du bloc.
 
-     ![DEVIOIEModbus_Bloc_Coils](./Modbus_bloc_C.png)
+**Le bloc ne remonte aucune donnée alors que la configuration semble correcte.**
+Vérifier que la quantité demandée (`/<quantité>`) reste compatible avec la taille maximale d'un message Modbus, et que le type d'objet (`C`, `D`, `I`, `H`) correspond bien à la fonction supportée par l'équipement.
 
+**Comment diagnostiquer un échange qui ne fonctionne pas ?**
+Ajouter l'argument `-LOG` sur l'interface d'échanges pour activer les traces de fonctionnement, puis consulter les journaux générés pour identifier les trames envoyées/reçues.
 
-     **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : Permet uniquement la lecture de DEV I/O comme pour visualiser l'état d'une connexion   
-      - ``Sortie`` : Permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : Permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : Temps entre chaque action   
-     **Adresse** : [C1/4] [(Mnémonique utiliser) (Numéro du premier bit) /(Nombre de bits à lire)]  
-     **Paramètres** :    
-     - ``BTYPE Mnémonique`` : Permet de definir le type des bits.    
-     - ``SINGLEWRITE`` : Permet l'écriture unitaire.    
-     - ``GRP n`` : Permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
-     **Famille d’évènement** : 7   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
-  
-    
-  
-    ??? tip "conseil pour bien définir l'adresse"
+**Modification de la configuration sans effet.**
+Vérifier que le service Dev I/O a bien été arrêté avant modification, puis redémarré après validation des changements.
 
-        Bloc : `[C50/100]` → on lit 100 bits à partir du bit 50  
-        On veut lire le **bit 75**
+---
 
-        Quand on lit un bloc de données booléennes (ex. `[C50/100]`), chaque **octet contient 8 bits**. Pour trouver un bit précis, il faut savoir **dans quel octet il se trouve** et **quel est son rang dans cet octet**.
+## FAQ et dépannage
 
-        1. **Soustraire**le bit que vous voulez lire au début du bloc .  
-        → Exemple : `75 - 50 = 25`
+### Problèmes courants
 
-        2. **Diviser** ce résultat par 8.  
-        → `25 / 8 = 3,125`
+**Q : L'équipement Modbus ne répond pas**
+- Vérifier l'adresse IP et le port (généralement 502)
+- Contrôler l'adresse Modbus de l'esclave (-MOD)
+- Tester la connectivité réseau (ping)
 
-        3. ** L'entier** (ici `3`) donne le numéro de l’**octet**.
+**Q : Erreurs de lecture/écriture**
+- Vérifier les adresses des registres/bobines
+- Contrôler les droits d'accès sur l'équipement
+- Vérifier la base d'adressage (0 ou 1)
 
-        4. Pour connaître la position du bit dans l’octet, on prend le **reste de la soustration ** :  
-        → `25 - (3 × 8) = 1` → donc **bit n°1 dans l’octet**.
+**Q : Problèmes de types de données**
+- Vérifier l'ordre des octets (Big/Little endian)
+- Contrôler la taille des registres (16/32 bits)
+- Adapter le type de données DevIO
 
-        - Calcul : `75 - 50 = 25`
-        - Division : `25 / 8 = 3,125`
-        - Résultat : Octet = `3` / Bit = `1`
+### Diagnostic
 
-        Adresse à utiliser : `[3/1]` → Octet 3, Bit 1
+- Utiliser `-LOG` pour activer les traces détaillées
+- Consulter les logs Modbus pour les codes d'erreur
+- Utiliser un simulateur Modbus pour les tests
 
-        Si la division donne un nombre rond (ex. `24 / 8 = 3`), alors la position du bit est **0**.  
-        Adresse : `[3/0]`
+---
 
+## Annexes et références utiles
 
-    
-=== "Discret Input"
-
-      ![DEVIOIEModbus_Bloc_Discret_Input](./Modbus_bloc_D.png)
-
-
-     **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : Permet uniquement la lecture de DEV I/O    
-      - ``Sortie`` : Permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : Permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : Temps entre chaque action   
-     **Adresse** : [D10/10] [(Mnémonique utiliser) (Numéro du premier bit) /(Nombre de bits à lire)]  
-     **Paramètres** :    
-     - ``BTYPE Mnémonique`` : Permet de definir le type des bits.    
-     - ``SINGLEWRITE`` : Permet l'écriture unitaire.    
-     - ``GRP n`` : Permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
-     **Famille d’évènement** : 7   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
-   
-    
-  
-    !!! tip "Autres exemples d'adresses"
-
-         - ``D1000/45`` → 45 bits de sortie à partir de l’adresse 1000
-         - ``D200/5`` → 5 bits de sortie à partir de l’adresse 200
-         - ``D10/100`` → 100 bits de sortie à partir de l’adresse 10
-=== "Input Registers"
-
-     ![DEVIOIEModbus_Bloc_Input_Registers](./Modbus_bloc_I.png)
-
-
-     **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : permet uniquement la lecture de DEV I/O    
-      - ``Sortie`` : permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : temps entre chaque action   
-     **Adresse** : [I100/70] [(Mnémonique utiliser) (Numéro du premier mot) /(Nombre de mots à lire)]  
-     **Paramètres** :    
-     - ``BTYPE Mnémonique`` : permet de definir le type des bits.    
-     - ``SINGLEWRITE`` : permet l'écriture unitaire.    
-     - ``GRP n`` : permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
-     **Famille d’évènement** : 7   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
-  
-    
-  
-    !!! tip "Autres exemples d'adresses"
-
-         - ``I3/43`` → 43 mots à partir du mot 3
-         - ``I184/7`` → 7 mots à partir du mot 184
-         - ``I10/100`` → 100 mots à partir du mot 10
-
-
-=== "Holding Registers"
-
-      ![DEVIOIEModbus_Bloc_Holding_Registers](./Modbus_bloc_H.png)
-
-
-     **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : permet uniquement la lecture de DEV I/O    
-      - ``Sortie`` : permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : temps entre chaque action   
-     **Adresse** : [H50/25] [(Mnémonique utiliser) (Numéro du premier mot) /(Nombre de mots à lire)]  
-     **Paramètres** :    
-     - ``BTYPE Mnémonique`` : permet de definir le type des bits.    
-     - ``SINGLEWRITE`` : permet l'écriture unitaire.    
-     - ``GRP n`` : permet de definir le groupe d'aquisition , 'n' allant de -1 à 9, -1 permet de ne pas definir de groupe.   
-     **Famille d’évènement** : 7   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
-    
-    
-  
-    !!! tip "Autres exemples d'adresses"
-
-         - ``H0/16`` → 16 mots à partir du mot 0
-         - ``H200/5`` → 5 mots à partir du mot 200
-         - ``H10/100`` → 100 mots à partir du mot 10
-
-
-
-### Liste des données dans un bloc
-
-
-
-Chaque variable d’un **bloc** est positionnée dans les données grâce à une **adresse interne**,cela permet de **lire ou écrire** précisément une **variable** dans les données d’un **bloc**. 
-
-Il y a différentes facons d'écrit **l'adresse interne au bloc** : 
-
-- [W « adresse du mot dans le bloc »]
- 
-    - ``[W2]`` → mot 2 du bloc
-
-- [W « adresse du mot dans le bloc » / « numéro de bit »]
-
-     * ``[W1/3]`` → 4e bit du mot 1
-
-- [W « adresse dans le bloc » / « numéro de bit » / « nombre de bits »]
- 
-     * ``[W4/0/8]`` → 8 bits à partir du bit 0 du mot 4
-
-!!! warning
-     Lors de **l'adressage interne au bloc** il **ne faut pas prendre en compte l'adresse du bloc**, l'adresse interne commence **toujour a zéro** et ca **taiile** est define par **le nombre de bits ou mot** qui sont **lu** .
-
-
-
-**Modbus** utilise un ordre des octets appelé **Big-endian** (ou convention Motorola) à l’intérieur des mots, ce qui signifie que l’octet de poids fort est envoyé en premier. Cependant, l’ordre des mots dans les données sur plusieurs mots (par exemple pour un **FLOAT**) n’est pas défini par Modbus. Par défaut, DevI/O utilise la **convention Intel** (Little-endian), mais il est possible d’indiquer l’option MOTO dans les "Paramètre" pour forcer l’interprétation Motorola, où le mot de poids fort est en premier.
-
-- ``[W2]`` pour un float utilisera les mots 2 et 3.
-
-!!! note
-    Les **BOOL** peuvent être **extraits** à partir de **bits dans des mots**.
-
-
-Pour avoir accès aux bits dans les blocs de bits c'est la même logique que pour les mots, avec des adresses comme :
-
-- [« adresse de l’octet dans le bloc »]
-   
-     - ``[0]`` → Octet 0
-
-- [« adresse de l’octet dans le bloc » / « numéro du bit »]
-
-     - ``[1/5]`` → Bit 5 de l’octet 1
-
-- [« adresse dans le bloc » / « numéro de bit » / « nombre de bits »]
-
-     - ``[2/3/4]`` → 4 bits à partir du bit 3 de l’octet 2
-
-!!! note
-    Dans ce cas, les **bits contigus** sont assemblés en **octets**, et il est possible d’en **extraire des variables** de format quelconque, sous réserve que le bloc lise ou écrive un nombre suffisant de bits.
-
-#### exemple 
-
-???- question "Comment configurer l'adresse interne d'un "bloc" ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**.
-    2.  Réalisez l'**import base binaire** si nécessaire.
-    3.  Basculer le projet en **lecture/écriture**.
-    4.  Cliquez sur **Interfaces d'échanges** [**DEVIOIEModbus**](#declaration-de-linterface-dechange) préalablement déclaré .
-    5. Cliquez sur **l'équipement modele** que vous avez créé. 
-    6. Double-cliquez sur **bloc** avec le quelle vous souhaiter travailler 
-    7. Clique-droit sur la nouvelle fenetre et choisiser **"nouvelle donnée"**
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
-
-=== "Booléen"
-
-     ![DEVIOIEModbus_Bloc_Booléen](./Modbus_Booléen.png)
-
-     **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Bloc** :  Définir le bloc qe l'on utilise   
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : permet uniquement la lecture de DEV I/O    
-      - ``Sortie`` : permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : temps entre chaque action   
-     **Adresse** : [0/1] [ (Numéro d'octet) /(Numéro du bit à lire dans l'octet de 0 à 7)]  
-     **Paramètres** :    
-     - ``-TRGR`` : Trigreur pour déclencher la lecture de bloc     
-     - ``-MEMO`` : Donnée mémoire uniquement     
-     - ``-MOTO`` : Permet d'activer le format Motorola   
-     **Mise à l'échelle** :Permet de convertire directement dans DEV I/O la datat en entré ou en sortie    
-     **Famille d’évènement** : 8   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.   
-   
-
-    
-=== "Numérique"
-
-      ![DEVIOIEModbus_Bloc_Register](./Modbus_Register.png)
-
-
-    **Mnémonique** : Nom logique du bloc    
-     **Description** : Description logique du bloc  
-     **Bloc** :  Définir le bloc qe l'on utilise
-     **Propriétés de lecture/écriture** :   
-      - ``Entrée`` : permet uniquement la lecture de DEV I/O    
-      - ``Sortie`` : permet uniquement la l'écriture de DEV I/O     
-      - ``Entrée/Sortie`` : permet la lecture et l'écriture de DEV I/O    
-     **Périodicité** : temps entre chaque action   
-     **Adresse** : [W9] [W(adresse du mot ) ]  
-     **Paramètres** :    
-     - ``-TRGR`` : Trigreur pour déclencher la lecture de bloc     
-     - ``-MEMO`` : Donnée mémoire uniquement     
-     - ``-MOTO`` : Permet d'activer le format Motorola   
-     **Mise à l'échelle** :Permet de convertire directement dans DEV I/O la datat en entré ou en sortie    
-     **Famille d’évènement** : 8   
-     **Serveur OPC** : permet à des applications tierces compatibles OPC  d'accéder aux données collectées par DevIO en temps réel.   
-     **Archives** : fonction de journalisation qui permet de conserver un historique des valeurs reçues, consultables dans le temps.       
-     **Dernière valeur** : stockage temporaire de la dernière valeur reçue pour chaque donnée. Cela permet une visualisation rapide ou une réinitialisation de la valeur.       
-     **Format** : choisir le type qu'il conviens pour lire les données 
-
-     | **Format**              | **Nom complet**                    | **Taille (octets)** | **Taille (bits)** | **Valeurs possibles**                           |
-     |-----------------------|------------------------------------|----------------------|-------------------|--------------------------------------------------|
-     | `byte`                | Octet                              | 1                    | 8                 | 0 à 255                                           |
-     | `char`                | Caractère signé                    | 1                    | 8                 | -128 à 127 (selon la plateforme)                |
-     | `unsigned char`       | Caractère non signé (`UChar`)      | 1                    | 8                 | 0 à 255                                           |
-     | `short`               | Entier court signé                 | 2                    | 16                | -32 768 à 32 767                                 |
-     | `unsigned short`      | Entier court non signé (`UShort`)  | 2                    | 16                | 0 à 65 535                                       |
-     | `int`                 | Entier standard signé              | 4                    | 32                | -2 147 483 648 à 2 147 483 647                   |
-     | `unsigned int`        | Entier standard non signé (`UInt`) | 4                    | 32                | 0 à 4 294 967 295                                |
-     | `long`                | Entier long signé                  | 4                    | 32                | Identique à `Int` sur la plupart des systèmes   |
-     | `unsigned long`       | Entier long non signé (`ULong`)    | 4                    | 32                | Identique à `UInt`                              |
-     | `float`               | Flottant simple précision          | 4                    | 32                | ±3.4×10^38 (précision 7 chiffres)              |
-     | `double`              | Flottant double précision          | 8                    | 64                | ±1.7×10^308 (précision 15 chiffres)            |
-     
-    !!! warning
-         L'adresse du mot commance toujour à 0 et va jusqu'au nombre de mot a lire .    
-         Exemple : 
-         H100/25 on va lire 25 mot depuis l'adresse 100
-         et nous voulons la data du mot 110 ,
-         il faut marquer [W10]
-         car le mot 100 deviens notre premier mot dans le bloc à l'adresse 0 et le mot 110 est à 10 mot de notre premier mot et il a pour adresse 10.   
-         Le format du mot à aussi sont importance dans cette exemple nous somme en UChar. 
-
-
-
-!!! tip 
-
-    Pour verifier la bonne creation des variables interne a votre bloc ,vous pouver aller sur ``Données`` dans le même menue déroulant que pour les blocs.
-
-
-
-### Déclaration d'une  ENTREE/SORTIE 
-
-Les données peuvent être lues ou écrites unitairement. Dans ce cas, le mécanisme de conversion de données des blocs est inactif. Seules les variables de type BOOL ou USHORT peuvent être déclarées unitairement.
-
-L’adresse des données unitaire est structurée comme ceci :
-
-- ``« mnémonique objet » « adresse modbus »``
-
-Où « mnémonique objet » vaut :
-
-|Mnémonique objet|Type Modbus|Description|
-|-------|-------|-------|
-|C|Coils|Bits de sortie|
-|D|Discrete Inputs|Bits d’entrée|
-|I|Input Registers|Mots (16 bits) en lecture|
-|H|Holding Registers|Mots (16 bits) en lecture/écriture|
-
-L’ « adresse modbus » est la position de l’entité dans son segment dans l’équipement. Le format DevI/O doit être compatible avec le type d’objet accédé.
-
-Exemple :
-
-- ``C1000`` signifie bit de sortie (Coil) à partir de l'adresse 1000.
-
-
-- ``H0`` signifie mot (Holding Register) à partir de l'adresse 0.
+- [Spécification Modbus TCP](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf)
+- Documentation technique des équipements Modbus 

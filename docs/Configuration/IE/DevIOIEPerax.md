@@ -149,6 +149,5 @@ DevIOIEPerax.exe -SERVER MonServeur -NAME Perax_Interface -DLL RTUMaster -MOD 1
 - [Documentation équipements Perax](https://www.perax.com/)
 - [Protocole Modbus RTU](https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux Modbus](../IC/)
 - Documentation technique des équipements Perax spécifiques
 - Support technique Technilog pour configuration avancée 

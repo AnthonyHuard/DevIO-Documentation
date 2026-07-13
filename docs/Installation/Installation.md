@@ -1,21 +1,23 @@
 # Installation
 
-
+Cette section détaille l’installation de Dev I/O et de ses différents composants, ainsi que le contenu du kit fourni afin de vous guider pas à pas dans le déploiement de la solution.
 
 ## Contenu du kit d'installation
 
 Généralement, le contenu d'un kit d'installation se présente de la manière suivante, selon vos options commandées.
 
 ``` powershell
-setup-devio-x64-b17.5-r14957
-¦   setup_all.exe
-¦   setup_DevIO.exe
-+---Interfaces
-        setup_DevIO-Studio.exe
-        setup_DevIOIEModbus.exe
-        setup_DevIO_ConfigurationXML.exe
-        setup_DevIO_OpcUAServer.exe
-        setup_Redundancy.exe
+ setup-devio-x64-b17.5-r_____
+│
+├──  setup_all.exe
+├──  setup_DevIO.exe
+│
+└──  Interfaces
+    ├──  setup_DevIO-Studio.exe
+    ├──  setup_DevIOIEModbus.exe
+    ├──  setup_DevIO_ConfigurationXML.exe
+    ├──  setup_DevIO_OpcUAServer.exe
+    └──  setup_Redundancy.exe
 ```
 
 A minima, le kit est composé de plusieurs "setup" incluant:
@@ -50,13 +52,17 @@ Cliquez sur **Installer**
 
 ### Etape 5 : Choix des composants
 
-- **Agent SNMP** : Active DevI/O en tant qu'agent SNMP. [depreciated]
-- **Archivage ADO** : Active le module d'archive [DevIOArchiveADO](./Configuration/Modules%20Archives/DEVIOArchiveADO.md)
-- **Archivage ODBC** : Active le module d'archive [DevIOArchiveODBC](./Configuration/Modules%20Archives/DEVIOArchiveODBC.md)
-- **Suppression automatique des logs serveur** : Active la rétention automatique des logs serveur [^1] [recommanded]
-- **Suppression automatique des logs protocole** : Active la rétention automatique des logs protocole [^2] [recommanded]
-  
-Cliquez sur **Suivant** pour poursuivre l’installation.
+Les composants suivants peuvent être activés :
+
+| Composant                                   | Description                                                                                 | Recommandation |
+|---------------------------------------------|---------------------------------------------------------------------------------------------|----------------|
+| Agent SNMP                                  | Active Dev I/O en tant qu’agent SNMP *(fonction obsolète / deprecated)*                    |  Non recommandé |
+| Archivage ADO                               | Active le module d’archivage [DevIOArchiveADO](../Configuration/archives/DEVIOArchiveADO.md)                                            | Selon besoin |
+| Archivage ODBC                              | Active le module d’archivage [DevIOArchiveODBC](../Configuration/archives/DEVIOArchiveODBC.md)                                           | Selon besoin |
+| Suppression automatique des logs serveur [^1]    | Active la purge automatique des journaux serveur *(tâche planifiée)*                        |  Recommandé |
+| Suppression automatique des logs protocole [^2] | Active la purge automatique des journaux protocolaires *(tâche planifiée)*                  |  Recommandé |
+
+Cliquer sur **Suivant** pour poursuivre l'installation.
   
 ### Etape 6 : Tâches supplémentaire
 
@@ -88,11 +94,14 @@ En fonction du type de composant, se reporter au chapitre associé pour obtenir 
 
 
 
-
-
-
 ## Notes et références
 [^1]:Créer une tâche planifiée Windows nommée *DevIO - Suppression automatique des logs serveur*. Cette tâche exécute ``<répertoire d'installation DevIO>/Data/remsrvlogs.ps1`` **tous les jours à 00h20** (par défaut). Ce script powershell prend en paramètre un nombre de jours (**7** par défaut). Pour modifier ces paramètres, utilisez l'outil **Planificateur de tâches**.
 
 [^2]:Créer une tâche planifiée Windows nommée *DevIO - Suppression automatique des logs protocole*. Cette tâche exécute ``<répertoire d'installation DevIO>/Data/remielogs.ps1`` **tous les jours à 00h25** (par défaut). Ce script powershell prend en paramètre un nombre de jours (**7** par défaut). Pour modifier ces paramètres, utilisez l'outil **Planificateur de tâches**.
 Tâche plannifiée Windows 
+
+
+
+
+
+

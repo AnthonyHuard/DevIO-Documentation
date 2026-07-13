@@ -209,7 +209,6 @@ DEVIOIEDNP3.exe -SERVER MonServeur -NAME DNP3_Interface -VERBOSE -OS -PR
 - [DNP3 Technical Bulletins](https://www.dnp.org/About/Technical-Bulletins)
 - [SCADA Systems and DNP3](https://www.iec.ch/smartgrid/standards/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux industriels](../IC/)
 - Standards IEC 61850 pour systèmes électriques
 - Protocoles SCADA industriels
 - Support technique Technilog pour configuration avancée

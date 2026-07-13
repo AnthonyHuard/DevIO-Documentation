@@ -144,6 +144,5 @@ DevIOIETorqBee.exe -SERVER MonServeur -NAME TorqBee_Interface -V 1 -KA 15
 - [Documentation HS-Technik TorqBee](https://www.hs-technik.com/)
 - [Capteurs de couple et force HS-Technik](https://www.hs-technik.com/products/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Configuration des canaux de mesure](../IC/)
 - Documentation technique des capteurs TorqBee spécifiques
 - Support technique Technilog et HS-Technik 

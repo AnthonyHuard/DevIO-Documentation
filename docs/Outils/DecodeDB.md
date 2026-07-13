@@ -91,5 +91,5 @@ Chaque type d’objet (équipement, bloc, donnée, dictionnaire, etc.) est préc
 
 ## Voir aussi
 
-- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)
+<!--- [Documentation DevI/O – Structure des bases binaires](../reference/firststep.md)-->
 - [Outils d’administration DevI/O](../about.md) 

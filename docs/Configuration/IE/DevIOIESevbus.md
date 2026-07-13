@@ -402,7 +402,7 @@ Avec l'option `-LOG`, l'interface génère :
 
 - **SIS Solutions** : Support spécialisé TAÏGA PC
 - **TECHNILOG** : Support interface DevIO SEVBUS
-- **Documentation DevIO** : [Configuration des interfaces](../index.md)
+- **Documentation DevIO** : [Configuration des interfaces](../../index.md)
 - **Formation** : Stages de formation protection cathodique
 
 ### Normes et réglementations

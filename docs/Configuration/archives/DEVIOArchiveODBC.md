@@ -3,7 +3,7 @@
 Le module d'archivage ODBC de DevI/O facilite l'enregistrement des données collectées par le serveur dans des bases de données relationnelles compatibles ODBC, telles que Microsoft SQL Server, PostgreSQL et Oracle. Cela permet une intégration flexible avec des systèmes nécessitant une compatibilité avec des environnements et architectures variés.
 
 ## Prérequis
-- Installez le module d'archive [DevioArchivesODBC](../../Installation.md/#etape-5-choix-des-composants)
+- Installez le module d'archive DevioArchivesODBC.
 - Installez le pilote ODBC approprié pour votre base de données.
 - Vérifiez que le pilote est correctement installé via l'application **Sources de données ODBC (64 bits)**.
 

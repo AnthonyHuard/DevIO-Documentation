@@ -287,7 +287,7 @@ events/{device_id}/{event_type}
 
 ### Documentation technique
 
-- [Configuration des canaux DevIO](../index.md)
+- [Configuration des canaux DevIO](../../index.md)
 - [Protocole MQTT - OASIS Standard](https://mqtt.org/)
 - [Sécurité IoT avec DevIO](../../about.md)
 - [Intégration cloud avec MQTT](../../about.md)

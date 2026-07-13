@@ -491,7 +491,7 @@ DATE_TIME=08:00;20:00
 
 ### Documentation technique
 
-- [Configuration des archives DevIO](../index.md)
-- [Gestion des threads DevIO](../../Installation/Installation.md)
-- [Optimisation des performances](../../Exploitation/index.md)
+- [Configuration des archives DevIO](../../index.md)
+Gestion des threads DevIO
+<!--- [Optimisation des performances](../../Exploitation/index.md)-->
 - [Supervision industrielle](../../about.md) 
