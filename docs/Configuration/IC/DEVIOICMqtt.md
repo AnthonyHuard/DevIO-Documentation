@@ -1,4 +1,3 @@
-
 # DevIOICMqtt
 
 ## Introduction
@@ -173,7 +172,7 @@ L'interface fournit des informations de diagnostic via :
 
 ### Gestion des erreurs
 
-- **Reconnexion automatique** : Retry avec backoff exponentiel
+- **Reconnexion automatique** : Retry avec backoff exponentiel (nécessite `-MININT` < `-MAXINT`, voir remarque plus haut)
 - **Gestion QoS** : Garanties de livraison selon le niveau choisi
 - **Timeout de connexion** : Détection des connexions perdues
 
@@ -215,7 +214,8 @@ L'interface fournit des informations de diagnostic via :
 ### Session persistante
 
 ```
--CLNS          # Désactiver pour sessions persistantes
+# Ne pas passer -CLNS pour conserver une session persistante côté broker
+# (Clean Session = false) ; passer -CLNS force une session propre (éphémère)
 ```
 
 ## Intégration IoT
@@ -265,19 +265,19 @@ events/{device_id}/{event_type}
 
 ## Annexes et références utiles
 
-### Brokers MQTT populaires
+### Brokers / plateformes MQTT populaires
 
 - **Eclipse Mosquitto** : Broker open-source léger
 - **AWS IoT Core** : Service cloud AWS
 - **Azure IoT Hub** : Service cloud Microsoft
-- **Google Cloud IoT Core** : Service cloud Google
 - **HiveMQ** : Broker commercial haute performance
+- **EMQX** : Broker open-source/cloud, alternative moderne à forte scalabilité
 
 ### Outils de test
 
-- **MQTT.fx** : Client graphique pour tests
-- **mosquitto_pub/sub** : Outils en ligne de commande
-- **MQTT Explorer** : Interface graphique moderne
+- **mosquitto_pub/sub** : Outils en ligne de commande, toujours activement maintenus
+- **MQTT Explorer** : Interface graphique moderne, activement maintenue — recommandé en premier choix
+- **MQTT.fx** : Client graphique historique ; la version 1.x gratuite **n'est plus maintenue depuis plusieurs années**, seule une version 5 payante (éditée par Softblade) reste supportée
 
 ### Standards et protocoles
 
@@ -431,8 +431,3 @@ Pour valider la configuration XML :
 2. **Références** : S'assurer que les modèles référencés existent
 3. **Topics** : Tester les patterns avec des équipements réels
 4. **Logs** : Utiliser `-LOG -TRACE` pour diagnostiquer
-
-
-
-
-

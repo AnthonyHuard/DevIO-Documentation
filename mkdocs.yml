@@ -146,6 +146,7 @@ nav:
   - Annexes:
       - Présentation des annexes: Références/index.md
       - Variables internes: Exploitation/Variables internes.md
+      - Status : reference/Status.md
       - Format de données: reference/Format de données.md
       - Données IoT:
           - Introduction: Références/dataIoT.md

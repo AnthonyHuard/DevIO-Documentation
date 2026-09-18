@@ -28,8 +28,6 @@ Cette interface permet :
 | Redondance via serveur de redirection de port | x |
 | BACnet/SC | x — *voir note en fin de document* |
 
-> **BACnet/SC** (BACnet Secure Connect) est également supporté par l'interface. Cette partie sécurisée du protocole n'est pas encore détaillée dans le présent document et sera complétée ultérieurement.
-
 **Prérequis :**
 
 - Dev I/O installé sur un environnement Windows compatible.
@@ -272,8 +270,68 @@ Lien d'historique associé : `-OT <BACnetObjectType>` et `-ON <nombre>` (objet �
 
 ## BACnet/SC (en cours) 
 
-BACnet/SC (BACnet Secure Connect) ajoute une couche sécurisée TLS au protocole, avec une architecture reposant sur un ou plusieurs Hubs de routage, une redondance primaire/secours, et la possibilité de connexions directes pair-à-pair. L'interface DevIOIEBACnet supporte ce mode, mais sa configuration détaillée (certificats, connexions directes entrantes, UUID de nœud, reconnexion sécurisée, etc.)
-
+**BACnet/SC** est un complément à la norme BACnet qui s'appuie sur le protocole **TLS** (*Transport Layer Security*) pour authentifier les équipements et chiffrer leurs communications. Cette couche liaison sécurisée a été ajoutée en annexe du standard BACnet (en complément des couches BACnet/IP, Ethernet, MS/TP, etc.) ; l'interface DevIOIEBACnet supporte à la fois **BACnet/IP** et **BACnet/SC**.
+ 
+### Principe d'architecture
+ 
+Chaque nœud BACnet/SC (dont Dev I/O) initie et maintient une connexion sortante de type **WebSocket** vers un **Hub** de routage. En complément de cette connexion au Hub — requise pour recevoir ou diffuser des messages — un nœud peut également initier des **connexions directes** vers d'autres nœuds pour échanger des messages en unicast, sans transiter par le Hub.
+ 
+**Connexion Hub**
+ 
+Le Hub BACnet/SC agit comme routeur central : tous les échanges entre nœuds transitent par lui, sauf lorsqu'une connexion directe a été établie. Dev I/O se comporte comme un nœud parmi d'autres et établit sa connexion WebSocket vers ce Hub.
+ 
+**Redondance du Hub**
+ 
+Chaque nœud peut être configuré avec deux adresses de Hub : un Hub **primaire** et un Hub de **secours**. En fonctionnement normal, tous les nœuds se connectent au Hub primaire. En cas de défaillance de celui-ci, les nœuds basculent automatiquement vers le Hub de secours, ce qui garantit la continuité du réseau BACnet/SC sans intervention manuelle.
+ 
+**Connexions directes**
+ 
+En complément des connexions via le Hub, certains nœuds peuvent établir entre eux des connexions directes de pair à pair. Cela réduit la latence et décharge le Hub du trafic pour les nœuds qui communiquent fréquemment entre eux (échanges directs, sans routage intermédiaire).
+ 
+> L'abonnement aux alarmes n'est pas nécessairement disponible sur tous les types d'équipement, y compris en BACnet/SC.
+ 
+### Configuration de l'interface d'échanges
+ 
+Les arguments suivants, à ajouter à ceux de la section « Déclaration de l'interface d'échanges », activent et paramètrent le fonctionnement BACnet/SC au niveau de l'interface :
+ 
+| Argument | Commentaire |
+|---|---|
+| `-CN <texte>` | Nom commun (*Common Name*) du certificat utilisé pour les communications BACnet/SC |
+| `-AU` | Accepte les certificats auto-signés (*AcceptUntrusted*) |
+| `-CU` | Recherche les certificats dans le magasin de certificats de l'utilisateur courant (par défaut : magasin de l'ordinateur local) |
+| `-DC` | Active les connexions directes entrantes |
+| `-DURI <texte>` | URI utilisée pour les connexions directes entrantes (par défaut : `wss://+:443/api/devio/bacnet/sc/direct`) |
+| `-UUID <texte>` | UUID du périphérique représentant le nœud Dev I/O (une valeur par défaut est fournie, à personnaliser en cas de nœuds multiples) |
+| `-CSC` | Ferme les connexions sécurisées à la déconnexion du dernier équipement utilisant le même point de terminaison (*URL Endpoint*) |
+| `-RD <ms>` | Délai avant une nouvelle tentative de reconnexion sécurisée (par défaut : `3000`) |
+| `-EQS` | Autorise l'envoi de la liste des équipements à l'interface d'échanges, nécessaire pour activer les connexions BACnet/SC dès le démarrage de l'interface |
+ 
+> Pour que les connexions BACnet/SC s'établissent automatiquement au lancement de l'interface d'échanges, l'argument `-EQS` doit être positionné.
+ 
+### Configuration d'un équipement (station BACnet/SC)
+ 
+Les arguments suivants, ajoutés au champ **Paramètres** d'un équipement, permettent d'ajuster le comportement BACnet/SC propre à cette station (ils sont prioritaires sur les valeurs équivalentes définies au niveau de l'interface) :
+ 
+| Argument | Commentaire |
+|---|---|
+| `-CN <texte>` | Nom commun du certificat utilisé pour les communications BACnet/SC de cet équipement |
+| `-AU` | Accepte les certificats auto-signés pour cet équipement |
+| `-CU` | Recherche les certificats dans le magasin de certificats de l'utilisateur courant |
+| `-SC <H\|D>` | Type de connexion à utiliser : `H` = connexion via le Hub (*Node-Hub*), `D` = connexion directe (*Node-Node*) |
+| `-PATH <texte>` | Partie *path* de l'URL de connexion |
+| `-CSC` | Ferme les connexions sécurisées à la déconnexion du dernier équipement utilisant le même point de terminaison |
+| `-NCS` | Ne connecte pas l'équipement au démarrage de l'interface d'échanges, y compris en présence de l'argument `-EQS` |
+ 
+**Valeurs de `-SC` :**
+ 
+| Valeur | Type de connexion |
+|:---:|---|
+| `H` | Connexion Node-Hub (routée via le Hub BACnet/SC) |
+| `D` | Connexion directe (Node-Node) |
+ 
+### Certificats
+ 
+L'authentification TLS de BACnet/SC repose sur des certificats. Le nom commun du certificat à utiliser se configure via `-CN` (au niveau de l'interface ou, en surcharge, au niveau de l'équipement). Par défaut, la recherche du certificat s'effectue dans le magasin de certificats de l'ordinateur local ; l'argument `-CU` permet de rechercher plutôt dans le magasin de l'utilisateur courant exécutant le service Dev I/O. L'argument `-AU` permet, si nécessaire, d'accepter des certificats auto-signés (à réserver aux phases de test ou aux environnements maîtrisés, un certificat auto-signé n'offrant pas les mêmes garanties de confiance qu'un certificat émis par une autorité reconnue).
 ---
 
 ## FAQ et dépannage

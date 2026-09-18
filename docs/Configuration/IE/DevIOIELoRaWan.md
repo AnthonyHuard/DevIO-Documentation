@@ -4,6 +4,8 @@
 
 L'interface **DevIOIELoRaWan** permet l'intégration d'équipements IoT LoRaWAN dans l'environnement DevIO. Elle gère la communication avec les réseaux LoRaWAN (The Things Network, Orange, Bouygues, etc.), la collecte des données des capteurs, le décodage des trames et la gestion des commandes descendantes.
 
+> **Rappel LoRaWAN important :** la plupart des capteurs sont des équipements de **Classe A**. Un capteur de Classe A n'ouvre une fenêtre de réception (`RX1` puis `RX2`) que **juste après avoir émis un uplink** ; il est ensuite en sommeil. Un downlink programmé côté serveur n'est donc **jamais livré instantanément** à un capteur de Classe A : il reste en attente jusqu'à la prochaine trame montante du capteur. Seuls les équipements de Classe B (fenêtres planifiées supplémentaires) ou C (fenêtre quasi permanente) permettent un downlink à faible latence.
+
 **Cas d'usage typiques** :
 - Intégration de capteurs IoT longue portée (température, humidité, comptage, etc.)
 - Surveillance d'infrastructures distantes sans réseau filaire
@@ -21,13 +23,15 @@ L'interface **DevIOIELoRaWan** permet l'intégration d'équipements IoT LoRaWAN 
   - Connectivité Internet pour l'accès aux APIs
   - Certificats et identifiants d'authentification
 
+> **Limites réseau à connaître** : sur un réseau public partagé comme TTN, une politique d'usage équitable (*Fair Use Policy*) limite le trafic — par exemple un nombre de downlinks par jour et par capteur, et un temps d'antenne (*Time on Air*) maximal en uplink. En bande **EU868**, la réglementation impose par ailleurs un **duty cycle** (typiquement 1 %) limitant le temps d'émission autorisé. Ces limites peuvent expliquer l'absence de remontée de données ou l'échec d'un downlink sans qu'il s'agisse d'un problème de configuration DevIO.
+
 ---
 
 ## Fonctionnalités supportées
 
 - **Connexion multi-réseaux** : Support TTN, ChirpStack, Actility, Orange, etc.
 - **Décodage automatique** : Décodage des trames selon le type d'équipement
-- **Downlink** : Envoi de commandes vers les capteurs LoRaWAN
+- **Downlink** : Envoi de commandes vers les capteurs LoRaWAN (soumis aux contraintes de classe d'équipement, voir ci-dessus)
 - **Auto-découverte** : Découverte automatique des équipements
 - **Gestion des modèles** : Support de différents fabricants de capteurs
 - **Historiques** : Récupération d'historiques avec gestion temporelle
@@ -56,16 +60,18 @@ L'interface **DevIOIELoRaWan** permet l'intégration d'équipements IoT LoRaWAN 
 | `-FORCEONE` | Forcer un device par équipement | (flag) |
 | `-DOWNLINK` | Activer le downlink | (flag) |
 | `-ETYPE` | Type d'équipement | - |
-| `-PORT` | Port pour le downlink | `1` |
-| `-QOS` | Quality of Service | `1` |
+| `-PORT` | Port applicatif (`FPort`) utilisé pour le downlink | `1` |
+| `-QOS` | Qualité de service **MQTT** du flux vers le network server (0/1/2) — propre au transport DevIO ↔ serveur, sans lien avec un mécanisme radio LoRaWAN | `1` |
 | `-MAXD` | Nombre maximum de jours d'historique | `0` |
-| `-RXWND` | Fenêtre de réception | `0` |
-| `-ACKRETRY` | Nombre de tentatives ACK | `0` |
-| `-NOACK` | Désactiver les accusés de réception | (flag) |
+| `-RXWND` | Fenêtre de réception ciblée (`RX1`/`RX2`) pour la livraison du downlink | `0` |
+| `-ACKRETRY` | Nombre de renvois **applicatifs** de la commande downlink tant qu'aucun ACK n'est reçu (n'agit pas sur les retransmissions internes au device, qui restent à sa discrétion) | `0` |
+| `-NOACK` | Désactiver les accusés de réception (utilise un downlink non confirmé plutôt que confirmé) | (flag) |
 | `-WMC` | Configuration WMC pour la découverte | - |
 | `-LW` | Chemin du fichier d'import LoRaWAN | - |
 | `-M` | Modèle de bloc | (vide) |
 | `-LOG` | Activer les logs détaillés | (flag) |
+
+> **`-PORT` (FPort)** : selon la spécification LoRaWAN, le champ `FPort` peut prendre les valeurs `1` à `223` (usage applicatif libre, à convenir avec le décodeur du capteur), `0` est réservé aux commandes MAC internes au protocole, `224` au test MAC et `225-255` sont réservés à des extensions standardisées. La valeur `1` n'a donc rien d'imposé par le protocole : c'est une simple convention de configuration, à faire correspondre au port réellement attendu par le capteur/décodeur.
 
 ### Exemple de configuration
 
@@ -89,9 +95,9 @@ DevIOIELoRaWan.exe -SERVER MonServeurDevIO -NAME LoRa_Interface1 -BASEURL "https
 
 ### Configuration des canaux
 
-- **Adresse canal** : EUI du device ou nom logique du capteur
+- **Adresse canal** : EUI du device (`DevEUI`) ou nom logique du capteur
 - **Type de données** : Correspondant aux données du capteur (FLOAT, BOOL, etc.)
-- **Port** : Port LoRaWAN pour le downlink (généralement 1)
+- **Port** : Port applicatif (`FPort`) LoRaWAN pour le downlink — doit correspondre au port attendu par le capteur, pas nécessairement `1`
 
 ---
 
@@ -126,17 +132,21 @@ DevIOIELoRaWan.exe -SERVER MonServeur -NAME LoRa_Interface -BASEURL "https://eu1
 - Vérifier que les capteurs sont bien enregistrés sur le réseau
 - Contrôler le type d'équipement (-ETYPE)
 - Vérifier les filtres (-TAG)
+- Sur un réseau public (TTN Community, etc.), vérifier que le quota d'usage équitable (*Fair Use Policy*) n'est pas atteint
 
 **Q : Le downlink ne fonctionne pas**
 - Vérifier que `-DOWNLINK` est activé
-- Contrôler le port de downlink (-PORT)
-- Vérifier les fenêtres de réception du capteur (-RXWND)
+- Contrôler le port de downlink (`-PORT` / `FPort`) : il doit correspondre à celui attendu par le capteur, pas forcément `1`
+- **Vérifier la classe LoRaWAN du capteur** : pour un capteur de **Classe A** (le cas le plus courant), le downlink ne peut être livré que dans la fenêtre `RX1`/`RX2` suivant un uplink du capteur — il ne part pas « en push » à la demande. Si le capteur n'émet que rarement, le délai de livraison peut donc être long, ce qui est normal et non un défaut de configuration.
+- Sur un réseau public, vérifier le quota de downlinks par jour imposé par la politique d'usage équitable
+- Si un ACK est attendu (`-NOACK` non activé), vérifier que le nombre de renvois applicatifs (`-ACKRETRY`) est cohérent avec la fréquence d'émission réelle du capteur
 
 ### Diagnostic
 
 - Utiliser `-VERBOSE` pour activer les traces détaillées
 - Consulter les logs du serveur LoRaWAN
 - Vérifier la configuration réseau des capteurs
+- Vérifier la classe LoRaWAN (A/B/C) et la fréquence d'émission du capteur en cas de downlink lent ou absent
 
 ---
 
@@ -146,4 +156,4 @@ DevIOIELoRaWan.exe -SERVER MonServeur -NAME LoRa_Interface -BASEURL "https://eu1
 - [ChirpStack Documentation](https://www.chirpstack.io/docs/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
 - [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
-- Spécifications LoRaWAN Alliance 
+- Spécifications LoRaWAN Alliance
