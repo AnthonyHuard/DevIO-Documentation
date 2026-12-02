@@ -89,7 +89,7 @@ nav:
   - Commencer:
       - Création de votre projet: Commencer/Creation de votre projet.md
       - Démarrer votre projet: Commencer/Demarrer votre projet.md
-      - Exemple: Commencer/Exemple.md
+
       
 
   - Configuration:
@@ -146,7 +146,8 @@ nav:
   - Annexes:
       - Présentation des annexes: Références/index.md
       - Variables internes: Exploitation/Variables internes.md
-      - Tableau de correspondance: reference/tableau_correspondance.md
+      - Status : reference/Status.md
+      - Format de données: reference/Format de données.md
       - Données IoT:
           - Introduction: Références/dataIoT.md
           - ENLESS: Références/ENLESS.md
@@ -166,9 +167,6 @@ nav:
           - SOFREL: Références/SOFREL.md
           - STREGA: Références/STREGA.md
       - Commande en ligne: Références/Commande en ligne.md
-      - Documents techniques complémentaires:
-          - ATIM (version complémentaire): Références/atim.md
-          - Données IoT (archive): Références/dataIoT_backup.md
 
   - À propos: about.md
   

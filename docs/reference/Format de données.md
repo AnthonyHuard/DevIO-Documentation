@@ -17,3 +17,9 @@
 | 20   | DEVIO_DATA_ARRAY         |
 | 21   | DEVIO_DATA_STRUCTURE     |
 | 22   | DEVIO_DATA_STRING        |
+
+<!--#
+## TODO 
+Tableau de description pour les résultats d'auto-découverte avec les IO, Blocs, Champs, LastValue, etc...)
+
+-->

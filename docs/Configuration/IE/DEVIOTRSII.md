@@ -1,4 +1,4 @@
-﻿# Interface d'échanges TRSII — DevI/O
+﻿# DevIOIETRSII
 
 ## Introduction
 
@@ -88,6 +88,35 @@ Le protocole repose sur des échanges de messages ASCII entre un maître (le PC 
 | `-FASTC` | Connexion plus rapide en l'absence d'appels entrants |
 
 ---
+
+### 3. Fichier d'import XML
+
+Pour importer la configuration, créer un fichier xml et importer le dans le repertoire d'échange XML de votre projet **``..\Data\Base\<projet>_DB_BIN_XML\Update\Request``**
+
+???- example "DevIOIETRSII"
+
+    <a href="downloads/DevIOIETRSII.xml" download="DevIOIETRSII.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+
+      ```xml
+
+        <?xml version="1.0" encoding="UTF-8"?>
+        <DevioDbUpdate DevIO="17.5" DLL="1.0">
+          <IE Mnemonic="IE_WIT" Program="DevIOIETRSII.exe" Arguments="-LOG -IHDC" Services="3" Timeout="5000" Retries="3" />
+          <IC Mnemonic="IC_Socket" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1">
+            <Channel Mnemonic="Canal_TCP" Address="Canal_TCP" ChannelParameters="Param_TCPIP">
+              <In Interface="IE_WIT" Parameters="-TCP 50001" />
+            </Channel>
+          </IC>
+          <Device Mnemonic="Modele_easy" Address="REDY_TECH" NumeroTelephone="??:50001">
+            <DeviceParameters Parameters="-TEQUI EASY -CHECKSUM" Timeout="5000" Retries="3" />
+            <Parameters>
+              <Connection Channel="Canal_TCP" Parameters="Param_TCPIP" DeviceCall="-TCP S ?? 50001" />
+            </Parameters>
+          </Device>
+        </DevioDbUpdate>
+      ```
+
+--- 
 
 ## Détails techniques
 

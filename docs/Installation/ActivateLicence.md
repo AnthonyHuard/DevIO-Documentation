@@ -29,8 +29,6 @@ Deux manières d’ouvrir l’application d’activation de licence :
   - **Contact** (nom, téléphone)
   - **Contexte** (nouvelle installation / migration / remplacement)
 
-> Bonnes pratiques : joindre une **capture d’écran** de l’outil pour éviter toute erreur de saisie.
-
 ### Etape 4 : Saisir la clé reçue
 - Après réception de la **clé logicielle** générée par Technilog :
   1. Coller la clé dans **Saisir la nouvelle clef logicielle**.
@@ -45,10 +43,8 @@ Deux manières d’ouvrir l’application d’activation de licence :
 ## Vérifications et conseils
 
 - **Droits** : lancer l’outil en **Administrateur** si la validation échoue.
-- **Saisie** : vérifier qu’il n’y a **ni espace ni caractère manquant** dans la clé.
 - **Produit** : confirmer que le produit **DEVIO** est bien sélectionné avant de valider.
 - **Réversibilité** : conserver l’e‑mail de clé et une **capture** des champs une fois l’état à **OK**.
-- **Hors‑ligne** : si le poste n’a pas d’accès Internet, la procédure reste identique (échange par e‑mail).
 - **Changement matériel** : un changement majeur (CM, disque, VM) peut **invalider** la licence — prévoir une **nouvelle demande**.
 
 !!! warning

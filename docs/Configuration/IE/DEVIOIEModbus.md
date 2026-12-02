@@ -1,4 +1,4 @@
-﻿# Interface d'échanges Modbus — DevI/O
+﻿# DevIOIEModbus
 
 ## Introduction
 
@@ -91,6 +91,59 @@ Elle s'appuie sur l'interface canal **DevIOICSocket** pour gérer les connexions
 
 **Appels sortants :** associer un ou plusieurs canaux (créés à l'étape 2), en renseignant pour chacun l'**adresse IP** et le **port Modbus (502)** de l'équipement.
 
+---
+### 3. Fichier d'import XML
+
+Pour importer la configuration, créer un fichier xml et importer le dans le repertoire d'échange XML de votre projet **``..\Data\Base\<projet>_DB_BIN_XML\Update\Request``**
+
+???- example "DevIOIEModbus"
+
+    <a href="downloads/DevIOIEModbus.xml" download="DevIOIEModbus.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+
+    ```xml
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/13 14:16:11" ResultatDecouverte="11">
+      <IE Mnemonic="IE_Modbus" Description="" Program="DevIOIEModbus.exe" Arguments="-LOG -DLL TCPIP -ONE" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
+      <IC Mnemonic="IC_Socket" Description="" Program="DevIOICSocket.exe" Arguments="" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+        <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="-LOG" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+          <In Interface="IE_Modbus" Parameters="" ResultatDecouverte="0"/>
+        </Channel>
+      </IC>
+      <Device Mnemonic="Test" Address="Test" Modele="Test" NumeroTelephone="localhost:502" ResultatDecouverte="11">
+        <DeviceParameters Description="" Parameters="-AUTOCNX -MOD 255" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
+        <Parameters>
+          <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S localhost 502" ResultatDecouverte="0"/>
+        </Parameters>
+        <NoBlocks/>
+        <AllBlocks>
+          <Blocks Mnemonic="REGISTRES" Description="" Event="7" OPC="1" Archive="0" LastValue="0" Address="H1/50" Parameters="-SINGLEWRITE" Periodicity="2000" IOType="2" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0">
+            <IO Mnemonic="REGISTRE4" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W3]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE5" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W4]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE6" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W5]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE7" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W6]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE8" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W7]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGSITER9" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W8]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE1" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W0]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE2" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W1]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE3" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W2]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="REGISTRE10" Description="" Event="12" OPC="1" Archive="1" LastValue="1" Address="[W9]" Periodicity="0" IOType="2" Type="12" Parameters="" Start="0" Delta="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+          </Blocks>
+          <Blocks Mnemonic="BOOLEEN" Description="" Event="7" OPC="1" Archive="0" LastValue="0" Address="C1/50" Parameters="-SINGLEWRITE" Periodicity="2000" IOType="2" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0">
+            <IO Mnemonic="BOOLEEN4" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/3]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN5" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/4]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN6" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/5]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN7" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/6]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN8" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/7]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN9" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[1/0]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN10" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[1/1]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN1" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/0]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN2" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/1]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+            <IO Mnemonic="BOOLEEN3" Description="" Event="8" OPC="1" Archive="1" LastValue="1" Address="[0/2]" Periodicity="0" IOType="2" Type="8" Parameters="" Start="0" Flags="0" DDE="0" SNMP="0" ResultatDecouverte="0"/>
+          </Blocks>
+        </AllBlocks>
+      </Device>
+    </DevioDbUpdate>
+    ```
 ---
 
 ## Détails techniques avancés
