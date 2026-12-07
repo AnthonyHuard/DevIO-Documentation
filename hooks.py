@@ -67,7 +67,7 @@ def _revisions(meta: dict) -> str:
 def on_page_markdown(markdown: str, page, config, files):
     meta = page.meta or {}
     md = _admonitions(markdown)
-    md = md.replace("[à confirmer]", "==[à confirmer]==")
+    md = re.sub(r"\[à confirmer[^\]]*\]", lambda m: f"=={m.group(0)}==", md)
     if str(meta.get("livraison", "")).lower() in ("non-livree", "non livrée", "non-livrée"):
         md = '!!! warning "Module non livré"\n\n    Ce module n\'est pas livré dans les kits de cette version.\n\n' + md
     return md + _revisions(meta)

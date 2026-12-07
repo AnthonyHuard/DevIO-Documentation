@@ -1,10 +1,10 @@
-# Surcharges manuelles de la fiche docs/IE/BACnet.md (DevIOIEBACnet.exe), vérifiées sur le code DevI/O 17.5 :
+# Surcharges manuelles de la fiche docs/Configuration/IE/DEVIOIEBacnet.md (DevIOIEBACnet.exe), vérifiées sur le code DevI/O 17.5 :
 # DevIO/sources/EquipmentInterfaces/DevIOIEBACnet/BacnetIE (fichiers cités sans chemin).
-# Les tableaux de la fiche sont générés par : python tools/ie_params.py --src <branche> --ie DevIOIEBACnet --update docs/IE/BACnet.md
+# Les tableaux de la fiche sont générés par : python tools/ie_params.py --src <branche> --ie DevIOIEBACnet --update docs/Configuration/IE/DEVIOIEBacnet.md
 options:
   # ---------------------------------------------------------------- Interface : ligne de commande
   -LOG:
-    description: "Active la journalisation de l'interface d'échanges dans un fichier journal (DevIOScreenMsgLog)."
+    description: "Active la journalisation de l'interface d'échanges dans un fichier journal."
     source: "interface.cpp:181, interface.cpp:448"
   -LOGLEVEL:
     description: "Niveau de détail des traces : 0 = requêtes DevI/O, 1 = requêtes BACnet, 2 = couche Application, 3 = couche Network, 4 = couche DataLink. Une trace de niveau supérieur n'est pas affichée, sauf les messages d'erreur (rouges), toujours affichés. Une valeur non numérique fait échouer le lancement de l'interface."
@@ -47,19 +47,19 @@ options:
     description: "Signification du champ Adresse des équipements : ObjectName (Object_Name de l'objet Device), InstanceNumberHex ou InstanceNumberDec (numéro d'instance en hexadécimal ou en décimal), ObjectIdentifierHex ou ObjectIdentifierDec (Object_Identifier complet, qui doit être de type Device). Toute autre valeur fait échouer l'initialisation de l'interface."
     source: "interface.cpp:504-539, ActionConnect.cpp:182-209 (setInstanceNumber)"
   -NAT:
-    description: "Adresse IP publique (et port, par défaut celui de `-UDP`) sous laquelle l'interface d'échanges est vue derrière un routeur NAT, au format `a.b.c.d[:port]` (port décimal ou hexadécimal préfixé par 0x). Sa présence active le mode NAT : l'adresse de chaque équipement BACnet/IP doit alors être préfixée par l'adresse IP publique du routeur NAT de l'équipement suivie de `/`. Incompatible avec `-BBMD`."
+    description: "Adresse IP publique (et port, par défaut celui de `-UDP`) sous laquelle l'interface d'échanges est vue derrière un routeur NAT, au format `x.x.x.x[:port]` (port décimal ou hexadécimal préfixé par 0x). Sa présence active le mode NAT : l'adresse de chaque équipement BACnet/IP doit alors être préfixée par l'adresse IP publique du routeur NAT de l'équipement suivie de `/`. Incompatible avec `-BBMD`."
     source: "interface.cpp:541-575 et 609-618, EventConnect.cpp:78-102, EquipmentId.cpp (getNatAndDeviceAddress), Address.cpp:234-256"
   -NATMAP:
-    description: "En mode NAT uniquement : charge le fichier `<mnémonique de l'IE>_NatMap.dvo` du répertoire de la base. Chaque ligne `a.b.c.d/n=adresse[:port]` associe une plage d'adresses (filtre et nombre de bits du masque) à l'adresse publique annoncée dans les Forwarded-NPDU envoyés vers les équipements dont l'adresse NAT appartient à la plage ; à défaut, l'adresse de `-NAT` est utilisée. Fichier absent : avertissement et table vide. Ligne invalide : échec de l'initialisation."
+    description: "En mode NAT uniquement : charge le fichier `<mnémonique de l'IE>_NatMap.dvo` du répertoire de la base. Chaque ligne `x.x.x.x/n=adresse[:port]` associe une plage d'adresses (filtre et nombre de bits du masque) à l'adresse publique annoncée dans les Forwarded-NPDU envoyés vers les équipements dont l'adresse NAT appartient à la plage ; à défaut, l'adresse de `-NAT` est utilisée. Fichier absent : avertissement et table vide. Ligne invalide : échec de l'initialisation."
     source: "interface.cpp:564-574, NatMap.cpp:33-115, DataLinkLayerIP.cpp:58-63"
   -BNM:
     description: "Dans les Forwarded-NPDU reçus, ignore l'adresse BACnet encapsulée et utilise l'adresse du paquet UDP reçu. Destiné aux équipements qui font eux-mêmes office de BBMD derrière un NAT et encapsulent leur adresse privée."
     source: "interface.cpp:663, DataLinkLayerIP.cpp:113-131"
   -PFW:
-    description: "Adresse IP (et port, par défaut celui de `-UDP`) du redirecteur de port DevIOBACnetPortForward. Si présent, tout le trafic BACnet/IP (unicast et diffusion) transite par ce redirecteur, auprès duquel l'interface s'enregistre toutes les 25 secondes (voir Annexes)."
+    description: "Adresse IP (et port, par défaut celui de `-UDP`) du redirecteur de port DevIOBACnetPortForward. Si présent, tout le trafic BACnet/IP (unicast et diffusion) transite par ce redirecteur, auprès duquel l'interface s'enregistre toutes les 25 secondes (voir Détails techniques)."
     source: "interface.cpp:577-598, ChannelIP.cpp:26-37, 97-140 et 376-385"
   -BBMD:
-    description: "Active le BBMD intégré, en mode direct uniquement (incompatible avec `-NAT`). La valeur est l'adresse IP (et port, par défaut celui de `-UDP`) de l'interface d'échanges, utilisée comme adresse d'origine des Forwarded-NPDU. La table de diffusion est lue dans le fichier `<mnémonique de l'IE>.BBMD.ini` du répertoire de la base : une adresse `a.b.c.d[:port]` par ligne. Fichier absent : avertissement et table vide. Ligne invalide (ligne vide comprise) : échec de l'initialisation."
+    description: "Active le BBMD intégré, en mode direct uniquement (incompatible avec `-NAT`). La valeur est l'adresse IP (et port, par défaut celui de `-UDP`) de l'interface d'échanges, utilisée comme adresse d'origine des Forwarded-NPDU. La table de diffusion est lue dans le fichier `<mnémonique de l'IE>.BBMD.ini` du répertoire de la base : une adresse `x.x.x.x[:port]` par ligne. Fichier absent : avertissement et table vide. Ligne invalide (ligne vide comprise) : échec de l'initialisation."
     source: "interface.cpp:600-637, Bbmd.cpp:35-95, DataLinkLayerIP.cpp:50-56"
   -DOI:
     description: "Numéro d'instance de l'objet Device propre à l'interface d'échanges (0xDEF10 = 913168 par défaut). Cet objet répond aux requêtes Who-Is, Who-Has, ReadProperty et ReadPropertyMultiple et reçoit les notifications d'événements."
@@ -80,7 +80,7 @@ options:
     description: "Émet la demande de connexion non sollicitée même pour un équipement déjà connu de l'interface d'échanges (sinon seule une notification venant d'un équipement inconnu la déclenche)."
     source: "interface.cpp:661, ServerDeviceObject.cpp:635-642"
   -DINA:
-    description: "Désactive l'action de notification entrante, qui traite la notification dans la file de l'équipement : la demande de connexion non sollicitée est alors émise directement à la réception (comportement antérieur)."
+    description: "Traite chaque notification d'événement dès sa réception (comportement des versions antérieures), au lieu de la placer dans la file des requêtes de l'équipement concerné."
     source: "interface.cpp:662, ServerDeviceObject.cpp:644-680, ActionIncomingNotification.cpp"
   -PRIO:
     description: "Traite les actions en attente sur un équipement (lectures, écritures, historiques) selon la priorité de la requête DevI/O, au lieu de l'ordre d'arrivée."
@@ -156,20 +156,20 @@ options:
     description: "À la relecture d'un programme horaire, une valeur égale à Schedule_Default ouvre une période comme les autres valeurs ; sans cet argument, elle termine la période précédente (seule la valeur NULL ramène à Schedule_Default). Actif s'il est présent dans les arguments de l'interface ou dans les paramètres de l'équipement."
     source: "interface.cpp:781, Equipment.cpp:437 et 1013-1016, ActionReadPlanning.cpp:427"
   -HWD:
-    description: "Jour de la semaine (1 = lundi à 7 = dimanche) placé dans la date de référence 01/01/1970 de la première lecture ReadRange par date d'un Trend Log, faite sans contexte de dernière lecture (équipements de révision de protocole 1.3 et plus). 0 = jour non spécifié. Une valeur supérieure à 7 est refusée. La valeur de l'équipement remplace celle de l'interface."
+    description: "Jour de la semaine (1 = lundi à 7 = dimanche) placé dans la date de référence 01/01/1970 de la première lecture ReadRange par date d'un Trend Log, lorsqu'aucune lecture précédente n'est mémorisée (équipements de révision de protocole 1.3 et plus). 0 = jour non spécifié. Une valeur supérieure à 7 est refusée. La valeur de l'équipement remplace celle de l'interface."
     source: "interface.cpp:698-706, Equipment.cpp:132 et 399-413, ActionReadHistorical.cpp:169-190"
   -HFD:
     description: "1 = à la relecture d'un historique, ignore l'enregistrement dont l'horodatage (et le numéro de séquence, s'il est connu) est égal à celui du dernier enregistrement déjà remonté ; 0 = le remonter. Une valeur supérieure à 1 est refusée. La valeur de l'équipement remplace celle de l'interface."
     source: "interface.cpp:708-716, Equipment.cpp:133 et 415-429, ActionReadHistorical.cpp:33, 330-340 et 673-687"
   -CU:
-    description: "Recherche le certificat client BACnet/SC dans le magasin « MY » de l'utilisateur courant au lieu de celui de l'ordinateur local. Placé dans les arguments de l'interface, s'applique à tous les équipements et active aussi l'acceptation des certificats non fiables (même effet que `-AU`) ; placé dans les paramètres d'un équipement, ne s'applique qu'à lui."
+    description: "Recherche le certificat client BACnet/SC dans le magasin Personnel de l'utilisateur courant au lieu de celui de l'ordinateur local. Placé dans les arguments de l'interface, s'applique à tous les équipements et active aussi l'acceptation des certificats non fiables (même effet que `-AU`) ; placé dans les paramètres d'un équipement, ne s'applique qu'à lui."
     source: "interface.cpp:815-816 et 911-917, Equipment.cpp:371-373 et 1018-1021, ChannelSC.cpp:558-562"
   -CN:
-    description: "Chaîne recherchée dans le sujet du certificat client BACnet/SC (magasin « MY »). La valeur de l'interface, si elle est renseignée, prévaut sur celle de l'équipement."
+    description: "Chaîne recherchée dans le sujet du certificat client BACnet/SC (magasin Personnel). La valeur de l'interface, si elle est renseignée, prévaut sur celle de l'équipement."
     source: "interface.cpp:792-794 et 927-933, Equipment.cpp:379-381 et 1028-1031, ChannelSC.cpp:575-580"
   # ---------------------------------------------------------------- Équipement
   -AU:
-    description: "Accepte un certificat de serveur BACnet/SC émis par une autorité inconnue ou dont le nom commun ne correspond pas. Lu uniquement dans les paramètres de l'équipement (dans les arguments de l'interface, c'est `-CU` qui produit cet effet)."
+    description: "Accepte un certificat de serveur BACnet/SC émis par une autorité inconnue ou dont le nom commun ne correspond pas. Pris en compte uniquement dans les paramètres de l'équipement : placé dans les arguments de l'interface, il est sans effet (c'est alors `-CU` qui active cette acceptation)."
     source: "Equipment.cpp:375-377 et 1023-1026, interface.cpp:816 et 919-925, ChannelSC.cpp:516-523"
   -SC:
     description: "Rend l'équipement BACnet/SC : l'adresse d'appel 1 de l'équipement donne le Hub primaire et l'adresse d'appel 2 le Hub de secours (port 443 par défaut, suivi de `-PATH`). Valeurs : D = connexion directe au point de terminaison de l'adresse d'appel, R = recherche via le Hub des URI de connexion directe de l'équipement puis connexion directe, toute autre valeur = connexion via le Hub."
@@ -207,10 +207,10 @@ options:
     description: "Lit aussi la propriété Reliability de l'objet : la donnée passe en erreur si elle ne vaut pas NoFaultDetected. Dans l'adresse donnée(s) d'un lien d'historique `-HV`, met en erreur les enregistrements dont l'indicateur Fault est positionné."
     source: "ActionReadData.cpp:116-123, ActionReadDataProperty.h:126-141, ActionReadHistorical.cpp:444-447 et 638-640"
   -HV:
-    description: "Dans l'adresse donnée(s) d'un lien d'historique sollicité : l'item reçoit la valeur des enregistrements du Trend Log (type donné par `-PT`)."
+    description: "Dans l'adresse donnée(s) d'un lien d'historique sollicité : la donnée liée reçoit la valeur des enregistrements du Trend Log (type donné par `-PT`)."
     source: "ActionReadHistorical.cpp:614-642"
   -HA:
-    description: "Dans l'adresse donnée(s) d'un lien d'historique sollicité : l'item reçoit l'indicateur InAlarm du statut de chaque enregistrement."
+    description: "Dans l'adresse donnée(s) d'un lien d'historique sollicité : la donnée liée reçoit l'indicateur InAlarm (en alarme) du statut de chaque enregistrement."
     source: "ActionReadHistorical.cpp:644-654 et 479-524"
   -HVA:
     description: "Avec `-HV` : les enregistrements de valeur sont remontés comme des alarmes (type d'enregistrement alarme au lieu de mesure)."

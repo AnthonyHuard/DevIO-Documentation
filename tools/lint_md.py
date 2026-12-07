@@ -2,17 +2,19 @@
 
 Règles (erreurs) :
   E1  frontmatter YAML absent ou sans clé module / version
-  E2  pas de H1 « # Documentation DevIO — … » ou plusieurs H1
+  E2  pas exactement un H1
   E3  syntaxe propre à MkDocs (!!!, ???, ===, {: …}) : md2docx l'afficherait telle quelle
   E4  image SVG, distante (http) ou largeur autre qu'en px
   E5  titre plus profond que ####
   E6  balise <…> hors code (md2docx la supprime) : l'écrire entre backticks
   E7  liste imbriquée indentée autrement que par multiples de 4 espaces
+  E8  référence au code source (fichier .c/.cpp/.h/.cs, n° de ligne) : la documentation est destinée aux utilisateurs
+  E9  image (les fiches ne contiennent pas de capture d'écran)
 Règles (avertissements) :
-  W1  graphie du produit : « DevI/O » (hors H1 DocGen, code, liens et noms de fichiers)
+  W1  graphie du produit : « DevI/O » (hors code, liens et noms de fichiers)
   W2  [à confirmer] restant
 
-Usage : python tools/lint_md.py [fichiers ou dossiers…]   (défaut : docs/IE)
+Usage : python tools/lint_md.py [fichiers ou dossiers…]   (défaut : fiches déclarées dans tools/ie_fiches.yml)
 Code retour 1 s'il reste une erreur.
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ IMG_RE = re.compile(r"!\[[^\]]*\]\((<[^>]*>|[^)\s]+)[^)]*\)(\{[^}]*\})?")
 TAG_RE = re.compile(r"<(?!!--)/?[A-Za-z][^>]*>")
 ALLOWED_TAGS = re.compile(r"^</?br\s*/?>$", re.I)  # <br> accepté dans les cellules de tableau
 MKDOCS_RE = re.compile(r"^\s*(!!!|\?\?\?\+?|===)\s|\{:\s")
+CODE_REF_RE = re.compile(r"\b\w{2,}\.(?:c|cpp|h|hpp|cs)\b(?::\d+)?|\blignes? \d+")
 PRODUCT_RE = re.compile(r"(?<![\w\/.])Dev ?I/?O\b(?![\w/\.])")  # hors chemins et noms de fichiers
 
 
@@ -88,15 +91,16 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
         if hm:
             if len(hm.group(1)) == 1:
                 h1 += 1
-                if not raw.startswith("# Documentation DevIO — "):
-                    errs.append(f"{n}: E2 H1 attendu « # Documentation DevIO — … »")
-                continue  # le H1 DocGen garde la graphie « DevIO »
             if len(hm.group(1)) > 4:
                 errs.append(f"{n}: E5 titre de niveau {len(hm.group(1))} (maximum ####)")
 
         if MKDOCS_RE.search(raw):
             errs.append(f"{n}: E3 syntaxe MkDocs non supportée par md2docx : {raw.strip()[:60]}")
 
+        for m8 in CODE_REF_RE.finditer(re.sub(r"<!--.*?-->", "", raw)):
+            errs.append(f"{n}: E8 référence au code « {m8.group(0)} »")
+        if IMG_RE.search(raw):
+            errs.append(f"{n}: E9 image (pas de capture dans les fiches)")
         for im in IMG_RE.finditer(raw):
             target = im.group(1).strip("<>")
             if target.lower().startswith(("http://", "https://")):
@@ -120,7 +124,7 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
         for pm in PRODUCT_RE.finditer(clean):
             if pm.group(0) != "DevI/O":
                 warns.append(f"{n}: W1 graphie « {pm.group(0)} » : écrire « DevI/O »")
-        if "[à confirmer]" in raw:
+        if re.search(r"\[à confirmer[^\]]*\]", raw):
             warns.append(f"{n}: W2 [à confirmer]")
 
     if h1 != 1:
@@ -129,7 +133,10 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
 
 
 def targets(args: list[str]) -> list[Path]:
-    paths = [Path(a) for a in args] or [REPO / "docs" / "IE"]
+    if not args:
+        fiches = yaml.safe_load((REPO / "tools" / "ie_fiches.yml").read_text(encoding="utf-8")) or {}
+        return [REPO / v for v in fiches.values()] + [REPO / "docs" / "Configuration" / "IE" / "parametres-communs.md"]
+    paths = [Path(a) for a in args]
     out: list[Path] = []
     for p in paths:
         out += sorted(p.rglob("*.md")) if p.is_dir() else [p]

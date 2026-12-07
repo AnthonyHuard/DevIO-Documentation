@@ -812,15 +812,15 @@ def render_tables(ie: IE) -> dict[str, str]:
             also = ", ".join(x for x in other if h != dict(LEVEL_SECTIONS).get(x)) if len(other) > 1 else ""
             d = description(p, ov)
             if also:
-                d += f" Lu aussi au niveau : {also}."
-            rows[h].append(f"| `{p.key}` | {p.default} | {esc(d)} |")
+                d += f" Également accepté au niveau : {also}."
+            rows[h].append(f"| `{p.key}` | {esc(d)} | {p.default} |")
     # options lues par une DLL livrée dans le kit (ex. DLL Modbus RTU), ajoutées à la main avec leur source
     for a in ov.get("ajouts") or []:
         lv = a.get("niveau", "")
         lv = [lv] if isinstance(lv, str) else list(lv)
         targets = [h for l, h in LEVEL_SECTIONS if l and l in lv] or [LEVEL_SECTIONS[-1][1]]
         for h in targets:
-            rows[h].append(f"| `{a['key']}` | {a.get('defaut', A_CONFIRMER)} | {esc(a.get('description', A_CONFIRMER))} |")
+            rows[h].append(f"| `{a['key']}` | {esc(a.get('description', A_CONFIRMER))} | {a.get('defaut', A_CONFIRMER)} |")
     for m in ie.manual_only:
         if m["key"] in hidden:
             continue
@@ -831,30 +831,38 @@ def render_tables(ie: IE) -> dict[str, str]:
             lv = [r["level"] for r in m["reads"] if r["level"]]
         targets = [h for l, h in LEVEL_SECTIONS if l and l in lv] or [LEVEL_SECTIONS[-1][1]]
         for h in dict.fromkeys(targets):
-            rows[h].append(f"| `{m['key']}` | {o.get('defaut', A_CONFIRMER)} | {esc(o.get('description', A_CONFIRMER))} |")
+            rows[h].append(f"| `{m['key']}` | {esc(o.get('description', A_CONFIRMER))} | {o.get('defaut', A_CONFIRMER)} |")
     out = {}
     for h, r in rows.items():
         if r:
-            out[h] = "| Option | Valeur par défaut | Description |\n|---|---|---|\n" + "\n".join(r)
+            out[h] = "| Option | Description | Valeur par défaut |\n|---|---|---|\n" + "\n".join(r)
         else:
             out[h] = "Sans objet."
     return out
 
 
 def update_fiche(md: Path, ie: IE, check: bool) -> bool:
-    """Réécrit le corps des titres #### générés. Renvoie True si le fichier est (était) à jour."""
+    """Réécrit le corps des titres #### générés présents dans la fiche.
+
+    Une section vide n'a pas à figurer dans la fiche ; une section non vide dont le titre manque
+    est signalée (et fait échouer --check). Renvoie True si le fichier est (était) à jour et complet.
+    """
     text = md.read_text(encoding="utf-8")
     tables = render_tables(ie)
     new = text
+    ok = True
     for heading, body in tables.items():
         pat = re.compile(r"(^" + re.escape(heading) + r"[ \t]*\n)(.*?)(?=^#{1,4} |\Z)", re.M | re.S)
         if pat.search(new):
             new = pat.sub(lambda m: m.group(1) + "\n" + body + "\n\n", new, count=1)
+        elif body != "Sans objet.":
+            ok = False
+            print(f"{md.name} : titre manquant pour des options extraites du code : {heading}")
     if check:
-        return new == text
+        return ok and new == text
     if new != text:
         md.write_text(new, encoding="utf-8", newline="\n")
-    return True
+    return ok
 
 
 def report(ies: list[IE], root: Path) -> str:

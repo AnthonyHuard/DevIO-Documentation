@@ -105,12 +105,15 @@ nav:
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
           - Liste des protocoles: Configuration/IE/liste des protocoles.md
+          - Paramètres communs: Configuration/IE/parametres-communs.md
+          - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
           - DEVIOIEDynaSAM: 'Configuration/IE/DevIOIEDynaSAM.md'
           - DevIOIEDLLThingworx: 'Configuration/IE/DevIOIEDLLThingworx.md'
           - DEVIOIEHttpRest: 'Configuration/IE/DEVIOIEHttpRest.md'
           - DEVIOIEJSONMQTTv2: 'Configuration/IE/DEVIOIEJSONMQTTv2.md'
+          - DEVIOIEModbus: Configuration/IE/DEVIOIEModbus.md
           - DEVIOIEOZWx72: 'Configuration/IE/DevIOIEOZWx72.md'
           - DEVIOIEOpenProtocol: 'Configuration/IE/DevIOIEOpenProtocol.md'
           - DevIOIEOPCUAClient: 'Configuration/IE/DevIOIEOPCUAClient.md'
@@ -122,7 +125,9 @@ nav:
           - DevIOIEPerax: 'Configuration/IE/DevIOIEPerax.md'
           - DevIOIESQL: 'Configuration/IE/DevIOIESQL.md'
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
+          - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
           - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
+          - DevIOIETrendIQNet: 'Configuration/IE/DevIOIETrendIQNet.md'
           - DEVIOTRSII: Configuration/IE/DEVIOTRSII.md
       - Interfaces canaux:
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
@@ -139,13 +144,6 @@ nav:
           - DevIOArchivesCSV: Configuration/archives/DevIOArchivesCSV.md
           - DevioArchivesFluks: Configuration/archives/DevioArchivesFluks.md
           - DevIOArchivesHDFS: Configuration/archives/DevIOArchivesHDFS.md
-
-  - Interfaces d'échanges:
-      - Paramètres communs: IE/parametres-communs.md
-      - BACnet: IE/BACnet.md
-      - Modbus: IE/Modbus.md
-      - Sigfox V2: IE/SigfoxV2.md
-      - Trend iQxxx: IE/TrendIQxxx.md
 
   - Utilisation:
       - AutoConfiguration: Exploitation/Autoconfiguration.md

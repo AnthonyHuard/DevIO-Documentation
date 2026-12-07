@@ -1,5 +1,5 @@
-# Correspondance exécutable de l'IE -> fiche (contrôlée par : python tools/ie_params.py --src <branche> --check)
-DevIOIEBACnet: docs/IE/BACnet.md
-DevIOIEModbus: docs/IE/Modbus.md
-DevIOIESigFoxV2: docs/IE/SigfoxV2.md
-DevioIETrendIQNet: docs/IE/TrendIQxxx.md
+# Fiches dont les tableaux d'options sont générés par tools/ie_params.py (exécutable -> fiche)
+DevIOIEBACnet: docs/Configuration/IE/DEVIOIEBacnet.md
+DevIOIEModbus: docs/Configuration/IE/DEVIOIEModbus.md
+DevIOIESigFoxV2: docs/Configuration/IE/DEVIOIESigfox.md
+DevioIETrendIQNet: docs/Configuration/IE/DevIOIETrendIQNet.md
