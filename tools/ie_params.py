@@ -806,6 +806,7 @@ def render_tables(ie: IE) -> dict[str, str]:
         if p.key in hidden:
             continue
         lv = levels_of(p, ov)
+        o = (ov.get("options") or {}).get(p.key) or {}
         targets = [h for l, h in LEVEL_SECTIONS if l and l in lv] or [LEVEL_SECTIONS[-1][1]]
         other = [l for l in lv]
         for h in targets:
@@ -813,7 +814,7 @@ def render_tables(ie: IE) -> dict[str, str]:
             d = description(p, ov)
             if also:
                 d += f" Également accepté au niveau : {also}."
-            rows[h].append(f"| `{p.key}` | {esc(d)} | {p.default} |")
+            rows[h].append(f"| `{p.key}` | {esc(d)} | {o.get('defaut', p.default)} |")
     # options lues par une DLL livrée dans le kit (ex. DLL Modbus RTU), ajoutées à la main avec leur source
     for a in ov.get("ajouts") or []:
         lv = a.get("niveau", "")

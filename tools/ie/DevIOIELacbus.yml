@@ -1,0 +1,101 @@
+# Descriptions et niveaux des options de DevIOIELacbus.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/ (IE : DevIOIELacbus/, DLL : DevIOIEDLLModbus/).
+
+options:
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal portant le nom interne de l'interface, dans le répertoire des journaux DevI/O."
+    source: "DevIOIELacbus/Interface.cpp:57, :143 (lecture), :293 (DevIOScreenMsgLog)"
+  -DLL:
+    description: "Bibliothèques de liaison Modbus, par canal : liste séparée par des virgules d'éléments `[<canal>:]<bibliothèque>`. Pour chaque élément, l'interface charge `DevIOIEDLLModbus<bibliothèque>.dll` depuis le répertoire Bin de DevI/O ; bibliothèques livrées par le kit : `TCPIP` et `RTUMaster`. `<canal>` est le nom du canal, où `*` remplace une suite de caractères et `?` un caractère ; sans `<canal>`, la bibliothèque s'applique à tous les canaux. Les filtres sont essayés dans l'ordre alphabétique de leur texte et non dans l'ordre de la liste : ne pas faire se recouvrir les filtres (un élément sans `<canal>` l'emporte sur tous les autres). Argument obligatoire : en son absence, l'initialisation échoue avec le statut `DEVIO_BAD_PARAMETERS` (11) ; une bibliothèque introuvable ou non signée donne le statut `DEVIO_ERROR_LOAD` (4)."
+    source: "DevIOIELacbus/Interface.cpp:299-306 (obligatoire), :316-370 (liste, filtre ? et *), :413-431 (nom, signature, chargement), :568-586 (recherche par canal, std::map ordonnée par filtre : Interface.h:186) ; install/setup_DevIOIELacbus.iss (DLL livrées)"
+  -CTO:
+    defaut: "0 (pas de délai)"   # valeur effective : Interface.cpp:105 ; Equipment.cpp:506 (0 : minuterie non armée)
+    description: "Appel entrant : délai maximal, en secondes, entre la réception de l'appel et la connexion de l'équipement par le serveur DevI/O. À l'échéance, l'interface envoie à l'équipement l'unité d'information de fin d'échange puis demande la déconnexion. 0 ou absent : pas de délai."
+    source: "DevIOIELacbus/Interface.cpp:402-405 ; Equipment.cpp:504-509 (minuterie CTO*1000 ms), :164-170 (arrêt à la connexion) ; EventTimerEquipment.cpp:40-43 ; ActionDisconnect.cpp (UI F puis déconnexion)"
+  -ASN:
+    description: "Le champ Adresse des équipements contient le numéro de série du poste local au lieu de `-MOD n -ID1 x -ID2 y`, au format `NN-NNN-NNNNN` (ancien format, adresse de moins de 15 caractères) ou `NN-NNNNN-NNNNNN` (13 chiffres). À la connexion, le numéro de série lu dans le poste local doit correspondre à l'adresse (les tirets sont ignorés), sinon la connexion est refusée. L'adresse Modbus et les codes d'identification sont alors appris de la table de contrôle."
+    source: "DevIOIELacbus/Interface.cpp:398-400 ; Equipment.cpp:139 (ancien format), :172-233 (vérification, formats) ; ActionConnect.cpp:114-126 ; ActionGetControlTable.cpp:131-136"
+  -IHDC:
+    description: "Autodécouverte et appels entrants LACBUS-RTU : les données d'historique sont placées dans un bloc distinct `UI_H` (en plus des données temps réel du bloc `UI_I`), et les enregistrements reçus sur appel entrant portent l'adresse de bloc `UI_H`. Sans cet argument, les liens d'historique désignent les données du bloc `UI_I`."
+    source: "DevIOIELacbus/Interface.cpp:378-380 ; ActionDiscoveryLacbus.cpp:288-345 ; ActionDiscoverySofbus.cpp ; ActionIncomingCallLacbus.cpp:336"
+  -NOLOCK:
+    description: "Écriture des consignes et réglages sans verrouillage : la valeur est envoyée sans forçage. Sans cet argument, les écritures de `TCx`, `TRx`, `DOx` et `AOx` sont accompagnées d'un verrouillage (forçage) de la valeur dans le poste local. Placé sur l'interface, s'applique à tous ses équipements ; il peut aussi être placé sur un équipement ou dans le champ Paramètres d'une donnée."
+    source: "DevIOIELacbus/Interface.cpp:382-384 ; Equipment.cpp:334-336 ; ActionWriteData.cpp:126-143"
+  -PC:
+    defaut: "1"   # valeur effective : Interface.cpp:372
+    description: "Numéro de poste central, de 1 à 4 : sélectionne la table de contrôle lue dans le poste local, donc la zone d'historiques propre à ce poste central. La valeur de l'équipement remplace celle de l'interface ; sans `-PC` ni sur l'équipement ni sur l'interface, le numéro 1 est utilisé. La valeur n'est pas contrôlée : utiliser uniquement 1 à 4. Une valeur non numérique sur l'équipement fait échouer la connexion (« Bad parameters »)."
+    source: "DevIOIELacbus/Interface.cpp:372-376 (défaut 1) ; Equipment.cpp:315-329 ; ActionGetControlTable.cpp:27-42, :66 (adresses de table de contrôle par poste central)"
+  -SOFBUS:
+    description: "Protocole SOFBUS-PL au lieu de LACBUS-RTU (protocole par défaut). Placé sur l'interface, s'applique à tous ses équipements, sauf ceux qui portent `-LACBUS`."
+    source: "DevIOIELacbus/Interface.cpp:386-388 ; Equipment.cpp:331-357"
+  -SA:
+    description: "Adresse d'esclave de DevI/O sur une liaison série SOFBUS-PL : une notification d'alarme (fonction Modbus 25) adressée à cette adresse est acquittée et provoque une demande de rappel de l'équipement émetteur (`-MOD <adresse émettrice> -ID1 0 -ID2 0`). Les notifications adressées à une autre adresse sont ignorées. Sans effet sur les canaux utilisant la bibliothèque `TCPIP`."
+    source: "DevIOIELacbus/Interface.cpp:308 ; EventModbus.cpp:139-177 ; ActionIncomingAlarm.cpp:40-103"
+  -KAP:
+    description: "Maintien de connexion : période en secondes. Lorsqu'aucun échange n'est en cours avec un équipement connecté, sa table de contrôle est relue à cette période. 0 : pas de maintien de connexion."
+    source: "DevIOIELacbus/Interface.cpp:390-392 ; Equipment.cpp:944-956 ; EventTimerEquipment.cpp:46"
+  -KAM:
+    description: "Maintien de connexion : nombre maximal de relectures consécutives de la table de contrôle. Le compteur est remis à zéro par tout autre échange avec l'équipement. 0 : pas de limite."
+    source: "DevIOIELacbus/Interface.cpp:394-396 ; Equipment.cpp:952-955 ; Action.cpp:133-136 (remise à zéro) ; ActionGetControlTable.cpp:145-148 (incrément)"
+  -MAXD:
+    description: "Profondeur de lecture des historiques en jours : en version 17.5, seul le message « Accepting data not older than <n> days » est affiché ; aucun enregistrement n'est écarté."
+    source: "DevIOIELacbus/Interface.cpp:407 ; ActionReadHistorical.cpp:214-222 (maxAge construit à partir de DevIOTime(0)) ; ApiRessourcesKit/DevIoKitTime.cpp:27-30, :68-90"
+  -UPDTIME:
+    description: "Mise à l'heure du poste local : à la fin de chaque communication, l'heure du serveur DevI/O est envoyée à l'équipement."
+    source: "DevIOIELacbus/Equipment.cpp:359-360 ; ActionSendUI_F.cpp:40-41"
+  -FULLHISTO:
+    description: "Lecture de tous les historiques disponibles en une fois : après une lecture d'historique, l'interface relit la table de contrôle et poursuit la lecture tant que le poste local signale des historiques restants ou des alarmes non acquittées."
+    source: "DevIOIELacbus/Equipment.cpp:362-363 ; ActionReadHistorical.cpp:140-147"
+  -ACQALARM:
+    description: "Acquittement des alarmes : à la fin de la communication, l'acquittement des alarmes est envoyé au poste local, à condition que les états instantanés (`UI_I`) aient été lus pendant la connexion. Sans ce paramètre, les alarmes ne sont pas acquittées par DevI/O."
+    source: "DevIOIELacbus/Equipment.cpp:369-370 ; Equipment.h:88 ; ActionSendUI_F.cpp:43 ; ActionConnect.cpp:167 (remise à zéro de la lecture UI_I)"
+  -DTC:
+    description: "Table de contrôle : à chaque lecture de la table de contrôle, ses valeurs sont transmises au serveur dans le bloc `TC` de l'équipement, et l'autodécouverte crée ce bloc."
+    source: "DevIOIELacbus/Equipment.cpp:372-373, :746-910 ; ActionGetControlTable.cpp:139-140 ; ActionDiscoveryLacbus.cpp:87-88, :200-232"
+  -EQPT:
+    description: "Type de poste local : `S500`, `S50`, `S15`, `S10`, `BOX` ou `LS`. Paramètre obligatoire : absent ou avec une autre valeur (par exemple `S550`), la connexion est refusée avec le message « Bad parameters ». Le type `LS` est refusé à la connexion (« not allowed to connect to a LS device »). Le type `S500` sélectionne le format de planning S500 en SOFBUS-PL."
+    source: "DevIOIELacbus/Equipment.cpp:375-396 ; ActionConnect.cpp:59-70 ; ActionReadPlanning.cpp:79, :462 ; ActionWritePlanning.cpp:34"
+  -LACBUS:
+    description: "Force le protocole LACBUS-RTU pour l'équipement, même si `-SOFBUS` est placé sur l'interface. Refusé (« LACBUS_RTU not supported by this interface ») lorsque l'exécutable est renommé `DevIOIESofbusPL.exe`."
+    source: "DevIOIELacbus/Equipment.cpp:338-357 ; Interface.cpp:124-128"
+  -EVERYDAY:
+    description: "Lecture des plannings : une exception de planning sans plage horaire valide est restituée comme un seul jour « tous les jours »."
+    source: "DevIOIELacbus/Equipment.cpp:365-367 ; ActionReadPlanning.cpp:424, :450"
+  -MOD:
+    defaut: "254"   # valeur effective : Equipment.cpp:82
+    niveau: Adresse de l'équipement
+    description: "Numéro du poste local, également utilisé comme adresse Modbus (valeur prise modulo 256). Vaut 254 si `-MOD` est absent. Si la valeur n'est pas 254, la table de contrôle lue à la connexion doit contenir ce numéro et les codes `-ID1`, `-ID2`, sinon la connexion échoue (« Incorrect address in control table »)."
+    source: "DevIOIELacbus/Equipment.cpp:82, :115-121 ; Equipment.h:84 ; ActionGetControlTable.cpp:114-130. Niveau : lu dans id.equipmentAddress, construit depuis le champ Adresse de l'équipement (EventConnect.cpp:30-33, sEquipment[0].aucAddress)"
+  -ID1:
+    defaut: "0"   # valeur effective : Equipment.cpp:83
+    niveau: Adresse de l'équipement
+    description: "Premier code d'identification du poste local ; 0 s'il est absent."
+    source: "DevIOIELacbus/Equipment.cpp:83, :123-129 ; ActionGetControlTable.cpp:114-130. Niveau : id.equipmentAddress (EventConnect.cpp:30-33)"
+  -ID2:
+    defaut: "0"   # valeur effective : Equipment.cpp:84
+    niveau: Adresse de l'équipement
+    description: "Second code d'identification du poste local. Il n'est pris en compte que si `-ID1` est présent ; 0 sinon ou s'il est absent."
+    source: "DevIOIELacbus/Equipment.cpp:84, :131-137 (test sur idCode1Param), :447-453 ; ActionGetControlTable.cpp:114-130. Niveau : id.equipmentAddress (EventConnect.cpp:30-33)"
+
+masquer: []
+# Aucune option déclarée dans le tableau DevIOParameterDescription n'est ignorée :
+# -SERVER et -NAME sont les paramètres de lancement fournis par le serveur (DevIOIELacbus/Interface.cpp:55-56) ;
+# toutes les autres options sont lues (voir tools/out/ie_params_report.md, section DevIOIELacbus).
+
+ajouts:
+  - key: -TFLOW
+    niveau: [Équipement, Interface]
+    defaut: "50"
+    description: "Liaison série (`RTUMaster`) uniquement : délai inter-caractères en millisecondes au-delà duquel une trame reçue est considérée comme terminée. Le paramètre de l'équipement est utilisé s'il est présent et différent de 50, sinon l'argument de l'interface. Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMasterStateMachine.c:184-197 ; DevIOIEDLLModbusRTUMasterHandler.c:178-184 ; DevIOIEDLLModbusRTUTools.c:257-277 ; include_commun/DevIOIEModbusAddress.h:67-68 ; paramètres d'équipement transmis par l'IE : DevIOIELacbus/ModbusSender.cpp:42 ; arguments de l'interface transmis à l'initialisation de la DLL : DevIOIELacbus/Interface.cpp:482"
+  - key: -WAIT
+    niveau: Interface
+    defaut: "0"
+    description: "Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes après chaque échange avec un équipement, avant l'échange suivant sur le canal (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:121-123 ; DevIOIEDLLModbusRTUMasterStateMachine.c:597-608, :778-789 ; include_commun/DevIOIEModbusAddress.h:62 ; DevIOIELacbus/Interface.cpp:482"
+  - key: -WSLAVE
+    niveau: Interface
+    defaut: "50"
+    description: "Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes entre un dialogue où l'interface répond en esclave et la reprise du dialogue maître (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:125-127 ; DevIOIEDLLModbusRTUMasterStateMachine.c:947-972 ; include_commun/DevIOIEModbusAddress.h:64-65 ; DevIOIELacbus/Interface.cpp:482"
