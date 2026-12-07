@@ -1,0 +1,99 @@
+# Descriptions et niveaux des options de DevIOIEModbus.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/ (IE : DevIOIEModbus/, DLL : DevIOIEDLLModbus/).
+
+options:
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal portant le nom interne de l'interface, dans le répertoire des journaux DevI/O."
+    source: "DevIOIEModbusInterface.cpp:122 (lecture), :264 (DevIOScreenMsgLog) ; ApiRessourcesKit/DevIOScreen.c:182"
+  -DLL:
+    description: "Couche liaison Modbus : l'interface charge `DevIOIEDLLModbus<valeur>.dll` depuis le répertoire Bin de DevI/O. Valeurs correspondant aux DLL livrées par le kit : `TCPIP` (Modbus TCP, valeur par défaut) et `RTUMaster` (Modbus RTU maître). La DLL doit être signée, sinon l'initialisation est interrompue."
+    source: "DevIOIEModbusInterface.cpp:53 (défaut TCPIP), :280-309 (nom, signature, chargement) ; install/setup_DevIOIEModbus.iss:17-18"
+  -HASFTP:
+    description: "Active la lecture des historiques par FTP : initialise la bibliothèque libcurl et démarre le traitement des transferts. Sans cet argument, les paramètres FTP des équipements (`-ADDR`, `-NET`) sont ignorés."
+    source: "DevIOIEModbusInterface.cpp:393-411 ; DevIOIEModbusEquipments.cpp:401"
+  -USEADR:
+    description: "Lu à l'initialisation et affiché dans les traces (« Use address : Yes/No »). Dans le code 17.5, la valeur n'est utilisée par aucun autre traitement : l'argument est sans effet."
+    source: "DevIOIEModbusInterface.cpp:269-271, :287 ; accesseur useAddress() (DevIOIEModbusInterface.h:55) jamais appelé"
+  -CB:
+    description: "Sur appel entrant signalé par la couche Modbus, demande au serveur DevI/O le rappel de l'équipement au lieu d'une connexion non sollicitée. Les requêtes Modbus reçues d'un équipement entrant non encore identifié ne sont alors pas traitées."
+    source: "DevIOIEModbusInterface.cpp:361-363 ; DevIOIEModbusEvents.cpp:172-178, :220-237"
+  "-1":
+    description: "Mode séquentiel : les demandes adressées à un même équipement sont mises en file et traitées une par une. Par défaut, chaque demande est transmise à la couche de liaison dès sa réception et plusieurs demandes peuvent être en cours simultanément pour un même équipement."
+    source: "DevIOIEModbusInterface.cpp:365-367 ; DevIOIEModbusEquipments.cpp:125-141, :506-533"
+  -FFR:
+    description: "Historiques FTP : interdit la réutilisation d'une connexion FTP après un transfert (option libcurl CURLOPT_FORBID_REUSE)."
+    source: "DevIOIEModbusInterface.cpp:369-371 ; DevIOIEModbusActionHistorical.cpp:205-209"
+  -FUFA:
+    description: "Historiques FTP : ouvre une nouvelle connexion FTP pour chaque lecture d'historique (option libcurl CURLOPT_FRESH_CONNECT)."
+    source: "DevIOIEModbusInterface.cpp:373-375 ; DevIOIEModbusActionHistorical.cpp:211-215"
+  -FUFF:
+    description: "Historiques FTP : ouvre une nouvelle connexion FTP pour le premier historique lu depuis la connexion de l'équipement (option libcurl CURLOPT_FRESH_CONNECT)."
+    source: "DevIOIEModbusInterface.cpp:377-379 ; DevIOIEModbusActionHistorical.cpp:211 ; DevIOIEModbusEquipments.cpp:296-297, :309-310 (compteur remis à zéro à la connexion)"
+  -FMC:
+    description: "Historiques FTP : nombre maximum de connexions conservées par libcurl (CURLMOPT_MAXCONNECTS) ; -1 laisse la valeur de la bibliothèque. Dans le code 17.5, la valeur est appliquée à un descripteur libcurl remplacé au démarrage du traitement des transferts : son effet n'est pas assuré. Ne pas écrire `-FMC -1` : la chaîne `-1` serait aussi reconnue comme l'argument `-1`."
+    source: "DevIOIEModbusInterface.cpp:61, :388-390 ; DevIOIEModbusActionHistorical.cpp:696-701 puis :735 (curl_multi_init remplace le descripteur) ; ApiRessourcesKit/DevIoKitParameter.cpp:88-101 (recherche de clé par strstr suivie d'un espace ou de la fin)"
+  -MOD:
+    description: "Adresse Modbus de l'équipement (identifiant d'unité en Modbus TCP, adresse d'esclave en RTU), placée dans toutes les requêtes. La valeur 0 (diffusion) est refusée : la connexion échoue avec le message « Bad equipment modbus address ». Une requête reçue d'un maître avec une autre adresse est rejetée (exception 02)."
+    source: "DevIOIEModbusEquipments.cpp:370-379 ; DevIOIEModbusAction.cpp:74 ; DevIOIEModbusActionIncomingCall.cpp:69-74 ; DevIOIEModbusAddress.h:41"
+  -NET:
+    description: "Historiques FTP : nombre de bits (0 à 32) de l'adresse IP de l'équipement conservés pour former l'adresse du serveur FTP, les bits restants étant pris dans `-ADDR`. Pris en compte seulement avec `-ADDR` et l'argument `-HASFTP` de l'interface."
+    source: "DevIOIEModbusEquipments.cpp:396-420, :485-486"
+  -ADDR:
+    description: "Historiques FTP : adresse IPv4 `a.b.c.d` combinée avec l'adresse IP de l'équipement selon `-NET` pour former l'adresse du serveur FTP. L'utilisateur et le mot de passe de l'équipement servent alors d'identifiants FTP."
+    source: "DevIOIEModbusEquipments.cpp:391-431, :457-503"
+  -ONE:
+    description: "Adressage à partir de 1 : l'adresse Modbus émise est l'adresse configurée diminuée de 1 (blocs et données unitaires, sauf diagnostic `G`) et une adresse 0 est refusée (« Illegal null base address for `-ONE` »). Pour une requête reçue d'un maître, l'adresse reçue est augmentée de 1. Placé sur l'interface, s'applique à tous ses équipements."
+    source: "DevIOIEModbusInterface.cpp:381-383 ; DevIOIEModbusEquipments.cpp:381-384 ; DevIOIEModbusActionReadData.cpp:95-107 ; DevIOIEModbusActionWriteData.cpp:106-116, :158-168, :192-204 ; DevIOIEModbusActionIncomingCall.cpp:123-124"
+  -NDE:
+    niveau: Équipement
+    description: "Ne pas déconnecter sur erreur : une erreur de la couche Modbus lors d'une lecture (par exemple absence de réponse après les reprises) ne provoque pas de demande de déconnexion de l'équipement. Sans ce paramètre, l'interface demande au serveur la déconnexion de l'équipement."
+    source: "DevIOIEModbusEquipments.cpp:386-389 ; DevIOIEModbusActionReadData.cpp:167-172. Niveau : la lecture dans les arguments de l'interface (DevIOIEModbusInterface.cpp:384-386) alimente m_noDisconnectOnError de l'interface, qui n'a pas d'accesseur et n'est jamais relu (DevIOIEModbusInterface.h:159) ; seul le paramètre d'équipement est utilisé."
+  -ALARMS:
+    description: "Les enregistrements d'historique produits sont de type alarme au lieu de mesure."
+    source: "DevIOIEModbusActionHistorical.cpp:126-129, :394"
+  -DEL:
+    description: "Après traitement, supprime sur le serveur FTP les fichiers lus (commandes FTP DELE)."
+    source: "DevIOIEModbusActionHistorical.cpp:136-139, :431-468"
+  -SEP:
+    description: "Séparateur de colonnes des fichiers d'historique."
+    source: "DevIOIEModbusInterface.cpp:74 ; DevIOIEModbusActionHistorical.cpp:141-148, :291, :329"
+  -DEC:
+    description: "Séparateur décimal des valeurs : une valeur qui le contient est lue comme un nombre réel, sinon comme un entier."
+    source: "DevIOIEModbusInterface.cpp:75 ; DevIOIEModbusActionHistorical.cpp:150-157, :606-626"
+  -HEAD:
+    description: "La première ligne de chaque fichier donne les noms des variables (une colonne par variable après la date). Sans ce paramètre, chaque ligne alterne nom de variable et valeur après la date."
+    source: "DevIOIEModbusActionHistorical.cpp:131-134, :275-311, :369-381"
+  -RNT:
+    description: "Lu (chemin de renommage des fichiers après traitement) mais non exploité par le code 17.5 : aucun renommage n'est effectué."
+    source: "DevIOIEModbusActionHistorical.cpp:159-170 ; m_doPostRename et m_renamePath ne sont relus nulle part"
+  -SINGLEWRITE:
+    defaut: "—"
+    description: "Écriture unitaire dans un bloc Sortie ou Entrée/Sortie : quand une demande d'écriture du bloc ne porte que sur une donnée, seule cette donnée est écrite (fonction 5 pour un BOOL d'un bloc `C`, fonction 6 pour un SHORT/USHORT d'un bloc `H` de plus d'un mot, fonction 16 pour un type sur 2 ou 4 mots d'un bloc `H`). Une donnée non éligible (par exemple un BOOL dans un bloc `H`) est alors refusée avec l'état DEVIO_BAD_CONFIG. Voir le paragraphe 4.3."
+    source: "DevIOIEModbusActionWriteData.cpp:140-174, :290-374 ; DevIOIEModbusActionReadWriteData.cpp:129-241"
+
+masquer: []
+# Aucune option déclarée dans le tableau DevIOParameterDescription n'est jamais lue
+# (-SERVER, -NAME, -HANDLE, -NUMBER sont les paramètres de lancement fournis par le serveur : DevIOIEModbusInterface.cpp:109-112).
+
+ajouts:
+  - key: -TFLOW
+    niveau: [Équipement, Interface]
+    defaut: "50"
+    description: "DLL RTUMaster uniquement : délai inter-caractères en millisecondes au-delà duquel une trame reçue est considérée comme terminée. Le paramètre de l'équipement est utilisé s'il est présent et différent de 50, sinon l'argument de l'interface. Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMasterStateMachine.c:184-197 ; DevIOIEDLLModbusRTUMasterHandler.c:178-184 ; DevIOIEDLLModbusRTUTools.c:257-277 (clé + 1 caractère, puis atoi) ; include_commun/DevIOIEModbusAddress.h:67-68"
+  - key: -WAIT
+    niveau: Interface
+    defaut: "0"
+    description: "DLL RTUMaster uniquement : temporisation en millisecondes après chaque échange avec un équipement, avant l'échange suivant sur le canal (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:121-123 ; DevIOIEDLLModbusRTUMasterStateMachine.c:597-608, :778-789 ; include_commun/DevIOIEModbusAddress.h:62"
+  - key: -WSLAVE
+    niveau: Interface
+    defaut: "50"
+    description: "DLL RTUMaster uniquement : temporisation en millisecondes entre un dialogue où l'interface répond en esclave et la reprise du dialogue maître (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:125-127 ; DevIOIEDLLModbusRTUMasterStateMachine.c:947-972 ; include_commun/DevIOIEModbusAddress.h:64-65"
+  - key: MOTO
+    niveau: Donnée
+    defaut: "—"
+    description: "Mot-clé du champ Paramètres de la donnée : inverse l'ordre des éléments (mots) d'une donnée sur plusieurs mots, le premier mot devenant le poids fort. Sans ce mot-clé, le premier mot est le poids faible (adresse avec l'élément `W`). Mot-clé sans tiret, recherché tel quel."
+    source: "ApiRessourcesKit/DevIOPDUCodingDecoding.c:928-933, :1048-1056, :347-370 ; DevIOIEModbusActionWriteData.cpp:337, :349 (écriture -SINGLEWRITE)"
