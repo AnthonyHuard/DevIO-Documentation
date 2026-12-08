@@ -1,7 +1,6 @@
 # Documentation complète
 
 --8<-- "index.md"
---8<-- "release.md"
 
 ## Commencer
 

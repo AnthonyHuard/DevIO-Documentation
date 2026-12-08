@@ -83,7 +83,6 @@ extra:
 nav:
   - Accueil:
       - Introduction: index.md
-      - Release Notes: release.md
       - Disponibilité des modules: disponibilite.md
 
   - Installation:
