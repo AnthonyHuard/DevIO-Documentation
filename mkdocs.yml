@@ -88,7 +88,8 @@ nav:
   - Installation:
       - Prérequis: Installation/prerequis.md
       - Installation: Installation/Installation.md
-      - Activer licence: Installation/ActivateLicence.md
+      - Activer la licence: Installation/ActivateLicence.md
+      - Mise à jour et désinstallation: Installation/mise-a-jour-desinstallation.md
 
   - Commencer:
       - Création de votre projet: Commencer/Creation de votre projet.md

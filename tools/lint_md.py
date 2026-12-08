@@ -135,7 +135,7 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
 def targets(args: list[str]) -> list[Path]:
     if not args:
         fiches = yaml.safe_load((REPO / "tools" / "ie_fiches.yml").read_text(encoding="utf-8")) or {}
-        return [REPO / v for v in fiches.values()] + [REPO / "docs" / "Configuration" / "IE" / "parametres-communs.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICSocket.md"]
+        return [REPO / v for v in fiches.values()] + [REPO / "docs" / "Configuration" / "IE" / "parametres-communs.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICSocket.md"] + sorted((REPO / "docs" / "Installation").glob("*.md"))
     paths = [Path(a) for a in args]
     out: list[Path] = []
     for p in paths:
