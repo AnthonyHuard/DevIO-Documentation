@@ -1,15 +1,31 @@
-# Donnée IOT - STREGA
+---
+module: Données IoT - STREGA
+version: '17.5'
+revisions:
+  - date: 2026-12
+    auteur: TECHNILOG
+    modification: "Réécriture à partir du décodeur IoT 17.5 : modèles pris en charge, données UPLINK et DOWNLINK"
+    version: '17.5'
+---
 
-## STREGA
+# STREGA
 
-### STREGA-VALVE
+Cette page décrit les données créées par DevI/O lorsqu'un capteur STREGA est autodécouvert par une interface d'échanges IoT. Le préfixe `XXXX`, le choix du mnémonique français ou anglais et le bloc `DOWNLINK` sont expliqués dans l'[introduction des données IoT](index.md).
 
-| Mnémotechnique DEVIO | Adresse DEVIO         | Format   | Description                        |
-|----------------------|-----------------------|----------|------------------------------------|
-| XXXX_VALVE_STATE     | XXXX_VALVE_STATE      | BOOL     | État de la vanne (ouverte/fermée)  |
-| XXXX_ALARM           | XXXX_ALARM            | BOOL     | Alarme (présence d'alarme)         |
-| XXXX_BATTERIE_FAIBLE | XXXX_BATTERY          | BOOL     | Batterie faible                    |
-| XXXX_SNR             | XXXX_SNR              | DOUBLE   | Signal to Noise Ratio              |
-| XXXX_RSSI            | XXXX_RSSI             | DOUBLE   | Puissance du signal reçu           |
-| XXXX_SIGNAL_LEVEL    | XXXX_SIGNAL_LEVEL     | BYTE     | Niveau du signal                   |
-| XXXX_CNT_TRAME       | XXXX_FRAME_COUNT      | USHORT   | Compteur de trames                 |
+Modèles pris en charge : `STREGA-VALVE`.
+
+## STREGA-VALVE
+
+Données créées pour le modèle `STREGA-VALVE`.
+
+### UPLINK
+
+| Mnémonique | Adresse | Format | Description |
+|---|---|---|---|
+| `XXXX_StatutVanne` / `XXXX_ValveStatus` | `XXXX_ValveStatus` | BOOL | Statut de la vanne. |
+
+### DOWNLINK
+
+| Mnémonique | Adresse | Format | Description |
+|---|---|---|---|
+| `XXXX_CmdVanne` / `XXXX_ValveCMD` | `XXXX_ValveCMD` | BOOL | Commande de la vanne. |

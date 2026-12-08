@@ -156,11 +156,14 @@ nav:
       - Variables internes: Annexes/variables-internes.md
       - Statuts: Annexes/statuts.md
       - Formats de données: Annexes/formats-donnees.md
+      - Format d'import générique: Annexes/format-import-generique.md
+      - Format d'import Kepware: Annexes/format-import-kepware.md
+      - Fichier d'options de DevI/O Studio: Annexes/fichier-options-studio.md
       - Données IoT:
           - Introduction: Annexes/IoT/index.md
           - ATIM (ACW): Annexes/IoT/atim-acw.md
           - Connit: Annexes/IoT/connit.md
-          - DHIEL: Annexes/IoT/dhiel.md
+          - DIEHL: Annexes/IoT/diehl.md
           - ELSYS: Annexes/IoT/elsys.md
           - ENLESS: Annexes/IoT/enless.md
           - EVVOS: Annexes/IoT/evvos.md
