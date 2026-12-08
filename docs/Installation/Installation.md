@@ -106,7 +106,7 @@ L'icône de notification est lancée à la fin de l'installation de DevI/O Studi
 
 **Service Windows**
 
-L'installation de DevI/O déclare le service `Service DevIO`, en démarrage automatique. Il n'est pas démarré par l'installation : il démarre au redémarrage de l'ordinateur, ou depuis l'icône de notification (voir [Démarrer votre projet](../Commencer/Demarrer%20votre%20projet.md)).
+L'installation de DevI/O déclare le service `Service DevIO`, en démarrage automatique. Il n'est pas démarré par l'installation : il démarre au redémarrage de l'ordinateur, ou depuis l'icône de notification (voir [Démarrer votre projet](../Commencer/demarrer-projet.md)).
 
 **Attention** : sans licence activée, le serveur DevI/O refuse de fonctionner en service. Activez la licence avant de démarrer le service.
 

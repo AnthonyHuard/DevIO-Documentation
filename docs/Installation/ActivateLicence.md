@@ -98,4 +98,4 @@ L'outil `licenseutil.exe`, installé dans le dossier `Bin` de DevI/O, permet de 
 
 ## Étape suivante
 
-[Créer votre projet](../Commencer/Creation%20de%20votre%20projet.md)
+[Créer votre projet](../Commencer/creer-projet.md)

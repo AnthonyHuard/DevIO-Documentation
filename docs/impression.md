@@ -5,8 +5,8 @@
 ## Commencer
 
 --8<-- "Commencer/Commencer.md"
---8<-- "Commencer/Creation de votre projet.md"
---8<-- "Commencer/Demarrer votre projet.md"
+--8<-- "Commencer/creer-projet.md"
+--8<-- "Commencer/demarrer-projet.md"
 
 ## Configuration
 

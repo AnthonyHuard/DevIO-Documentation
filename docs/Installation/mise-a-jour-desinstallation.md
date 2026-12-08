@@ -34,7 +34,7 @@ Une mise à jour se fait avec les programmes d'installation de la nouvelle versi
 
 **Après la mise à jour**
 
-Le service redémarre au redémarrage de l'ordinateur demandé en fin d'installation. Sans redémarrage, démarrez-le depuis l'icône de notification (voir [Démarrer votre projet](../Commencer/Demarrer%20votre%20projet.md)).
+Le service redémarre au redémarrage de l'ordinateur demandé en fin d'installation. Sans redémarrage, démarrez-le depuis l'icône de notification (voir [Démarrer votre projet](../Commencer/demarrer-projet.md)).
 
 ## Désinstaller DevI/O
 
