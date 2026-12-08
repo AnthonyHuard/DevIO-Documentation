@@ -57,4 +57,4 @@ Désinstallez DevI/O depuis **Paramètres**, **Applications** de Windows, ou dep
 
 **Programmes ayant leur propre désinstallation**
 
-DevI/O Studio, ainsi que les outils `DevI/O Studio Tools`, `DevI/O Password Encryption` et `DevI/O PATH_BASE Selector`, ont leur propre entrée dans la liste des applications : désinstallez-les séparément. La désinstallation de DevI/O Studio ferme l'icône de notification et supprime son démarrage automatique.
+DevI/O Studio, ainsi que les outils `DevI/O Studio Tools` et `DevI/O Password Encryption`, ont leur propre entrée dans la liste des applications : désinstallez-les séparément. La désinstallation de DevI/O Studio ferme l'icône de notification et supprime son démarrage automatique.

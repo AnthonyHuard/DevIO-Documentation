@@ -1,9 +1,11 @@
 """Génère la page « Disponibilité des modules » d'une branche DevI/O.
 
 Source unique : les kits réellement construits par BuildTools\\AllSetupSigned.bat (lignes ``iscc``)
-et, pour chacun, le script Inno Setup (.iss) : nom d'application, exécutables, DLL et PDF livrés.
-Les .iss présents dans DevIO\\install mais absents d'AllSetupSigned.bat sont listés à part (« non livrés »).
-Aucune information n'est déduite : la catégorie vient uniquement du préfixe du nom du kit.
+et, pour chacun, le script Inno Setup (.iss) et ses #include : nom d'application, exécutables,
+DLL et PDF livrés.
+Les .iss présents dans DevIO\\install mais absents d'AllSetupSigned.bat sont signalés sur la sortie
+standard (non livrés) ; ils ne figurent pas dans la page.
+Aucune information n'est déduite : la catégorie vient uniquement du nom du kit.
 
 Usage : python tools/modules_table.py --src C:\\workspace\\DevIONext17.5 [--version 17.5] [--out docs/disponibilite.md]
 """
@@ -19,16 +21,22 @@ from ie_params import read_kits, read_text  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
-# Catégorie selon le préfixe du nom de kit (ordre significatif).
+# Catégorie selon le nom du kit (ordre significatif).
 CATEGORIES = [
+    (r"setup_devio\.iss$", "Serveur DevI/O"),
+    (r"setup_devio(-studio|-passwordencryption|_configurationxml)", "DevI/O Studio et outils de configuration"),
     (r"setup_devioie", "Interfaces d'échanges"),
-    (r"setup_devioic", "Interfaces canaux"),
-    (r"setup_devioac", "Interfaces applicatives"),
+    (r"setup_devioic", "Interfaces canal"),
+    (r"setup_devio_(\w*server|thingworx)\.iss$", "Interfaces applicatives"),
     (r"setup_devioarchives", "Modules d'archives"),
-    (r"setup_devio(\.iss)?$", "Serveur DevI/O"),
-    (r"setup_devio-studio", "DevI/O Studio"),
-    (r"", "Autres kits"),
+    (r"", "Autres modules"),
 ]
+# Programme qui enchaîne les autres : décrit dans l'introduction de la page, pas dans les tableaux.
+EXCLUDED = {"setup_all.iss"}
+
+SOURCE_RE = re.compile(r"^[ \t]*Source:[ \t]*([^;]+?)[ \t]*;", re.M | re.I)
+APPNAME_RE = re.compile(r"^[ \t]*AppName[ \t]*=[ \t]*(.+?)[ \t]*$", re.M | re.I)
+INCLUDE_RE = re.compile(r'^[ \t]*#include[ \t]+"([^"]+)"', re.M)
 
 
 def category(iss: str) -> str:
@@ -36,63 +44,118 @@ def category(iss: str) -> str:
     for pat, name in CATEGORIES:
         if re.match(pat, stem):
             return name
-    return "Autres kits"
+    return "Autres modules"
+
+
+def iss_texts(iss_path: Path) -> list[str]:
+    """Le script puis ses #include (récursivement), pour résoudre {#...} et {cm:...}."""
+    out: list[str] = []
+    seen: set[Path] = set()
+
+    def walk(f: Path) -> None:
+        if f in seen or not f.exists():
+            return
+        seen.add(f)
+        t = read_text(f)
+        out.append(t)
+        for inc in INCLUDE_RE.findall(t):
+            walk(f.parent / inc)
+
+    walk(iss_path)
+    return out
 
 
 def app_name(iss_path: Path) -> str:
-    m = re.search(r"^\s*AppName\s*=\s*(.+?)\s*$", read_text(iss_path), re.M | re.I)
-    return m.group(1) if m else iss_path.stem
+    texts = iss_texts(iss_path)
+    raw = next((m.group(1) for t in texts for m in [APPNAME_RE.search(t)] if m), None)
+    if raw is None:
+        return iss_path.stem
+
+    def define(mo: re.Match) -> str:
+        pat = re.compile(r'^[ \t]*#define[ \t]+%s[ \t]+"([^"]*)"' % re.escape(mo.group(1)), re.M)
+        return next((m.group(1) for t in texts for m in [pat.search(t)] if m), mo.group(0))
+
+    def message(mo: re.Match) -> str:
+        pat = re.compile(r"^[ \t]*(?:french\.)?%s[ \t]*=[ \t]*(.+?)[ \t]*$" % re.escape(mo.group(1)), re.M)
+        for t in texts:
+            for m in pat.finditer(t):
+                if not m.group(1).startswith("{"):
+                    return m.group(1)
+        return mo.group(0)
+
+    raw = re.sub(r"\{#(\w+)\}", define, raw)
+    return re.sub(r"\{cm:(\w+)\}", message, raw)
+
+
+def files(iss_path: Path) -> tuple[list[str], list[str], list[str]]:
+    """Exécutables (tout dossier source), bibliothèques DevI/O (dossier ..\\bin) et PDF de documentation.
+    Les lignes commentées, les sources génériques (*) et les fichiers tiers (dossier vendors) sont ignorés."""
+    exes: list[str] = []
+    dlls: list[str] = []
+    pdfs: list[str] = []
+    for src in SOURCE_RE.findall(read_text(iss_path)):
+        src = src.strip('"')
+        name = re.split(r"[\\/]", src)[-1]
+        if "*" in name or re.search(r"[\\/]vendors[\\/]", src, re.I):
+            continue  # sources génériques et outils tiers (redistribuables, utilitaires)
+        low = name.lower()
+        if low.endswith(".exe"):
+            exes.append(name)
+        elif low.endswith(".dll") and re.match(r"\.\.[\\/]bin[\\/]", src, re.I):
+            dlls.append(name)
+        elif low.endswith(".pdf") and "documentation" in src.lower():
+            pdfs.append(name)
+    return exes, dlls, pdfs
 
 
 def fmt(items: list[str]) -> str:
     items = sorted(set(items), key=str.lower)
-    return "<br>".join(f"`{i}`" for i in items) if items else "—"
+    return ", ".join(f"`{i}`" for i in items) if items else "—"
 
 
-def build(src: Path, version: str) -> str:
+def build(src: Path, version: str) -> tuple[str, list[str]]:
     inst = src / "DevIO" / "install"
-    kits = read_kits(src)
-    shipped = {k.iss.lower() for k in kits}
+    all_kits = read_kits(src)
+    kits = [k for k in all_kits if k.iss.lower() not in EXCLUDED]
+    shipped = {k.iss.lower() for k in all_kits}
     lines = [
         "---",
         "module: Disponibilité des modules",
         f"version: '{version}'",
+        "revisions:",
+        "  - date: 2026-12",
+        "    auteur: TECHNILOG",
+        f"    modification: Liste établie à partir des programmes d'installation livrés en DevI/O {version}",
+        f"    version: '{version}'",
         "---",
         "",
-        "# Documentation DevIO — Disponibilité des modules",
+        "# Disponibilité des modules",
         "",
-        f"*Kits d'installation construits pour DevI/O {version}.*",
+        f"Cette page liste les programmes d'installation livrés avec DevI/O {version}, avec les programmes,"
+        " bibliothèques et documents PDF que chacun installe. Le programme `setup_all` installe DevI/O, puis"
+        " tous les programmes du dossier `Interfaces` du kit : voir [Installation](Installation/Installation.md).",
         "",
-        "<!-- Page générée par tools/modules_table.py à partir de BuildTools/AllSetupSigned.bat"
-        " et des scripts .iss : ne pas modifier à la main. -->",
-        "",
-        "Cette page liste les kits d'installation produits par la chaîne de construction de la branche,"
-        " avec les exécutables, bibliothèques et documents PDF que chacun installe.",
+        "**Remarque** : le contenu de votre kit dépend des options commandées ; il ne contient pas"
+        " forcément tous les modules de cette liste.",
         "",
     ]
     by_cat: dict[str, list] = {}
     for k in kits:
         by_cat.setdefault(category(k.iss), []).append(k)
-    order = [c for _, c in CATEGORIES]
     n = 0
-    for cat in order:
+    for cat in [c for _, c in CATEGORIES]:
         if cat not in by_cat:
             continue
         n += 1
-        lines += [f"## {n}. {cat}", "", "| Kit | Application | Exécutables | Bibliothèques | Documentation PDF |",
+        lines += [f"## {n}. {cat}", "",
+                  "| Programme d'installation | Module | Exécutables | Bibliothèques | Documentation PDF |",
                   "|---|---|---|---|---|"]
         for k in sorted(by_cat[cat], key=lambda k: k.iss.lower()):
-            lines.append(f"| `{Path(k.iss).stem}` | `{app_name(inst / k.iss)}` | {fmt(k.exes)} | {fmt(k.dlls)} | {fmt(k.pdfs)} |")
+            exes, dlls, pdfs = files(inst / k.iss)
+            lines.append(f"| `{Path(k.iss).stem}` | `{app_name(inst / k.iss)}` | {fmt(exes)} | {fmt(dlls)} | {fmt(pdfs)} |")
         lines.append("")
-    others = sorted(p.name for p in inst.glob("setup_*.iss") if p.name.lower() not in shipped)
-    if others:
-        n += 1
-        lines += [f"## {n}. Scripts présents mais non construits", "",
-                  f"Ces scripts existent dans `DevIO/install` mais ne sont pas appelés par `AllSetupSigned.bat` :"
-                  f" les modules correspondants ne sont pas livrés en DevI/O {version}.", ""]
-        lines += [f"-   `{Path(o).stem}`" for o in others]
-        lines.append("")
-    return "\n".join(lines)
+    others = sorted(Path(p.name).stem for p in inst.glob("setup_*.iss") if p.name.lower() not in shipped)
+    return "\n".join(lines), others
 
 
 def main(argv=None) -> int:
@@ -102,10 +165,12 @@ def main(argv=None) -> int:
     ap.add_argument("--version", default="17.5")
     ap.add_argument("--out", type=Path, default=REPO / "docs" / "disponibilite.md")
     a = ap.parse_args(argv)
-    text = build(a.src, a.version)
+    text, others = build(a.src, a.version)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(text, encoding="utf-8", newline="\n")
     print(f"{a.out} écrit")
+    if others:
+        print("Scripts .iss non construits (modules non livrés) : " + ", ".join(others))
     return 0
 
 
