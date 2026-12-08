@@ -178,6 +178,6 @@ DevIOIEOPCUAClient.exe -SERVER MonServeur -NAME OPCUA_Interface -SERVEROPC "opc.
 - [OPC Foundation](https://opcfoundation.org/)
 - [Spécification OPC UA](https://opcfoundation.org/developer-tools/specifications-unified-architecture/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
+- [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md)
 - [UaExpert - Client OPC UA de test](https://www.unified-automation.com/products/development-tools/uaexpert.html)
 - Documentation technique des serveurs OPC UA 

@@ -1,0 +1,63 @@
+# Compléments de la fiche docs/Configuration/IE/DevIOIETrendIQNet.md (IE Trend iQxxx, DevioIETrendIQNet.exe).
+# L'IE n'a pas de tableau DevIOParameterDescription : ses options sont analysées à la main.
+# Preuve du niveau Interface des options lues dans Argv : le serveur ajoute les arguments de
+# l'interface à la ligne de commande de l'exécutable (DevIO/sources/api/InterfaceEquipement.c:268-275),
+# analysée par DevIOTrendInterface::main (DevioIETrendIQxxx.cpp:1596-1665).
+# Les valeurs par défaut sont fixées dans DevioIETrendIQxxx.cpp:1589-1594 ; bLog n'y est pas initialisé
+# explicitement (variable globale sDevioTrendInfo, DevioIETrendIQxxx.cpp:13).
+options:
+  -LOG:
+    description: "Enregistre les messages de l'interface dans un fichier du répertoire des journaux DevI/O, nommé `<nom interne>_<horodatage>_logNNNN.txt`."
+    defaut: "sans valeur"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1624 (DEVIO_PREFIXE_LOG = "-LOG", DevIoKit.h:84)
+    source: "DevioIETrendIQxxx.cpp:1624-1629, 423"
+  -OLDR:
+    description: "Lecture des blocs à l'ancien format : l'adresse du bloc est envoyée telle quelle au contrôleur, au lieu d'une requête limitée aux numéros des données du bloc."
+    defaut: "sans valeur"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1630
+    source: "DevioIETrendIQxxx.cpp:1630-1635 ; DevioIETrendIq.cpp:1365-1532, 1596-1601"
+  -OLDH:
+    description: "Historiques de mesure : les adresses `P<n>,<période>` sont lues, comme les adresses `LOG,…`, par le journal de la bibliothèque TCC, au lieu des requêtes `P<n>(Y,T,P,R,C)`."
+    defaut: "sans valeur"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1636
+    source: "DevioIETrendIQxxx.cpp:1636-1641, 1368 ; DevioIETrendIq.cpp:10402, 2284-2293"
+  -PH2ENGIE:
+    description: "Programmes horaires : un fichier de version 2 ou plus est traité au format de la version 3 (format spécifique ENGIE)."
+    defaut: "sans valeur"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1642
+    source: "DevioIETrendIQxxx.cpp:1642-1647 ; DevioIETrendIq.cpp:9965-9966 ; DevioIETrendInterface.h:25"
+  -AHB:
+    description: "Historique d'alarmes : liens et enregistrements rattachés au bloc de la donnée d'alarme, adresse de la donnée sans suffixe `_AH` ; l'autodécouverte ne crée pas `BlocAlarms` et crée les blocs même pour un seul élément ; les alarmes de boucle ne sont pas historisées. Sans `-AHB` : bloc `BlocAlarms`, données `<adresse>_AH`."
+    defaut: "sans valeur"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1648
+    source: "DevioIETrendIQxxx.cpp:1648-1652 ; DevioIETrendCallBack.cpp:240, 248, 332, 372-402 ; DevioIETrendIq.cpp:6849-6861, 7475, 8126"
+  -AP:
+    description: "`-AP <port>` : port d'écoute des alarmes émises par les contrôleurs."
+    defaut: "2774"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1653 ; valeur = argument suivant
+    source: "DevioIETrendIQxxx.cpp:1593, 1653-1657, 411"
+  -MCD:
+    description: "`-MCD <n>` : écart d'horloge maximal toléré, en secondes. À la connexion logique de l'équipement, si l'horloge du contrôleur diffère de l'heure du PC de plus de n secondes, l'interface écrit l'heure du PC dans le contrôleur. 0 : pas de mise à l'heure."
+    defaut: "0"
+    niveau: Interface   # Argv, DevioIETrendIQxxx.cpp:1658 ; valeur = argument suivant
+    source: "DevioIETrendIQxxx.cpp:1594, 1658-1662 ; DevioIETrendIq.cpp:735-742, 783-794"
+  -TCCLOG:
+    description: "Active les traces de la bibliothèque TCC au niveau le plus détaillé (Verbose), affichées dans les messages de l'interface avec le préfixe `TCCTRACER`."
+    defaut: "sans valeur"
+    source: "DevioIETrendIQxxx.cpp:2001-2009 ; LevelTCCTracer.cs ; DevioIETrendTCCTracer.cpp"
+  -USELAN:
+    description: "Équipement joint en IP (adresse d'appel `-TCP S <hôte> <port>` ou `<hôte>:<port>`) : utilise le numéro de LAN de l'adresse de l'équipement au lieu du LAN 0. À écrire en majuscules."
+    defaut: "sans valeur"
+    source: "DevioIETrendIq.cpp:244-256, 391-403, 10625-10629, 10777-10781"
+masquer: []
+ajouts:
+  # -IHDC n'est pas détecté par l'outil : la clé est la macro DEVIO_PREFIXE_DISCOVERY_ITEM_HISTORICAL_DATA_CREATE
+  # ("-IHDC", DevIoKit.h:754) passée à String::Contains, recherchée dans sEquipmentInterface.aucArguments
+  # (arguments de l'interface reçus à l'initialisation) -> niveau Interface.
+  - key: -IHDC
+    niveau: Interface
+    defaut: "sans valeur"
+    description: "Autodécouverte : pour chaque historique de mesure, crée une donnée dédiée `<adresse>_H` (entrée, périodicité 0) et rattache le lien d'historique à cette donnée, sans bloc. À écrire en majuscules."
+    source: "DevioIETrendIQxxx.cpp:426-428 ; DevioIETrendIq.cpp:5715-5727, 5894-5907"
+# -TIMEOUT n'est pas une option de l'IE : c'est un paramètre du canal (sChannel.aucParameters,
+# DevioIETrendInterface.h:140) ; il est décrit en texte dans la section 1 de la fiche.
