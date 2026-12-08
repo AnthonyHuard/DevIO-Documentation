@@ -1,4 +1,4 @@
-site_name: Documentation Dev I/O
+site_name: Documentation DevI/O
 site_author: TECHNILOG
 copyright: TECHNILOG 1985-2025
 extra_css:
@@ -70,8 +70,12 @@ markdown_extensions:
   - pymdownx.snippets
 
 plugins:
-  - offline
-  - search
+  - search:
+      lang: fr
+  - glightbox
+
+hooks:
+  - hooks.py
 
 extra:
    generator: false
@@ -79,16 +83,18 @@ extra:
 nav:
   - Accueil:
       - Introduction: index.md
-      - Release Notes: release.md
+      - Disponibilité des modules: disponibilite.md
 
   - Installation:
       - Prérequis: Installation/prerequis.md
       - Installation: Installation/Installation.md
-      - Activer licence: Installation/ActivateLicence.md
+      - Activer la licence: Installation/ActivateLicence.md
+      - Mise à jour et désinstallation: Installation/mise-a-jour-desinstallation.md
 
   - Commencer:
-      - Création de votre projet: Commencer/Creation de votre projet.md
-      - Démarrer votre projet: Commencer/Demarrer votre projet.md
+      - Notions clés: Commencer/notions-cles.md
+      - Créer votre projet: Commencer/creer-projet.md
+      - Démarrer votre projet: Commencer/demarrer-projet.md
 
       
 
@@ -100,6 +106,7 @@ nav:
           - DEVIOThingworks: Configuration/IA/DEVIOThingWorks.md
       - Interfaces d'échanges:
           - Liste des protocoles: Configuration/IE/liste des protocoles.md
+          - Paramètres communs: Configuration/IE/parametres-communs.md
           - DEVIOIEBacnet: 'Configuration/IE/DEVIOIEBacnet.md'
           - DEVIOIEDNP3: Configuration/IE/DEVIOIEDNP3.md
           - DEVIOIEEventHub: 'Configuration/IE/DevIOIEEventHub.md'
@@ -121,6 +128,7 @@ nav:
           - DevIOIESevbus: 'Configuration/IE/DevIOIESevbus.md'
           - DEVIOIESigfox: Configuration/IE/DEVIOIESigfox.md
           - DevIOIETorqBee: 'Configuration/IE/DevIOIETorqBee.md'
+          - DevIOIETrendIQNet: 'Configuration/IE/DevIOIETrendIQNet.md'
           - DEVIOTRSII: Configuration/IE/DEVIOTRSII.md
       - Interfaces canaux:
           - DEVIOICSocket: Configuration/IC/DEVIOICSocket.md
@@ -141,32 +149,34 @@ nav:
   - Utilisation:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
       - Pilotage de base: Exploitation/Pilotage des équipements.md
-          
+      - Commandes en ligne: Exploitation/commandes-en-ligne.md
 
   - Annexes:
-      - Présentation des annexes: Références/index.md
-      - Variables internes: Exploitation/Variables internes.md
-      - Status : reference/Status.md
-      - Format de données: reference/Format de données.md
+      - Présentation des annexes: Annexes/index.md
+      - Variables internes: Annexes/variables-internes.md
+      - Statuts: Annexes/statuts.md
+      - Formats de données: Annexes/formats-donnees.md
+      - Format d'import générique: Annexes/format-import-generique.md
+      - Format d'import Kepware: Annexes/format-import-kepware.md
+      - Fichier d'options de DevI/O Studio: Annexes/fichier-options-studio.md
       - Données IoT:
-          - Introduction: Références/dataIoT.md
-          - ENLESS: Références/ENLESS.md
-          - ATIM (ACW): Références/ATIM (ACW).md
-          - Connit: Références/Connit.md
-          - DHIEL: Références/DHIEL.md
-          - ELSYS: Références/ELSYS.md
-          - EVVOS: Références/EVVOS.md
-          - EXEM: Références/EXEM.md
-          - INS (INEO SENSE): Références/INS (INEO SENSE).md
-          - Kamstrup: Références/Kamstrup.md
-          - MClimate: Références/MClimate.md
-          - Nexelec: Références/Nexelec.md
-          - NKE: Références/NKE.md
-          - SENSUS: Références/SENSUS.md
-          - Skiply: Références/Skiply.md
-          - SOFREL: Références/SOFREL.md
-          - STREGA: Références/STREGA.md
-      - Commande en ligne: Références/Commande en ligne.md
+          - Introduction: Annexes/IoT/index.md
+          - ATIM (ACW): Annexes/IoT/atim-acw.md
+          - Connit: Annexes/IoT/connit.md
+          - DIEHL: Annexes/IoT/diehl.md
+          - ELSYS: Annexes/IoT/elsys.md
+          - ENLESS: Annexes/IoT/enless.md
+          - EVVOS: Annexes/IoT/evvos.md
+          - EXEM: Annexes/IoT/exem.md
+          - INS (INEO SENSE): Annexes/IoT/ins-ineo-sense.md
+          - Kamstrup: Annexes/IoT/kamstrup.md
+          - MClimate: Annexes/IoT/mclimate.md
+          - Nexelec: Annexes/IoT/nexelec.md
+          - NKE: Annexes/IoT/nke.md
+          - SENSUS: Annexes/IoT/sensus.md
+          - Skiply: Annexes/IoT/skiply.md
+          - SOFREL: Annexes/IoT/sofrel.md
+          - STREGA: Annexes/IoT/strega.md
 
   - À propos: about.md
   

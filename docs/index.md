@@ -1,30 +1,48 @@
 ---
-hide:
-  - title
+module: Introduction
+version: '17.5'
+revisions:
+  - date: 2026-12
+    auteur: TECHNILOG
+    modification: Reprise sur le squelette de la documentation en ligne pour DevI/O 17.5
+    version: '17.5'
 ---
 
+# Documentation DevI/O 17.5
 
-![devio_logo](./devio_logo.png){ width="25%" }
+DevI/O est un frontal de communication multicanal, multiprotocole et multi-application. Il relie des équipements de toute nature (automates, régulateurs, compteurs, capteurs, objets connectés) à des applications (superviseurs, MES, bases de données, plateformes IoT), quels que soient leurs protocoles et leurs moyens de communication.
 
+Il est utilisé pour l'acquisition et la concentration de données, l'interconnexion d'équipements et d'applications, le stockage et l'archivage des informations, la sécurisation des échanges et la gestion de parcs d'équipements : supervision, contrôle-commande, télécollecte, télégestion, télédiagnostic, télémaintenance.
 
-Le produit DevI/O est un frontal de communication multi-canal, multiprotocole et multi-application.
+Cette documentation décrit la version **17.5** de DevI/O.
 
-Il est mis en œuvre dans des projets d’acquisition de données, d’interconnexion d'équipements et d’applications, de concentration de données, de traitement et de stockage de l'information, de sécurisation des échanges et de management des parcs d’équipements.
+## Ce que fait DevI/O
 
-Il adresse des applications de supervision, d’Hypervision, de contrôle-commande, de télécollecte de données, de télégestion d'équipements, de télédiagnostic ou de télémaintenance, dans lesquelles la nature des équipements et des applications connectés est totalement hétérogène en termes de moyens de communication et d'échange.
+-   **Côté équipements**, il dialogue avec chaque équipement dans son protocole, au travers des interfaces d'échanges, sur la liaison adaptée (série, TCP/IP, modem…) fournie par les interfaces canal.
+-   **Côté applications**, il met les données à disposition par des protocoles ouverts (OPC UA, MQTT…) au travers des interfaces applicatives, et les enregistre au travers des modules d'archives.
+-   **Au centre**, le serveur DevI/O gère les connexions et les cycles de lecture, les historiques, les variables calculées, les alarmes, et surveille le bon fonctionnement des interfaces.
 
+Les notions utilisées dans la documentation sont présentées dans [Notions clés](Commencer/notions-cles.md).
 
-!!! note 
-    DevI/O est un produit qui, bien qu'intégrant un ensemble de services pré-définis, reste ouvert aux développements.  
+## Par où commencer
 
-    Ces développements peuvent être nécessaires lorsque les services standards proposés ne
-    permettent pas de répondre en totalité aux attentes d’une application
-    particulière.  
+1.  Vérifiez les [prérequis](Installation/prerequis.md) du poste.
+2.  [Installez](Installation/Installation.md) DevI/O et ses interfaces.
+3.  [Activez la licence](Installation/ActivateLicence.md).
+4.  [Créez votre projet](Commencer/creer-projet.md) avec DevI/O Studio.
+5.  [Démarrez votre projet](Commencer/demarrer-projet.md).
 
-    Que ce soit en terme d’interface avec les systèmes producteurs de
-    des informations (généralement des équipements), en terme
-    d’interface avec les applications clientes des informations, que ce soit en terme
-    d’ algorithmes de traitement des informations, TECHNILOG
-    peut enrichir le produit de fonctions spécifique, tout en bénéficiant de la
-    structure fédératrice du produit. 
+## Organisation de la documentation
 
+| Onglet | Contenu |
+|---|---|
+| Accueil | Cette présentation et la [liste des modules](disponibilite.md) livrés en 17.5. |
+| Installation | Prérequis, installation, activation de la licence, mise à jour et désinstallation. |
+| Commencer | Notions clés, création et démarrage d'un premier projet. |
+| Configuration | Une page par interface et par module : rôle, déclaration dans DevI/O Studio, arguments et paramètres. |
+| Utilisation | Autoconfiguration des équipements et pilotage du serveur. |
+| Annexes | Références : variables internes, statuts, formats de données, commandes en ligne. |
+
+## Développements spécifiques
+
+DevI/O fournit un ensemble de services standard, mais reste ouvert aux développements. Lorsque ces services ne couvrent pas entièrement le besoin d'une application, que ce soit pour l'interface avec les équipements, l'interface avec les applications clientes ou les traitements des informations, Technilog peut enrichir le produit de fonctions spécifiques, qui bénéficient de son architecture commune.

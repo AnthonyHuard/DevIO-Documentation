@@ -1,52 +1,101 @@
-# Activation de licence
-
-## Lancer l’outil d’activation
-Deux manières d’ouvrir l’application d’activation de licence :
-
-1. **Depuis le setup DevIO** : lancer le programme d’installation DevIO → l’assistant ouvre l’outil d’activation automatiquement.
-2. **Depuis Windows** : ouvrir le menu Démarrer et rechercher **Activation de licence** (ou le raccourci fourni avec DevIO).
-
-> Astuce : exécuter en **administrateur** pour éviter tout blocage d’écriture.
-
+---
+module: Activer la licence
+version: '17.5'
+revisions:
+  - date: 2026-12
+    auteur: TECHNILOG
+    modification: Reprise sur le squelette de la documentation en ligne ; libellés et comportements vérifiés sur DevI/O 17.5
+    version: '17.5'
 ---
 
-## Activer la licence DevIO
+# Activer la licence
 
-### Etape 1 : Sélectionner le produit
-- Dans **Sélectionner le produit**, choisir **DEVIO** dans la liste déroulante.
+La licence DevI/O est liée au poste. Elle s'active en saisissant une **clé logicielle** fournie par Technilog, calculée à partir du **numéro de licence** du poste.
 
-### Etape 2 : Relever la licence installée
-- Noter la **Licence installée** (ex. `690B1631-36AECF5`).  
-  C’est l’**identifiant machine** nécessaire pour générer la clé.
+## Ouvrir l'outil d'activation
 
-### Etape 3 : Demander la clé à Technilog
-- Faire la demande via notre platforme [Jira](https://technilog.atlassian.net/servicedesk/customer/portal/5/group/6/create/22)
-- Objet recommandé : `Demande de clé DEVIO`
-- Informations à fournir :
-  - **Produit** : DEVIO
-  - **Licence installée** (copier/coller la valeur affichée)
-  - **Société / Site**
-  - **Contact** (nom, téléphone)
-  - **Contexte** (nouvelle installation / migration / remplacement)
+L'outil d'activation s'ouvre de deux façons :
 
-### Etape 4 : Saisir la clé reçue
-- Après réception de la **clé logicielle** générée par Technilog :
-  1. Coller la clé dans **Saisir la nouvelle clef logicielle**.
-  2. Cliquer **Valider / Apply**.
+-   pendant l'installation, si la tâche **Activer la licence** est cochée (voir [Installation](Installation.md)) ;
+-   depuis le menu Démarrer : groupe `DevIO`, **Activer la licence**.
 
-### Etape 5 : Vérifier le statut
-- Le champ **État / Status** doit passer de **Demo** à **OK**.
-- La **Clef installée** est mise à jour.
+La licence est enregistrée pour l'ensemble de l'ordinateur : utilisez un compte administrateur et acceptez l'élévation de droits demandée par Windows.
 
----
+## Fenêtre d'activation
 
-## Vérifications et conseils
+La fenêtre s'intitule « Installation d'une clef / New Key's installation ». Ses libellés sont en français et en anglais.
 
-- **Droits** : lancer l’outil en **Administrateur** si la validation échoue.
-- **Produit** : confirmer que le produit **DEVIO** est bien sélectionné avant de valider.
-- **Réversibilité** : conserver l’e‑mail de clé et une **capture** des champs une fois l’état à **OK**.
-- **Changement matériel** : un changement majeur (CM, disque, VM) peut **invalider** la licence — prévoir une **nouvelle demande**.
+| Champ | Contenu |
+|---|---|
+| Sélectionner le produit / Choose the product | Produit dont on gère la licence : choisir **DEVIO**. |
+| Licence installée / Installed license | Numéro de licence du poste. C'est ce numéro qu'il faut transmettre à Technilog. |
+| Clef installée / Installed Key | Clé actuellement enregistrée. `DEMO` si aucune clé n'a été saisie. |
+| Etat / Status | État de la licence (voir ci-dessous). |
+| Saisir la nouvelle clef logicielle / Enter the new key | Zone de saisie de la clé reçue. |
 
-!!! warning
-    Ne pas partager publiquement les informations de licence.  
-    En cas d’échec répété, contacter Technilog via la platforme [Jira](https://technilog.atlassian.net/servicedesk/customer/portal/5/group/6).
+| Bouton | Effet |
+|---|---|
+| Valider/Apply | Enregistre la clé saisie et affiche le nouvel état. |
+| Quitter/Close | Ferme l'outil. |
+
+## Activer la licence
+
+### Étape 1 : relever le numéro de licence
+
+Dans **Sélectionner le produit / Choose the product**, choisissez **DEVIO**. Le numéro de licence du poste s'affiche dans **Licence installée / Installed license**.
+
+### Étape 2 : demander la clé à Technilog
+
+Faites la demande sur le [portail de support Technilog](https://technilog.atlassian.net/servicedesk/customer/portal/5/group/6/create/22), en indiquant :
+
+-   le produit : DEVIO ;
+-   le numéro de licence, copié depuis le champ **Licence installée / Installed license** ;
+-   la société et le site ;
+-   un contact (nom, téléphone) ;
+-   le contexte : nouvelle installation, migration ou remplacement de poste.
+
+### Étape 3 : saisir la clé
+
+1.  Ouvrez l'outil d'activation et choisissez **DEVIO**.
+2.  Collez la clé reçue dans **Saisir la nouvelle clef logicielle / Enter the new key**.
+3.  Cliquez sur **Valider/Apply**.
+
+### Étape 4 : vérifier l'état
+
+Le champ **Etat / Status** doit afficher `OK`, et **Clef installée / Installed Key** la clé saisie.
+
+## États de la licence
+
+| État affiché | Signification | Fonctionnement du serveur DevI/O |
+|---|---|---|
+| `OK` | Clé valide pour ce poste. | Fonctionnement normal, en service comme sur le bureau. |
+| `Démonstration de 60 minutes` | Aucune clé valide : mode démonstration. La durée affichée est celle enregistrée sur le poste (60 minutes à la première ouverture de l'outil). | Fonctionne uniquement lancé sur le bureau, et s'arrête à la fin de la durée de démonstration. Lancé en service, il s'arrête immédiatement. |
+| `NOT OK` | Licence invalide. | Ne démarre pas. |
+
+**Remarque** : en mode démonstration, le serveur lancé en service écrit dans son journal le message « DEMO mode incompatible with service mode. Stopping » puis s'arrête.
+
+## Messages d'erreur de l'outil
+
+| Message | Cause |
+|---|---|
+| Un produit doit être sélectionné / You must choose a product | **Valider/Apply** a été cliqué sans produit choisi. |
+| Une clef logicielle doit être saisie / You must enter a key | **Valider/Apply** a été cliqué avec une zone de saisie vide. |
+
+## Activer la licence en ligne de commande
+
+L'outil `licenseutil.exe`, installé dans le dossier `Bin` de DevI/O, permet de consulter et d'enregistrer la licence sans interface graphique, par exemple sur un serveur administré à distance. Lancez-le depuis une invite de commandes ouverte en administrateur.
+
+| Commande | Effet |
+|---|---|
+| `licenseutil get` | Affiche le numéro de licence, la clé installée et l'état. |
+| `licenseutil set <clé>` | Enregistre la clé, puis affiche le numéro de licence, la clé et l'état. |
+
+## Conseils
+
+-   Conservez le message contenant la clé reçue.
+-   Une clé n'est valable que pour le poste dont le numéro de licence a été transmis. Un changement de poste ou de matériel peut nécessiter une nouvelle demande [à confirmer].
+-   Ne diffusez pas publiquement le numéro de licence ni la clé.
+
+## Étape suivante
+
+[Créer votre projet](../Commencer/creer-projet.md)

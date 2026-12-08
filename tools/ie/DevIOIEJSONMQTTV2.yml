@@ -1,0 +1,82 @@
+# Descriptions et niveaux des options de DevIOIEJSONMQTTV2.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIEJSONMQTTV2/.
+
+options:
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal portant le nom interne de l'interface, dans le répertoire des journaux DevI/O."
+    source: "Interface.cpp:41, :105 (lecture), :213 (DevIOScreenMsgLog)"
+  -RPT:
+    description: "Topic de réponse : nom placé dans le champ `responseTopic` des demandes publiées par l'interface (synchronisation à la connexion, lecture avec `-RD`, autodécouverte). Les messages reçus sur ce topic sont traités comme des réponses à ces demandes, et non comme des valeurs. L'interface canal doit être abonnée à ce topic."
+    source: "Interface.cpp:42, :113 ; ActionConnect.cpp:249 ; ActionReadData.cpp:149 ; ActionDiscovery.cpp:64 ; EventIncomingCall.cpp:186-190"
+  -RQT:
+    description: "Topic sur lequel l'interface publie ses demandes : synchronisation à la connexion, lecture avec `-RD`, autodécouverte."
+    source: "Interface.cpp:43, :114 ; ActionConnect.cpp:252 ; ActionReadData.cpp:152 ; ActionDiscovery.cpp:67"
+  -WT:
+    description: "Topic sur lequel l'interface publie les écritures et, avec `-RCNX`, les commandes de connexion et de déconnexion à distance (`_CNX_CMD`)."
+    source: "Interface.cpp:44, :115 ; ActionWriteData.cpp:118 ; ActionConnect.cpp:91 ; ActionDisconnect.cpp:69 ; Equipment.cpp:228"
+  -PP:
+    description: "Période de traitement des messages reçus, en millisecondes : les messages transmis par l'interface canal sont mis en file d'attente et traités à cette période. Après chaque traitement, les valeurs reçues pour les données lues par le serveur (mode abonnement) lui sont transmises bloc par bloc."
+    source: "Interface.cpp:45, :116 ; :418-451 (pushAllProperties, Sleep(m_pushPeriod)) ; :510 (file d'attente)"
+  -IRCNX:
+    description: "Connexion et déconnexion à distance entrantes : un message reçu pour un équipement non connecté, contenant la donnée `_CNX` avec une valeur entière non nulle, provoque une demande de connexion de cet équipement au serveur DevI/O ; un message contenant `_CNX` avec la valeur 0 pour un équipement connecté provoque sa déconnexion. La donnée `_CNX` doit figurer dans un tableau sans adresse de bloc. Voir « Connexion et déconnexion à distance »."
+    source: "Interface.cpp:46, :107 ; EventIncomingCall.cpp:81-82, :101-108, :126-131, :291-345 ; ActionIncomingRemoteConnect.cpp"
+  -UD:
+    description: "Mode non sollicité : les valeurs reçues sont transmises directement au serveur DevI/O sous forme de lectures non sollicitées, que l'équipement soit connecté ou non, sans attendre que le serveur ait lu les données. Sans cet argument (mode abonnement), seuls les messages des équipements connectés sont traités, pour les données que le serveur a lues au moins une fois. Voir « Modes de réception »."
+    source: "Interface.cpp:47, :108 ; EventIncomingCall.cpp:110-116, :139-143, :404-420 ; ActionReadData.cpp:54-71"
+  -RD:
+    description: "Lecture à la demande : chaque lecture d'un bloc ou d'une donnée par le serveur publie une demande de lecture sur le topic `-RQT` et attend la réponse sur le topic `-RPT`, dans le délai d'attente réponse de l'équipement. Sans cet argument, une lecture n'émet aucun message : les valeurs sont mises à jour par les messages reçus."
+    source: "Interface.cpp:48, :109 ; ActionReadData.cpp:81-87, :133-170 ; ActionReadData.cpp:444-452 (délai)"
+  -NS:
+    description: "Pas de synchronisation à la connexion : l'équipement est déclaré connecté immédiatement, sans demander les valeurs courantes à l'émetteur."
+    source: "Interface.cpp:49, :111 ; ActionConnect.cpp:229-245"
+  -DP:
+    description: "Autodécouverte des paramètres : la réponse d'autodécouverte doit contenir le champ `equipmentParameters` (paramètres de l'équipement, obligatoire avec cet argument) ; le champ `parameters` de chaque donnée est repris dans les paramètres de la donnée."
+    source: "Interface.cpp:50, :110 ; ActionDiscovery.cpp:136-155, :246-254"
+  -IOC:
+    description: "Commande `_IOCTRL` demandée au serveur DevI/O lorsqu'un message reçu en mode abonnement contient des valeurs d'historique (15 : lecture de tous les historiques). Voir « Historiques »."
+    source: "Interface.cpp:51, :117 ; ActionUnsollData.cpp:46-62"
+  -E:
+    description: "Nom de la clé JSON contenant l'adresse de l'équipement, dans les messages reçus et publiés."
+    source: "Interface.cpp:52, :118 ; EventIncomingCall.cpp:238-253 ; ActionWriteData.cpp:82 ; ActionConnect.cpp:87, :248"
+  -B:
+    description: "Nom de la clé JSON contenant l'adresse du bloc, dans les messages reçus et publiés."
+    source: "Interface.cpp:53, :119 ; EventIncomingCall.cpp:255-263, :265-289 ; ActionWriteData.cpp:85 ; ActionReadData.cpp:146"
+  -D:
+    description: "Nom de la clé JSON contenant l'adresse de la donnée."
+    source: "Interface.cpp:54, :120 ; EventIncomingCall.cpp:604 ; ActionWriteData.cpp:105 ; ActionDiscovery.cpp:186"
+  -V:
+    description: "Nom de la clé JSON contenant la valeur de la donnée."
+    source: "Interface.cpp:55, :121 ; EventIncomingCall.cpp:632 ; ActionWriteData.cpp:106"
+  -S:
+    description: "Nom de la clé JSON contenant le statut de la donnée (code de qualité entier, voir « Format des messages »). En son absence, la valeur reçue a le statut `DEVIO_OK` (0)."
+    source: "Interface.cpp:56, :122 ; EventIncomingCall.cpp:722-728 ; Interface.cpp:253-280 (opcState2DevioState)"
+  -T:
+    description: "Nom de la clé JSON contenant l'horodatage de la donnée (voir « Format des messages »). En son absence, la valeur est horodatée à sa réception."
+    source: "Interface.cpp:57, :123 ; EventIncomingCall.cpp:731-739 ; Interface.cpp:284-373 (getTime, timeZone)"
+  -TYP:
+    description: "Nom de la clé JSON contenant le type de la donnée (code entier, voir « Format des messages »). Utilisée en mode non sollicité (`-UD`) uniquement ; en mode abonnement, la valeur est convertie dans le type de la donnée déclaré dans DevI/O Studio."
+    source: "Interface.cpp:58, :124 ; EventIncomingCall.cpp:619-628, :834-843"
+  -DESCR:
+    description: "Nom de la clé JSON contenant la description d'une donnée dans la réponse d'autodécouverte ; en son absence, la description est l'adresse de la donnée."
+    source: "Interface.cpp:59, :125 ; ActionDiscovery.cpp:213-221"
+  -H:
+    description: "Nom de la clé JSON booléenne qui signale une valeur d'historique (`true`). Ce n'est pas un interrupteur : les valeurs ainsi marquées alimentent les historiques au lieu des valeurs temps réel (voir « Historiques »)."
+    source: "Interface.cpp:60, :127 ; EventIncomingCall.cpp:432-438 ; ActionUnsollData.cpp:90-96 ; ActionReadHistorical.cpp:85"
+  -R:
+    description: "Nom de la clé JSON contenant le type d'enregistrement d'une valeur d'historique : 0 (mesures/états et alarmes), 1 (mesures/états) ou 2 (alarmes). En son absence, le type 1 est utilisé."
+    source: "Interface.cpp:61, :128 ; EventIncomingCall.cpp:821-823 ; ActionReadHistorical.cpp:142-143 ; include/DevIO.h:1580-1584"
+  -IT:
+    description: "Délai d'inactivité de l'équipement, en secondes : en l'absence de lecture, d'écriture, de lecture d'historique et de message traité pendant ce délai, l'interface déconnecte l'équipement. 0 : pas de délai. En mode non sollicité (`-UD`), les messages reçus ne relancent pas ce délai."
+    source: "Interface.cpp:62, :112 ; Equipment.cpp:89, :130-163, :203-266 (déconnexion), :367-375 ; ActionUnsollData.cpp:366"
+  -RCNX:
+    description: "Connexion et déconnexion à distance sortantes : à la connexion de l'équipement par le serveur, l'interface publie sur le topic `-WT` la commande `_CNX_CMD` = 1 et attend en retour un message contenant `_CNX` non nul ; à la déconnexion, elle publie `_CNX_CMD` = 0 et attend `_CNX` = 0. Sur déconnexion pour inactivité, `_CNX_CMD` = 0 est publié sans attente. Voir « Connexion et déconnexion à distance »."
+    source: "Interface.cpp:63 ; Equipment.cpp:697 (lecture), :207-240 ; ActionConnect.cpp:71-115, :121-133, :183-226 ; ActionDisconnect.cpp:46-96, :137-170"
+  -ET:
+    description: "Position, à partir de 0, de l'adresse de l'équipement dans le topic des messages reçus (niveaux séparés par `/`) : avec le topic `jsonMQTT/Maison/MyEqpt`, `-ET 2` donne l'adresse `MyEqpt`. Si le topic compte moins de niveaux, l'adresse est lue dans la clé `-E` du message. -1 : l'adresse est toujours lue dans la clé `-E`."
+    source: "Interface.cpp:64, :126 ; EventIncomingCall.cpp:178-181, :207-236"
+  -SINGLEWRITE:
+    defaut: "sans valeur"
+    description: "Le champ `write` du message d'écriture du bloc vaut `false` au lieu de `true`. Ce paramètre est aussi traité par le serveur DevI/O (écritures unitaires) : voir la page des paramètres communs."
+    source: "ActionWriteData.cpp:87-89"
+masquer: []

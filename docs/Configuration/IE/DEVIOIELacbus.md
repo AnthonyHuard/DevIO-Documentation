@@ -1,350 +1,431 @@
+---
+module: Lacbus
+version: '2.0'
+executable: DevIOIELacbus.exe
+kit: setup_DevIOIELacbus
+revisions:
+  - date: 2024-03
+    auteur: TECHNILOG
+    modification: Mise à jour majeure du document
+    version: '1.0'
+  - date: 2026-12
+    auteur: TECHNILOG
+    modification: Reprise sur le squelette de la documentation en ligne ; options vérifiées sur DevI/O 17.5
+    version: '2.0'
+---
+
 # DevIOIELacbus
 
 ## Introduction
 
-Le protocole **LACBUS-RTU** (et son prédécesseur **SOFBUS-PL**) supporte les services propres au dialogue entre les postes locaux **LACROIX Sofrel** et les postes centraux de télégestion. Il permet de paramétrer, contrôler et agir sur les produits de la gamme SOFREL.
+L'interface d'échanges **DevIOIELacbus** met en œuvre dans DevI/O les protocoles **LACBUS-RTU** et **SOFBUS-PL** des postes locaux de télégestion LACROIX Sofrel. Ces protocoles sont transportés par des trames Modbus : l'interface échange avec le poste local des **unités d'information** (UI), lues et écrites sous forme de mots Modbus, et s'appuie sur une **table de contrôle** propre à chaque poste central, qui décrit l'emplacement des unités d'information dans le poste local.
 
-L'interface d'échange **DevIOIELacbus** implémente ces protocoles dans l'environnement **Dev I/O**. Elle se définit comme une couche applicative au-dessus d'une couche transport constituée de trames Modbus (lecture/écriture de mots) : LACBUS-RTU est qualifié d'« extension SOFREL de Modbus ».
+Dans DevI/O Studio, chaque unité d'information correspond à un **bloc** de l'équipement.
 
-**Compatibilité par gamme d'équipement :**
+Cette interface permet :
 
-| Équipement | Série | RTC | TCP/IP | TCP/IP + TLS |
-|---|:---:|:---:|:---:|:---:|
-| S10 | x | x | | |
-| S50 | x | x | | |
-| S500 | x | x | x | |
-| S4 W/TH | x | x | x | x |
-| LS / LT | | | x | |
+-   la lecture des états et valeurs instantanés du poste local ;
+-   l'écriture des consignes et réglages, avec ou sans verrouillage ;
+-   la lecture des historiques et du journal des alarmes, et l'acquittement des alarmes ;
+-   la mise à l'heure du poste local ;
+-   la lecture et l'écriture des plannings (programmes horaires) et des fichiers de badges ;
+-   la lecture directe de mots et de bits Modbus ;
+-   le traitement des appels entrants des postes locaux ;
+-   l'autodécouverte des données d'un équipement.
 
-> Les équipements S10, S50 et S500 ne supportant pas LACBUS peuvent être exploités en mode de compatibilité **SOFBUS**.
+**Compatibilité et fonctions supportées :**
 
-**Fonctions supportées par gamme :**
+| Fonction | Support |
+|---|:---:|
+| LACBUS-RTU (protocole par défaut) | x |
+| SOFBUS-PL (`-SOFBUS`) | x |
+| Liaison TCP/IP (bibliothèque `TCPIP`) | x |
+| Liaison série ou modem (bibliothèque `RTUMaster`) | x |
+| Lecture des états et valeurs instantanés | x |
+| Écriture des consignes et réglages | x |
+| Historiques et journal des alarmes | x |
+| Acquittement des alarmes (`-ACQALARM`) | x |
+| Mise à l'heure (`-UPDTIME`) | x |
+| Bilans (SOFBUS-PL) | non opérationnel en 17.5 |
+| Plannings | x |
+| Badges | x |
+| Appels entrants | x |
+| Autodécouverte | x |
 
-| Équipement | Temps réel | Historique | Bilan | Mise à l'heure | Planning |
-|---|:---:|:---:|:---:|:---:|:---:|
-| S10 | x | x | x | x | x |
-| S50 | x | x | x | x | x |
-| S500 | x | x | x | x | x |
-| S4 W/TH | x | x | x | x | x |
-| LS / LT | x | x | x | x | |
+**Prérequis :**
 
-L'interface peut lire/écrire des données unitaires ou en blocs (Unités d'Informations, UI), réaliser des bilans et historiques, gérer des programmes horaires et des fichiers de badges de contrôle d'accès. Elle joue le rôle de **maître** (initiative des échanges) mais accepte les appels entrants des postes locaux.
+-   Le kit `setup_DevIOIELacbus` installe dans le répertoire Bin de DevI/O :
+    -   `DevIOIELacbus.exe` : l'interface d'échanges ;
+    -   `DevIOIEDLLModbusTCPIP.dll` : bibliothèque de liaison Modbus sur TCP/IP ;
+    -   `DevIOIEDLLModbusRTUMaster.dll` : bibliothèque de liaison Modbus sur liaison série ou modem.
+-   Les bibliothèques de liaison sont chargées depuis le répertoire Bin de DevI/O et doivent être signées : sinon, l'interface affiche « Modbus layer ... not signed or invalid certificate » et son initialisation échoue.
+-   Une interface canal et un canal pour joindre chaque équipement : les trames sont émises et reçues sur le canal associé à l'équipement. L'exemple de ce document utilise l'interface canal DevIOICSocket (TCP/IP).
 
----
+### Principe de fonctionnement
+
+**Connexion** : à la connexion d'un équipement, l'interface lit ses paramètres, puis lit la table de contrôle du poste local correspondant au numéro de poste central (`-PC`). Elle vérifie ensuite l'identité du poste local : le numéro de poste local et les codes d'identification lus doivent correspondre au champ Adresse de l'équipement (ou le numéro de série, avec `-ASN`). En LACBUS-RTU, lorsque le champ Mot de passe de l'équipement est renseigné, l'interface envoie ensuite le mot de passe au poste local. Tout échec refuse la connexion.
+
+**Lecture** : chaque lecture d'un bloc lit l'unité d'information désignée par l'adresse du bloc, à l'emplacement indiqué par la table de contrôle (relue au préalable si l'unité d'information a déjà été lue depuis la dernière lecture de la table de contrôle). Les données du bloc sont reconnues par leur adresse (par exemple `TS3`, `AI12`) ; une donnée absente de l'unité d'information reçue conserve le statut `DEVIO_NO_BD_REFRESH` (22).
+
+**Écriture** : l'écriture d'une donnée de consigne ou de réglage envoie au poste local une unité d'information de commande. Par défaut, la valeur est verrouillée (forcée) dans le poste local ; avec `-NOLOCK`, elle est envoyée sans verrouillage.
+
+**Fin de communication** : à la déconnexion, l'interface envoie au poste local une unité d'information de fin d'échange, qui contient l'heure du serveur DevI/O si `-UPDTIME` est présent, et l'acquittement des alarmes si `-ACQALARM` est présent et que les états instantanés ont été lus pendant la connexion.
+
+**Historiques** : la lecture d'un historique lit l'unité d'information des historiques du poste local ; avec `-FULLHISTO`, la lecture se poursuit tant que le poste local signale des historiques restants.
+
+**Maintien de connexion** : lorsqu'aucun échange n'est en cours avec un équipement connecté, l'interface relit sa table de contrôle toutes les `-KAP` secondes, au plus `-KAM` fois de suite.
+
+**Appels entrants** : un poste local qui appelle DevI/O est identifié par sa table de contrôle (SOFBUS-PL, liaison série ou modem) ou par l'unité d'information qu'il envoie (LACBUS-RTU sur TCP/IP) ; voir « Appels entrants » dans les détails techniques.
 
 ## Configuration
+
+Les paramètres communs à toutes les interfaces d'échanges (synchronisation, groupes de lecture, écriture unitaire, etc.) sont décrits dans [Paramètres communs des interfaces d'échanges](parametres-communs.md).
 
 ### 1. Déclaration de l'interface d'échanges (`IE_LACBUS`)
 
 **Étapes :**
 
-1. Ouvrir le projet avec **Dev I/O Studio**.
-2. Réaliser l'**import base binaire** si nécessaire.
-3. Basculer le projet en **lecture/écriture**.
-4. Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échange**.
+1.  Ouvrir le projet avec **DevI/O Studio**.
+2.  Basculer le projet en **lecture/écriture**.
+3.  Clic droit sur **Interfaces d'échanges** → **Nouvelle interface d'échanges**.
+4.  Choisir l'exécutable `DevIOIELacbus.exe` et renseigner les arguments.
 
-> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
+**Propriétés de l'interface :**
 
-**Propriétés :**
+-   **Exécutable** : `DevIOIELacbus.exe`.
+-   **Argument(s)** : arguments du tableau ci-dessous, séparés par des espaces (par exemple `-DLL TCPIP -PC 1 -LOG`). L'argument `-DLL` est obligatoire.
+-   **Attente réponse par défaut, Nb reprises** : utilisés pour les échanges avec un poste local entrant non encore connecté ; un équipement connecté utilise ses propres valeurs.
+-   **Trace (Écran)** : affiche les messages de trace de l'interface (voir « Diagnostic »).
 
-| Champ | Valeur |
-|---|---|
-| Mnémonique | libre, ex. `IE_LACBUS` |
-| Description | libre (optionnel) |
-| Exécutable | `DevioIELacbus.exe` |
-| Services empilés | `3` |
-| Temps attente réponse | `5000` |
-| Réessais | `3` |
+**Remarque** : la valeur de `-DLL` associe une bibliothèque de liaison à chaque canal. Par exemple, `-DLL TCPIP` utilise Modbus sur TCP/IP pour tous les canaux, et `-DLL Modem*:RTUMaster,Canal_TCP*:TCPIP` utilise la liaison série ou modem pour les canaux dont le nom commence par `Modem` et TCP/IP pour ceux dont le nom commence par `Canal_TCP`. Un équipement dont le canal ne correspond à aucun élément de la liste ne peut pas être joint (« no DLL found »). Les filtres sont essayés dans l'ordre alphabétique de leur texte : ils ne doivent pas se recouvrir.
 
-**Arguments principaux :**
+#### Arguments de l'interface d'échanges
 
-| Argument | Commentaire |
-|---|---|
-| `-DLL <filtre>:<RTUMaster\|TCPIP>` | Variante Modbus utilisée par canal ou groupe de canaux (expression régulière possible). Exemple : `-DLL Modem*:RTUMaster,Tcp*:TCPIP` |
-| `-PC <numéro poste central>` | Numéro de poste central `[1-4]`, définit la zone mémoire d'historiques lue par défaut |
-| `-SOFBUS` | Force la communication en protocole SOFBUS-PL uniquement (tous les équipements doivent alors être SOFBUS) |
-| `-IHDC` | Génère des items séparés pour les données temps réel et historiques (double le nombre de points OPC) |
-| `-LOG` | Active les traces de fonctionnement |
-| `-CTO <secondes>` | Temps maximum d'attente de validation de connexion en appel entrant |
-| `-TFLOW <ms>` | Délai minimum avant de considérer une trame Modbus comme terminée |
+| Option | Description | Valeur par défaut |
+|---|---|---|
+| `-ASN` | Le champ Adresse des équipements contient le numéro de série du poste local au lieu de `-MOD n -ID1 x -ID2 y`, au format `NN-NNN-NNNNN` (ancien format, adresse de moins de 15 caractères) ou `NN-NNNNN-NNNNNN` (13 chiffres). À la connexion, le numéro de série lu dans le poste local doit correspondre à l'adresse (les tirets sont ignorés), sinon la connexion est refusée. L'adresse Modbus et les codes d'identification sont alors appris de la table de contrôle. | sans valeur |
+| `-CTO` | Appel entrant : délai maximal, en secondes, entre la réception de l'appel et la connexion de l'équipement par le serveur DevI/O. À l'échéance, l'interface envoie à l'équipement l'unité d'information de fin d'échange puis demande la déconnexion. 0 ou absent : pas de délai. | 0 (pas de délai) |
+| `-DLL` | Bibliothèques de liaison Modbus, par canal : liste séparée par des virgules d'éléments `[<canal>:]<bibliothèque>`. Pour chaque élément, l'interface charge `DevIOIEDLLModbus<bibliothèque>.dll` depuis le répertoire Bin de DevI/O ; bibliothèques livrées par le kit : `TCPIP` et `RTUMaster`. `<canal>` est le nom du canal, où `*` remplace une suite de caractères et `?` un caractère ; sans `<canal>`, la bibliothèque s'applique à tous les canaux. Les filtres sont essayés dans l'ordre alphabétique de leur texte et non dans l'ordre de la liste : ne pas faire se recouvrir les filtres (un élément sans `<canal>` l'emporte sur tous les autres). Argument obligatoire : en son absence, l'initialisation échoue avec le statut `DEVIO_BAD_PARAMETERS` (11) ; une bibliothèque introuvable ou non signée donne le statut `DEVIO_ERROR_LOAD` (4). | aucune |
+| `-IHDC` | Autodécouverte et appels entrants LACBUS-RTU : les données d'historique sont placées dans un bloc distinct `UI_H` (en plus des données temps réel du bloc `UI_I`), et les enregistrements reçus sur appel entrant portent l'adresse de bloc `UI_H`. Sans cet argument, les liens d'historique désignent les données du bloc `UI_I`. | sans valeur |
+| `-KAM` | Maintien de connexion : nombre maximal de relectures consécutives de la table de contrôle. Le compteur est remis à zéro par tout autre échange avec l'équipement. 0 : pas de limite. | 12 |
+| `-KAP` | Maintien de connexion : période en secondes. Lorsqu'aucun échange n'est en cours avec un équipement connecté, sa table de contrôle est relue à cette période. 0 : pas de maintien de connexion. | 5 |
+| `-LOG` | Enregistre les messages de trace de l'interface dans un fichier journal portant le nom interne de l'interface, dans le répertoire des journaux DevI/O. | sans valeur |
+| `-MAXD` | Profondeur de lecture des historiques en jours : en version 17.5, seul le message « Accepting data not older than `<n>` days » est affiché ; aucun enregistrement n'est écarté. | 0 |
+| `-NOLOCK` | Écriture des consignes et réglages sans verrouillage : la valeur est envoyée sans forçage. Sans cet argument, les écritures de `TCx`, `TRx`, `DOx` et `AOx` sont accompagnées d'un verrouillage (forçage) de la valeur dans le poste local. Placé sur l'interface, s'applique à tous ses équipements ; il peut aussi être placé sur un équipement ou dans le champ Paramètres d'une donnée. Également accepté au niveau : Équipement, Donnée. | sans valeur |
+| `-PC` | Numéro de poste central, de 1 à 4 : sélectionne la table de contrôle lue dans le poste local, donc la zone d'historiques propre à ce poste central. La valeur de l'équipement remplace celle de l'interface ; sans `-PC` ni sur l'équipement ni sur l'interface, le numéro 1 est utilisé. La valeur n'est pas contrôlée : utiliser uniquement 1 à 4. Une valeur non numérique sur l'équipement fait échouer la connexion (« Bad parameters »). Également accepté au niveau : Équipement. | 1 |
+| `-SA` | Adresse d'esclave de DevI/O sur une liaison série SOFBUS-PL : une notification d'alarme (fonction Modbus 25) adressée à cette adresse est acquittée et provoque une demande de rappel de l'équipement émetteur (`-MOD <adresse émettrice> -ID1 0 -ID2 0`). Les notifications adressées à une autre adresse sont ignorées. Sans effet sur les canaux utilisant la bibliothèque `TCPIP`. | 0 |
+| `-SOFBUS` | Protocole SOFBUS-PL au lieu de LACBUS-RTU (protocole par défaut). Placé sur l'interface, s'applique à tous ses équipements, sauf ceux qui portent `-LACBUS`. Également accepté au niveau : Équipement. | sans valeur |
+| `-TFLOW` | Liaison série (`RTUMaster`) uniquement : délai inter-caractères en millisecondes au-delà duquel une trame reçue est considérée comme terminée. Le paramètre de l'équipement est utilisé s'il est présent et différent de 50, sinon l'argument de l'interface. Valeur séparée de la clé par un seul espace. | 50 |
+| `-WAIT` | Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes après chaque échange avec un équipement, avant l'échange suivant sur le canal (0 : pas d'attente). Valeur séparée de la clé par un seul espace. | 0 |
+| `-WSLAVE` | Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes entre un dialogue où l'interface répond en esclave et la reprise du dialogue maître (0 : pas d'attente). Valeur séparée de la clé par un seul espace. | 50 |
 
 ### 2. Déclaration du modèle d'équipement
 
-**Étapes :**
+**Propriétés de l'équipement :**
 
-1. Ouvrir le projet avec **Dev I/O Studio** (si ce n'est pas déjà fait).
-2. Réaliser l'**import base binaire** si nécessaire.
-3. Basculer le projet en **lecture/écriture**.
-4. Clic droit sur l'interface d'échanges **`IE_LACBUS`** créée précédemment → **Nouvel équipement**.
+-   **Adresse** : identité du poste local, exactement sous la forme `-MOD <n> -ID1 <x> -ID2 <y>` (numéro du poste local et codes d'identification, séparés par un espace), par exemple `-MOD 12 -ID1 0 -ID2 0`. Avec l'argument `-ASN` de l'interface, l'adresse est le numéro de série du poste local (`NN-NNN-NNNNN` ou `NN-NNNNN-NNNNNN`).
+-   **Paramètres** : paramètres du tableau ci-dessous, séparés par des espaces (par exemple `-EQPT S500 -UPDTIME -ACQALARM`). Le paramètre `-EQPT` est obligatoire.
+-   **Mot de passe** : en LACBUS-RTU, mot de passe envoyé au poste local après la lecture de la table de contrôle (12 caractères au plus) ; laisser vide si le poste local n'en demande pas.
+-   **Attente réponse, Nb reprises** : délai de réponse et nombre de reprises des échanges avec le poste local.
+-   **Canaux** : canal de communication et adresse d'appel de l'équipement, au format de l'interface canal utilisée.
 
-> **Attention :** le service Dev I/O doit être **arrêté** avant toute modification.
+À la connexion, l'adresse reconstituée à partir de la table de contrôle du poste local doit être identique au champ Adresse, sinon la connexion est refusée (« not the right device called »). Écrire l'adresse sans espace superflu et avec les trois mots-clés, dans cet ordre.
 
-**Convention de nommage (obligatoire pour l'autoconfiguration) :**
+**Remarque** : `-AUTOCNX` (connexion automatique de l'équipement), souvent placé dans les paramètres de l'équipement, est traité par le serveur DevI/O et non par l'interface : voir la page des paramètres communs.
 
-Le mnémonique du modèle doit commencer par l'une des chaînes suivantes : `S10`, `S15`, `TELBOX`, `CELLBOX`, `S50`, `S500`, `S550`, `LS`.
+#### Arguments de l'équipement
 
-Exemples : `S500_SOFBUS`, `S500_LACBUS_RTC`, `S50_R3`.
+| Option | Description | Valeur par défaut |
+|---|---|---|
+| `-ACQALARM` | Acquittement des alarmes : à la fin de la communication, l'acquittement des alarmes est envoyé au poste local, à condition que les états instantanés (`UI_I`) aient été lus pendant la connexion. Sans ce paramètre, les alarmes ne sont pas acquittées par DevI/O. | sans valeur |
+| `-DTC` | Table de contrôle : à chaque lecture de la table de contrôle, ses valeurs sont transmises au serveur dans le bloc `TC` de l'équipement, et l'autodécouverte crée ce bloc. | sans valeur |
+| `-EQPT` | Type de poste local : `S500`, `S50`, `S15`, `S10`, `BOX` ou `LS`. Paramètre obligatoire : absent ou avec une autre valeur (par exemple `S550`), la connexion est refusée avec le message « Bad parameters ». Le type `LS` est refusé à la connexion (« not allowed to connect to a LS device »). Le type `S500` sélectionne le format de planning S500 en SOFBUS-PL. | aucune |
+| `-EVERYDAY` | Lecture des plannings : une exception de planning sans plage horaire valide est restituée comme un seul jour « tous les jours ». | sans valeur |
+| `-FULLHISTO` | Lecture de tous les historiques disponibles en une fois : après une lecture d'historique, l'interface relit la table de contrôle et poursuit la lecture tant que le poste local signale des historiques restants ou des alarmes non acquittées. | sans valeur |
+| `-LACBUS` | Force le protocole LACBUS-RTU pour l'équipement, même si `-SOFBUS` est placé sur l'interface. Refusé (« LACBUS_RTU not supported by this interface ») lorsque l'exécutable est renommé `DevIOIESofbusPL.exe`. | sans valeur |
+| `-NOLOCK` | Écriture des consignes et réglages sans verrouillage : la valeur est envoyée sans forçage. Sans cet argument, les écritures de `TCx`, `TRx`, `DOx` et `AOx` sont accompagnées d'un verrouillage (forçage) de la valeur dans le poste local. Placé sur l'interface, s'applique à tous ses équipements ; il peut aussi être placé sur un équipement ou dans le champ Paramètres d'une donnée. Également accepté au niveau : Interface, Donnée. | sans valeur |
+| `-PC` | Numéro de poste central, de 1 à 4 : sélectionne la table de contrôle lue dans le poste local, donc la zone d'historiques propre à ce poste central. La valeur de l'équipement remplace celle de l'interface ; sans `-PC` ni sur l'équipement ni sur l'interface, le numéro 1 est utilisé. La valeur n'est pas contrôlée : utiliser uniquement 1 à 4. Une valeur non numérique sur l'équipement fait échouer la connexion (« Bad parameters »). Également accepté au niveau : Interface. | 1 |
+| `-SOFBUS` | Protocole SOFBUS-PL au lieu de LACBUS-RTU (protocole par défaut). Placé sur l'interface, s'applique à tous ses équipements, sauf ceux qui portent `-LACBUS`. Également accepté au niveau : Interface. | sans valeur |
+| `-UPDTIME` | Mise à l'heure du poste local : à la fin de chaque communication, l'heure du serveur DevI/O est envoyée à l'équipement. | sans valeur |
+| `-TFLOW` | Liaison série (`RTUMaster`) uniquement : délai inter-caractères en millisecondes au-delà duquel une trame reçue est considérée comme terminée. Le paramètre de l'équipement est utilisé s'il est présent et différent de 50, sinon l'argument de l'interface. Valeur séparée de la clé par un seul espace. | 50 |
 
-> Pour un S500 en mode LACBUS-RTU, ajouter le mot `LACBUS` au nom du modèle (ex. `S500_LACBUS_MODEL`) afin de le distinguer du format SOFBUS-PL lors des imports depuis l'outil constructeur SOFTOOLS. Par défaut (absence de la mention), le fichier est considéré au format SOFBUS-PL.
+#### Mots-clés de l'adresse de l'équipement
 
-**Propriétés :**
+| Option | Description | Valeur par défaut |
+|---|---|---|
+| `-ID1` | Premier code d'identification du poste local ; 0 s'il est absent. | 0 |
+| `-ID2` | Second code d'identification du poste local. Il n'est pris en compte que si `-ID1` est présent ; 0 sinon ou s'il est absent. | 0 |
+| `-MOD` | Numéro du poste local, également utilisé comme adresse Modbus (valeur prise modulo 256). Vaut 254 si `-MOD` est absent. Si la valeur n'est pas 254, la table de contrôle lue à la connexion doit contenir ce numéro et les codes `-ID1`, `-ID2`, sinon la connexion échoue (« Incorrect address in control table »). | 254 |
 
-| Champ | Valeur |
-|---|---|
-| Adresse | `??` — sera renseigné manuellement lors de l'autoconfiguration (triplet MOD, ID1, ID2) |
-| Temps attente réponse | `5000` |
-| Réessais | `3` |
-| Canal sortant (IP, Port) | `??` — sera renseigné manuellement lors de l'autoconfiguration |
+### 3. Blocs et données
 
-**Paramètres principaux :**
+L'adresse d'un bloc désigne l'unité d'information lue ou écrite :
 
-| Paramètre | Commentaire |
-|---|---|
-| `-EQPT <n>` | Type d'équipement (`BOX`, `S10`, `S15`, `S50`, `S500`, `S550`, `LS`) |
-| `-LACBUS` / `-SOFBUS` | Protocole utilisé pour l'échange de données |
-| `-PC <n>` | Numéro mémoire du poste central (1 à 4) |
-| `-UPDTIME` | Mise à l'heure automatique de l'équipement |
-| `-ACQALARM` | Acquittement automatique des alarmes (activé par défaut) |
-| `-AUTOCNX` | connexion automatique de l'équipement |
-| `-FULLHISTO` | Remonte l'historique complet (sinon, uniquement l'historique d'alarmes) |
-| `-USER` / `-PWD` | Identifiant et mot de passe de connexion au poste local |
+| Adresse du bloc | Protocole | Contenu | Accès |
+|---|---|---|---|
+| `UI_I` | LACBUS-RTU et SOFBUS-PL | États et valeurs instantanés | Lecture ; écriture en LACBUS-RTU |
+| `UI_C` | SOFBUS-PL | Consignes (`TCx`) | Lecture et écriture |
+| `UI_R` | SOFBUS-PL | Réglages (`TRx`) | Lecture et écriture |
+| `UI_B` | SOFBUS-PL | Bilans | non opérationnel en 17.5 |
+| `TC` | LACBUS-RTU et SOFBUS-PL | Table de contrôle | Lecture |
+| `W<adresse>` | LACBUS-RTU et SOFBUS-PL | Mots Modbus à partir de `<adresse>` (fonction 3) | Lecture |
+| `B<adresse>` | LACBUS-RTU et SOFBUS-PL | Bits Modbus à partir de `<adresse>` (fonction 1) | Lecture |
 
-> **Adresse (`-MOD n`)** : correspond au numéro du poste local, également utilisé comme adresse Modbus. Les adresses `254` et `255` ne sont pas autorisées.
->
-> Chaque équipement doit posséder une identité unique, constituée du triplet **(MOD, ID1, ID2)**, pour être identifié lors d'un appel entrant.
+Toute autre adresse de bloc est refusée avec le message « Bad bloc address » et le statut `DEVIO_BAD_CONFIG` (13) en lecture, et avec le statut `DEVIO_BAD_CONFIG` (13) en écriture. Le bloc `UI_H` est utilisé par les historiques (voir « Historiques et alarmes »).
 
----
-### 3. Fichier d'import XML
+L'adresse d'une donnée commence par sa nature, suivie de son numéro (le numéro est lu à partir du premier chiffre de l'adresse) :
 
-Pour importer la configuration, créer un fichier xml et importer le dans le repertoire d'échange XML de votre projet **``..\Data\Base\<projet>_DB_BIN_XML\Update\Request``**
+| Adresse de la donnée | Protocole | Nature | Format | Bloc |
+|---|---|---|---|---|
+| `TSx` | SOFBUS-PL | Télésignalisation | BOOL | `UI_I` |
+| `TMx` | SOFBUS-PL | Télémesure | USHORT | `UI_I` |
+| `TLx` | SOFBUS-PL | Télécomptage | ULONG | `UI_I` |
+| `TCx` | SOFBUS-PL | Consigne tout ou rien | BOOL | `UI_C` |
+| `TRx` | SOFBUS-PL | Réglage | USHORT | `UI_R` |
+| `DIx` | LACBUS-RTU | Entrée logique | BOOL | `UI_I` |
+| `DOx` | LACBUS-RTU | Sortie logique | BOOL | `UI_I` |
+| `AIx` | LACBUS-RTU | Entrée analogique ou compteur | DOUBLE | `UI_I` |
+| `AOx` | LACBUS-RTU | Sortie analogique | DOUBLE | `UI_I` |
+| `CI9996` à `CI9999` | LACBUS-RTU et SOFBUS-PL | Commande interne (voir « Commandes internes ») | BOOL ou USHORT | `UI_C`, `UI_R` ou `UI_I` |
 
-Choisissez la version à afficher :
+En écriture :
 
-=== "Lacbus TCP/IP"
+-   `TCx` et `TRx` (blocs `UI_C` et `UI_R`), `DOx` et `AOx` (bloc `UI_I` en LACBUS-RTU) sont écrits avec verrouillage, sauf avec `-NOLOCK` ;
+-   `AIx` (compteur, bloc `UI_I` en LACBUS-RTU) est écrit sans verrouillage ;
+-   toute autre donnée (par exemple `TLx`) est refusée avec le statut `DEVIO_BAD_CONFIG` (13) ;
+-   une écriture périodique sur un bloc ou une donnée de type Entrée/Sortie n'émet aucune trame : la donnée passe au statut `DEVIO_NO_BD_REFRESH` (22).
 
-    <a href="downloads/Lacbus_TCPIP.xml" download="Lacbus_TCPIP.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+Un accès en lecture à un bloc ou une donnée de type Sortie, ou en écriture à un bloc ou une donnée de type Entrée, est refusé avec le message « Bad IO Type for input » ou « Bad IO Type for output » et le statut `DEVIO_ILLEGAL` (7).
 
-    ```xml
+**Bloc `TC`** : la lecture du bloc renvoie les valeurs de la dernière table de contrôle lue, pour les données d'adresse `NPL` (numéro du poste local), `ID1`, `ID2`, `IS0` à `IS5` (indicateurs d'état), `NBTS`, `NBTM`, `NBTL`, `NBTC` et `NBTR` (nombres de TS, TM, TL, TC et TR). Les données `IS7`, `IS8`, `VPL` et `SNPL` créées par l'autodécouverte ne sont renseignées que par l'envoi spontané de la table de contrôle avec `-DTC` : leur lecture ne renvoie pas leur valeur.
 
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/16 10:49:07" ResultatDecouverte="0">
-      <IE Mnemonic="IE_LACBUS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
-      <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-        <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-          <In Interface="IE_LACBUS" Parameters="-TCP 502" ResultatDecouverte="0"/>
-        </Channel>
-      </IC>
-    <Device Mnemonic="S500_LACBUS_IP" Address="??" Modele="S500_LACBUS_IP" NumeroTelephone="??:502" ResultatDecouverte="0">
-        <DeviceParameters Description="" Parameters="-UPDTIME -FULLHISTO -ACQALARM -EQPT S500 -TFLOW 1000 -PC 1" Timeout="5000" Retries="3" Event="6" OPC="0" Archive="0" LastValue="0" SNMP="0"/>
-        <Parameters>
-          <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S ?? 502"/>
-        </Parameters>
-        <NoBlocks/>
-      </Device>
-    </DevioDbUpdate>
-    ```
+**Blocs `W` et `B`** : la taille d'un bloc `W` doit être un nombre entier de mots, sinon la lecture est refusée avec le statut `DEVIO_BAD_CONFIG` (13). Les valeurs sont décodées poids fort en tête (codage Motorola), selon l'adresse de chaque donnée dans le bloc [à confirmer : format des adresses de données dans ces blocs].
 
-=== "Lacbus TLS"
+**Attention** : en version 17.5, les données du bloc `UI_B` (bilans SOFBUS-PL : `TMMoy`, `TMMin`, `TMMax`, `TL`, `TLHPt`, `TLHC`, `TLHPl`, `TSEvt`, `TSDur`) ne sont pas renseignées par la lecture du bloc.
 
-    <a href="downloads/Lacbus_TLS.xml" download="Lacbus_TLS.xml" style="display: inline-block; padding: 8px 16px; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; margin-bottom: 15px;">Télécharger</a>
+#### Paramètres des données
 
-    ```xml
+| Option | Description | Valeur par défaut |
+|---|---|---|
+| `-NOLOCK` | Écriture des consignes et réglages sans verrouillage : la valeur est envoyée sans forçage. Sans cet argument, les écritures de `TCx`, `TRx`, `DOx` et `AOx` sont accompagnées d'un verrouillage (forçage) de la valeur dans le poste local. Placé sur l'interface, s'applique à tous ses équipements ; il peut aussi être placé sur un équipement ou dans le champ Paramètres d'une donnée. Également accepté au niveau : Interface, Équipement. | sans valeur |
 
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <DevioDbUpdate DevIO="17.5.15287" DLL="1.0" DateTime="2026/04/13 15:00:00" ResultatDecouverte="0">
-      <IE Mnemonic="IE_LACBUS_TLS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -IAA 17 -DLL Canal_TCP_Secure*:TCPIP,Canal_TCP_Secure_2*:TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
-      <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-        <Channel Mnemonic="Canal_TCP_Secure" Description="" Address="Canal_TCP_Secure" Parameters="" Arguments="-LOG -CERT scada.devIO -MODE sofrel -LM -NOCRL" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
-          <In Interface="IE_LACBUS_TLS" Parameters="-TLS 802" ResultatDecouverte="0"/>
-        </Channel>
-        <Channel Mnemonic="Canal_TCP_Secure_2" Description="" Address="Canal_TCP_Secure_2" Parameters="" Arguments="-LOG -CERT scada.devIO2 -MODE sofrel -LM -NOCRL" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" ResultatDecouverte="0">
-          <In Interface="IE_LACBUS_TLS" Parameters="-TLS 802" ResultatDecouverte="0"/>
-        </Channel>
-      </IC>
-      <Device Mnemonic="S500_LACBUS_Model_Secure_1" Address="??" Modele="S500_LACBUS_Model_Secure_1" Interface="DEVIOSRVIE_LACBUS" NumeroTelephone="" ResultatDecouverte="0">
-        <DeviceParameters Description="" Parameters="-OSEC 17 -UPDTIME -FULLHISTO -ACQALARM -EQPT S500" Timeout="5000" Retries="3" Event="6" OPC="1" Archive="0" LastValue="0" SNMP="0"/>
-        <Parameters>
-          <Connection Channel="Canal_TCP_Secure" Parameters="Param_TCPIP" DeviceCall="-TLS S ?? 802" ResultatDecouverte="0"/>
-        </Parameters>
-        <NoBlocks/>
-      </Device>
-    </DevioDbUpdate>
-    ```
+### 4. Historiques et alarmes
 
----
+L'historique s'appuie sur l'unité d'information des historiques du poste local, désignée par l'adresse de bloc `UI_H`. Chaque lien de l'historique désigne un bloc et une donnée de l'équipement : l'interface reconnaît la donnée par son adresse (`TSx`, `TSAlarmx`, `TMx`, `TLx`, `TCx`, `TRx` en SOFBUS-PL ; `DIx`, `DIAlarmx`, `DOx`, `AIx`, `AOx` en LACBUS-RTU) et place l'adresse du bloc du lien dans les enregistrements produits. Un échantillon dont la donnée n'est liée à aucun lien est ignoré.
+
+-   Les télémesures, télécomptages et valeurs LACBUS-RTU sont enregistrés comme mesures.
+-   Les événements du journal des alarmes (`TSx` en SOFBUS-PL, `DIx` en LACBUS-RTU) sont enregistrés comme alarmes ; ils sont associés au lien de la donnée d'alarme (`TSAlarmx`, `DIAlarmx`) s'il existe, sinon au lien de la donnée elle-même. Les autres changements d'état sont enregistrés comme mesures.
+-   Avec `-FULLHISTO`, la lecture se poursuit tant que la table de contrôle signale des historiques restants ou des alarmes non acquittées.
+-   Si la table de contrôle n'annonce aucune donnée d'historique, la lecture se termine avec le message « No historical data available (UI_H) » et le statut `DEVIO_NO_DATA` (9).
+-   En cas d'échec de la lecture de l'historique, l'interface demande la déconnexion de l'équipement.
+
+**Remarque** : l'argument `-MAXD` n'écarte aucun enregistrement en version 17.5 ; seul le message « Accepting data not older than ... days » est affiché.
+
+**Acquittement des alarmes** : l'acquittement est envoyé au poste local à la fin de la communication, si `-ACQALARM` est présent sur l'équipement et que le bloc `UI_I` a été lu pendant la connexion. Sans `-ACQALARM`, DevI/O n'acquitte pas les alarmes.
+
+### 5. Autodécouverte et fichier d'import XML
+
+L'autodécouverte d'un équipement connecté crée :
+
+-   en LACBUS-RTU : le bloc `UI_I` (paramètre `-SINGLEWRITE`, période 1000 ms, Entrée/Sortie) avec les données `DIx`, `DOx`, `AIx` et `AOx` déclarées dans le poste local ; avec `-IHDC`, le bloc `UI_H` avec les données d'historique et les alarmes `DIAlarmx` ; l'historique `Histo` (adresse `UI_H`, paramètre `-ALARMS`) ; avec `-DTC`, le bloc `TC` ; les fichiers `Planning` (adresse `PLANNING`) et `Badges` (adresse `BADGES`) ;
+-   en SOFBUS-PL : le bloc `UI_I` (`TSx`, `TMx`, `TLx`), les blocs `UI_C` et `UI_R` (paramètre `-SINGLEWRITE`) ; avec `-IHDC`, le bloc `UI_H` ; l'historique `Histo` ; avec `-DTC`, le bloc `TC` ; le fichier `Planning`. Le bloc `UI_B` n'est pas créé.
+
+Sans `-IHDC`, les liens de l'historique désignent les données du bloc `UI_I`.
+
+**Fichier d'import XML** : pour importer une configuration, déposer un fichier XML dans le répertoire d'échange XML du projet, `..\Data\Base\<projet>_DB_BIN_XML\Update\Request`.
+
+L'exemple ci-dessous déclare un poste local S500 en LACBUS-RTU joint par TCP/IP :
+
+| Objet | Champ | Valeur |
+|---|---|---|
+| Interface d'échanges | Argument(s) | `-LOG -IHDC -DLL TCPIP -PC 1` |
+| Équipement | Adresse | `-MOD 12 -ID1 0 -ID2 0` |
+| Équipement | Paramètres | `-EQPT S500 -UPDTIME -FULLHISTO -ACQALARM` |
+| Équipement | Adresse d'appel (canal) | `-TCP S 192.168.1.10 502` |
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DevioDbUpdate DevIO="17.5.16008" DLL="1.0" DateTime="2026/04/16 10:49:07" ResultatDecouverte="0">
+  <IE Mnemonic="IE_LACBUS" Description="" Program="DevIOIELacbus.exe" Arguments="-LOG -IHDC -DLL TCPIP -PC 1" Services="3" Trace="1" Timeout="5000" Retries="3" Event="5" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0"/>
+  <IC Mnemonic="IC_TCPIP" Description="" Program="DevIOICSocket.exe" Arguments="-LOG" LinkType="1" Event="1" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+    <Channel Mnemonic="Canal_TCP" Description="" Address="Canal_TCP" Parameters="" Arguments="" ChannelParameters="_CParam_NULL" Trace="1" Event="4" OPC="0" Archive="0" LastValue="0" ResultatDecouverte="0">
+      <In Interface="IE_LACBUS" Parameters="-TCP 502" ResultatDecouverte="0"/>
+    </Channel>
+  </IC>
+  <Device Mnemonic="S500_LACBUS_IP" Address="-MOD 12 -ID1 0 -ID2 0" Modele="S500_LACBUS_IP" NumeroTelephone="192.168.1.10:502" ResultatDecouverte="0">
+    <DeviceParameters Description="" Parameters="-EQPT S500 -UPDTIME -FULLHISTO -ACQALARM" Timeout="5000" Retries="3" Event="6" OPC="0" Archive="0" LastValue="0" SNMP="0"/>
+    <Parameters>
+      <Connection Channel="Canal_TCP" Parameters="_CParam_NULL" DeviceCall="-TCP S 192.168.1.10 502"/>
+    </Parameters>
+    <NoBlocks/>
+  </Device>
+</DevioDbUpdate>
+```
+
+**Remarque** : les arguments du canal et l'adresse d'appel (`-TCP ...`) relèvent de l'interface canal DevIOICSocket ; le port TCP dépend de la configuration du poste local [à confirmer].
 
 ## Détails techniques
 
-### Modes de fonctionnement
+### Choix du protocole
 
-**Mode LACBUS-RTU** — blocs disponibles (S500, LS) :
+Le protocole par défaut est LACBUS-RTU. `-SOFBUS`, sur l'interface ou sur l'équipement, sélectionne SOFBUS-PL ; `-LACBUS` sur l'équipement force LACBUS-RTU même si `-SOFBUS` est placé sur l'interface. Sans `-SOFBUS`, l'interface retient ensuite, à chaque lecture de la table de contrôle, le protocole indiqué par le poste local (indicateur `IS8`).
 
-| Bloc | Adresse | Type E/S |
+Lorsque l'exécutable est renommé `DevIOIESofbusPL.exe`, SOFBUS-PL est imposé à tous les équipements et `-LACBUS` est refusé.
+
+En LACBUS-RTU, la connexion est refusée (« not the right lacbus protocol version », code complémentaire `DEVIO_BAD_CONFIG` (13)) si la version de protocole indiquée par la table de contrôle n'est pas 0.
+
+### Table de contrôle et numéro de poste central
+
+Le poste local tient une table de contrôle de 16 mots par poste central. Le numéro de poste central (`-PC`, de 1 à 4) choisit la table lue :
+
+| `-PC` | Adresses SOFBUS-PL | Adresses LACBUS-RTU |
 |---|---|---|
-| UI des états et valeurs instantanés | `UI_I` | E/S |
-| UI des valeurs historiques | `UI_H` | E |
-| Table de contrôle | `TC` | E |
-| Informations Poste Local | `Infos_PL` | E |
+| 1 | 2000 / 2100 | 32000 / 32100 |
+| 2 | 2200 / 2300 | 32200 / 32300 |
+| 3 | 2400 / 2500 | 32400 / 32500 |
+| 4 | 2600 / 2700 | 32600 / 32700 |
 
-**Mode SOFBUS-PL** — blocs disponibles selon la gamme (S10/S15, S50, S500, BOX) :
+La seconde adresse est utilisée lorsque la dernière unité d'information a été reçue correctement.
 
-| Bloc | Adresse | Type E/S |
-|---|---|---|
-| UI de consignes | `UI_C` | E/S |
-| UI des états instantanés | `UI_I` | E |
-| UI de réglages | `UI_R` | E/S |
-| UI des valeurs de bilans | `UI_B` | E |
-| UI des valeurs historiques | `UI_H` | E |
-| Table de contrôle | `TC` | E |
+### Identification du poste local
 
-> Au niveau de Dev I/O Studio, les **Unités d'Informations (UI)** correspondent aux **blocs**. Chaque équipement dispose d'une **table de contrôle** décrivant les adresses et longueurs des informations disponibles.
+-   Sans `-ASN`, l'adresse de l'équipement est `-MOD <n> -ID1 <x> -ID2 <y>`. `-MOD` donne aussi l'adresse Modbus. Si `-MOD` est absent, il vaut 254 ; `-ID1` et `-ID2` valent 0 par défaut, et `-ID2` n'est lu que si `-ID1` est présent.
+-   Si `-MOD` est différent de 254, la table de contrôle doit contenir les mêmes numéro et codes, sinon la connexion échoue (« Incorrect address in control table »).
+-   Sans `-ASN`, l'adresse reconstituée à partir de la table de contrôle doit en outre être identique au champ Adresse (« not the right device called » sinon).
+-   Avec `-ASN`, l'adresse de l'équipement est le numéro de série ; le numéro de série lu dans le poste local doit lui correspondre, et le numéro de poste local et les codes d'identification sont appris de la table de contrôle.
 
-### Règles d'adressage
+Un échec d'identification refuse la connexion avec le code complémentaire `DEVIO_BAD_OBJECT` (12) ; une absence de réponse donne le code complémentaire `DEVIO_NO_ANSWER` (35).
 
-**Norme LACBUS** — une adresse de donnée est unique parmi tous les types possibles (si `DI1` existe, ni `AI1` ni `DO1` ne peuvent exister à la même adresse).
+### Mot de passe
 
-| Donnée | Mnémonique | Format |
-|---|---|---|
-| Entrée logique | `DIx` (I) | BOOL |
-| Entrée analogique | `AIx` (I) | DOUBLE |
-| Sortie logique | `DOx` (I) | BOOL |
-| Sortie analogique | `AOx` (I) | DOUBLE |
-| Compteur | `AIx` (I) | DOUBLE |
-| Apparition/disparition alarme | `DIAlarmx` (H) | BOOL |
-| Numéro du PL | `NPL` (TC) | USHORT |
-| Codes d'identification | `ID1` / `ID2` (TC) | USHORT |
+En LACBUS-RTU, si le champ **Mot de passe** de l'équipement est renseigné, l'interface l'envoie au poste local après la lecture de la table de contrôle (complété par des espaces ou tronqué à 12 caractères). Un refus du poste local refuse la connexion avec le code complémentaire `DEVIO_ACCES_DENIED` (30). Le mot de passe n'est pas envoyé en SOFBUS-PL.
 
-**Norme SOFBUS** — une adresse est réutilisable par type de donnée (`TC1`, `TR1`, `TL1` peuvent coexister à la même adresse numérique).
+### Commandes internes
 
-| Donnée | Mnémonique | Format |
-|---|---|---|
-| Consigne TOR | `TCx` (C) | BOOL |
-| TéléSignalisation | `TSx` (I) | BOOL |
-| TéléMesure | `TMx` (I) | (U)SHORT |
-| TéléComptage | `TLx` (I) | UINT |
-| TéléRéglage | `TRx` (R) | (U)SHORT |
-| Moyenne / Min / Max (bilan) | `TMMoyx` / `TMMinx` / `TMMaxx` (B) | (U)SHORT |
-| Apparition/disparition alarme | `TSAlarmx` (H) | BOOL |
-| Numéro du PL | `NPL` (TC) | USHORT |
+Les données d'adresse `CI9996` à `CI9999` d'un bloc accessible en écriture (`UI_C`, `UI_R`, ou `UI_I` en LACBUS-RTU) modifient, pour la connexion en cours, un réglage de l'équipement sans échange avec le poste local :
 
-### Historique
-
-L'historique s'appuie sur le bloc du même nom que celui contenant les variables temps réel correspondantes (`UI_H` par défaut pour S50, S500, LS ou BOX). L'adresse du bloc et des données d'historique reprend celle du bloc et de la donnée correspondants.
-
-| Paramètre | Commentaire |
+| Adresse | Effet de l'écriture |
 |---|---|
-| `-ALARMS` | Inclut les historiques d'alarmes |
-| Répertoire de stockage | dossier de destination des fichiers d'archives |
+| `CI9999` | Active (1) ou désactive (0) l'acquittement des alarmes (comme `-ACQALARM`) |
+| `CI9998` | Active ou désactive la mise à l'heure (comme `-UPDTIME`) |
+| `CI9997` | Active ou désactive la lecture complète des historiques (comme `-FULLHISTO`) |
+| `CI9996` | Change le numéro de poste central (comme `-PC`) |
 
-### Fichier (plannings et badges)
+Les paramètres de l'équipement sont relus à chaque connexion.
 
-Cette entité gère en lecture/écriture les **programmes horaires**, et, uniquement en LACBUS-RTU, les **fichiers de badges** de contrôle d'accès.
+### Plannings et badges
 
-| Champ | Valeur |
-|---|---|
-| Mnémonique | doit être strictement `Planning` |
-| Adresse | doit être strictement `Planning` |
+Les plannings et les badges sont des fichiers de l'équipement :
 
-**Format des fichiers de badges (CSV) :**
+-   l'adresse du fichier, sans distinction de casse, est `PLANNING` ou `BADGES` ; toute autre adresse est refusée (« Bad file address », statut `DEVIO_BAD_CONFIG` (13)) ;
+-   le fichier est lu ou écrit dans le répertoire de stockage source du fichier ;
+-   en SOFBUS-PL, le format des plannings dépend du type d'équipement : `-EQPT S500` ou autre type ;
+-   avec `-EVERYDAY`, une exception de planning lue sans plage horaire valide est restituée comme un seul jour « tous les jours ».
+
+Le fichier de badges est un fichier texte, une ligne par badge : numéro d'information en décimal, point-virgule, code du badge en hexadécimal (deux caractères par octet).
 
 ```
-N° d'information 1;Code hexadécimal du badge 1
-...
-N° d'information n;Code hexadécimal du badge n
+<numéro d'information 1>;<code hexadécimal du badge 1>
+<numéro d'information n>;<code hexadécimal du badge n>
 ```
 
-### Liaison sécurisée TLS
+### Appels entrants
 
-L'interface DEVIOIELacbus peut communiquer en **LACBUS TLS**, avec une infrastructure PKI neutre (CA au choix : Microsoft CA, OpenSSL, EJBCA, Vault, etc.).
+-   **SOFBUS-PL** (canal utilisant une autre bibliothèque que `TCPIP`) : l'interface lit la table de contrôle du poste local appelant et demande au serveur DevI/O la connexion non sollicitée de l'équipement d'adresse `-MOD <n> -ID1 <x> -ID2 <y>`. En cas d'échec, l'appel est signalé comme non identifié.
+-   **Notification d'alarme SOFBUS-PL** (liaison série) : une notification adressée à l'adresse d'esclave `-SA` est acquittée, puis l'interface demande le rappel de l'équipement `-MOD <adresse émettrice> -ID1 0 -ID2 0`.
+-   **LACBUS-RTU** (canal utilisant la bibliothèque `TCPIP`) : le poste local est maître et envoie ses unités d'information spontanées. L'interface en extrait l'adresse `-MOD <n> -ID1 <x> -ID2 <y>` (ou le numéro de série avec `-ASN`), transmet les valeurs reçues au bloc `UI_I` de l'équipement et les événements au bloc `UI_H` (ou `UI_I` sans `-IHDC`). Lorsque le poste local demande un rappel, l'interface demande au serveur DevI/O le rappel de l'équipement à la fin de l'appel. Les requêtes reçues avec une adresse Modbus autre que 255 ou un code fonction non pris en charge mettent fin à l'appel.
 
-**Étapes principales :**
+Avec `-CTO`, si l'équipement n'est pas connecté par le serveur dans le délai indiqué après un appel entrant, l'interface termine l'échange et demande la déconnexion.
 
-1. Installer ou réutiliser une autorité de certification (CA).
-2. Exporter la chaîne de confiance (CA racine et intermédiaire) au format `.CER`, `.CRT` ou `.PEM`.
-3. Générer les CSR pour l'équipement et pour Dev I/O.
-4. Signer les CSR avec la CA (récupérer certificats signés, CRL/OCSP si nécessaire).
-5. Importer sur l'équipement et sur Dev I/O : CA, certificat signé, CRL/OCSP.
-6. Configurer le canal en mode TLS (port, certificat lié).
-7. Tester la connexion (en cas d'échec : vérifier la chaîne de certificats, l'horodatage, la CRL/OCSP, le nom commun).
+### Envoi spontané de la table de contrôle
 
-> Le certificat Dev I/O doit commencer par le préfixe `scada.` (ex. `scada.devIO`).
-
-**Configuration du canal TLS — arguments clés :**
-
-| Argument | Description |
-|---|---|
-| `-CERT <nom>` | Nom du certificat Dev I/O à utiliser (doit commencer par `scada`) |
-| `-MODE sofrel` | Active le mode LACBUS TLS (obligatoire) |
-| `-NOCRL` | Désactive la vérification de la liste de révocation (par défaut) |
-| `-DCRL` | Active la vérification dynamique de la liste de révocation |
-| `-LM` | Recherche les certificats dans le magasin de l'ordinateur local (par défaut : utilisateur actuel) |
-| `-KAP <ms>` | Keep-alive period |
-| `-KAI <ms>` | Keep-alive idle |
-
-**Gestion multi-certificat :** Dev I/O peut gérer plusieurs CA simultanément. Il faut alors répéter le cycle complet (CA → certificat équipement → certificat Dev I/O) pour chaque autorité, créer un canal par certificat, et nommer chaque certificat Dev I/O avec le préfixe `scada.` (ex. `scada.devIO1`, `scada.devIO2`).
-
-### Modules de configuration XML (autoconfiguration)
-
-Le serveur Dev I/O doit être actif pour ces opérations.
-
-**Par autodécouverte** (nécessite une connexion physique à l'équipement) : renseigner Poste local, ID1, ID2, adresse IP, port et mnémonique, puis cliquer sur **Découvrir**.
-
-**Par import de fichier** (pour les équipements ne supportant pas l'autodécouverte) : importer le fichier d'export constructeur (SOFTOOLS, format `.txt`), renseigner les mêmes champs, puis cliquer sur **Découvrir** pour une configuration hors connexion.
-
-### Paramétrage des modems (liaison RTC)
-
-Chaque gamme SOFREL impose une modulation et une vitesse spécifiques :
-
-| Poste Local | Protocole | Modulation | Vitesse (bits/s) |
-|---|---|---|---|
-| S10 | SOFBUS-PL | V21 | 300 |
-| S15 | SOFBUS-PL | V22 | 1200 |
-| S50 modem 1200 | SOFBUS-PL | V22 | 1200 |
-| S50 modem 33,6k | SOFBUS-PL | V32 à V34 | 9600 à 33600 |
-| TelBox | SOFBUS-PL | V23 | 75 / 1200 |
-| CellBox (GSM) | SOFBUS-PL | V32 | 9600 |
-| S500 | SOFBUS-PL et LACBUS-RTU | V32 à V34, TCP/IP | 9600 à 33600 |
-| LS10 / LS42 | LACBUS-RTU | TCP/IP via GPRS uniquement | — |
-
-En communication sortante, le modem piloté par Dev I/O doit être calé sur la modulation imposée par le poste local, via des commandes HAYES spécifiques (paramétrage du canal).
+Avec `-DTC`, chaque lecture de la table de contrôle est transmise au serveur dans le bloc `TC` de l'équipement : `NPL`, `ID1`, `ID2`, `IS0` à `IS5`, puis `NBTS` à `NBTR` en SOFBUS-PL, ou `IS7`, `IS8`, `VPL` et `SNPL` en LACBUS-RTU.
 
 ## FAQ et dépannage
- 
+
 ### Problèmes courants
- 
-**Q : L'équipement LACBUS/SOFBUS ne répond pas**
-- Vérifier l'adresse IP et le port (802 en TLS, 502 en Modbus TCP classique)
-- Contrôler le triplet d'identité de l'équipement (MOD, ID1, ID2)
-- Vérifier que le mnémonique du modèle commence bien par le préfixe attendu (`S10`, `S50`, `S500`, `S4`, `LS`, etc.)
-- Tester la connectivité réseau (ping)
 
-**Q : L'équipement ne communique qu'en SOFBUS-PL alors qu'il devrait utiliser LACBUS-RTU (ou l'inverse)**
-- Vérifier l'argument `-SOFBUS` sur l'interface d'échanges (force tous les équipements en SOFBUS-PL)
-- Pour panacher les deux modes, ne pas positionner `-SOFBUS` au niveau de l'interface, mais uniquement sur les équipements concernés
-- Vérifier que le protocole (`-LACBUS` / `-SOFBUS`) est bien renseigné dans les paramètres de l'équipement
+**L'interface ne démarre pas : « Bad parameter ».**
+L'argument `-DLL` est absent (statut `DEVIO_BAD_PARAMETERS` (11)). Ajouter `-DLL TCPIP` ou `-DLL RTUMaster`, éventuellement avec des filtres de canaux.
 
-**Q : Les historiques ou bilans ne remontent pas**
-- Vérifier le numéro de poste central (`-PC`, de 1 à 4)
-- Ajouter `-FULLHISTO` si l'historique complet est attendu (sinon, seul l'historique d'alarmes est remonté)
-- Contrôler que le type d'équipement supporte les bilans (non disponibles sur toutes les gammes)
+**L'interface ne démarre pas : « Modbus layer not found » ou « not signed or invalid certificate ».**
+Une bibliothèque nommée dans `-DLL` est introuvable dans le répertoire Bin ou n'est pas signée (statut `DEVIO_ERROR_LOAD` (4)). Utiliser `TCPIP` ou `RTUMaster` et les bibliothèques livrées par le kit.
 
-**Q : La connexion TLS échoue**
-- Vérifier que le certificat Dev I/O commence bien par le préfixe `scada.`
-- Contrôler la validité et la chaîne de confiance du certificat (CA approuvée, non expiré, non révoqué)
-- Vérifier la synchronisation horaire entre l'équipement et le serveur
-- Consulter le code d'erreur retourné par DevIOICSocket (voir Annexes) pour identifier la cause exacte
+**La connexion échoue avec « Bad parameters ».**
+`-EQPT` est absent ou sa valeur n'est pas `S500`, `S50`, `S15`, `S10`, `BOX` ou `LS` (la valeur `S550` est refusée), ou `-PC` n'est pas numérique. Corriger les paramètres de l'équipement.
 
-**Q : Les alarmes ne s'acquittent pas automatiquement**
-- Vérifier l'argument `-ACQALARM` sur l'équipement (activé par défaut)
-- Noter qu'en cas de perte de connexion, l'acquittement n'a pas lieu et le transmetteur poursuit son cycle de report
+**La connexion échoue avec « not allowed to connect to a LS device ».**
+Le type `-EQPT LS` est refusé à la connexion en version 17.5.
+
+**La connexion échoue avec « not the right device called ».**
+L'adresse reconstituée à partir de la table de contrôle (`-MOD <n> -ID1 <x> -ID2 <y>`), ou le numéro de série avec `-ASN`, ne correspond pas au champ Adresse de l'équipement. Recopier exactement l'adresse affichée dans le message.
+
+**La connexion échoue avec « Incorrect address in control table ».**
+Le numéro de poste local ou les codes d'identification lus dans le poste local diffèrent de `-MOD`, `-ID1`, `-ID2`. Corriger l'adresse de l'équipement, ou vérifier que le bon poste local est joint.
+
+**La connexion échoue avec « LACBUS_RTU not supported by this interface ».**
+`-LACBUS` est placé sur un équipement alors que l'exécutable est `DevIOIESofbusPL.exe`. Retirer `-LACBUS` ou utiliser `DevIOIELacbus.exe`.
+
+**La connexion échoue avec « Incorrect length received for control table ».**
+Le poste local n'a pas renvoyé une table de contrôle de 16 mots. Vérifier le protocole (`-SOFBUS`, `-LACBUS`) et le numéro de poste central (`-PC`).
+
+**Les données d'un bloc passent au statut `DEVIO_BAD_CONFIG` (13) avec « Bad bloc address ».**
+L'adresse du bloc n'est pas reconnue, ou le bloc n'existe pas dans le protocole de l'équipement (par exemple `UI_C` ou `UI_R` en LACBUS-RTU, ou `Infos_PL`). Utiliser une adresse du tableau « Blocs et données ».
+
+**Les données de `UI_I` passent au statut `DEVIO_BAD_CONFIG` (13) avec « No current state available (UI_I) ».**
+La table de contrôle n'annonce aucun état instantané. Vérifier le numéro de poste central (`-PC`) et la configuration du poste local.
+
+**Une écriture passe au statut `DEVIO_BAD_CONFIG` (13).**
+La donnée n'est pas modifiable (par exemple `TLx`), ou le bloc n'est pas accessible en écriture dans ce protocole (`UI_I` en SOFBUS-PL).
+
+**Les alarmes ne sont pas acquittées.**
+`-ACQALARM` est absent des paramètres de l'équipement, ou le bloc `UI_I` n'a pas été lu pendant la connexion.
+
+**Seule une partie des historiques est lue.**
+Ajouter `-FULLHISTO` aux paramètres de l'équipement pour poursuivre la lecture tant que le poste local signale des historiques restants.
+
+**Les bilans du bloc `UI_B` ne sont pas mis à jour.**
+Les bilans ne sont pas opérationnels en version 17.5.
+
 ### Diagnostic
- 
-- Utiliser `-LOG` sur l'interface d'échanges pour activer les traces détaillées (nécessite également de cocher « Traces écran »)
-- Vérifier le rôle de l'argument `-CTO` en cas de coupure anormale sur appel entrant (transmetteur non configuré)
-- Utiliser le module de configuration XML (autodécouverte) pour valider la configuration réseau d'un équipement avant intégration définitive
----
- 
+
+Les messages de trace sont affichés lorsque la case « Trace (Écran) » de l'interface est cochée. L'argument `-LOG` les enregistre en outre dans un fichier journal portant le nom interne de l'interface, dans le répertoire des journaux DevI/O.
+
+| Message | Signification |
+|---|---|
+| `Bad parameter` | `-DLL` absent (statut `DEVIO_BAD_PARAMETERS` (11)) |
+| `Modbus layer <...> not signed or invalid certificate !!` | Bibliothèque de liaison non signée (statut `DEVIO_ERROR_LOAD` (4)) |
+| `Modbus layer not found !!` | Bibliothèque de liaison introuvable (statut `DEVIO_ERROR_LOAD` (4)) |
+| `Error: no DLL found for <...>` | Aucun élément de `-DLL` ne correspond au canal |
+| `Equipment(<...>): Bad parameters: "<...>"` | `-EQPT` absent ou invalide, ou `-PC` non numérique : connexion refusée |
+| `not allowed to connect to a LS device` | Type `-EQPT LS` : connexion refusée |
+| `Incorrect length received for control table: <n>` | Table de contrôle de longueur incorrecte |
+| `Incorrect address in control table: <...> vs <...>` | Identité lue différente de l'adresse de l'équipement |
+| `not the right device called : <...>` | Adresse ou numéro de série du poste local différent du champ Adresse |
+| `not the right lacbus protocol version : <n>` | Version LACBUS-RTU non prise en charge : connexion refusée (code complémentaire `DEVIO_BAD_CONFIG` (13)) |
+| `password Error` | Mot de passe de l'équipement illisible |
+| `Bad bloc address` | Adresse de bloc non reconnue (statut `DEVIO_BAD_CONFIG` (13)) |
+| `Bad IO Type for input` / `Bad IO Type for output` | Sens d'accès incompatible avec le bloc ou la donnée (statut `DEVIO_ILLEGAL` (7)) |
+| `No current state available (UI_I)` | Pas d'états instantanés dans la table de contrôle (statut `DEVIO_BAD_CONFIG` (13)) |
+| `No historical data available (UI_H)` | Pas d'historique dans la table de contrôle (statut `DEVIO_NO_DATA` (9)) |
+| `Disconnecting` | Demande reçue pendant la déconnexion de l'équipement (statut `DEVIO_MAX_ECHANGES` (16)) |
+| `Accepting data not older than <n> days` | `-MAXD` présent (sans effet en 17.5) |
+| `Bad file address` | Adresse de fichier autre que `PLANNING` ou `BADGES` (statut `DEVIO_BAD_CONFIG` (13)) |
+| `Can't read file <...>` | Fichier de planning ou de badges introuvable ou illisible |
+| `Bad UI type received` | Unité d'information reçue d'un type inattendu |
+| `Unknown or malformed block <...>` | Bloc d'unité d'information non reconnu |
+| `Modbus error <n>` | Réponse d'exception Modbus du poste local |
+| `Equipment(<...>) in error <...>` | Erreur signalée par le canal : l'interface demande la déconnexion de l'équipement |
+| `Inter slave communication ... not for us ... ignoring` | Notification SOFBUS-PL adressée à une autre adresse que `-SA` |
+
 ## Annexes et références utiles
- 
-- Codes d'erreur de connexion sécurisée (DevIOICSocket) : certificat non approuvé, expiré, révoqué, chaîne de révocation inaccessible, etc.
-- Documentation technique des équipements LACROIX Sofrel (SOFTOOLS)
+
+**Options proposées par DevI/O Studio et non utilisées par l'interface** : `-PWD` sur l'équipement (le mot de passe est celui du champ Mot de passe de l'équipement) et `-USER`. `-KAP` et `-KAM` sont proposés sur l'équipement mais ne sont lus que dans les arguments de l'interface. `-TFLOW` n'est utilisé que par la bibliothèque `RTUMaster`.
+
+**Options `-IAA` et `-OSEC` des exemples** : elles ne sont pas lues par l'interface mais par le serveur DevI/O : sur connexion entrante (`-IAA`) ou sortante (`-OSEC`), le serveur lance une commande de synchronisation, puis déconnecte l'équipement (`-IAA`) ou maintient la connexion (`-OSEC`) ; voir [Paramètres communs des interfaces d'échanges](parametres-communs.md).
+
+**Liaisons sécurisées et modems** : la configuration TLS (certificats, arguments du canal) et le paramétrage des modems relèvent de l'interface canal ; voir la page de l'interface canal utilisée.
+
+-   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
+-   [Variables internes](../../Annexes/variables-internes.md)
+-   [Interface canal DevIOICSocket](../IC/DEVIOICSocket.md)

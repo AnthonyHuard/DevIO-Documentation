@@ -1,2 +1,4 @@
 site/
 resources/
+.claude/
+__pycache__/

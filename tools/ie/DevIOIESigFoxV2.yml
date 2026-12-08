@@ -1,0 +1,149 @@
+# Compléments manuels de la fiche docs/Configuration/IE/DEVIOIESigfox.md (DevIOIESigFoxV2.exe, DevI/O 17.5).
+# Les descriptions sont rédigées pour l'utilisateur (aucune référence au code) : elles apparaissent dans la fiche.
+# Chaque description a été vérifiée en lisant le code qui utilise l'option ; la preuve est dans le champ source.
+# Arguments de l'interface : lus sur la ligne de commande (Interface.cpp:117-151, le serveur DevI/O y ajoute
+# les arguments de l'interface, api/InterfaceEquipement.c:268-275), puis relus à l'initialisation dans la
+# première ligne du fichier <Base>\<Nom>_Arg.dvo s'il existe (Interface::setupFile, Interface.cpp:268-304).
+options:
+  -LOG:
+    niveau: Interface
+    source: "Interface.cpp:124, 249 (DevIOScreenMsgLog) ; Interface.cpp:268-279 (relu depuis <Nom>_Arg.dvo, après l'activation des traces)"
+    description: "Enregistre les traces de l'interface dans des fichiers journaux. Lu dans le fichier d'arguments `<Nom>_Arg.dvo`, il est sans effet : les traces sont activées avant la lecture de ce fichier."
+  -IHDC:
+    niveau: Interface
+    source: "Interface.cpp:257-259 ; accesseur ihdc() jamais appelé (Interface.h:59)"
+    description: "Accepté dans les arguments de l'interface, mais sans effet dans DevI/O 17.5."
+  -BASEURL:
+    niveau: Interface
+    source: "Interface.cpp:140, 182 ; Interface.cpp:268-292 (relu depuis <Nom>_Arg.dvo) ; Action.cpp:161-171 (liens de pagination)"
+    description: "URL de base de l'API REST du backend Sigfox, utilisée pour toutes les requêtes de l'interface et pour suivre les pages successives des réponses de l'API."
+  -BACKURL:
+    niveau: Interface
+    source: "Interface.cpp:143, 551-557 ; Interface.cpp:268-296 (relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:650-660, 1699-1702, 1771-1774, 1835-1838 ; ActionDiscoveryReOrg.cpp:403-406"
+    description: "URL de base des callbacks que l'autodécouverte enregistre dans le backend Sigfox ; l'interface y ajoute `UPLINK`, `BIDIR` ou `ACKNOWLEDGE`. Si `-LISTEN` est vide, c'est aussi l'URL d'écoute du serveur HTTP de l'interface. En mode standard (sans `-BID`), si `-BACKURL` est vide, l'autodécouverte ne crée aucun callback et ne crée pas de bloc DOWNLINK à partir du fichier d'import."
+  -LISTEN:
+    niveau: Interface
+    source: "Interface.cpp:144, 551-557 ; Interface.cpp:268-297 (relu depuis <Nom>_Arg.dvo)"
+    description: "URL d'écoute du serveur HTTP de l'interface, qui reçoit les callbacks. Renseignée, elle remplace `-BACKURL` pour l'écoute seulement. Si `-LISTEN` et `-BACKURL` sont vides, le serveur HTTP n'est pas démarré."
+  -NUD:
+    niveau: Interface
+    source: "Interface.cpp:132 ; Interface.cpp:268-303 (relu depuis <Nom>_Arg.dvo) ; Interface.h:98-99 ; EventCallBack.cpp:190-198"
+    description: "Les messages reçus par callback ne sont ni décodés ni transmis au serveur DevI/O. Les callbacks non délivrés rejoués par `-MISC` restent traités."
+  -USER:
+    niveau: Interface
+    source: "Interface.cpp:138, 182 ; Interface.cpp:268-290 (relu depuis <Nom>_Arg.dvo) ; HttpRequest.cpp:74-80"
+    description: "Identifiant de l'« API access » du backend Sigfox, utilisé pour authentifier toutes les requêtes (authentification HTTP Basic). Absent du fichier d'arguments `<Nom>_Arg.dvo`, la valeur des arguments de l'interface est conservée."
+  -PWD:
+    niveau: Interface
+    source: "Interface.cpp:139, 182 ; Interface.cpp:268-291 (relu depuis <Nom>_Arg.dvo) ; HttpRequest.cpp:74-80"
+    description: "Mot de passe de l'« API access » du backend Sigfox. Absent du fichier d'arguments `<Nom>_Arg.dvo`, la valeur des arguments de l'interface est conservée."
+  -GRP:
+    niveau: Interface
+    source: "Interface.cpp:141 ; Interface.cpp:268-294 (relu depuis <Nom>_Arg.dvo) ; Interface.h:117-121 ; ActionDiscovery.cpp:735-737 ; ActionDiscoveryReOrg.cpp:208-209 ; ActionMiscApi.cpp:53-66"
+    description: "Identifiant du groupe Sigfox. À l'autodécouverte, la recherche des device types est limitée à ce groupe et à ses sous-groupes. Nécessaire à la reprise des callbacks non délivrés (`-MISC`)."
+  -VERBOSE:
+    niveau: Interface
+    source: "Interface.cpp:125 ; Interface.cpp:268-280 (relu depuis <Nom>_Arg.dvo) ; HttpRequest.cpp:108-129, 185-195"
+    description: "Trace détaillée de chaque échange HTTP avec le backend Sigfox (lignes `HttpRequest Debug`)."
+  -PL:
+    niveau: Interface
+    source: "Interface.cpp:126 ; Interface.cpp:268-281 (relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:641 ; DecoderConnit_TH.cpp:1517-1520 (seuls les décodeurs Connit le lisent)"
+    description: "Modèles Connit (TH, Pulse, TIC, LiveYellowTIC) seulement : l'autodécouverte crée dans le bloc DOWNLINK une donnée de trame brute `PAY_LOAD` à la place des données de commande détaillées."
+  -ALM:
+    niveau: Interface
+    source: "Interface.cpp:127, 136 ; Interface.cpp:268-288 (relu depuis <Nom>_Arg.dvo) ; DecoderFactory.cpp:145-157 ; DecoderConnit_TH.cpp:88, 194"
+    description: "Modèles Connit (TH, Pulse, TIC, LiveYellowTIC) seulement : les enregistrements d'historique sont de type alarme au lieu de mesure ou d'état. Sans effet sur les autres modèles."
+  -MISC:
+    niveau: Interface
+    source: "Interface.cpp:147, 626-645 ; Interface.cpp:268-299 (relu depuis <Nom>_Arg.dvo) ; ActionMiscApi.cpp:44-66"
+    description: "Période, en minutes, de la reprise des callbacks non délivrés du groupe `-GRP` : l'interface les redemande au backend et les traite comme des callbacks reçus. 0, ou `-GRP` vide : pas de reprise."
+  -IT:
+    niveau: Interface
+    source: "Interface.cpp:146 ; Interface.cpp:268-298 (relu depuis <Nom>_Arg.dvo) ; Equipment.cpp:86, 269-300 ; EventCallBack.cpp:143-146"
+    description: "Délai d'inactivité d'un équipement, en secondes : sans réponse HTTP 200 du backend pendant ce délai, l'interface signale une déconnexion non sollicitée. 0 : pas de surveillance. Un équipement connecté par la réception d'un callback reçoit un délai de 10 s."
+  -CBS:
+    niveau: Interface
+    source: "Interface.cpp:148 ; Interface.cpp:268-300 (relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:605-617, 1661-1666, 1690-1757 ; ActionDiscoveryReOrg.cpp:367, 389-430 ; EventCallBack.cpp:102-110"
+    description: "Callbacks de service DATA_ADVANCED. 0 : non utilisés. 1 : l'autodécouverte crée un callback DATA_ADVANCED (champs `lqi` et `seqNumber`) au lieu du callback de données UPLINK, ainsi que les données `LNK_QUALITY` et `SEQUENCE_NUMBER`. 2 ou plus : en plus, champ `duplicates` et données `SNR` et `RSSI`."
+  -CBD:
+    niveau: Interface
+    source: "Interface.cpp:149 (non relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:619-623, 1786-1787 ; ActionDiscoveryReOrg.cpp:418-419, 521"
+    description: "Supérieur à 0 : les callbacks de données créés par l'autodécouverte transmettent aussi le champ `rssi` et, si `-CBS` vaut 0, l'autodécouverte crée la donnée `RSSI`. Non relu dans le fichier d'arguments `<Nom>_Arg.dvo`."
+  -ACT:
+    niveau: Interface
+    source: "Interface.cpp:133 ; Interface.cpp:268-304 (relu depuis <Nom>_Arg.dvo) ; ActionDiscoveryReOrg.cpp:162, 978-1006, 1118"
+    description: "Mode réorganisation (`-BID`) : les capteurs transférés sont déclarés activables, et un capteur suspendu présent dans le fichier d'import n'est réactivé que si son jeton est à l'état 0 ou s'il n'a pas de jeton. Sans `-ACT`, les capteurs transférés ne sont pas activables et tout capteur suspendu présent dans le fichier est réactivé."
+  -SIGFOX:
+    niveau: Autodécouverte
+    source: "ActionDiscovery.cpp:93-98 ; TelyoXmlDiscoveryResponse.c:289-299 ; ImportDiscoveryUpdate.c:744-745"
+    description: "Chemin complet du fichier d'import des capteurs. Une demande d'autodécouverte XML le transmet à partir de l'élément `Import` dont l'attribut `Tool` vaut `SIGFOX` (attribut `PathFile`)."
+  -FR:
+    niveau: Équipement
+    source: "ActionDiscovery.cpp:436-511, 571-574"
+    description: "Mnémoniques des données créées par l'autodécouverte en français (par exemple `Etat` au lieu de `State`)."
+  -MAXD:
+    niveau: Interface
+    source: "Interface.cpp:150 ; Interface.cpp:268-301 (relu depuis <Nom>_Arg.dvo) ; ActionReadHistorical.cpp:110-128 ; ActionMiscApi.cpp:55-63"
+    description: "Profondeur, en jours, de la première lecture d'historique d'un capteur (historique sans contexte) et de la première reprise `-MISC`. 0 : pas de limite."
+  -MAXR:
+    niveau: Interface
+    source: "Interface.cpp:151 ; Interface.cpp:268-302 (relu depuis <Nom>_Arg.dvo) ; ActionReadHistorical.cpp:235-245 ; DecoderFactory.cpp:145-157 (seuls les décodeurs Connit reçoivent oldestRecord)"
+    description: "Nombre de jours. Lors d'une lecture d'historique sans contexte de décodage, l'interface transmet au décodeur un horodatage minimal égal à la date courante moins ce nombre de jours. Seuls les modèles Connit l'utilisent. 0 : pas de limite."
+  -NG:
+    niveau: Interface
+    source: "Interface.cpp:128 ; Interface.cpp:268-283 (relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:825-860, 1055-1060, 1171"
+    description: "Mode standard (sans `-BID`), sans device type corbeille : l'autodécouverte ne recherche ni ne crée le device type `GARBAGE_<contractId>`, n'y transfère pas les capteurs absents du fichier d'import, et ne supprime pas le device type de l'équipement quand aucun capteur ne lui est associé dans le fichier."
+  -ONE:
+    niveau: [Interface, Équipement]
+    source: "Interface.cpp:130 ; Interface.cpp:268-285 (relu depuis <Nom>_Arg.dvo) ; ActionConnect.cpp:45 ; Equipment.cpp:134-137 ; ActionDiscovery.cpp:388-390, 697-728 ; EventCallBack.cpp:112"
+    description: "Un capteur par équipement : l'adresse de l'équipement est l'identifiant du capteur, et les mnémoniques ne sont pas préfixés par cet identifiant. Si le fichier d'import n'est pas fourni ou ne peut pas être ouvert, l'autodécouverte crée les blocs du seul capteur de modèle `-ETYPE`, sans dialogue avec le backend."
+  -FORCEONE:
+    niveau: [Interface, Équipement]
+    source: "Interface.cpp:129-130 ; Interface.cpp:268-284 (relu depuis <Nom>_Arg.dvo) ; ActionConnect.cpp:44 ; Equipment.cpp:136, 139-142 ; ActionDiscovery.cpp:697-699"
+    description: "Comme `-ONE`, mais le fichier d'import n'est jamais lu."
+  -BIDIR:
+    niveau: [Interface, Équipement]
+    source: "Interface.cpp:131 ; Interface.cpp:268-286 (relu depuis <Nom>_Arg.dvo) ; Equipment.cpp:316 ; ActionDiscovery.cpp:591-592, 657-660"
+    description: "Mode un capteur par équipement : l'autodécouverte crée le bloc DOWNLINK si `-BIDIR` figure à la fois dans les arguments de l'interface et dans les paramètres de l'équipement, et si le modèle gère la liaison descendante."
+  -BID:
+    niveau: Interface
+    source: "Interface.cpp:142 ; Interface.cpp:268-295 (relu depuis <Nom>_Arg.dvo) ; EventDiscovery.cpp:52-55 ; ActionDiscoveryReOrg.cpp:100-180"
+    description: "Identifiant du serveur DevI/O pour la réorganisation du backend par modèle : renseigné, l'autodécouverte range les capteurs dans des device types nommés `<Modèle>[<BID>]` au lieu d'un device type par équipement."
+  -SNI:
+    niveau: Interface
+    source: "Interface.cpp:134 (non relu depuis <Nom>_Arg.dvo) ; ActionDiscovery.cpp:1707, 1779, 1843 ; ActionDiscoveryReOrg.cpp:411, 513, 627"
+    description: "Active l'option `sendSni` des callbacks créés par l'autodécouverte (désactivée sans `-SNI`). Non relu dans le fichier d'arguments `<Nom>_Arg.dvo`."
+  -ETYPE:
+    niveau: Équipement
+    source: "Equipment.cpp:315 ; ActionDiscovery.cpp:703 ; ActionDiscoveryReOrg.cpp:62 ; valeurs : IoTDecoderDLL/DecoderFactory.cpp:97-296"
+    description: "Modèle du capteur en mode un capteur par équipement (`-ONE`, `-FORCEONE`) : il désigne le décodeur utilisé pour créer les données à l'autodécouverte. Valeurs : voir « Équipements supportés (`-ETYPE`) »."
+  -M:
+    niveau: Bloc
+    source: "ActionReadData.cpp:128-130 ; ActionDiscovery.cpp:528"
+    description: "Modèle du capteur, utilisé pour encoder les messages descendants à la lecture du bloc DOWNLINK. L'autodécouverte le renseigne dans les paramètres du bloc DOWNLINK (`-SINGLEWRITE -M <Modèle>`)."
+  -PROXY:
+    niveau: Interface
+    source: "Interface.cpp:145 (non relu depuis <Nom>_Arg.dvo) ; HttpRequest.cpp:101-106 (CURLOPT_PROXY)"
+    description: "Adresse du proxy utilisé pour les requêtes vers le backend Sigfox. Non relu dans le fichier d'arguments `<Nom>_Arg.dvo`."
+masquer: []                 # aucune option déclarée sans lecture : toutes sont lues (rapport ie_params_report.md, section DevIOIESigFoxV2)
+ajouts:                     # options lues par la DLL IoTDecoderDLL.dll livrée par setup_DevIOIESigFoxV2.iss
+  - key: -KEY
+    niveau: Équipement      # en mode un capteur par équipement, les paramètres de l'équipement deviennent les paramètres du capteur (ActionDiscovery.cpp:705-708, Equipment.cpp:317)
+    defaut: "aucune"
+    description: "Clé de déchiffrement des modèles KAMSTRUP-WM, KAMSTRUP-CMI4140, KAMSTRUP-OMS-LW-WM, SOFREL-TEMP, SOFREL-TEMP-S, SOFREL-TEMP-HR, SOFREL-TEMP-HR-S, SOFREL-TEMP-HR-CO2, SOFREL-TEMP-HR-CO2-S et DIEHL-IZAR-RC-IOT-LRW. Se place dans la colonne `parameters` du fichier d'import ou, en mode un capteur par équipement, dans les paramètres de l'équipement."
+    source: "DecoderKamstrup.cpp:84-85, 1724 ; DecoderSOFREL_IoT_SENSOR.cpp:34-35, 245 ; DecoderIzarRcIotLrw.cpp:160-162, 1434-1482 ; ActionDiscovery.cpp:297-303, 705"
+  - key: -FILE
+    niveau: Équipement      # même mécanisme que -KEY (ActionDiscovery.cpp:705-708)
+    defaut: "aucune"
+    description: "Modèle DIEHL-IZAR-RC-IOT-LRW : chemin d'un fichier .ini de clés ; `-KEY` donne alors le nom de la section à lire. Sans `-FILE`, `-KEY` contient directement les clés."
+    source: "DecoderIzarRcIotLrw.cpp:162, 1454-1482"
+  - key: -coeffA
+    niveau: Donnée          # paramètres de la donnée Index1Calcul (IDecoder.cpp:244-246, DecoderATIM_ACW_v2.cpp:1328-1335)
+    defaut: "aucune"
+    description: "Coefficient A de la mise à l'échelle `A x valeur + B`, renseigné par l'autodécouverte à partir de la colonne `coeffA` du fichier d'import. Utilisé par les modèles ATIM ACW-v2 (données d'index calculé) et par les modèles ENLESS hors série 600."
+    source: "ActionDiscovery.cpp:305-313, 629-645 ; DecoderATIM_ACW_v2.cpp:1328-1335, 2332 ; DecoderEnless.cpp:422, 2205-2225 (DecoderEnless = modèles ENLESS de DecoderFactory.cpp:133-138, hors DecoderEnlessLoRaWAN)"
+  - key: -coeffB
+    niveau: Donnée
+    defaut: "aucune"
+    description: "Coefficient B de la même mise à l'échelle, renseigné à partir de la colonne `coeffB` du fichier d'import ; utilisé comme `-coeffA`."
+    source: "DecoderATIM_ACW_v2.cpp:2333 ; DecoderEnless.cpp:2211"
