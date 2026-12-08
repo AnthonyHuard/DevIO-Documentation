@@ -1,287 +1,343 @@
-﻿# DEVIOOPCUAServer
+---
+module: OPCUAServer
+version: '1.0'
+executable: DevIOOpcUAServer.exe
+kit: setup_DevIO_OpcUAServer
+revisions:
+  - date: 2026-12
+    auteur: TECHNILOG
+    modification: Reprise sur le squelette de la documentation en ligne ; options et comportement vérifiés sur DevI/O 17.5
+    version: '1.0'
+---
+
+# DevIOOpcUAServer
 
 ## Introduction
 
-DevIO OPC UA Server expose les données de la plateforme DevIO via le protocole standard OPC UA, facilitant l’interopérabilité avec des systèmes tiers (SCADA, MES, IoT, etc.). Il s’intègre dans l’écosystème industriel pour la supervision, l’acquisition de données et le pilotage d’équipements, tout en offrant sécurité et flexibilité grâce à la gestion avancée des certificats et des accès.
+**DevIOOpcUAServer** est le serveur **OPC UA** de DevI/O. Il met les données du serveur DevI/O (équipements, blocs, données, variables, états) à la disposition des clients OPC UA : superviseurs, MES, passerelles. Il est livré par le kit `setup_DevIO_OpcUAServer` (`DevIO - Serveur OPC UA`).
 
----
+**Fonctions supportées :**
 
-## Paramètres et configuration
+| Fonction | Prise en charge |
+|---|---|
+| Navigation dans l'arborescence des données DevI/O | Oui |
+| Lecture et abonnement aux valeurs | Oui |
+| Écriture des valeurs, de la périodicité et des seuils d'alarme | Oui |
+| Lecture d'historique brut (HistoryRead « Raw ») | Oui, avec la sauvegarde des historiques (`-UAH`) |
+| Lecture d'historique agrégé, modifié ou à instant donné | Non |
+| Événements et alarmes DevI/O | Oui (événements système et conditions d'alarme) |
+| Sécurité : aucune, signature, signature et chiffrement | Oui |
+| Connexion anonyme, par nom d'utilisateur ou par certificat | Oui |
+| Méthodes OPC UA | Non |
 
-### Activation de l'interface applicative
+**Prérequis :**
 
-??? question "Comment déclarer l'interface applicative ?"
-    1.  Ouvrir votre projet avec **Dev I/O Studio**
-    2.  Effectuez l'**import base binaire** si nécessaire
-    3.  Basculer le projet en **lecture/écriture**
-    4.  Cliquez-droit sur **Serveur**, puis **Propriétés...**
+-   Le kit `setup_DevIO_OpcUAServer`, installé dans le même dossier que DevI/O. L'exécutable vise le .NET Framework 4.7.2.
+-   Le port du point d'accès OPC UA (62541 par défaut) ouvert dans le pare-feu pour les clients distants.
+-   Pour la sauvegarde des historiques (`-UAH`) : une instance SQL Server `.\SQLEXPRESS` sur le poste, avec une base `DEVIO_OPCUA` accessible au compte qui exécute DevI/O (voir « Historiques »).
 
-    !!! warning "Assurez-vous que le service Dev I/O soit arrêté."
+### Principe de fonctionnement
 
-    **Dans l'onglet OPC,** cochez **Serveur UA** afin d'activer le serveur OPC UA. Pour une configuration avancée, renseignez l'argument `-UASM` dans les arguments additionnels.
+**Deux composants** : le serveur DevI/O charge le module `DevioOPCUAServer.dll`, qui lance l'exécutable `DevIOOpcUAServer.exe` et s'y connecte par une liaison TCP privée (port 2525 par défaut, sur le poste local). Les clients OPC UA se connectent, eux, au point d'accès OPC UA de l'exécutable (`opc.tcp://...:62541/DevIOOpcUA/Server` par défaut). Le port 2525 n'est pas un port OPC UA.
 
-??? abstract "Paramètres avancés"
+**Démarrage** : au démarrage du serveur DevI/O, le module vérifie la signature de `DevIOOpcUAServer.exe`, le lance, puis s'y connecte (une tentative toutes les 5 secondes, 12 au plus au premier démarrage). Il lui transmet ensuite toutes les données de la base DevI/O. Tant que cette transmission n'a pas commencé, les sessions OPC UA sont refusées (`BadServerHalted`).
 
+**Surveillance** : si `DevIOOpcUAServer.exe` s'arrête, ou s'il ne donne plus signe de vie pendant 30 secondes, le serveur DevI/O le relance, s'y reconnecte et lui retransmet les données. À l'arrêt du serveur DevI/O, l'exécutable est arrêté.
 
-    | Paramètre                    | Description                                                  |
-    |------------------------------|--------------------------------------------------------------|
-    | Désactivation historiques    | Désactive la remontée OPC des valeurs historisées            |
-    | Ecritures identiques         | Force l'écriture OPC de valeurs identiques                   |
-    | Evénementiel                 | Utilise le serveur UA pour les évènements                    |
-    | Heure locale                 | Utilise l'heure locale pour l'horodatage des valeurs OPC     |
-    | Inhibition notification      | Inhibe le fonctionnement en mode reporting du serveur        |
-    | Noms courts OPC              | Utilise des noms courts dans OPC                             |
-    | Port TCP serveur UA          | Indique le port TCP de connexion du serveur UA (2525 par défaut) |
-    | Sauvegarde historiques UA    | Sauvegarde des informations dans le serveur OPC UA pour le traitement des historiques |
-    | Serveur UA                   | Utilise le serveur OPC UA par défaut                         |
-    | Serveur UA spécifique        | Indique le nom du serveur OPC UA                             |
-    | Temporisation historiques    | Indique la temporisation en millisecondes de la remontée OPC des valeurs historisées |
+**Fenêtre** : `DevIOOpcUAServer.exe` s'exécute avec une fenêtre (`DevIO OPCUA Server`) qui affiche les adresses du point d'accès, les sessions et les abonnements en cours. **Fermer cette fenêtre arrête le serveur OPC UA** ; le serveur DevI/O le relance alors.
 
+## Configuration
 
-### Sécurité
+### 1. Activation dans DevI/O Studio
 
-#### Certificats
+**Étapes :**
 
-##### Auto-signé
+1.  Ouvrir le projet dans DevI/O Studio et le passer en lecture/écriture.
+2.  Ouvrir les propriétés du serveur, rubrique **OPC**.
+3.  Cocher **Serveur UA**.
+4.  Enregistrer, puis redémarrer le serveur DevI/O.
 
-Par défaut, les certificats DevIOOPCUAServer sont gérés et auto-signés dans **%CommonApplicationData%\OPC Foundation\CertificateStores**.  
-``%CommonApplicationData%`` est une variable d'environnement Windows (typiquement, elle vaut ``C:\ProgramData``).
+#### Arguments du serveur DevI/O pour OPC UA
 
-Ce mode requiert que les certificats clients OPC UA et DevIO OPCUA Server se fassent confiance mutuellement (Trust). Les certificats auto-signés sont pratiques pour les environnements internes ou de test où la gestion manuelle de la confiance est acceptable.
+| Libellé dans Studio | Argument | Description | Valeur par défaut |
+|---|---|---|---|
+| Serveur UA | `-UASM` | Active le serveur OPC UA : le serveur DevI/O lance `DevIOOpcUAServer.exe` depuis son dossier `Bin`. | non coché |
+| Serveur UA spécifique | `-UASM <chemin>` | Active le serveur OPC UA en lançant l'exécutable indiqué (chemin complet) au lieu de celui du dossier `Bin`. | aucune |
+| Port TCP serveur UA | `-UASP <port>` | Port de la liaison privée entre le serveur DevI/O et `DevIOOpcUAServer.exe`. Doit être identique au réglage `TcpPort` de l'exécutable (voir étape 3). Ce n'est pas le port OPC UA. | 2525 |
+| Adresse serveur UA (avancé) | `-UASA <adresse>` | Active OPC UA sans lancer l'exécutable : le serveur DevI/O se connecte à un `DevIOOpcUAServer.exe` déjà en cours d'exécution à cette adresse (nom ou adresse IP). L'exécutable distant doit écouter sur une adresse joignable (`IpAddressOrHostName`). | aucune |
+| Événementiel | `-UAEVT` | Lance le serveur OPC UA comme `-UASM`. En 17.5, il ne s'en distingue qu'en présence de **Serveur OPC DA** (`-OPCDA`) `[à confirmer]`. | non coché |
+| Sauvegarde historiques UA | `-UAH` | Enregistre les valeurs dans la base SQL Server du serveur OPC UA et permet la lecture d'historique par les clients OPC UA (voir « Historiques »). | non coché |
 
-L'arborescence des certificats est organisée comme suit :
+#### Options OPC communes, avec effet sur OPC UA
 
-```
-C:\PROGRAMDATA\OPC FOUNDATION\CERTIFICATESTORES
-+---PrivateKeys
-|   +---certs
-|   |       DevIO OPCUA Server [<thumbprint>].der
-|   |
-|   \---private
-|           DevIO OPCUA Server [<thumbprint>].pfx
-|
-\---TrustList
-    \---certs
-            DevIO OPCUA Server [<thumbprint>].der
-```
+Ces options de la rubrique **OPC** s'appliquent à toutes les interfaces OPC du serveur DevI/O, dont OPC UA.
 
-``PrivateKeys/certs`` : Dossier où est stocké le certificat DevIO OPCUA Server au format .der.  
-``PrivateKeys/private`` : Dossier où est stockée la clé privée de DevIO OPCUA Server au format .pfx.  
-``TrustList/certs`` : Contient les certificats de confiance au format .der. (typiquement, les certificats clients OPC UA autorisé à se connecter)
+| Libellé dans Studio | Argument | Effet sur le serveur OPC UA |
+|---|---|---|
+| Noms courts OPC | `-OPCSH` | Arborescence courte : les données sont placées directement sous l'équipement, sans les niveaux `Blocks`, `Data`, `Input`, `Output`, `IO`, `Logs`, `Files`… (voir « Espace d'adressage »). |
+| Écritures identiques | `-OPCSVAL` | Une mise à jour avec une valeur identique est tout de même notifiée aux clients, avec la qualité `GoodLocalOverride`. |
+| Désactivation historiques | `-OPCNH` | Les valeurs historisées reçues des équipements ne sont pas transmises au serveur OPC UA comme mises à jour. |
+| Temporisation historiques | `-OPCWH <ms>` | Pause, en millisecondes, après la transmission de chaque valeur historisée. |
+| Heure locale | `-OPCLT` | Les horodatages sont transmis en heure locale au lieu de l'heure UTC. Le serveur OPC UA les traite comme des heures UTC `[à confirmer]`. |
+| Inhibition notification | `-OPCPOL` | Sans effet sur le serveur OPC UA. |
 
+### 2. Point d'accès OPC UA
 
-Si vous souhaitez modifier les chemins d'accès, éditez le fichier ``DevIOOpcUAServer.config.xml``
+Le point d'accès se règle dans le fichier `DevIOOpcUAServer.Config.xml`, installé dans le dossier `Bin` de DevI/O.
 
-``` xml
-  <SecurityConfiguration>
-    <ApplicationCertificate>
-      <StoreType>Directory</StoreType>
-      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\PrivateKeys</StorePath>
-      <SubjectName>DevIO OPCUA Server</SubjectName>
-    </ApplicationCertificate>
-    <TrustedIssuerCertificates>
-      <StoreType>Directory</StoreType>
-      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\CertificateAuthorities</StorePath>
-    </TrustedIssuerCertificates>
-    <TrustedPeerCertificates>
-      <StoreType>Directory</StoreType>
-      <StorePath>%CommonApplicationData%\OPC Foundation\CertificateStores\TrustList</StorePath>
-    </TrustedPeerCertificates>
-  </SecurityConfiguration>
-```
+| Élément | Valeur livrée |
+|---|---|
+| Adresse (`BaseAddresses`) | `opc.tcp://localhost:62541/DevIOOpcUA/Server` |
+| Nom de l'application | `DevIO OPCUA Server` |
+| URI de l'application | `urn:localhost:DevIOOPCUA:Server` |
+| Politiques de sécurité | `None` ; `Basic256` en signature (Sign) ; `Basic128Rsa15` en signature et chiffrement (SignAndEncrypt) |
+| Jetons utilisateur | Anonyme, nom d'utilisateur, certificat |
+| Sessions simultanées | 100 au plus |
+| Intervalle de publication | 100 ms à 3 600 000 ms |
+| File de notifications | 10 000 au plus par élément surveillé |
 
+Pour changer le port OPC UA, modifier le port de `BaseAddresses`, ouvrir le nouveau port dans le pare-feu, puis redémarrer le serveur DevI/O. Côté client, l'adresse à utiliser est `opc.tcp://<nom ou adresse du poste>:62541/DevIOOpcUA/Server` `[à confirmer : remplacement de localhost par le nom du poste]`.
 
+**Remarque** : un client qui impose les politiques récentes (`Basic256Sha256`, `Aes128_Sha256_RsaOaep`, `Aes256_Sha256_RsaPss`) ne trouve pas de point d'accès correspondant avec le fichier livré.
 
+### 3. Réglages de DevIOOpcUAServer.exe.config
 
-##### Certificat d'autorité de confiance. 
+Les autres réglages de l'exécutable figurent dans `DevIOOpcUAServer.exe.config` (dossier `Bin`), section `DevIOOpcUA.Server.Properties.Settings`. Ce sont des réglages « utilisateur » .NET : une valeur enregistrée dans le profil Windows du compte qui exécute DevI/O (`user.config`) l'emporte sur celle du fichier `.exe.config`. Redémarrer le serveur DevI/O après toute modification.
 
-`TrustedIssuerCertificates` Certificat d'autorité de confiance. 
+**Liaison avec le serveur DevI/O :**
 
-##### Signé par une Autorité (CA)
+| Réglage | Description | Valeur livrée |
+|---|---|---|
+| `TcpPort` | Port d'écoute de la liaison privée avec le serveur DevI/O. Doit être identique à `-UASP`. | 2525 |
+| `IpAddressOrHostName` | Adresse d'écoute de cette liaison. À changer seulement avec `-UASA`, quand le serveur DevI/O est sur un autre poste. | localhost |
+| `KeepAliveTime` | Délai, en millisecondes, sans envoi vers le serveur DevI/O au bout duquel un message de maintien est envoyé. Doit rester nettement inférieur à 30 secondes. | 5000 |
+| `DevIOServers` | Noms des dossiers racines créés sous `Objects` : un par serveur DevI/O. Les données d'un serveur DevI/O dont le nom n'y figure pas ne sont pas visibles. | `DEVIOSRV.OPCServer` |
 
-Pour simplifier la gestion des certificats et/ou dans le cas d'une application nécessitant une confiance externe, il est préférable d'utiliser des certificats signés par une autorité de certification.
-Dans ce cas, le certificat délivré par votre PKI doit respecter les pré-requis suivants:
+**Espace d'adressage et données :**
 
-**CommonName** : ``DevIO OPCUA Server``  
-**KeyUsage** : ``digitalSignature``, ``nonRepudiation``, ``keyEncipherment``, ``dataEncipherment``  
-**SubjectAlternativeName** : ``URL=urn:<hostname>:DevIOOPCUA:Server``
+| Réglage | Description | Valeur livrée |
+|---|---|---|
+| `ForceMonitoring` | `True` : toutes les données d'un dossier parcouru par un client restent mises à jour, même sans abonnement. `False` : une donnée n'est mise à jour qu'en présence d'un abonnement. | False |
+| `ForceNotificationQueueSize` | Taille minimale imposée à la file de notifications des éléments surveillés, si le client demande moins. 0 : la taille demandée par le client est conservée. | 0 |
+| `UncertainAtStart` | Qualité des valeurs à la création des données : `All` (toutes en `UncertainInitialValue`), `String` (chaînes et tableaux seulement), toute autre valeur (qualité transmise par DevI/O). Valeurs sensibles à la casse. | None |
+| `ConfigNodes` | Crée sous `<serveur>/Server` les nœuds de configuration à distance (voir « Nœuds de configuration »). | False |
+| `PlanningNodes` | Crée sous chaque équipement l'arborescence des plannings (`Planning`). | False |
+| `PlanningPerEquipmentNodes` | Crée sous chaque équipement doté de plannings les nœuds de lecture et d'écriture de planning en XML. | False |
+| `IoctrlDelay` | Délai, en millisecondes, avant le dépôt d'une requête de configuration à distance (mise à jour, suppression, autoconfiguration). | 5000 |
+| `AutoConfig` | `True` : une réponse de découverte ou d'import qui contient une mise à jour de base est automatiquement redéposée comme requête de mise à jour. | False |
+| `EssaisReconnexion` | Nombre de nouvelles tentatives d'une requête de planning lorsque l'équipement est déconnecté. | 3 |
+| `TempsReconnexion` | Délai, en millisecondes, entre deux tentatives d'une requête de planning. | 60000 |
 
-!!! notes
+**Historiques :**
 
-    CommonName (par défaut ``DevIO OPCUA Server``) doit être correspondre au SubjectName du fichier ``DevIOOpcUAServer.config.xml``.  
-    SubjectAlternativeName : remplacer ``<hostname>`` par le hostname, ou l'ip du serveur sur lequel est installé Dev I/O.
+| Réglage | Description | Valeur livrée |
+|---|---|---|
+| `CleanDatabasePeriod_Hour` | Période de purge de la base d'historique, en heures. 0 : pas de purge. | 0 |
+| `MaxSampleLifetime_Day` | Durée de conservation, en jours, comptée depuis l'enregistrement. 0 : pas de limite. | 90 |
+| `MaxTotalSampleCount` | Nombre maximal d'échantillons conservés. 0 : pas de limite. | 100000000 |
+| `DeleteReadOnce` | `True` : la purge supprime aussi les échantillons déjà lus par un client. | False |
 
-##### Requête de signature
+**Authentification :**
 
-Bien que le fichier CSR puisse être généré de diverses manières, voici un exemple avec la commande Windows **certreq**. Cette procédure stocke la clé privée dans le store Windows et génère un fichier CSR à l'emplacement de votre choix.
+| Réglage | Description | Valeur livrée |
+|---|---|---|
+| `RequireLogin` | `True` : seule la connexion par nom d'utilisateur et mot de passe est acceptée (voir étape 4). | False |
+| `SecretFile` | Fichier des comptes. `%DEVIO_PATH_BASE%` (dossier du projet) et `%DEVIO_PATH_BIN%` sont remplacés. | `%DEVIO_PATH_BASE%\secret.xml` |
 
-=== "Etape 1 : Création d'un fichier .inf"
+`Legacy` est sans effet en 17.5. `Upgraded` est un indicateur interne : ne pas le modifier.
 
-    Éditez un fichier .inf (exemple DevIOOPCUAServer.inf) et collez le contenu ci-dessous en adaptant ``<hostname>``
+### 4. Authentification
 
-    ``` ini
-    [Version]
-    Signature="$Windows NT$"
+Avec `RequireLogin` à `True`, les connexions anonymes et par certificat sont refusées (« Login failed: Anonymous login not allowed »). L'utilisateur et le mot de passe saisis par le client sont comparés au fichier `SecretFile`, relu à chaque connexion.
 
-    [NewRequest]
-    Subject = "CN=DevIO OPCUA Server"
-    KeySpec = 1
-    KeyLength = 2048
-    Exportable = TRUE
-    MachineKeySet = TRUE
-    SMIME = FALSE
-    PrivateKeyArchive = FALSE
-    UserProtected = FALSE
-    UseExistingKeySet = FALSE
-    ProviderName = "Microsoft RSA SChannel Cryptographic Provider"
-    ProviderType = 12
-    RequestType = PKCS10
-    KeyUsage = 0xF0 ; digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
-    HashAlgorithm = SHA256
-
-    [EnhancedKeyUsageExtension]
-    OID=1.3.6.1.5.5.7.3.1 ; Server Authentication
-    OID=1.3.6.1.5.5.7.3.2 ; Client Authentication
-
-    [Extensions]
-    2.5.29.17 = "{text}"
-    _continue_ = "URL=urn:<hostname>:DevIOOPCUA:Server&DNS=<hostname>"
-    2.5.29.19 = "{text}"
-    _continue_ = "CA=FALSE"
-    ```
-
-
-=== "Etape 2 : Création du fichier CSR"
-
-    Exécutez la commande ci-dessous en mode **Administrateur**
-
-    ``` powershell
-    certreq -new "<path du fichier .inf de l'étape 1>" "<path du fichier csr>"
-    ```
-
-
-##### Store Windows
-
-Certaines organisations préfèrent utiliser le Store Windows pour la gestion et le déploiement des certificats OPC UA. 
-Voici un exemple de configuration.
-
-- `My` : Certificats personnels pour l'utilisateur ou la machine locale.
-- `CA` : Certificats des autorités de certification intermédiaires.
-
-``` xml
-<SecurityConfiguration>
-  <ApplicationCertificate>
-    <StoreType>X509Store</StoreType>
-    <StorePath>LocalMachine\My</StorePath>
-    <SubjectName>DevIO OPCUA Server</SubjectName>
-  </ApplicationCertificate>
-  <TrustedIssuerCertificates>
-    <StoreType>X509Store</StoreType>
-    <StorePath>LocalMachine\CA</StorePath>
-  </TrustedIssuerCertificates>
-  <TrustedPeerCertificates>
-    <StoreType>X509Store</StoreType>
-    <StorePath>LocalMachine\UA Applications</StorePath>
-  </TrustedPeerCertificates>
-</SecurityConfiguration>
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<SecretFile IdProperty="(?:^| )-CID ([^ ]*)(?:$| )">
+  <Connections>
+    <Connection ConnectionId="Client1" Password="bvqHuLGAh0NNJVKx44bJvw==" />
+    <Connection ConnectionId="Client2" Password="5hmwc3ML5D3+M6v641mRCA==" />
+  </Connections>
+</SecretFile>
 ```
 
-Il est également possible de remplacer `LocalMachine` par `CurrentUser` si les certificats doivent être exclusivement accessibles au compte de service Dev I/O (ce mode n'est pas compatible avec le compte SYSTEM).
+| Élément ou attribut | Description |
+|---|---|
+| `Connection` | Un compte : `ConnectionId` est le nom d'utilisateur. |
+| `Password` | Mot de passe chiffré avec l'outil **DevIOPasswordEncryption**. Un mot de passe en clair n'est pas reconnu. |
+| `IdProperty` | Expression régulière appliquée aux paramètres de chaque équipement. Un utilisateur connecté ne voit un équipement que si l'expression y trouve une correspondance dont l'unique groupe capturé est égal à son nom. Dans l'exemple, l'utilisateur `Client1` voit les équipements dont les paramètres contiennent `-CID Client1`. |
 
+**Attention** : la restriction par `IdProperty` ne s'applique qu'à la navigation. Un client qui connaît l'identifiant (NodeId) d'une donnée peut la lire et l'écrire, quel que soit l'utilisateur connecté.
 
-#### Authentification
+### 5. Certificats
 
-=== "DevIOOpcUAServer.exe.config"
+Les emplacements des certificats sont définis dans `DevIOOpcUAServer.Config.xml` (`SecurityConfiguration`). Les magasins livrés sont des dossiers :
 
-    `RequireLogin` positionné à `True` interdit la connexion anonyme et nécessite un utilisateur et un mot de passe.  
-    Le fichier secret, que l’on peut installer dans le répertoire de la base courante, contient les identifiants autorisés à se connecter.
+| Magasin | Dossier | Contenu |
+|---|---|---|
+| Certificat de l'application | `%CommonApplicationData%\OPC Foundation\CertificateStores\PrivateKeys` | Certificat et clé privée du serveur, de sujet `DevIO OPCUA Server` (`SubjectName`) |
+| Pairs de confiance | `%CommonApplicationData%\OPC Foundation\CertificateStores\TrustList` | Certificats des clients autorisés |
+| Émetteurs de confiance | `%CommonApplicationData%\OPC Foundation\CertificateStores\CertificateAuthorities` | Certificats des autorités qui signent les certificats clients |
 
-    ``` xml
-    <setting name="RequireLogin" serializeAs="String">
-      <value>True</value>
-    </setting>
-    <setting name="SecretFile" serializeAs="String">
-      <value>%DEVIO_PATH_BASE%\secret.xml</value>
-    </setting>
-    ```
+`%CommonApplicationData%` correspond en général à `C:\ProgramData`.
 
-=== "SecretFile"
+-   Au démarrage, l'exécutable contrôle son certificat d'application (et le crée s'il est absent `[à confirmer]`).
+-   Le fichier livré n'active pas l'acceptation automatique des certificats clients : pour une connexion sécurisée, copier le certificat du client dans `TrustList\certs` `[à confirmer : comportement de la pile OPC UA]`.
+-   Pour un certificat délivré par une autorité, son sujet doit correspondre à `SubjectName` et son URI d'application à l'URI de l'application (`urn:localhost:DevIOOPCUA:Server` dans le fichier livré) `[à confirmer]`.
 
-    L’attribut `IdProperty` est une expression régulière qui indique comment extraire un utilisateur à partir d’une chaîne de paramètres équipement et/ou data.  
-    L’expression valide et extrait le code. Dans l'exemple ci-dessous, la portion ([^ ]*) trouve une suite de caractères différents d’un espace qui suit l’indicateur -CID :
+### 6. Historiques
 
-      ``` xml
-      <?xml version="1.0" encoding="utf-8"?>
-      <!-- IdProperty = expression régulière permettant d'extraire le code utilisateur parmi les paramètres équipement et/ou data -->
-      <SecretFile IdProperty="(?:^| )-CID ([^ ]*)(?:$| )">
-            <Connections>
-                  <!-- Utiliser PasswordEncryption pour encoder le mot de passe -->
-                  <Connection ConnectionId="Client1" Password="bvqHuLGAh0NNJVKx44bJvw==" /> <!-- P1 -->
-                  <Connection ConnectionId="Client2" Password="5hmwc3ML5D3+M6v641mRCA==" /> <!-- P2 -->
-            </Connections>
-      </SecretFile>
+Avec **Sauvegarde historiques UA** (`-UAH`), le serveur OPC UA enregistre les valeurs reçues dans une base SQL Server et répond aux lectures d'historique.
 
-      ```
-    ???+ warning
+-   **Base** : chaîne de connexion `Data Source=.\SQLEXPRESS;Initial Catalog=DEVIO_OPCUA;Integrated Security=True`, définie dans `DevIOOpcUAServer.exe.config` (`connectionStrings`). L'accès se fait avec le compte Windows qui exécute DevI/O. La création automatique de la base n'est pas établie `[à confirmer]`.
+-   **Données enregistrées** : toutes les mises à jour de valeur, sauf celles des données de `<serveur>/Server`. La case **Historique** des données n'est pas prise en compte.
+-   **Lecture** : seule la lecture brute (Raw) est prise en charge. Le client doit renseigner au moins deux des trois critères début, fin et nombre de valeurs. Les autres modes renvoient `BadHistoryOperationUnsupported`.
+-   **Échec** : si l'écriture en base échoue, l'enregistrement est abandonné jusqu'au redémarrage (« Historical is canceled » dans le journal).
+-   **Purge** : tous les `CleanDatabasePeriod_Hour` heures, au plus 5 000 lignes par critère (lignes déjà lues avec `DeleteReadOnce`, lignes plus anciennes que `MaxSampleLifetime_Day`, lignes en excès de `MaxTotalSampleCount`).
 
-        Les mots de passe n’apparaissent pas en clair dans le fichier. L'encodage doit être réalisé avec l’outil **DevIOPasswordEncryption** :
+**Attention** : une lecture d'historique marque comme « lue » toute la plage demandée, y compris les valeurs non renvoyées parce que le nombre de valeurs était limité. Avec `DeleteReadOnce`, ces valeurs peuvent être purgées sans avoir été transmises.
 
-### DevIOOpcUAServer.exe.config
+## Détails techniques
 
-??? abstract "DevIOOpcUA.Server.Properties.Settings"
+### Espace d'adressage
 
+Sous `Objects`, un dossier par entrée de `DevIOServers` (par défaut `DEVIOSRV.OPCServer`) contient l'arborescence du serveur DevI/O.
 
-    | **Nom du paramètre**                    | **Type de sérialisation** | **Valeur**                          |
-    |-----------------------------------------|---------------------------|-------------------------------------|
-    | ``TcpPort``                             | String                    | 2525                                |
-    | ``IpAddressOrHostName``                 | String                    | localhost                           |
-    | ``KeepAliveTime``                       | String                    | 5000                                |
-    | ``DevIOServers``                        | Xml                       | DEVIOSRV.OPCServer                  |
-    | ``Legacy``                              | String                    | False                               |
-    | ``ForceNotificationQueueSize``          | String                    | 0                                   |
-    | ``ConfigNodes``                         | String                    | False                               |
-    | ``PlanningNodes``                       | String                    | False                               |
-    | ``IoctrlDelay``                         | String                    | 5000                                |
-    | ``CleanDatabasePeriod_Hour``            | String                    | 0                                   |
-    | ``DeleteReadOnce``                      | String                    | False                               |
-    | ``MaxTotalSampleCount``                 | String                    | 100000000                           |
-    | ``MaxSampleLifetime_Day``               | String                    | 90                                  |
-    | ``PlanningPerEquipmentNodes``           | String                    | False                               |
-    | ``EssaisReconnexion``                   | String                    | 3                                   |
-    | ``TempsReconnexion``                    | String                    | 60000                               |
-    | ``AutoConfig``                          | String                    | False                               |
-    | ``Upgraded``                            | String                    | False                               |
-    | ``ForceMonitoring``                     | String                    | False                               |
-    | ``RequireLogin``                        | String                    | False                               |
-    | ``SecretFile``                          | String                    | %DEVIO_PATH_BASE%\secret.xml        |
-    | ``UncertainAtStart``                    | String                    | None                                |
+| Objet DevI/O | Chemin (noms longs) | Chemin avec `-OPCSH` |
+|---|---|---|
+| Donnée d'un bloc, en entrée | `<équipement>/Blocks/<bloc>/Input/<donnée>` | `<équipement>/<donnée>` |
+| Donnée d'un bloc, en sortie | `<équipement>/Blocks/<bloc>/Output/<donnée>` | `<équipement>/<donnée>` |
+| Donnée d'un bloc, en entrée-sortie | `<équipement>/Blocks/<bloc>/IO/<donnée>` | `<équipement>/<donnée>` |
+| Donnée sans bloc | `<équipement>/Data/Input/<donnée>` (ou `Output`, `IO`) | `<équipement>/<donnée>` |
+| Horloge | `<équipement>/TimestampClocks/<donnée>` | `<équipement>/<donnée>` |
+| Historique | `<équipement>/Logs/<historique>/...` | `<équipement>/<historique>/...` |
+| Fichier | `<équipement>/Files/<fichier>/...` | `<équipement>/<fichier>/...` |
+| État d'un objet | `.../_State` | `.../_State` |
+| Interfaces d'échanges, interfaces canal, canaux | `ExchangeInterfaces/...`, `ChannelInterfaces/<IC>/Channels/...` | `ExchangeInterfaces/...`, `Channels/...` |
 
-## Exemples de connexion côté client
+-   **Identifiants (NodeId)** : chaînes, dans l'espace de noms `http://technilog.com/DevIOOPCUA/Server`. Dossier : `2:<chemin>` ; donnée : `2:<chemin>?<nom>` ; propriété : `2:<chemin>?<nom>/<propriété>`. Exemple : `2:DEVIOSRV.OPCServer/EQ1/Blocks/BLOC1/Input?TEMP`.
+-   **Propriétés de chaque donnée** : `Address`, `IsHistory`, `RecordType`, `HistoValue` ; `Period` (périodicité, modifiable) si la donnée en a une ; `LowerBound` et `UpperBound` (seuils d'alarme, modifiables) si la donnée en a.
+-   **Équipements** : le dossier d'un équipement porte ses paramètres (`EquipmentParameters`).
+-   **Modifications de configuration** : après la création ou la modification de données (autoconfiguration, par exemple), un événement `GeneralModelChangeEvent` est émis environ 1 seconde après la dernière donnée reçue.
 
-### Avec UAExpert (Windows)
-1. Ouvrez UAExpert.
-2. Ajoutez un nouveau serveur OPC UA :
-   - Endpoint : `opc.tcp://<adresse_ip_ou_nom_machine>:2525`
-3. Importez le certificat du serveur si nécessaire.
-4. Connectez-vous avec les identifiants configurés (si l’authentification est activée).
+### Types de données
 
+| Type DevI/O | Type OPC UA |
+|---|---|
+| Booléen | Boolean |
+| Caractère, octet | Byte |
+| Entier court signé / non signé | Int16 / UInt16 |
+| Entier et entier long signés | Int32 |
+| Entier et entier long non signés | UInt32 |
+| Réel simple | Float |
+| Réel double | Double |
+| Date et heure | DateTime |
+| Chaîne | String |
+| Tableau de caractères | String |
+| Tableau d'un autre type | Tableau à une dimension de ce type |
 
----
+### Qualité et horodatage
 
-## FAQ
+| Qualité DevI/O | StatusCode OPC UA |
+|---|---|
+| Bonne | Good |
+| Forçage local | GoodLocalOverride |
+| Incertaine | Uncertain |
+| Dernière valeur utilisable | UncertainLastUsableValue |
+| Dernière valeur connue (communication perdue) | UncertainNoCommunicationLastUsableValue |
+| Capteur non étalonné | UncertainSensorNotAccurate |
+| Limites dépassées | UncertainEngineeringUnitsExceeded |
+| Sous-normale | UncertainSubNormal |
+| Mauvaise | Bad |
+| Erreur de configuration | BadConfigurationError |
+| Non connecté | BadNotConnected |
+| Défaut équipement | BadDeviceFailure |
+| Défaut capteur | BadSensorFailure |
+| Défaut de communication | BadCommunicationError |
+| Hors service | BadOutOfService |
 
-**Q : Je n’arrive pas à me connecter, le client refuse le certificat.**
-- Vérifiez que le certificat du client est bien ajouté dans le dossier TrustList du serveur.
-- Vérifiez la date/heure système sur les deux machines.
+-   L'horodatage source est l'horodatage DevI/O de la valeur, en UTC. Après une écriture par un client, il prend l'heure de l'écriture.
+-   Avec `UncertainAtStart`, les valeurs initiales portent `UncertainInitialValue`.
 
-**Q : L’authentification échoue, que faire ?**
-- Vérifiez le fichier `secret.xml` et l’encodage du mot de passe.
-- Utilisez l’outil `DevIOPasswordEncryption` fourni avec DevIO (voir documentation ou support pour l’emplacement).
+### Écriture
 
-**Q : Le port 2525 est déjà utilisé ou bloqué.**
-- Modifiez le port dans la configuration et ouvrez-le dans le pare-feu Windows.
+L'écriture d'une donnée par un client est transmise au serveur DevI/O, qui l'envoie à l'équipement. Le serveur OPC UA répond `Good` dès la transmission, sans attendre le résultat de l'écriture sur l'équipement : le résultat réel se lit ensuite dans la valeur et la qualité de la donnée.
 
-**Q : Comment activer/désactiver la gestion des historiques ?**
-- Utilisez les paramètres `Désactivation historiques` ou `Sauvegarde historiques UA` dans la configuration avancée.
+### Événements et alarmes
 
----
+-   Un événement DevI/O sans valeur est publié comme événement système (`SystemEvent`).
+-   Un événement dont la première valeur est booléenne est publié comme condition d'alarme (`AlarmCondition`) : état actif selon cette valeur, nom donné par la deuxième valeur (« Alarm » à défaut), sévérité DevI/O.
+-   Les événements sont émis par le dossier du serveur DevI/O, lui-même source d'événements de l'objet `Server` : un client abonné aux événements de `Server` les reçoit.
+
+### Nœuds de configuration
+
+Avec `ConfigNodes`, les nœuds suivants sont créés sous `<serveur>/Server` :
+
+| Nœud | Accès | Rôle |
+|---|---|---|
+| `_CONFIG_REQUEST` | Écriture | Requête XML de découverte (`DiscoveryRequest`), d'import (`ImportRequest`) ou de mise à jour de base (`DevioDbUpdate`), déposée dans le dossier `_XML` du projet. |
+| `_CONFIG_RESPONSE` | Lecture | Réponse XML complète. |
+| `_CONFIG_STATUS` | Lecture | État : 2 en cours, 1 erreur, sinon résultat de la réponse (`ResultatDecouverte`). |
+| `_DELETE_REQUEST` | Écriture | Nom de l'équipement à supprimer. |
+| `_DELETE_STATUS` | Lecture | État de la suppression. |
+
+Le format des requêtes est celui de l'autoconfiguration : voir [Configuration XML (AutoConfiguration)](../../Exploitation/Autoconfiguration.md).
+
+## FAQ et dépannage
+
+### Problèmes courants
+
+**Le client ne trouve pas le serveur sur le port 2525.**
+Le port 2525 est celui de la liaison privée avec le serveur DevI/O. Le point d'accès OPC UA est `opc.tcp://<poste>:62541/DevIOOpcUA/Server` par défaut.
+
+**Le serveur OPC UA ne démarre pas ; le journal du serveur DevI/O indique « not signed or invalid certificate ».**
+L'exécutable lancé (`DevIOOpcUAServer.exe` ou celui de **Serveur UA spécifique**) n'est pas signé ou sa signature est invalide. Réinstaller le kit `setup_DevIO_OpcUAServer`.
+
+**Les sessions sont refusées avec `BadServerHalted`.**
+Le serveur DevI/O n'a pas encore transmis ses données, ou la liaison privée n'est pas établie. Vérifier que le serveur DevI/O est démarré et que `-UASP` et `TcpPort` sont identiques.
+
+**Le client ne voit aucune donnée sous `Objects`.**
+Le nom du serveur DevI/O ne figure pas dans `DevIOServers`, ou `IdProperty` masque les équipements de l'utilisateur connecté. Vérifier ces deux réglages.
+
+**La connexion échoue : « Login failed: Anonymous login not allowed ».**
+`RequireLogin` vaut `True`. Se connecter avec un nom d'utilisateur et un mot de passe déclarés dans le fichier `SecretFile`.
+
+**La connexion échoue : « Login failed for user: ... ».**
+Le compte est absent du fichier `SecretFile`, ou le mot de passe ne correspond pas. Chiffrer le mot de passe avec **DevIOPasswordEncryption**.
+
+**Le client refuse le certificat du serveur, ou le serveur refuse celui du client.**
+Échanger les certificats : copier celui du client dans `TrustList\certs`, et faire approuver celui du serveur (`PrivateKeys\certs`) par le client. Vérifier aussi l'heure des deux postes.
+
+**Le client exige une politique de sécurité absente.**
+Le fichier livré propose `None`, `Basic256` (Sign) et `Basic128Rsa15` (SignAndEncrypt). Choisir l'une d'elles côté client.
+
+**Les valeurs lues sans abonnement ne changent pas.**
+Sans abonnement, une donnée n'est mise à jour qu'avec `ForceMonitoring` à `True`. S'abonner aux données, ou activer ce réglage.
+
+**La lecture d'historique ne renvoie rien.**
+`-UAH` n'est pas activé, la base SQL Server n'est pas accessible (« Historical is canceled » dans le journal), ou le mode de lecture n'est pas « Raw ».
+
+**Le serveur OPC UA s'arrête quand on ferme sa fenêtre.**
+C'est le comportement prévu : la fenêtre ferme l'exécutable. Le serveur DevI/O le relance.
+
+### Diagnostic
+
+-   **Journal du serveur DevI/O** : chargement du module (« Loading DevioOPCUAServer.dll »), relance de l'exécutable (« Resetting server module »), défaut de signature.
+-   **Journal du serveur OPC UA** : `%DEVIO_PATH_BIN%\..\Log\DevIOOpcUA.log`, recréé à chaque démarrage. Le fichier livré n'enregistre que les erreurs (`TraceMasks` à 1 dans `DevIOOpcUAServer.Config.xml`).
+-   **Fenêtre du serveur OPC UA** : adresses du point d'accès, sessions et abonnements en cours.
+
+| Message (journal du serveur OPC UA) | Signification |
+|---|---|
+| `Error in GetHostAddresses : Listener is not created (...)` | L'adresse `IpAddressOrHostName` ou le port `TcpPort` n'est pas utilisable |
+| `Error in AcceptSocket` | Échec d'acceptation de la liaison privée |
+| `ERROR Socket Receive` / `ERROR - Socket Send` | Liaison privée avec le serveur DevI/O interrompue |
+| `Error Writing Tag <...> : it doesn't exist (handle ...)` | Mise à jour reçue pour une donnée inconnue |
+| `Historical is canceled` | Enregistrement d'historique abandonné après une erreur de base |
+| `Exception dans DeleteOldSample` (ou `DeleteAlreadyRead`, `DeleteSamples`) | Échec de la purge de la base |
+
+## Annexes et références utiles
+
+-   [Créer un projet](../../Commencer/creer-projet.md) : activation du serveur OPC UA dans un premier projet
+-   [Configuration XML (AutoConfiguration)](../../Exploitation/Autoconfiguration.md)
+-   [Client OPC UA DevIOIEOPCUAClient](../IE/DevIOIEOPCUAClient.md) : interface d'échanges cliente OPC UA
+-   [Disponibilité des modules](../../disponibilite.md)
+-   [Statuts DevI/O](../../Annexes/statuts.md)
