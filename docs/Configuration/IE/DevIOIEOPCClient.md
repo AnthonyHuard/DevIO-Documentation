@@ -132,5 +132,5 @@ DevIOIEOPCClient.exe -SERVER MonServeur -NAME OPC_Interface -PROGID "MonServeur.
 
 - [Configuration DCOM pour OPC](https://www.opcfoundation.org/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
+- [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md)
 - Documentation technique OPC Core Specification 

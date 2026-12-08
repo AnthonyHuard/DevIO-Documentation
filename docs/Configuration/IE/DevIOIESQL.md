@@ -139,5 +139,5 @@ DevIOIESQL.exe -SERVER MonServeur -NAME SQL_Interface -PROV "SQLOLEDB" -SRC "loc
 
 - [Configuration des chaînes de connexion](https://www.connectionstrings.com/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
+- [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md)
 - Documentation spécifique au SGBD utilisé 

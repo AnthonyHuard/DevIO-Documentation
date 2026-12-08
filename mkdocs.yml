@@ -149,32 +149,31 @@ nav:
   - Utilisation:
       - AutoConfiguration: Exploitation/Autoconfiguration.md
       - Pilotage de base: Exploitation/Pilotage des équipements.md
-          
+      - Commandes en ligne: Exploitation/commandes-en-ligne.md
 
   - Annexes:
-      - Présentation des annexes: Références/index.md
-      - Variables internes: Exploitation/Variables internes.md
-      - Status : reference/Status.md
-      - Format de données: reference/Format de données.md
+      - Présentation des annexes: Annexes/index.md
+      - Variables internes: Annexes/variables-internes.md
+      - Statuts: Annexes/statuts.md
+      - Formats de données: Annexes/formats-donnees.md
       - Données IoT:
-          - Introduction: Références/dataIoT.md
-          - ENLESS: Références/ENLESS.md
-          - ATIM (ACW): Références/ATIM (ACW).md
-          - Connit: Références/Connit.md
-          - DHIEL: Références/DHIEL.md
-          - ELSYS: Références/ELSYS.md
-          - EVVOS: Références/EVVOS.md
-          - EXEM: Références/EXEM.md
-          - INS (INEO SENSE): Références/INS (INEO SENSE).md
-          - Kamstrup: Références/Kamstrup.md
-          - MClimate: Références/MClimate.md
-          - Nexelec: Références/Nexelec.md
-          - NKE: Références/NKE.md
-          - SENSUS: Références/SENSUS.md
-          - Skiply: Références/Skiply.md
-          - SOFREL: Références/SOFREL.md
-          - STREGA: Références/STREGA.md
-      - Commande en ligne: Références/Commande en ligne.md
+          - Introduction: Annexes/IoT/index.md
+          - ATIM (ACW): Annexes/IoT/atim-acw.md
+          - Connit: Annexes/IoT/connit.md
+          - DHIEL: Annexes/IoT/dhiel.md
+          - ELSYS: Annexes/IoT/elsys.md
+          - ENLESS: Annexes/IoT/enless.md
+          - EVVOS: Annexes/IoT/evvos.md
+          - EXEM: Annexes/IoT/exem.md
+          - INS (INEO SENSE): Annexes/IoT/ins-ineo-sense.md
+          - Kamstrup: Annexes/IoT/kamstrup.md
+          - MClimate: Annexes/IoT/mclimate.md
+          - Nexelec: Annexes/IoT/nexelec.md
+          - NKE: Annexes/IoT/nke.md
+          - SENSUS: Annexes/IoT/sensus.md
+          - Skiply: Annexes/IoT/skiply.md
+          - SOFREL: Annexes/IoT/sofrel.md
+          - STREGA: Annexes/IoT/strega.md
 
   - À propos: about.md
   

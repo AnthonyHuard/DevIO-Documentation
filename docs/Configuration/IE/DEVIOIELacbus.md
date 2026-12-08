@@ -427,5 +427,5 @@ Les messages de trace sont affichés lorsque la case « Trace (Écran) » de l'i
 **Liaisons sécurisées et modems** : la configuration TLS (certificats, arguments du canal) et le paramétrage des modems relèvent de l'interface canal ; voir la page de l'interface canal utilisée.
 
 -   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
--   [Variables internes](../../Exploitation/Variables%20internes.md)
+-   [Variables internes](../../Annexes/variables-internes.md)
 -   [Interface canal DevIOICSocket](../IC/DEVIOICSocket.md)

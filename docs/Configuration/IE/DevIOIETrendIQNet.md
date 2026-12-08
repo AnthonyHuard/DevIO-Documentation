@@ -323,4 +323,4 @@ Contrôleur joint par modem TMNH derrière une carte 3xtend :
 **Références :**
 
 -   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
--   [Variables internes](../../Exploitation/Variables%20internes.md)
+-   [Variables internes](../../Annexes/variables-internes.md)

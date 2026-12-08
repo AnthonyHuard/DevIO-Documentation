@@ -474,6 +474,6 @@ Ces échanges se configurent comme des fichiers de l'équipement :
 ## Annexes et références utiles
 
 -   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
--   [Variables internes](../../Exploitation/Variables%20internes.md)
+-   [Variables internes](../../Annexes/variables-internes.md)
 -   [BACnet International](https://www.bacnet.org/)
 -   [Standard ISO 16484-5](https://www.iso.org/standard/71935.html)

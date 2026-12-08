@@ -265,4 +265,4 @@ La durée de session maximum ou le délai d'inactivité du jeu de paramètres ca
 
 -   [Paramètres communs des interfaces d'échanges](../IE/parametres-communs.md)
 -   [DevIOIEModbus](../IE/DEVIOIEModbus.md) et [DevIOIELacbus](../IE/DEVIOIELacbus.md) : exemples d'interfaces d'échanges utilisant DevIOICSocket
--   [Statuts DevI/O](../../reference/Status.md)
+-   [Statuts DevI/O](../../Annexes/statuts.md)

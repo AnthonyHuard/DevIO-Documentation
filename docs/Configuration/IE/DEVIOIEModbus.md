@@ -410,5 +410,5 @@ Au démarrage, l'interface affiche la bibliothèque de liaison utilisée (« MOD
 **Options proposées par DevI/O Studio et non utilisées par l'interface** : pour l'équipement, `-ADR` (adresse FTP), `-USR` (utilisateur FTP) et `-PWD` (mot de passe) ; l'adresse FTP se règle avec `-ADDR` et les identifiants FTP sont l'utilisateur et le mot de passe de l'équipement. Pour les blocs, `-BTYPE`. L'option `-TFLOW` ne concerne que Modbus RTU (`-DLL RTUMaster`).
 
 -   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
--   [Variables internes](../../Exploitation/Variables%20internes.md)
+-   [Variables internes](../../Annexes/variables-internes.md)
 -   [Spécification du protocole Modbus (modbus.org)](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf)

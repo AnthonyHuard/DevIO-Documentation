@@ -155,5 +155,5 @@ DevIOIELoRaWan.exe -SERVER MonServeur -NAME LoRa_Interface -BASEURL "https://eu1
 - [The Things Network Documentation](https://www.thethingsnetwork.org/docs/)
 - [ChirpStack Documentation](https://www.chirpstack.io/docs/)
 - [DevIO Studio - Gestion des interfaces](../../about.md)
-- [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
+- [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md)
 - Spécifications LoRaWAN Alliance

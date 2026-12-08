@@ -170,7 +170,7 @@ Le bloc `DOWNLINK` n'est créé que si le modèle gère la liaison descendante, 
 -   soit le fichier d'import demande un callback `BIDIR` et `-BACKURL` est renseigné ;
 -   soit, en mode un capteur par équipement, `-BIDIR` figure à la fois dans les arguments de l'interface et dans les paramètres de l'équipement.
 
-Les données du bloc principal et du bloc `DOWNLINK` propres à chaque modèle sont décrites dans [Données IoT — Formats par fournisseur](../../Références/dataIoT.md).
+Les données du bloc principal et du bloc `DOWNLINK` propres à chaque modèle sont décrites dans [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md).
 
 Données du bloc `INFO`, avec le mnémonique anglais puis français (`-FR`) :
 
@@ -263,7 +263,7 @@ Le déroulement de l'autodécouverte dépend du mode : standard, un capteur par 
 
 ### Équipements supportés (`-ETYPE`)
 
-Valeurs acceptées par `-ETYPE` et par la colonne `Model` du fichier d'import dans DevI/O 17.5. Un modèle absent de cette liste fait échouer l'autodécouverte (statut `DEVIO_NOT_SUPPORTED`, message `Decoder Not Found !!`). Les données créées pour chaque modèle sont décrites dans [Données IoT — Formats par fournisseur](../../Références/dataIoT.md).
+Valeurs acceptées par `-ETYPE` et par la colonne `Model` du fichier d'import dans DevI/O 17.5. Un modèle absent de cette liste fait échouer l'autodécouverte (statut `DEVIO_NOT_SUPPORTED`, message `Decoder Not Found !!`). Les données créées pour chaque modèle sont décrites dans [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md).
 
 | Fabricant | Valeurs |
 |---|---|
@@ -483,5 +483,5 @@ Statuts de l'autodécouverte (une étape du dialogue avec le backend en échec f
 ## Annexes et références utiles
 
 -   [Paramètres communs des interfaces d'échanges](parametres-communs.md)
--   [Variables internes](../../Exploitation/Variables%20internes.md)
--   [Données IoT — Formats par fournisseur](../../Références/dataIoT.md)
+-   [Variables internes](../../Annexes/variables-internes.md)
+-   [Données IoT — Formats par fournisseur](../../Annexes/IoT/index.md)
