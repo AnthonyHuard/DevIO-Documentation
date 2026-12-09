@@ -1,0 +1,105 @@
+# Descriptions des options de DevIOIEDNP3.exe (DevI/O 17.5), complétées à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIEDNP3/ ; SCL = vendors/TriangleMicroWorks/DNP3/tmwscl/.
+# Les arguments de l'interface sont transmis au lancement de l'exécutable (api/InterfaceEquipement.c:268-274).
+
+options:
+  # --- Interface ---
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface (et les traces DNP3 de `-VERBOSE`) dans un fichier journal `<nom de l'interface>_<horodatage>_log<NNNN>.txt` du répertoire `log` de DevI/O ; un nouveau fichier est ouvert tous les 65 535 messages."
+    source: "Interface.cpp:43, :118, :236 ; ApiRessourcesKit/DevIOScreen.c:166-187, :537-549"
+  -VERBOSE:
+    description: "Affiche les traces de la pile DNP3, filtrées par `-TM`."
+    source: "Interface.cpp:44, :119, :223-226, :959-972 ; SCL tmwtarg/winiotarg/tmwtarg.c:359-371"
+  -TM:
+    description: "Niveau des traces DNP3 de `-VERBOSE` : 1 = erreurs seulement ; 2 = erreurs et messages de la couche de communication ; 3 et plus = toutes les traces."
+    source: "Interface.cpp:52, :135, :959-972"
+  -LM:
+    description: "Masque des couleurs de messages affichées et journalisées : bit 0 rouge, bit 1 bleu, bit 2 vert, bit 3 jaune, bit 4 magenta, bit 5 cyan, bit 6 noir, bit 7 blanc (255 : tous les messages). Les erreurs sont en rouge."
+    source: "Interface.cpp:53, :128, :237-239 ; include/DevIoKit.h:1230-1237 ; ApiRessourcesKit/DevIOScreen.c:402-441"
+  -LSP:
+    description: "Période, en millisecondes, d'envoi d'une demande d'état de la liaison DNP3 lorsqu'aucune trame n'est reçue ; la connexion TCP est coupée puis rétablie si l'équipement ne répond pas (0 : désactivé)."
+    source: "Interface.cpp:46, :129, :712 ; ActionConnect.cpp:270 ; SCL dnp/mdnpsesn.h:274-288"
+  -RT:
+    description: "Délai d'attente, en millisecondes, de la réponse de l'équipement à une requête DNP3."
+    source: "Interface.cpp:47, :130, :713 ; ActionConnect.cpp:271 ; SCL dnp/mdnpsesn.h:356-364"
+  -DBQ:
+    description: "Taille maximale de la file des valeurs reçues en attente de traitement."
+    source: "Interface.cpp:48, :131, :231 ; SCL utils/tmwdb.h:61-71"
+  -PP:
+    description: "Période, en millisecondes, de transmission à DevI/O des valeurs reçues de l'équipement."
+    source: "Interface.cpp:49, :132, :1062-1092"
+  -EP:
+    description: "Période, en millisecondes, de la boucle qui déclenche l'interrogation d'intégrité (`-PR`) et le changement de clé de Secure Authentication."
+    source: "Interface.cpp:50, :133, :975-1030"
+  -IPI:
+    description: "Avec `-PR` : intervalle, en millisecondes, entre deux interrogations d'intégrité (classes 0, 1, 2 et 3) de chaque équipement connecté. Il est testé toutes les `-EP` millisecondes."
+    source: "Interface.cpp:51, :134, :1013-1027"
+  -QUAL16BIT:
+    description: "Les commandes (CROB et sorties analogiques) désignent le point par un index sur 16 bits (qualificatif 0x28) au lieu de 8 bits (0x17). En paramètre de bloc, ne s'applique qu'aux écritures de ce bloc."
+    source: "Interface.cpp:54, :127 ; ActionWriteData.cpp:28, :148-150, :227, :256"
+  -OS:
+    description: "Au démarrage de l'interface, ouvre la session DNP3 de chaque équipement, avec la configuration de l'interface. Nécessite l'argument d'interface `-EQS` (paramètre commun), qui transmet la liste des équipements."
+    source: "Interface.cpp:55, :120, :251-286 ; api/InterfaceEquipement.c:322-324"
+  -CS:
+    description: "À la déconnexion d'un équipement, ferme sa session et son canal DNP3. Sans `-CS`, ils restent ouverts et sont réutilisés à la connexion suivante."
+    source: "Interface.cpp:56, :121 ; ActionDisconnect.cpp:50-73 ; ActionConnect.cpp:86-107"
+  -PR:
+    description: "Interrogation périodique d'intégrité (toutes les `-IPI` millisecondes) : les lectures DevI/O inscrivent les données, qui sont ensuite mises à jour lorsqu'elles changent. Voir « Lecture »."
+    source: "Interface.cpp:57, :122, :1013-1023 ; ActionReadData.cpp:73-116 ; IncomingCallBack.cpp:187-217"
+  -FD:
+    description: "Autodécouverte : crée un bloc par type d'objet (`BI`, `DBI`, `BO`, `BC`, `FC`, `AI`, `FAI`, `AO`, `STR`) au lieu du bloc `STATIC`, sans historique."
+    source: "Interface.cpp:58, :123 ; ActionDiscovery.cpp:152-157, :213, :233"
+  -FDO:
+    description: "Autodécouverte : crée en plus les blocs de commande `CROB` et `AOB` ; les sorties `BO` et `AO` sont alors créées en Entrée."
+    source: "Interface.cpp:59, :124 ; ActionDiscovery.cpp:154, :312-351, :519-557"
+  -NF:
+    description: "Autodécouverte : les données sont créées sans famille d'événements (par défaut : famille « toujours »)."
+    source: "Interface.cpp:60, :125 ; ActionDiscovery.cpp:626"
+  -IHDC:
+    description: "Les valeurs reçues comme événements DNP3 sont rattachées au bloc `EVENT` au lieu du bloc `STATIC` ; l'autodécouverte crée ce bloc `EVENT` et y fait pointer l'historique `HISTO`."
+    source: "Interface.cpp:45, :126 ; ActionDiscovery.cpp:155-156, :253-257 ; IncomingCallBack.cpp:179"
+  -CF:
+    defaut: "`<base>\\<nom interne>.ini`"
+    description: "Chemin du fichier de configuration DNP3 (voir « Fichier de configuration »). Par défaut, fichier `<nom interne de l'interface>.ini` du répertoire de la base DevI/O. En paramètre d'équipement, fichier propre à l'équipement, relu à chaque connexion."
+    source: "Interface.cpp:61, :136, :246-249, :290-300 ; Equipment.cpp:204-218 ; EventConnect.cpp:57-63"
+  # --- Donnée : commandes ---
+  -LON:
+    description: "Commande CROB : type d'opération « Latch On » (0x03)."
+    source: "Interface.cpp:67 ; ActionWriteData.cpp:174"
+  -LOFF:
+    description: "Commande CROB : type d'opération « Latch Off » (0x04)."
+    source: "Interface.cpp:68 ; ActionWriteData.cpp:176"
+  -PON:
+    description: "Commande CROB : type d'opération « Pulse On » (0x01)."
+    source: "Interface.cpp:62 ; ActionWriteData.cpp:178"
+  -POFF:
+    description: "Commande CROB : type d'opération « Pulse Off » (0x02)."
+    source: "Interface.cpp:63 ; ActionWriteData.cpp:180"
+  -CLR:
+    description: "Commande CROB : ajoute l'indicateur « Clear » (0x20)."
+    source: "Interface.cpp:64 ; ActionWriteData.cpp:185"
+  -TRIP:
+    description: "Commande CROB : « Trip » (0x80), quelle que soit la valeur écrite."
+    source: "Interface.cpp:65 ; ActionWriteData.cpp:188-190"
+  -CLOSE:
+    description: "Commande CROB : « Close » (0x40), quelle que soit la valeur écrite."
+    source: "Interface.cpp:66 ; ActionWriteData.cpp:193-195"
+  -NULL:
+    description: "Commande CROB : ni « Trip » ni « Close », quelle que soit la valeur écrite."
+    source: "Interface.cpp:69 ; ActionWriteData.cpp:198-201"
+  -OP:
+    description: "Commande (CROB ou sortie analogique) envoyée par la fonction OPERATE (0x04)."
+    source: "Interface.cpp:70 ; ActionWriteData.cpp:213-215, :243"
+  -DOP:
+    description: "Commande envoyée par la fonction DIRECT OPERATE (0x05). C'est le mode par défaut."
+    source: "Interface.cpp:71 ; ActionWriteData.cpp:217, :245"
+  -DON:
+    description: "Commande envoyée par la fonction DIRECT OPERATE NO ACK (0x06)."
+    source: "Interface.cpp:72 ; ActionWriteData.cpp:219, :247"
+  -SL:
+    description: "Commande en deux temps : SELECT (0x03) puis, si la sélection réussit, OPERATE."
+    source: "Interface.cpp:73 ; ActionWriteData.cpp:221, :227, :249, :256 ; SCL dnp/mdnpbrm.h:166-170"
+
+masquer: []
+# DevI/O Studio propose aussi -EQS (paramètre commun du serveur, api/InterfaceEquipement.c:322) et -SINGLEWRITE (paramètre commun) : non lus par l'interface.
