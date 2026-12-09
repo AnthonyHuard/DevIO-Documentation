@@ -1,0 +1,200 @@
+# Descriptions et niveaux des options de DevIOIEOPCUAClient.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIEOPCUAClient/.
+# Lecture des paramètres : ligne de commande par comparaison exacte ; paramètres d'équipement, de bloc et de donnée
+# par recherche de la clé suivie d'un espace ou de la fin du texte (ApiRessourcesKit/DevIoKitParameter.cpp:47-132).
+
+options:
+  # --- Connexion, session, sécurité ---
+  -SERVEROPC:
+    description: "Obligatoire. Modèle d'URL du serveur OPC UA, par exemple `opc.tcp://{$m}/{$p}` : `{$m}` est remplacé par `hôte:port` tiré de l'adresse d'appel de l'équipement, `{$p}` par l'argument `-UD` de l'équipement. Le modèle donne l'URL lorsque l'adresse de l'équipement n'est pas une URL ; il fournit aussi le protocole par défaut. Sans cet argument, l'interface affiche « OPCUA Server url not found » et s'arrête."
+    source: "Interface.cpp:54, :157-161 ; ActionConnect.cpp:320-379"
+  -SEC:
+    description: "Connexion directe : demande le choix d'un point de terminaison sécurisé parmi ceux publiés par le serveur. Sans cet argument, un point de terminaison sans sécurité est demandé. La règle de choix est celle de la bibliothèque OPC UA. Également utilisé par `-RE`."
+    source: "Interface.cpp:55, :165, :530 (CoreClientUtils.SelectEndpoint) ; ActionConnect.cpp:196-199"
+  -CD:
+    description: "Demande la vérification du domaine du certificat du serveur à la création de la session : le nom de machine de l'URL doit figurer dans le certificat publié par le serveur."
+    source: "Interface.cpp:68, :171, :680, :690 (Session.Create checkDomain)"
+  -AU:
+    description: "Accepte un certificat de serveur non approuvé (absent de la liste des certificats approuvés, par exemple auto-signé). Seule l'erreur « certificat non approuvé » est acceptée : un certificat expiré, révoqué ou invalide reste refusé. Sans cet argument, tout certificat en erreur est refusé."
+    source: "Interface.cpp:69, :172, :340, :663-666 (BadCertificateUntrusted)"
+  -CS:
+    description: "À la déconnexion demandée d'un équipement, ferme la session OPC UA si aucun autre équipement connecté ne l'utilise (message « close session »). Sans cet argument, la session reste ouverte jusqu'à l'arrêt de l'interface. Sans effet avec `-NUS`."
+    source: "Interface.cpp:72, :173, :734-738 ; ActionDisconnect.cpp:47-53, :61-100"
+  -SPATH:
+    description: "Répertoire contenant le fichier du certificat du serveur `<SPATH>\\<SC>.der` (argument `-SC` de l'équipement). Un chemin commençant par `%` est développé (ex. `%CommonApplicationData%`). Vide : répertoire `certs` du magasin des certificats approuvés (TrustedPeerCertificates) du fichier de configuration OPC UA."
+    source: "Interface.cpp:74, :188, :344-362 ; Equipment.cpp:399-414"
+  -CF:
+    description: "Fichier de configuration OPC UA (`.config.xml`) à utiliser. Sans cet argument : `<base DevI/O>\\<nom de l'interface>.config.xml` s'il existe, sinon `DevIOIEOPCUAClient.config.xml` du répertoire Bin de DevI/O."
+    source: "Interface.cpp:76, :190, :299-331"
+  -IT:
+    description: "Délai d'inactivité, en secondes (0 : pas de surveillance). Le délai démarre à la création de l'abonnement d'un équipement et repart à chaque notification reçue. À son expiration, l'interface rattache l'abonnement à la session, le recrée sur le serveur s'il n'existe plus et y replace les données surveillées ; les actions en attente de l'équipement sont annulées."
+    source: "Interface.cpp:61, :189 ; Equipment.cpp:103, :442-491, :502-506 ; ActionReadData.cpp:158, :198"
+  -PP:
+    description: "Période, en millisecondes, du traitement des notifications reçues du serveur OPC UA : à chaque période, les valeurs reçues sont transmises au serveur DevI/O bloc par bloc. Il ne s'agit pas d'une scrutation du serveur OPC UA."
+    source: "Interface.cpp:63, :181, :479-512"
+  -TM:
+    description: "Masque des traces de la bibliothèque OPC UA. Les traces dont le masque a au moins un bit commun avec cette valeur sont affichées et enregistrées sous la forme `XXXX message` (masque en hexadécimal), en rouge pour les erreurs, en jaune sinon."
+    source: "Interface.cpp:67, :186, :129-135, :287"
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal `<nom de l'interface>_<horodatage>_log<NNNN>.txt` du répertoire `log` de DevI/O ; un nouveau fichier est ouvert tous les 65 535 messages."
+    source: "Interface.cpp:52, :164, :278 ; ApiRessourcesKit/DevIOScreen.c:153-195"
+  -NUS:
+    description: "À la déconnexion demandée de l'équipement, ne supprime pas l'abonnement et ne ferme pas la session : l'équipement passe déconnecté mais les valeurs notifiées par le serveur OPC UA continuent d'être transmises au serveur DevI/O. À la reconnexion, les anciens abonnements de l'équipement sont supprimés avant d'en créer un nouveau. Actif s'il est présent sur l'interface ou sur l'équipement."
+    source: "Interface.cpp:80, :175 ; Equipment.cpp:94, :209, :116-132, :982-1045 ; ActionDisconnect.cpp:47 ; ActionConnect.cpp:112-148"
+  -UD:
+    description: "Chemin de l'URL du serveur : remplace `{$p}` dans le modèle `-SERVEROPC`, ou sert de chemin lorsque l'adresse de l'équipement est une URL sans chemin."
+    source: "Interface.cpp:83 ; ActionConnect.cpp:333-335, :343-344, :369-370"
+  -B:
+    description: "Branche de l'équipement (nœud de départ dans l'espace d'adresses du serveur) lorsque l'adresse de l'équipement est une URL qui n'indique pas de branche."
+    source: "Interface.cpp:86 ; ActionConnect.cpp:372-374"
+  -P:
+    description: "Protocole de l'URL (ex. `opc.tcp`) lorsque l'adresse de l'équipement commence par `//`. À défaut, le protocole du modèle `-SERVEROPC` est utilisé."
+    source: "Interface.cpp:87 ; ActionConnect.cpp:353-358"
+  -R:
+    description: "Connexion à l'initiative du serveur OPC UA (reverse connect) : l'interface attend que le serveur l'appelle, pendant le timeout de l'équipement. Nécessite une section `ReverseConnect` dans le fichier de configuration OPC UA. Le point de terminaison est construit à partir de `-SM`, `-SP` et `-SC`."
+    source: "Interface.cpp:84 ; Equipment.cpp:202 ; ActionConnect.cpp:60-61, :227-245 ; Interface.cpp:333-337, :519-528"
+  -RE:
+    description: "Comme `-R`, avec découverte des points de terminaison : une première connexion du serveur sert à lire ses points de terminaison et à en choisir un selon `-SEC` ; la session est créée sur une seconde connexion. Implique `-R`."
+    source: "Interface.cpp:85 ; Equipment.cpp:203-204 ; ActionConnect.cpp:166-211"
+  -SM:
+    description: "Mode de sécurité du point de terminaison en connexion à l'initiative du serveur (`-R`) : `None_1`, `Sign_2` ou `SignAndEncrypt_3`, en respectant la casse. Une autre valeur est ignorée (mode None). Un mode autre que `None_1` exige `-SC`, y compris en connexion directe où il n'a pas d'autre effet."
+    source: "Interface.cpp:88 ; Equipment.cpp:100, :214-217, :337-368 ; ActionConnect.cpp:181, :232"
+  -SP:
+    description: "Politique de sécurité du point de terminaison en connexion à l'initiative du serveur (`-R`) : `None`, `Basic128Rsa15`, `Basic256`, `Aes128_Sha256_RsaOaep`, `Basic256Sha256` ou `Aes256_Sha256_RsaPss`. Sans effet en connexion directe."
+    source: "Interface.cpp:89 ; Equipment.cpp:212 ; ActionConnect.cpp:182, :233"
+  -SC:
+    description: "Certificat du serveur, utilisé en connexion à l'initiative du serveur (`-R`) : nom commun (CN) du certificat avec `-SW`, sinon nom du fichier `.der` sans extension (voir `-SPATH`). Obligatoire si `-SM` est différent de `None_1` : sans lui, « certificate CN/File name not found » et la connexion est refusée."
+    source: "Interface.cpp:90 ; Equipment.cpp:219-222, :358-435 ; ActionConnect.cpp:183, :234"
+  -SW:
+    description: "Cherche le certificat `-SC` dans le magasin Windows « Personnel » (My) de l'ordinateur local, par nom de sujet ; si plusieurs certificats correspondent, le premier valide à la date du jour est retenu."
+    source: "Interface.cpp:91 ; Equipment.cpp:91, :206, :373-395"
+  -CU:
+    description: "Avec `-SW` : utilise le magasin de l'utilisateur courant au lieu de celui de l'ordinateur local."
+    source: "Interface.cpp:92 ; Equipment.cpp:92, :207, :375"
+  -DT:
+    description: "Délai, en millisecondes, de la recherche des points de terminaison du serveur à la connexion (connexion directe et `-RE`). Malgré le libellé de DevI/O Studio, cet argument n'intervient pas dans l'autodécouverte."
+    source: "Interface.cpp:73, :187, :530 ; ActionConnect.cpp:177"
+  # --- Adressage ---
+  -NINDEX:
+    description: "Index d'espace de noms placé devant chaque niveau des chemins de navigation (`/<index>:nom`). La valeur la plus proche s'applique : donnée, puis bloc, puis équipement, puis interface. Le préfixe `-APATH` utilise toujours l'index de l'interface."
+    source: "Interface.cpp:70, :183, :862-913 ; Equipment.cpp:199-200 ; Action.cpp:125-250"
+  -NID:
+    description: "Adresses en identifiants de nœud : l'adresse de l'équipement (branche), et celle des données, sont utilisées telles quelles au lieu d'être traduites en chemin de navigation. Activé automatiquement lorsque l'adresse de l'équipement commence par `ns=`. Dans les paramètres d'une donnée, `-NID` a un autre sens (voir les paramètres des données)."
+    source: "Interface.cpp:71, :167 ; Equipment.cpp:224-228 ; ActionConnect.cpp:299-302 ; Action.cpp:255-257"
+  -AID:
+    description: "L'adresse d'une donnée est son chemin complet depuis le dossier Objects (préfixé de `-APATH`), sans y ajouter la branche de l'équipement ni l'adresse du bloc. En autodécouverte, les adresses produites sont de la forme `branche<SEP>bloc<SEP>nom`."
+    source: "Interface.cpp:56, :166 ; Action.cpp:255 ; ActionDiscovery.cpp:916-917, :1221-1224"
+  -SEP:
+    description: "Séparateur des niveaux dans les adresses : chaque occurrence est remplacée par `/<index>:` pour former le chemin de navigation. Si le séparateur n'est pas le point, un point présent dans un nom s'écrit `&.`."
+    source: "Interface.cpp:62, :180, :40, :873-904"
+  -APATH:
+    description: "Chemin placé devant toutes les adresses traduites en chemin de navigation (branche de l'équipement, blocs, données), à partir du dossier Objects du serveur ; niveaux séparés par `-SEP`."
+    source: "Interface.cpp:64, :182, :886-895, :908 ; ActionConnect.cpp:385"
+  # --- Lecture ---
+  -PI:
+    description: "Intervalle de publication, en millisecondes, demandé pour l'abonnement de chaque équipement (le serveur peut le réviser ; la valeur retenue est affichée dans le message « subscription created CurrentPublishingInterval »)."
+    source: "Interface.cpp:60, :177 ; ActionReadData.cpp:237, :250, :293, :305"
+  -QS:
+    description: "Taille de la file d'attente de chaque donnée surveillée sur le serveur (les valeurs les plus anciennes sont écartées), et nombre de valeurs d'une même donnée conservées par l'interface entre deux transmissions au serveur DevI/O. La valeur la plus proche s'applique : donnée, puis bloc, puis équipement, puis interface ; 0 signifie « non renseigné », et 1 est retenu si aucun niveau n'est renseigné."
+    source: "Interface.cpp:78, :178 ; Equipment.cpp:196, :263-266 ; ActionReadData.cpp:134, :176, :186, :433-434, :1035 ; Equipment.cpp:1074-1077"
+  -DBA:
+    niveau: [Interface, Équipement, Bloc, Donnée]
+    defaut: "aucune (pas de bande morte)"
+    description: "Bande morte absolue : une nouvelle valeur n'est notifiée que si elle s'écarte de la précédente de plus de cette valeur (point ou virgule décimale). Ne s'applique qu'aux données numériques (BYTE à DOUBLE, ou tableau de ces types). La valeur la plus proche s'applique : donnée, puis bloc, puis équipement, puis interface ; 0 supprime la bande morte héritée. Si le serveur refuse le filtre, la donnée est abonnée sans bande morte (« deadband refused… subscribing without filter »)."
+    source: "Interface.cpp:79, :179, :395-415 ; Equipment.cpp:197-198, :268-271 ; ActionReadData.cpp:138, :179, :338-349, :395-412, :446-456"
+  -READ:
+    description: "Lecture à la demande au lieu d'un abonnement : à chaque lecture du bloc par le serveur DevI/O, les données sont lues une à une sur le serveur OPC UA et leurs valeurs renvoyées dans la réponse. Actif s'il est présent sur l'interface, l'équipement ou le bloc."
+    source: "Interface.cpp:81, :174 ; Equipment.cpp:93, :208 ; ActionReadData.cpp:26-85, :121-124, :202-215"
+  -M:
+    description: "Bloc méthode : l'adresse du bloc est le nom d'une méthode de l'objet équipement. Une écriture sur le bloc appelle la méthode avec les données `In_<n>` comme arguments d'entrée ; les données `Out_<n>` et `StatusCode` reçoivent les résultats. La lecture du bloc ne fait rien."
+    source: "Interface.cpp:94 ; ActionWriteData.cpp:63, :134-229, :274-315 ; ActionReadData.cpp:127-131"
+  -EVT:
+    description: "Bloc d'événements : l'interface s'abonne aux événements du nœud désigné par l'adresse du bloc. Les données reçoivent les champs des conditions (alarmes) selon leur adresse."
+    source: "Interface.cpp:95 ; ActionReadData.cpp:142-152, :466-551, :761-773, :845-967"
+  -ST:
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée ULONG : la valeur est écrite comme code d'état OPC UA (StatusCode) au lieu d'un entier non signé 32 bits. Ajouté par l'autodécouverte aux variables de type StatusCode."
+    source: "ActionReadWriteData.cpp:277-281 ; ActionDiscovery.cpp:1428-1435"
+  -I8:
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée ARRAY, en écriture : 8 octets sont écrits comme un entier signé 64 bits (Int64), un multiple de 8 octets comme un tableau d'Int64 ; une autre taille provoque l'erreur « Type not found »."
+    source: "ActionReadWriteData.cpp:304-318, :339"
+  -U8:
+    niveau: Donnée
+    defaut: "—"
+    description: "Comme `-I8`, pour des entiers non signés 64 bits (UInt64)."
+    source: "ActionReadWriteData.cpp:319-334"
+  # --- Autodécouverte ---
+  -DP:
+    description: "Autodécouverte : inclut les propriétés OPC UA (référence HasProperty) sous l'équipement et dans chaque bloc ; elles deviennent des données. Nécessaire pour découvrir les arguments des méthodes (`-DM`)."
+    source: "Interface.cpp:57, :168 ; ActionDiscovery.cpp:453-463, :634, :718, :835"
+  -DE:
+    description: "Autodécouverte : inclut les sources d'événements (HasProperty, HasEventSource, HasNotifier). Un bloc abonnable aux événements reçoit l'argument `-EVT` et ne garde que les champs d'événement connus (Message, EventType, Severity, ActiveState, AckedState…)."
+    source: "Interface.cpp:58, :169 ; ActionDiscovery.cpp:49-51, :453-487, :692-703, :945-949"
+  -DM:
+    description: "Autodécouverte : inclut les méthodes exécutables par l'utilisateur ; chacune devient un bloc avec l'argument `-M`, une donnée `StatusCode` et ses arguments `In_<i>` et `Out_<i>` (ces derniers seulement avec `-DP` ou `-DE`)."
+    source: "Interface.cpp:59, :170 ; ActionDiscovery.cpp:348-387, :907-914, :1017-1119, :1177-1194"
+  -NCP:
+    description: "Autodécouverte : n'exploite que la première réponse du serveur à chaque parcours de nœud, sans demander la suite (points de continuation). Sans effet sur les historiques."
+    source: "Interface.cpp:75, :176 ; ActionDiscovery.cpp:530"
+  -IHDC:
+    description: "Autodécouverte : chaque variable historisée est aussi placée dans un bloc supplémentaire de même adresse (description suivie de `_H`, périodicité 0, type Entrée), sous le nom `<nom>_H` ; c'est cette copie que vise l'historique créé. Sans cet argument, l'historique vise la donnée elle-même."
+    source: "Interface.cpp:53, :163 ; ActionDiscovery.cpp:999-1011, :1149-1157, :1232-1259"
+  # --- Historiques ---
+  -MAXD:
+    description: "Profondeur, en jours, de la première lecture d'historique (aucune lecture précédente mémorisée). Les lectures suivantes reprennent au dernier horodatage transmis."
+    source: "Interface.cpp:65, :184 ; ActionReadHistorical.cpp:170-188, :306-313"
+  -MR:
+    description: "Nombre maximal de valeurs demandées au serveur par requête de lecture d'historique. L'interface enchaîne les requêtes tant que le serveur indique qu'il reste des valeurs : ce n'est pas un plafond global."
+    source: "Interface.cpp:66, :185 ; ActionReadHistorical.cpp:64-67, :85-92"
+  # --- Fichiers ---
+  -FMI:
+    niveau: Bloc
+    defaut: "`-NINDEX` de l'interface"
+    description: "Bloc de fichiers : index d'espace de noms des méthodes de fichier (Open, Read, Write, Close, CreateFile, createDirectory, Delete). Sans cet argument, l'index `-NINDEX` de l'interface est utilisé (la valeur 0 déclarée n'est pas appliquée)."
+    source: "Interface.cpp:96 ; ActionCallFileMethod.cpp:113-124"
+  -FT:
+    niveau: Adresse de donnée
+    defaut: "—"
+    description: "Donnée d'un bloc de fichiers dont l'adresse est exactement `-FT` : sa valeur est lue mais n'est pas utilisée ; elle n'a aucun effet."
+    source: "ActionReadFileSINUMERIK.cpp:61-69 ; ActionWriteFileSINUMERIK.cpp:59-67 ; ActionDeleteFileSINUMERIK.cpp:57-65 (m_fileType jamais lu ensuite)"
+
+masquer: [-FT]
+# -FT (adresse de donnée d'un bloc de fichiers) est lu mais jamais utilisé : mentionné dans la fiche, section Fichiers.
+
+# Mots-clés du champ Paramètres d'une donnée STRING, lus par recherche du texte (ActionReadWriteData.cpp:24-32, :73-110, :295-299)
+ajouts:
+  - key: -DT
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme date et heure (DateTime), après analyse du texte. Ajouté par l'autodécouverte (longueur 19). Distinct de l'argument `-DT` de l'interface."
+    source: "ActionReadWriteData.cpp:25, :73-110, :295-299 ; ActionDiscovery.cpp:1381-1544"
+  - key: -UID
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme identifiant unique (Guid)."
+    source: "ActionReadWriteData.cpp:26, :73-110, :295-299"
+  - key: -NID
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme identifiant de nœud (NodeId)."
+    source: "ActionReadWriteData.cpp:27, :73-110, :295-299"
+  - key: -ENID
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme identifiant de nœud étendu (ExpandedNodeId)."
+    source: "ActionReadWriteData.cpp:28, :73-110, :295-299"
+  - key: -QN
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme nom qualifié (QualifiedName)."
+    source: "ActionReadWriteData.cpp:29, :73-110, :295-299"
+  - key: -LT
+    niveau: Donnée
+    defaut: "—"
+    description: "Donnée STRING : la valeur est écrite comme texte localisé (LocalizedText)."
+    source: "ActionReadWriteData.cpp:30, :73-110, :295-299"
+# -NOP est proposé par DevI/O Studio mais n'est pas déclaré dans le code de l'interface (paramètre commun traité par le serveur).
