@@ -1,0 +1,74 @@
+# Descriptions et niveaux des options de DevIOIEPerax.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIEPerax/ (préfixe DevIOIEPerax omis),
+# DLL Modbus : DevIO/sources/EquipmentInterfaces/DevIOIEDLLModbus/.
+# Les arguments de l'interface sont transmis au lancement de l'exécutable (api/InterfaceEquipement.c:268-274) :
+# les options lues dans argv se saisissent donc dans le champ Arguments de l'interface.
+
+options:
+  # --- Interface ---
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal `<nom de l'interface>_<horodatage>_log<NNNN>.txt` du répertoire `log` de DevI/O ; un nouveau fichier est ouvert tous les 65 535 messages."
+    source: "Interface.cpp:69, :119, :363 ; ApiRessourcesKit/DevIOScreen.c:61, :126-130, :166-187, :533-551"
+  -IN:
+    defaut: "aucune (serveur XML-RPC inactif)"
+    description: "Port HTTP du serveur XML-RPC de demande d'appel (`http://<PC>:<port>/RPC2`, méthode `scada.StationCall`) ; sans `-IN`, le serveur n'est pas démarré. Voir « Demande d'appel par XML-RPC »."
+    source: "Interface.cpp:70, :124-133, :544-593, :816-861"
+  -LR:
+    description: "Trace chaque requête HTTP reçue par le serveur XML-RPC (origine, chemin, méthode HTTP), sans son contenu."
+    source: "Interface.cpp:81, :120, :714-742"
+  -UT:
+    description: "Avant chaque déconnexion d'un équipement (y compris à l'arrêt de l'interface), écrit l'heure du PC dans l'équipement. Voir « Date et heure » pour les limites en 17.5."
+    source: "Interface.cpp:82, :121 ; ActionDisconnect.cpp:76-99 ; ActionQuit.cpp:40-56"
+  -DLL:
+    description: "Couche Modbus utilisée : `RTUMaster` (liaison série, `DevIOIEDLLModbusRTUMaster.dll`) ou `TCPIP` (Modbus TCP, `DevIOIEDLLModbusTCPIP.dll`). Plusieurs couches peuvent être associées à des interfaces canal différentes : `<canal>:<couche>,<canal>:<couche>` (voir « Couche Modbus »)."
+    source: "Interface.cpp:73, :374-438, :473-490, :275-337"
+  # --- Équipement ---
+  -TYPE:
+    niveau: Équipement
+    description: "Obligatoire. Modèle de l'équipement : `P400XI`, `P200XM`, `P200V4` ou `P16XT` (en majuscules). Il détermine les adresses de données disponibles. Toute autre valeur, ou l'absence du paramètre, affiche « Bad Equipment type » et empêche la lecture de `-MOD` et `-YO`."
+    source: "Interface.cpp:80 ; Equipments.cpp:225-242 ; Equipments.h:42-48 ; ActionReadWriteData.cpp:60-67"
+  -MOD:
+    niveau: Équipement
+    description: "Adresse esclave Modbus de l'équipement, de 1 à 255. Sans `-MOD`, l'adresse est apprise de l'équipement par la séquence d'identification `$93`, qui n'est envoyée que si l'adresse d'appel contient `-PSTN` ou lors d'un appel entrant."
+    source: "Interface.cpp:76 ; Equipments.cpp:255-262 ; Action.cpp:102 ; Identification.cpp:53-87 ; ActionConnect.cpp:96-103"
+  -YO:
+    niveau: Équipement
+    description: "Décalage d'année des enregistrements d'historique (l'équipement ne fournit que l'année modulo 16) : année = 1990 + YO + valeur lue. Avec 0, l'année est calculée par rapport à l'année courante. Sans effet sur la lecture de l'heure."
+    source: "Interface.cpp:78 ; Equipments.cpp:244-246 ; ActionHistorical.cpp:448-456"
+  -NOSIG:
+    niveau: Équipement
+    description: "Sans effet en 17.5."
+    source: "Interface.cpp:77 ; Equipments.cpp:248-253 ; Equipments.h:102 (noSignal() n'est jamais appelé)"
+  # --- Bloc ---
+  -SINGLEWRITE:
+    niveau: Bloc
+    defaut: "—"
+    description: "Une écriture d'une seule donnée (Sortie ou Entrée/Sortie) dans ce bloc est envoyée pour cette seule donnée, au lieu de réécrire tout le bloc. Également paramètre commun du serveur (écriture unitaire)."
+    source: "ActionWriteData.cpp:77-105, :108-203"
+  -MODBUSFORMATBLOC:
+    niveau: Bloc
+    defaut: "—"
+    description: "Le bloc est décodé et encodé au format standard des blocs Modbus de DevI/O : adresses de données `[<rang>]`, `[<rang>/<bit>]`, `[B…]`, `[W…]`, `[D…]` relatives au début du bloc, paramètres de donnée `MOTO` et `WCHAR`. Voir « Blocs au format Modbus »."
+    source: "ActionReadData.cpp:367-374 ; ActionWriteData.cpp:94, :108-203, :598-606 ; ApiRessourcesKit/DevIOPDUCodingDecoding.c:130-220, :339-358, :438-485, :898-941"
+
+masquer: [-FS, -PSTN]
+# -FS : déclaré (Interface.cpp:79) mais jamais lu.
+# -PSTN : sous-chaîne recherchée dans l'adresse d'appel (ActionConnect.cpp:96), décrite dans la fiche.
+
+ajouts:
+  - key: -TFLOW
+    niveau: [Équipement, Interface]
+    defaut: "50"
+    description: "Liaison série (`RTUMaster`) uniquement : délai inter-caractères en millisecondes au-delà duquel une trame reçue est considérée comme terminée. Le paramètre de l'équipement est utilisé s'il est présent et différent de 50, sinon l'argument de l'interface. Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMasterStateMachine.c:184-197 ; DevIOIEDLLModbusRTUTools.c:257-277 ; include_commun/DevIOIEModbusAddress.h:67-68 ; paramètres d'équipement transmis par l'IE : DevIOIEPerax/Action.cpp:98 ; arguments de l'interface : DevIOIEPerax/Interface.cpp:347"
+  - key: -WAIT
+    niveau: Interface
+    defaut: "0"
+    description: "Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes après chaque échange avec un équipement, avant l'échange suivant sur le canal (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:121-123 ; DevIOIEDLLModbusRTUMasterStateMachine.c:597-608, :778-789 ; include_commun/DevIOIEModbusAddress.h:62 ; DevIOIEPerax/Interface.cpp:347"
+  - key: -WSLAVE
+    niveau: Interface
+    defaut: "50"
+    description: "Liaison série (`RTUMaster`) uniquement : temporisation en millisecondes entre un dialogue où l'interface répond en esclave et la reprise du dialogue maître (0 : pas d'attente). Valeur séparée de la clé par un seul espace."
+    source: "DevIOIEDLLModbusRTUMaster/DevIOIEDLLModbusRTUMaster.c:125-127 ; DevIOIEDLLModbusRTUMasterStateMachine.c:947-972 ; include_commun/DevIOIEModbusAddress.h:64-65 ; DevIOIEPerax/Interface.cpp:347"
