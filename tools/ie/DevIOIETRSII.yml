@@ -1,0 +1,86 @@
+# Descriptions et niveaux des options de DevIOIETRSII.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIETRSII/.
+# Lecture : ligne de commande par comparaison exacte ; arguments d'initialisation et paramètres d'équipement
+# par recherche de la clé suivie d'un espace ou de la fin du texte, en respectant la casse (ApiRessourcesKit/DevIoKitParameter.cpp:47-131).
+
+options:
+  # --- Interface ---
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal `<nom de l'interface>_<horodatage>_log<NNNN>.txt` du répertoire `log` de DevI/O."
+    source: "interface.cpp:62, :143, :249 ; ApiRessourcesKit/DevIOScreen.c:182-188, :533-551"
+  -IHDC:
+    description: "Autodécouverte : crée des blocs séparés pour les données d'historique (`Block_J` pour le journal, `Block_T` pour les traces, `Block_M` pour les mesures DOMINNO) et y fait pointer les liens des historiques, au lieu des blocs temps réel."
+    source: "interface.cpp:65, :257-259 ; ActionDiscovery.cpp:571-581, :757-767"
+  -DESC:
+    description: "Autodécouverte : la description des données et des liens d'historique reprend la description de la ressource au lieu de son mnémonique ; les doublons sont nommés `<description>_<n°>`."
+    source: "interface.cpp:66, :261-263 ; ActionDiscovery.cpp:480, :562, :833, :952, :1063, :1143, :1427"
+  -WIT:
+    description: "Ancien adressage Witnet : adresses de données `CODE_ETAT/<n>`, `ETAT_RESSOURCE/<n>`, `ALARM_MIN_RESSOURCE/<n>`, `ALARM_MAX_RESSOURCE/<n>` et historiques `J`, `T/<n>`, `TRACE/<n>`. Activé aussi automatiquement lorsque l'exécutable est renommé `DevioIEWitNet.exe`."
+    source: "interface.cpp:80, :127-130, :265-267 ; ActionReadDataWit.cpp:56-80 ; ActionReadDataWit.h:24-35 ; ActionReadHistorical.cpp:87-102"
+  -CB:
+    description: "Appel entrant sur une adresse d'appel TCP (`-TCP …`) : l'interface demande au serveur DevI/O de rappeler l'équipement et ferme la liaison entrante, au lieu de connecter l'équipement sur cette liaison."
+    source: "interface.cpp:85, :148 ; ActionConnect.cpp:153-166"
+  -SC:
+    description: "Simule la connexion : toute demande de connexion d'un équipement est acceptée immédiatement, sans échange avec l'équipement ni lecture de ses paramètres."
+    source: "interface.cpp:89, :149 ; ActionConnect.cpp:66-74"
+  -KAP:
+    description: "Période, en secondes, du maintien de la liaison : lorsqu'aucune requête n'est en attente pour un équipement connecté, l'interface lui envoie `IDENT?` à cette période (0 : pas de maintien)."
+    source: "interface.cpp:87, :273-275 ; Equipment.cpp:411-416, :474-486"
+  -KAM:
+    description: "Nombre maximal de maintiens de liaison consécutifs sans autre requête ; au-delà, le maintien s'arrête jusqu'à la requête suivante (0 : illimité)."
+    source: "interface.cpp:88, :277-279 ; Equipment.cpp:484 ; Action.cpp:134-137"
+  # --- Équipement ---
+  -TEQUI:
+    description: "Obligatoire. Famille de l'équipement : `DOMINNO`, `CLIP`, `EASY` ou `FORCE`, en majuscules. Un équipement REDY se déclare `EASY`. Toute autre valeur, ou l'absence du paramètre, refuse la connexion (« EventConnect::Bad Parameters for Equipment »)."
+    source: "interface.cpp:71 ; EventConnect.cpp:61-82 ; Equipment.cpp:347-349 ; AdressTrsii.h:20-23"
+  -SEPAR:
+    defaut: "TAB (0x09)"
+    description: "Séparateur des champs des trames : `ESP` pour l'espace (0x20) ; toute autre valeur, ou l'absence du paramètre, donne la tabulation (0x09)."
+    source: "interface.cpp:72 ; Equipment.cpp:83, :320-322, :424-432"
+  -FINTRAME:
+    description: "Fin de trame : `ETX` (0x03) en émission et en réception ; toute autre valeur (par exemple `CR`) envoie CR (0x0D) et attend des réponses terminées par CR LF (0x0D 0x0A)."
+    source: "interface.cpp:73 ; Equipment.cpp:325-327, :397-401, :442-450"
+  -CHECKSUM:
+    description: "Ajoute la somme de contrôle aux trames envoyées. Sans effet avec `-SEPAR ESP` (un espace est alors envoyé à la place). Le contrôle de la somme dans les réponses est toujours fait."
+    source: "interface.cpp:74 ; Equipment.cpp:329-331, :434-440 ; Send.cpp:39-59 ; EventChannel.cpp:82"
+  -FS:
+    description: "À la perte de la liaison (déconnexion du canal), vide la file des requêtes en attente et déclare l'équipement déconnecté. Sans ce paramètre, la perte est transmise à la requête en cours."
+    source: "interface.cpp:75 ; Equipment.cpp:333-335 ; EventChannel.cpp:55-66"
+  -USER:
+    description: "Équipements EASY : nom d'utilisateur ; le code d'accès envoyé devient `<utilisateur>:<mot de passe>`."
+    source: "interface.cpp:76 ; Equipment.cpp:360-362 ; Equipment.h:77-85"
+  -STIME:
+    description: "À la connexion (hors appel entrant), met l'équipement à l'heure du PC : `DATE!` et `TIME!` pour DOMINNO ; pour les autres familles, lecture de l'heure (`D?`) puis écriture (`D!`) si l'écart dépasse 60 secondes. Un échec de la mise à l'heure fait échouer la connexion."
+    source: "interface.cpp:77 ; Equipment.cpp:364-366 ; ActionConnect.cpp:118-125, :220-299 ; ActionTime.cpp:144-309"
+  -FASTC:
+    description: "Sans effet en 17.5."
+    source: "interface.cpp:78 ; Equipment.cpp:368-370 ; ActionCommutTrsII.cpp:47, :65-91 (état initial 3, branche FASTC jamais atteinte)"
+  -DIR:
+    description: "Direction téléphonique placée dans les requêtes `EVEN?` et `EVEN!` de lecture du journal (0 : `X` est envoyé). Obligatoire (différent de 0) pour le journal DOMINNO. La valeur de l'équipement remplace celle de l'interface."
+    source: "interface.cpp:79, :145 ; Equipment.cpp:95, :337-340 ; ActionEven.cpp:43-46, :143-146 ; ActionReadHistorical.cpp:171-182"
+  -ACKJ:
+    description: "Texte placé dans la requête d'acquittement du journal `J?/<dernier index>/<ACKJ>/0/`, envoyée à la fin de la lecture du journal. La valeur de l'équipement remplace celle de l'interface."
+    source: "interface.cpp:81, :151 ; Equipment.cpp:96, :342-345 ; ActionJ.cpp:176 ; ActionReadHistorical.cpp:254-265"
+  -MAXR:
+    description: "Équipements EASY : nombre de ressources parcourues par l'autodécouverte (numéros 0 à MAXR−1)."
+    source: "interface.cpp:82 ; Equipment.cpp:383-391"
+  -MAXT:
+    description: "Équipements EASY : nombre de traces parcourues par l'autodécouverte."
+    source: "interface.cpp:83 ; Equipment.cpp:392-394 ; Equipment.h:183"
+  -NBTR:
+    description: "Nombre de traces demandées par requête `TP?` pendant l'autodécouverte (0 : valeur de la famille, 10 pour CLIP, 1 pour les autres)."
+    source: "interface.cpp:86 ; Equipment.cpp:376-381 ; Equipment.h:157-193 ; ActionTP.cpp:46"
+  -AHB:
+    description: "Autodécouverte avec `-IHDC` : les données du bloc `Block_J` sont créées en BOOL, le journal enregistrant alors un état d'alarme. Sans `-IHDC`, sans effet."
+    source: "interface.cpp:84, :147, :269-271 ; Equipment.cpp:372-374 ; ActionDiscovery.cpp:576, :974"
+
+  # --- Bloc ---
+  -SINGLEWRITE:
+    niveau: Bloc
+    defaut: "—"
+    description: "Écriture des ressources d'un bloc par `ETAT!` : seule la première donnée de type BOOL, LONG, FLOAT ou DOUBLE de la requête est écrite. Nécessaire pour écrire des ressources hors blocs PID et courbe de chauffe DOMINNO (voir « Écriture »). Placé par l'autodécouverte sur les blocs de ressources. Également paramètre commun du serveur (écriture unitaire)."
+    source: "ActionWriteData.cpp:79, :100-124, :129-179 ; ActionDiscovery.cpp:347-386"
+
+masquer: []
+# -PWD est proposé par DevI/O Studio mais n'existe pas dans le code : le code d'accès est le champ mot de passe de l'équipement (Equipment.cpp:351-358).
