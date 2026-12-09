@@ -135,7 +135,7 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
 def targets(args: list[str]) -> list[Path]:
     if not args:
         fiches = yaml.safe_load((REPO / "tools" / "ie_fiches.yml").read_text(encoding="utf-8")) or {}
-        return [REPO / v for v in fiches.values()] + [REPO / "docs" / "Configuration" / "IE" / "parametres-communs.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICSocket.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICMqtt.md", REPO / "docs" / "Configuration" / "IA" / "DEVIOOPCUAServer.md"] + sorted((REPO / "docs" / "Installation").glob("*.md")) + sorted((REPO / "docs" / "Commencer").glob("*.md")) + [REPO / "docs" / "index.md", REPO / "docs" / "disponibilite.md"] + sorted((REPO / "docs" / "Annexes").rglob("*.md")) + [REPO / "docs" / "Exploitation" / "commandes-en-ligne.md", REPO / "docs" / "Exploitation" / "Autoconfiguration.md"]
+        return [REPO / v for v in fiches.values()] + [REPO / "docs" / "Configuration" / "IE" / "parametres-communs.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICSocket.md", REPO / "docs" / "Configuration" / "IC" / "DEVIOICMqtt.md", REPO / "docs" / "Configuration" / "IA" / "DEVIOOPCUAServer.md", REPO / "docs" / "Configuration" / "IA" / "DEVIOIoTHubServer.md"] + sorted((REPO / "docs" / "Installation").glob("*.md")) + sorted((REPO / "docs" / "Commencer").glob("*.md")) + [REPO / "docs" / "index.md", REPO / "docs" / "disponibilite.md"] + sorted((REPO / "docs" / "Annexes").rglob("*.md")) + [REPO / "docs" / "Exploitation" / "commandes-en-ligne.md", REPO / "docs" / "Exploitation" / "Autoconfiguration.md"]
     paths = [Path(a) for a in args]
     out: list[Path] = []
     for p in paths:
