@@ -1,0 +1,33 @@
+# Descriptions et niveaux des options de DevIOIELacbusPC.exe (DevI/O 17.5), complétés à la main.
+# Chaque description est vérifiée dans le code ; la source principale est indiquée.
+# Chemins relatifs à DevIO/sources/EquipmentInterfaces/DevIOIELacbusPC/.
+
+options:
+  -FR1000:
+    description: "Adresse du concentrateur FR1000 auquel l'interface se connecte, sous la forme `hôte[:port]` (adresse IP ou nom ; port TCP 1503 par défaut). `-FR1000` ou `-FR4000` est obligatoire : sans l'un ou l'autre, l'interface affiche « Missing parameters » et s'arrête."
+    source: "Interface.cpp:42, :87-96, :102-115 ; FR1000.cpp:269-274"
+  -FR4000:
+    description: "Identique à `-FR1000` (même usage, même format `hôte[:port]`). `-FR1000` et `-FR4000` ne peuvent pas être présents ensemble : l'interface affiche alors « -FR1000 & -FR4000 cannot be set at the same time » et s'arrête."
+    source: "Interface.cpp:43, :90, :97-103"
+  -PC:
+    description: "Numéro de PC, de 1 à 4, présenté au concentrateur à l'ouverture de la session. Une autre valeur provoque le message « Invalid PC number » et l'arrêt de l'interface."
+    source: "Interface.cpp:44, :92, :116-120 ; FR1000.cpp:315-320"
+  -NUC:
+    description: "Ignore les connexions et déconnexions des stations signalées par le concentrateur : les stations ne sont plus connectées ni déconnectées automatiquement dans DevI/O. Les connexions et déconnexions du concentrateur lui-même (équipement `0`) restent signalées."
+    source: "Interface.cpp:45, :124 ; EventReadLacbusPCBloc.cpp:300-314 ; FR1000.cpp:363-375"
+  -CT:
+    description: "Durée de connexion, en secondes, transmise au concentrateur avec chaque demande de connexion d'une station par le serveur DevI/O. Ne s'applique pas aux commandes `_CNX_CMD1` et `_CNX_CMD2`, qui utilisent la donnée `_CNX_TIME`."
+    source: "Interface.cpp:46, :62, :126, :287 ; LacbusPCMsg.cpp:418-432 ; EventWriteData.cpp:197, :300-304"
+  -IHDC:
+    description: "Les valeurs d'historique reçues sont enregistrées avec l'adresse de bloc `BLOC_HISTO` au lieu de `BLOC_REALTIME` (sauf les bilans SOFBUS-PL, toujours sans adresse de bloc). Les valeurs temps réel restent dans `BLOC_REALTIME`."
+    source: "Interface.cpp:41, :234-236 ; EventReadUIBloc.cpp:115-118, :164-167, :320-323, :352-355, :437-464 ; sms.cpp:598"
+  -LOG:
+    description: "Enregistre les messages de trace de l'interface dans un fichier journal `<nom de l'interface>_<horodatage>_log<NNNN>.txt` du répertoire `log` de DevI/O ; un nouveau fichier est ouvert tous les 65 535 messages."
+    source: "Interface.cpp:40, :122, :224 ; ApiRessourcesKit/DevIOScreen.c:153-195"
+  -LOCK:
+    niveau: Équipement
+    defaut: "—"
+    description: "Écritures des sorties de la station avec verrouillage (forçage) : `DO` et `AO` en LACBUS-RTU, `TC` et `TR` en SOFBUS-PL. Sans `-LOCK`, la valeur est écrite sans verrouillage. Sans effet sur `AI` et `TL`."
+    source: "EventWriteData.cpp:34, :53-61, :145-146, :215-247 ; UISerializer.cpp:248-320, :356-401 ; Equipment.h:63-67"
+
+masquer: []
