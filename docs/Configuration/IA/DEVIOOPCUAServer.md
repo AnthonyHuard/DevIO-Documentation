@@ -186,15 +186,15 @@ Les emplacements des certificats sont définis dans `DevIOOpcUAServer.Config.xml
 
 ### 6. Historiques
 
-Avec **Sauvegarde historiques UA** (`-UAH`), le serveur OPC UA enregistre les valeurs reçues dans une base SQL Server et répond aux lectures d'historique.
+Pour que les clients OPC UA puissent lire l'historique des données :
 
--   **Base** : chaîne de connexion `Data Source=.\SQLEXPRESS;Initial Catalog=DEVIO_OPCUA;Integrated Security=True`, définie dans `DevIOOpcUAServer.exe.config` (`connectionStrings`). L'accès se fait avec le compte Windows qui exécute DevI/O. La création automatique de la base n'est pas établie `[à confirmer]`.
--   **Données enregistrées** : toutes les mises à jour de valeur, sauf celles des données de `<serveur>/Server`. La case **Historique** des données n'est pas prise en compte.
--   **Lecture** : seule la lecture brute (Raw) est prise en charge. Le client doit renseigner au moins deux des trois critères début, fin et nombre de valeurs. Les autres modes renvoient `BadHistoryOperationUnsupported`.
--   **Échec** : si l'écriture en base échoue, l'enregistrement est abandonné jusqu'au redémarrage (« Historical is canceled » dans le journal).
--   **Purge** : tous les `CleanDatabasePeriod_Hour` heures, au plus 5 000 lignes par critère (lignes déjà lues avec `DeleteReadOnce`, lignes plus anciennes que `MaxSampleLifetime_Day`, lignes en excès de `MaxTotalSampleCount`).
+1.  Installer une instance SQL Server sur le poste. La chaîne de connexion livrée, dans `DevIOOpcUAServer.exe.config` (`connectionStrings`, entrée `UnderlyingSystemDbHistoContext`), vise l'instance `.\SQLEXPRESS` et la base `DEVIO_OPCUA`, en sécurité intégrée : l'accès se fait avec le compte Windows qui exécute DevI/O. Adapter cette chaîne pour une autre instance ; une mise à jour du kit la conserve.
+2.  Vérifier que la base `DEVIO_OPCUA` et sa table `EntityVariables` existent, ou que le compte a le droit de les créer. Leur création automatique au premier enregistrement n'est pas établie `[à confirmer]`.
+3.  Cocher **Sauvegarde historiques UA** (`-UAH`) dans les arguments du serveur DevI/O.
+4.  Publier en OPC les données à historiser.
+5.  Régler la purge (`CleanDatabasePeriod_Hour`, `MaxSampleLifetime_Day`, `MaxTotalSampleCount`, `DeleteReadOnce`) : **sans réglage, la base n'est jamais purgée**.
 
-**Attention** : une lecture d'historique marque comme « lue » toute la plage demandée, y compris les valeurs non renvoyées parce que le nombre de valeurs était limité. Avec `DeleteReadOnce`, ces valeurs peuvent être purgées sans avoir été transmises.
+Le fonctionnement complet est décrit dans « Historique OPC UA (Historical Access) ».
 
 ## Détails techniques
 
@@ -258,6 +258,128 @@ Sous `Objects`, un dossier par entrée de `DevIOServers` (par défaut `DEVIOSRV.
 -   L'horodatage source est l'horodatage DevI/O de la valeur, en UTC. Après une écriture par un client, il prend l'heure de l'écriture.
 -   Avec `UncertainAtStart`, les valeurs initiales portent `UncertainInitialValue`.
 
+### Historique OPC UA (Historical Access)
+
+Avec `-UAH`, DevIOOpcUAServer enregistre dans une base SQL Server les valeurs qu'il reçoit du serveur DevI/O, et les restitue aux clients OPC UA par le service de lecture d'historique (HistoryRead). Il ne lit pas les historiques des équipements : il ne restitue que ce qu'il a lui-même enregistré.
+
+#### Activation
+
+-   Le serveur DevI/O signale `-UAH` à DevIOOpcUAServer à chaque connexion de la liaison privée. L'historique est inactif au lancement de l'exécutable, puis activé à la première connexion d'un serveur DevI/O qui a `-UAH`.
+-   Le réglage vaut pour tout l'exécutable : si plusieurs serveurs DevI/O s'y connectent, un seul serveur avec `-UAH` suffit à activer l'enregistrement pour tous.
+-   Historique actif, toutes les données exposées (y compris celles de `<serveur>/Server`) sont annoncées comme historisées (attribut `Historizing` vrai, droit `HistoryRead` dans `AccessLevel`). Le droit `HistoryWrite` n'est jamais donné.
+
+#### Enregistrement des valeurs
+
+```mermaid
+flowchart LR
+    EQ[Équipement] --> SRV[Serveur DevI/O]
+    SRV -- "changement de valeur ou d'état<br/>(données publiées en OPC)" --> UA[DevIOOpcUAServer]
+    UA -- "une ligne par valeur" --> SQL[(SQL Server<br/>DEVIO_OPCUA)]
+    CLI[Client OPC UA] -- HistoryRead Raw --> UA
+    UA -- lecture --> SQL
+```
+
+| Point | Fonctionnement |
+|---|---|
+| Données concernées | Les données publiées en OPC, transmises par le serveur DevI/O. Les données de `<serveur>/Server` ne sont pas enregistrées. La case **Historique** des données et la propriété `IsHistory` n'ont aucun effet. |
+| Moment | À chaque mise à jour transmise par le serveur DevI/O : changement de valeur au-delà de la bande morte, changement d'état, ou toute mise à jour pour une donnée de famille d'événements « toujours ». Un abonnement OPC UA n'est pas nécessaire. |
+| Valeur initiale | La valeur transmise à la création de la donnée (démarrage, reconnexion) n'est pas enregistrée. |
+| Horodatage | Horodatage DevI/O de la valeur : heure fournie par l'équipement si le protocole en donne une, sinon heure de réception par DevI/O. En UTC, sauf avec `-OPCLT` (heure locale). |
+| Historiques d'équipement | Les valeurs relues dans les historiques des équipements sont transmises une à une avec leur horodatage d'origine, et enregistrées comme les autres. `-OPCNH` supprime cette transmission ; `-OPCWH <ms>` ajoute une pause entre deux valeurs. |
+| Doublons | Une valeur de même donnée et de même horodatage qu'une valeur déjà enregistrée est ignorée. |
+| Rythme | Une insertion par valeur, dans l'ordre de réception, sans regroupement. Les valeurs en attente sont perdues à l'arrêt de l'exécutable. |
+
+**Types enregistrés :**
+
+| Type DevI/O | Enregistrement | Type relu par le client |
+|---|---|---|
+| Booléen | Oui | Boolean |
+| Octet | Oui | Byte |
+| Caractère | **Non** (valeur ignorée) | — |
+| Entier court signé | Oui | Int16 |
+| Entier court non signé | Oui | Int16 (au lieu de UInt16) |
+| Entier signé, entier long signé | Oui | Int32 |
+| Entier non signé | Oui | Int32 (au lieu de UInt32) |
+| Entier long non signé | Oui | UInt32 |
+| Réel simple, réel double | Oui | Float, Double |
+| Date et heure | Oui | DateTime |
+| Chaîne, tableau de caractères | Oui | String |
+| Tableau d'un autre type | Ligne sans valeur | valeur nulle |
+
+**Attention** : une valeur d'entier court non signé supérieure à 32767 (ou d'entier non signé supérieure à 2147483647) est relue négative dans l'historique, alors que la valeur courante est correcte.
+
+#### Stockage
+
+Les valeurs sont stockées dans la table `EntityVariables` de la base :
+
+| Colonne | Contenu |
+|---|---|
+| `ID` | Numéro d'ordre d'insertion |
+| `Name` | Chemin complet de la donnée : `<serveur>/<chemin>/<nom>` (430 caractères au plus) |
+| `Timestamp` | Horodatage de la valeur |
+| `DevioType` | Type DevI/O de la donnée |
+| `Status` | Qualité OPC UA (StatusCode) |
+| `boolean`, `i64`, `singleFloat`, `doubleFloat`, `datetime`, `str` | Valeur, dans la colonne correspondant à son type |
+| `InsertTimestamp` | Date d'insertion, en heure locale du poste |
+| `ReadOnce` | Valeur déjà lue par un client (voir « Marquage des valeurs lues ») |
+
+Le couple chemin et horodatage est unique. Les propriétés `RecordType` et `HistoValue` ne sont pas stockées.
+
+#### Lecture par les clients
+
+Seule la lecture brute (**ReadRaw**, sans valeurs modifiées) est prise en charge.
+
+| Critères du client | Valeurs renvoyées |
+|---|---|
+| Début et fin, début avant fin | Valeurs de début (inclus) à fin (exclu), de la plus ancienne à la plus récente |
+| Début et fin, début après fin | Valeurs de fin (incluse) à début (exclu), de la plus récente à la plus ancienne |
+| Début égal à fin | Valeurs d'horodatage exactement égal |
+| Fin et nombre de valeurs | Valeurs antérieures à la fin, de la plus récente à la plus ancienne |
+| Début et nombre de valeurs | **Valeurs antérieures au début**, de la plus récente à la plus ancienne (et non les valeurs postérieures) |
+| Ni début ni fin, ou une seule borne sans nombre de valeurs | Refus : `BadInvalidTimestampArgument` |
+
+-   **Nombre de valeurs** : 0 = pas de limite. Le serveur n'impose aucune limite propre.
+-   **Point de continuation** : le serveur n'en crée jamais. Si le nombre de valeurs limite la réponse, le statut est `GoodMoreData`, mais la suite ne peut pas être demandée : relancer la lecture en partant de l'horodatage de la dernière valeur reçue.
+-   **Bornes** (`ReturnBounds`) : ajoutent la dernière valeur avant le début et la première après la fin ; une borne inexistante est renvoyée avec la qualité `BadBoundNotFound`.
+-   **Horodatages** : chaque valeur est renvoyée avec l'horodatage enregistré, à la fois comme horodatage source et serveur. Le choix du client (`TimestampsToReturn`) n'est pas pris en compte.
+-   **Statut** : `GoodNoData` si aucune valeur, `GoodMoreData` si la réponse est tronquée, `Good` sinon. Une donnée inconnue renvoie `GoodNoData`.
+
+| Autre service d'historique | Résultat |
+|---|---|
+| Valeurs modifiées (ReadModified), agrégats (ReadProcessed), valeur à instant donné (ReadAtTime) | `BadHistoryOperationUnsupported` |
+| Historique des événements | `BadHistoryOperationUnsupported` |
+| Insertion, remplacement, mise à jour d'historique (HistoryUpdate) | `BadHistoryOperationUnsupported` |
+| Suppression d'historique (DeleteRaw) | Annoncée dans les capacités du serveur mais non utilisable : `BadHistoryOperationUnsupported` |
+
+#### Marquage des valeurs lues
+
+Chaque lecture marque « lues » (`ReadOnce`) **toutes** les valeurs de la plage interrogée, y compris celles qui ne sont pas renvoyées parce que le nombre de valeurs était limité. Avec un seul horodatage (début ou fin) et un nombre de valeurs, ce sont toutes les valeurs antérieures à cet horodatage. Les valeurs de bornes ne sont pas marquées. Le marquage est conservé en base.
+
+Ce marquage n'a d'effet qu'avec `DeleteReadOnce` : les valeurs marquées sont alors supprimées à la purge suivante.
+
+**Attention** : avec `DeleteReadOnce`, une lecture limitée en nombre de valeurs peut entraîner la suppression de valeurs jamais transmises au client.
+
+#### Purge de la base
+
+La purge s'exécute si `CleanDatabasePeriod_Hour` est supérieur à 0 (valeur livrée : 0, donc **pas de purge**). Elle démarre dès l'activation de l'historique, puis se répète toutes les `CleanDatabasePeriod_Hour` heures (une fraction d'heure est acceptée). À chaque passage, trois critères sont appliqués dans cet ordre, chacun supprimant **au plus 5 000 lignes** :
+
+| Ordre | Critère | Condition |
+|---|---|---|
+| 1 | Valeurs déjà lues | `DeleteReadOnce` à `True` |
+| 2 | Valeurs insérées depuis plus de `MaxSampleLifetime_Day` jours (date d'insertion, pas horodatage de la valeur) | `MaxSampleLifetime_Day` supérieur à 0 |
+| 3 | Valeurs les plus anciennes au-delà de `MaxTotalSampleCount` lignes | `MaxTotalSampleCount` supérieur à 0 |
+
+Si l'enregistrement produit plus de 5 000 lignes par période, la purge ne suffit pas : raccourcir `CleanDatabasePeriod_Hour`.
+
+**Remarque** : la durée de vie se compte depuis l'insertion. Des valeurs anciennes relues dans un historique d'équipement restent donc en base `MaxSampleLifetime_Day` jours après leur enregistrement.
+
+#### Erreurs
+
+-   **Base inaccessible** : si l'accès à la base échoue à l'ouverture, le journal du serveur OPC UA indique l'exception, puis « Historical is canceled ». L'enregistrement est arrêté et l'historique n'est plus annoncé sur les données. Il reprend à la prochaine connexion du serveur DevI/O avec `-UAH` (redémarrage du serveur DevI/O ou relance de l'exécutable).
+-   **Autres échecs d'écriture** (doublon, chemin trop long, type non pris en charge…) : la valeur est ignorée sans message et l'enregistrement continue.
+-   **Purge** : un échec est indiqué dans le journal (« Exception dans DeleteAlreadyRead », « DeleteOldSample » ou « DeleteSamples ») ; les autres critères sont tout de même appliqués.
+-   **Base lente** : l'écriture en base se fait dans le traitement de la liaison privée. Si elle prend du retard, le serveur DevI/O peut considérer l'exécutable comme muet (30 secondes) et le relancer `[à confirmer par essai]`.
+
 ### Écriture
 
 L'écriture d'une donnée par un client est transmise au serveur DevI/O, qui l'envoie à l'équipement. Le serveur OPC UA répond `Good` dès la transmission, sans attendre le résultat de l'écriture sur l'équipement : le résultat réel se lit ensuite dans la valeur et la qualité de la donnée.
@@ -314,7 +436,19 @@ Le fichier livré propose `None`, `Basic256` (Sign) et `Basic128Rsa15` (SignAndE
 Sans abonnement, une donnée n'est mise à jour qu'avec `ForceMonitoring` à `True`. S'abonner aux données, ou activer ce réglage.
 
 **La lecture d'historique ne renvoie rien.**
-`-UAH` n'est pas activé, la base SQL Server n'est pas accessible (« Historical is canceled » dans le journal), ou le mode de lecture n'est pas « Raw ».
+`-UAH` n'est pas activé, la base SQL Server n'est pas accessible (« Historical is canceled » dans le journal), la donnée n'est pas publiée en OPC, ou le mode de lecture n'est pas « Raw ». Une donnée de type caractère n'est jamais enregistrée.
+
+**La lecture avec un début et un nombre de valeurs renvoie des valeurs plus anciennes que le début.**
+C'est le fonctionnement du serveur : avec un début seul, il renvoie les valeurs antérieures. Renseigner le début et la fin.
+
+**La lecture s'arrête avec `GoodMoreData` et le client ne peut pas obtenir la suite.**
+Le serveur ne fournit pas de point de continuation. Relancer la lecture à partir de l'horodatage de la dernière valeur reçue, ou ne pas limiter le nombre de valeurs.
+
+**La base d'historique grossit sans limite.**
+`CleanDatabasePeriod_Hour` vaut 0 (valeur livrée) : la purge est désactivée. Lui donner une période en heures.
+
+**Des valeurs ont disparu de l'historique avant d'avoir été lues.**
+Avec `DeleteReadOnce`, une lecture limitée en nombre de valeurs marque toute la plage interrogée comme lue. Désactiver `DeleteReadOnce`, ou lire sans limite de nombre.
 
 **Le serveur OPC UA s'arrête quand on ferme sa fenêtre.**
 C'est le comportement prévu : la fenêtre ferme l'exécutable. Le serveur DevI/O le relance.
@@ -331,7 +465,7 @@ C'est le comportement prévu : la fenêtre ferme l'exécutable. Le serveur DevI/
 | `Error in AcceptSocket` | Échec d'acceptation de la liaison privée |
 | `ERROR Socket Receive` / `ERROR - Socket Send` | Liaison privée avec le serveur DevI/O interrompue |
 | `Error Writing Tag <...> : it doesn't exist (handle ...)` | Mise à jour reçue pour une donnée inconnue |
-| `Historical is canceled` | Enregistrement d'historique abandonné après une erreur de base |
+| `Historical is canceled` | Enregistrement d'historique arrêté : la base n'est pas accessible (précédé de `Exception : ...`) |
 | `Exception dans DeleteOldSample` (ou `DeleteAlreadyRead`, `DeleteSamples`) | Échec de la purge de la base |
 
 ## Annexes et références utiles
