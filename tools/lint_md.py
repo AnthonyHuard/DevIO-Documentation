@@ -3,7 +3,6 @@
 Règles (erreurs) :
   E1  frontmatter YAML absent ou sans clé module / version
   E2  pas exactement un H1
-  E3  syntaxe propre à MkDocs (!!!, ???, ===, {: …}) : md2docx l'afficherait telle quelle
   E4  image SVG, distante (http) ou largeur autre qu'en px
   E5  titre plus profond que ####
   E6  balise <…> hors code (md2docx la supprime) : l'écrire entre backticks
@@ -13,6 +12,7 @@ Règles (erreurs) :
 Règles (avertissements) :
   W1  graphie du produit : « DevI/O » (hors code, liens et noms de fichiers)
   W2  [à confirmer] restant
+  W3  syntaxe étendue MkDocs (!!!, ???, ===, {: …}) : autorisée pour le site, mais md2docx l'afficherait telle quelle dans le PDF
 
 Usage : python tools/lint_md.py [fichiers ou dossiers…]   (défaut : fiches déclarées dans tools/ie_fiches.yml)
 Code retour 1 s'il reste une erreur.
@@ -95,7 +95,7 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
                 errs.append(f"{n}: E5 titre de niveau {len(hm.group(1))} (maximum ####)")
 
         if MKDOCS_RE.search(raw):
-            errs.append(f"{n}: E3 syntaxe MkDocs non supportée par md2docx : {raw.strip()[:60]}")
+            warns.append(f"{n}: W3 syntaxe MkDocs (non rendue par md2docx) : {raw.strip()[:60]}")
 
         for m8 in CODE_REF_RE.finditer(re.sub(r"<!--.*?-->", "", raw)):
             errs.append(f"{n}: E8 référence au code « {m8.group(0)} »")
